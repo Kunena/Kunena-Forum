@@ -184,7 +184,7 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
             }
         }
 
-        if (!$ips) {
+        if ($ips === []) {
             return self::NO_HOST;
         }
 

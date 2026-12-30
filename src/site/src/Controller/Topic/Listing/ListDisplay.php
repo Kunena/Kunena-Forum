@@ -207,13 +207,12 @@ abstract class ListDisplay extends KunenaControllerDisplay
      * @param   array  $userIds  List of additional user Ids to be loaded.
      * @param   array  $mesIds   List of additional message Ids to be loaded.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function prepareTopics(array $userIds = [], array $mesIds = [])
+    protected function prepareTopics(array $userIds = [], array $mesIds = []): void
     {
         // Collect user Ids for avatar prefetch when integrated.
         $lastIds = [];
@@ -256,9 +255,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             KunenaTopicListPreload::add((array) $this->topics, $userIds, $lastIds, $mesIds + $moderatedLastIds);
         } else {
             // Prefetch all users/avatars to avoid user by user queries during template iterations.
-            if (!empty($userIds)) {
-                KunenaUserHelper::loadUsers($userIds);
-            }
+            KunenaUserHelper::loadUsers($userIds);
 
             $topicIds = array_values(array_map(static fn ($topic): int => (int) $topic->id, (array) $this->topics));
             KunenaTopicHelper::getUserTopics($topicIds);
@@ -272,7 +269,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             $mesIds += $moderatedLastIds;
 
             // Load position information for all selected messages.
-            if ($mesIds) {
+            if ($mesIds !== []) {
                 KunenaMessageHelper::loadLocation($mesIds);
             }
         }
@@ -320,13 +317,12 @@ abstract class ListDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $page       = $this->pagination->pagesCurrent;
         $total      = $this->pagination->pagesTotal;
@@ -426,7 +422,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             return !empty($item);
         });
 
-        if (\count($actions) == 1) {
+        if (\count($actions) === 1) {
             return null;
         }
 
@@ -475,7 +471,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             return !empty($item);
         });
 
-        if (\count($actions) == 1) {
+        if (\count($actions) === 1) {
             return null;
         }
 

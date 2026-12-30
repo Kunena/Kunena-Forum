@@ -224,7 +224,7 @@ class KunenaAccessAcl extends KunenaAccessAbstract
             }
         }
 
-        if ($special) {
+        if ($special !== []) {
             $html['kunena-rank']['special'] = [
                 'title' => Text::_('PLG_KUNENA_ACL_SPECIAL_TITLE'),
                 'desc'  => Text::_('PLG_KUNENA_ACL_SPECIAL_DESC'),
@@ -352,9 +352,10 @@ class KunenaAccessAcl extends KunenaAccessAbstract
      */
     public function authoriseUsers(KunenaDatabaseObject $topic, array $userids): array
     {
-        $allow = $deny = [];
+        $allow = [];
+        $deny  = [];
 
-        if (empty($userids)) {
+        if ($userids === []) {
             return [$allow, $deny];
         }
 

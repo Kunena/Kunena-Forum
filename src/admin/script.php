@@ -38,10 +38,9 @@ class Com_KunenaInstallerScript extends InstallerScript
      * The version which is assumed when the installed version can not be read: newer than every released version, older than
      * the version in development (8.0.0-DEV), so that only the updates of the version in development run.
      *
-     * @var    string
      * @since  Kunena 8.0
      */
-    private const DEVELOPMENT_VERSION = '7.99.0';
+    private const string DEVELOPMENT_VERSION = '7.99.0';
 
     /**
      * The extension name. This should be set in the installer script.
@@ -323,12 +322,12 @@ class Com_KunenaInstallerScript extends InstallerScript
                     $arrayConversions = ['latestCategory', 'rssExcludedCategories', 'rssIncludedCategories'];
 
                     foreach ($processConfig as $param => $value) {
-                        if (\in_array($param, $arrayConversions) && \is_string($value)) {
+                        if (\in_array($param, $arrayConversions, true) && \is_string($value)) {
                             $processConfig[$param] = explode(',', $value);
                         }
                     }
 
-                    $componentId = $processConfig ? $this->getComponentId() : 0;
+                    $componentId = $processConfig !== [] ? $this->getComponentId() : 0;
 
                     if ($componentId) {
                         $paramsString = json_encode($processConfig);
@@ -555,7 +554,7 @@ class Com_KunenaInstallerScript extends InstallerScript
      */
     private function runsUpgradeBlock(string $blockVersion): bool
     {
-        return $blockVersion == '@' . 'kunenaversion' . '@'
+        return $blockVersion === '@' . 'kunenaversion' . '@'
             || version_compare(strtolower($blockVersion), strtolower($this->installedVersion), '>')
             || $this->isOpenDevelopmentBlock($blockVersion)
             || $this->isBlockOfOpenUpdate($blockVersion);
@@ -570,16 +569,8 @@ class Com_KunenaInstallerScript extends InstallerScript
      */
     private function isBlockOfOpenUpdate(string $blockVersion): bool
     {
-        foreach ($this->openUpdates as $update) {
-            if (
-                version_compare(strtolower($blockVersion), strtolower($update['from']), '>')
-                && version_compare(strtolower($blockVersion), strtolower($update['to']), '<=')
-            ) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->openUpdates, fn (array $update): bool => version_compare(strtolower($blockVersion), strtolower($update['from']), '>')
+            && version_compare(strtolower($blockVersion), strtolower($update['to']), '<='));
     }
 
     /**

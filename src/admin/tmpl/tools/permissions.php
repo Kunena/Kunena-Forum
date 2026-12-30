@@ -158,7 +158,7 @@ $yesNo = static fn (bool $value) => Text::_($value ? 'JYES' : 'JNO');
                                 </ul>
                                 <?php if (!$item['allowed']) : ?>
                                     <span class="kd-form__hint">
-                                        <?php echo $this->escape($failing ? reset($failing) : Text::_('COM_KUNENA_TOOLS_PERMS_PLUGIN')) ?>
+                                        <?php echo $this->escape($failing !== [] ? reset($failing) : Text::_('COM_KUNENA_TOOLS_PERMS_PLUGIN')) ?>
                                     </span>
                                 <?php endif ?>
                             </td>

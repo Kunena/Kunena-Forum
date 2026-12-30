@@ -53,13 +53,12 @@ class TopicListingModeratorDisplay extends ListDisplay
     /**
      * Prepare topic list for moderators.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -122,7 +121,7 @@ class TopicListingModeratorDisplay extends ListDisplay
             $categoryIds = explode(',', $categoryIds);
         }
 
-        if ((!$reverse && empty($categoryIds)) || \in_array(0, $categoryIds)) {
+        if ((!$reverse && $categoryIds === []) || \in_array(0, $categoryIds)) {
             $categoryIds = false;
         }
 

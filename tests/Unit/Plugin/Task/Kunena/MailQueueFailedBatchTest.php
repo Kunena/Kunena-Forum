@@ -27,7 +27,7 @@ class MailQueueFailedBatchTest extends UnitTestCase
     {
         $source = Files::read('src/plugins/plg_task_kunena/src/Extension/Kunena.php');
 
-        $this->assertStringContainsString('if (\count($mailsToSend) >= $batchSize && !empty($processedIds)) {', $source);
+        $this->assertStringContainsString('if (\count($mailsToSend) >= $batchSize && $processedIds !== []) {', $source);
 
         // The failed rows are left out of the next batches of the run.
         $this->assertStringContainsString("\$query->where(\$db->quoteName('id') . ' NOT IN (' . implode(',', array_map(intval(...), \$failedIds)) . ')');", $source);

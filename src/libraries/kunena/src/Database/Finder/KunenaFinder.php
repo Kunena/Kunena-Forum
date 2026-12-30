@@ -124,7 +124,7 @@ abstract class KunenaFinder
     public function __construct()
     {
         if (!$this->table) {
-            throw new DomainException('Table name missing from ' . $this::class);
+            throw new DomainException('Table name missing from ' . static::class);
         }
 
         $this->db    = Factory::getContainer()->get('DatabaseDriver');
@@ -309,7 +309,7 @@ abstract class KunenaFinder
             case 'NOT IN':
                 $value = (array) $value;
 
-                if (empty($value)) {
+                if ($value === []) {
                     // IN (nothing) matches no row, NOT IN (nothing) matches every row.
                     if ($operation === 'IN') {
                         $this->query->where('0');

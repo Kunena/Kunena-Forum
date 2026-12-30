@@ -98,12 +98,11 @@ class UserItemDisplay extends KunenaControllerDisplay
     /**
      * Load user profile.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -210,12 +209,11 @@ class UserItemDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         // The name as text: the title and the meta tags are escaped by Joomla (the HTML name showed as "Tom &amp; Jerry").
         $name = $this->profile->getName('', false);

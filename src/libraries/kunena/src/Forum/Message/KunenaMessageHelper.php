@@ -206,7 +206,7 @@ abstract class KunenaMessageHelper
         $ips     = array_unique(array_filter(array_map(strval(...), $ips), static fn (string $ip): bool => $ip !== ''));
         $missing = array_diff($ips, array_keys(self::$_usersByIp));
 
-        if ($missing) {
+        if ($missing !== []) {
             foreach ($missing as $ip) {
                 self::$_usersByIp[$ip] = [];
             }
@@ -375,7 +375,7 @@ abstract class KunenaMessageHelper
         }
 
         // Negative time means no time
-        if ($starttime == 0) {
+        if ($starttime === 0) {
             $starttime = KunenaFactory::getSession()->lasttime;
         } elseif ($starttime > 0) {
             $starttime = Factory::getDate()->toUnix() - ($starttime * 3600);
@@ -565,7 +565,7 @@ abstract class KunenaMessageHelper
             }
         }
 
-        if (!empty($topicids)) {
+        if ($topicids !== []) {
             // Without a check: it kept the answer for the page (a category of another forum is refused), which a later question got too.
             KunenaTopicHelper::getTopics($topicids, 'none');
         }
@@ -620,7 +620,7 @@ abstract class KunenaMessageHelper
 
         $ordering = strtoupper($ordering);
 
-        if ($ordering != 'DESC') {
+        if ($ordering !== 'DESC') {
             $ordering = 'ASC';
         }
 
@@ -638,7 +638,7 @@ abstract class KunenaMessageHelper
      */
     public static function getMessagesByTopics(array $ids)
     {
-        if (empty($ids)) {
+        if ($ids === []) {
             return false;
         }
 
@@ -688,7 +688,7 @@ abstract class KunenaMessageHelper
         }
 
         // No users: no topics (nothing was returned, and the list of the moderators went through null).
-        if (empty($list)) {
+        if ($list === []) {
             return [];
         }
 
@@ -748,7 +748,7 @@ abstract class KunenaMessageHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -791,7 +791,7 @@ abstract class KunenaMessageHelper
                 }
             }
 
-            if ($few) {
+            if ($few !== []) {
                 self::loadLocationOfMessages($db, $few);
             }
         }
@@ -864,7 +864,7 @@ abstract class KunenaMessageHelper
             }
         }
 
-        if (!$columns) {
+        if ($columns === []) {
             return;
         }
 
@@ -947,7 +947,7 @@ abstract class KunenaMessageHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -1019,14 +1019,12 @@ abstract class KunenaMessageHelper
         $order    = ($ordering == 'ASC') ? 1 : -1;
         $list     = [];
 
-        if (!empty($results)) {
-            foreach ($results as $id => $result) {
-                $instance = new KunenaMessage($result);
-                $instance->exists(true);
-                self::$_instances[$id]              = $instance;
-                $list[$orderbyid ? $id : $location] = $instance;
-                $location += $order;
-            }
+        foreach ($results as $id => $result) {
+            $instance = new KunenaMessage($result);
+            $instance->exists(true);
+            self::$_instances[$id]              = $instance;
+            $list[$orderbyid ? $id : $location] = $instance;
+            $location += $order;
         }
 
         unset($results);
@@ -1051,7 +1049,7 @@ abstract class KunenaMessageHelper
             // An empty list means that there is nothing to recount (not "everything", and not an empty IN () clause).
             $topicids = array_values(array_filter(array_map(intval(...), $topicids)));
 
-            if (!$topicids) {
+            if ($topicids === []) {
                 return 0;
             }
 

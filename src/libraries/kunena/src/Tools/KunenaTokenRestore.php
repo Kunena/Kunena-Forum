@@ -167,7 +167,7 @@ class KunenaTokenRestore
      */
     public static function linkedFolders(): array
     {
-        $paths   = array_map(static fn ($root): string => JPATH_ROOT . '/' . rtrim($root, '/'), KunenaObsoleteFiles::ROOTS);
+        $paths   = array_map(static fn (string $root): string => JPATH_ROOT . '/' . rtrim($root, '/'), KunenaObsoleteFiles::ROOTS);
         $paths[] = JPATH_ROOT . '/api/components/com_kunena';
 
         $db    = Factory::getContainer()->get('DatabaseDriver');

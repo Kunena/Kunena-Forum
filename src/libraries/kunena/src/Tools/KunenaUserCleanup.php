@@ -235,7 +235,7 @@ class KunenaUserCleanup
 
         $others = [];
 
-        if ($ips) {
+        if ($ips !== []) {
             // GROUP BY instead of SELECT DISTINCT (the same rows): the query of Joomla has no distinct(), and "DISTINCT x" in select() is no column.
             $query = $db->createQuery()
                 ->select($db->quoteName(['u.id', 'u.username']))
@@ -271,8 +271,8 @@ class KunenaUserCleanup
             'attachments' => ['total' => (int) ($attachments['total'] ?? 0), 'bytes' => (int) ($attachments['bytes'] ?? 0)],
             'ips'         => $ips,
             'others'      => $others,
-            'banned'      => $ban && $ban->id && $ban->isEnabled(),
-            'banBlocks'   => $ban && $ban->id && $ban->isEnabled() && $ban->blocked,
+            'banned'      => $ban instanceof KunenaBan && $ban->id && $ban->isEnabled(),
+            'banBlocks'   => $ban instanceof KunenaBan && $ban->id && $ban->isEnabled() && $ban->blocked,
         ];
     }
 
@@ -475,6 +475,6 @@ class KunenaUserCleanup
             // The rest of the profile is still emptied.
         }
 
-        return (bool) $user->save();
+        return $user->save();
     }
 }

@@ -32,7 +32,7 @@ $date     = static fn ($value) => $value ? HTMLHelper::_('date', $value, Text::_
             <span class="kd-diag__heroicon fa-solid fa-clock-rotate-left" aria-hidden="true"></span>
             <div>
                 <h2 class="kd-hero__title">
-                    <?php echo $problems ? Text::plural('COM_KUNENA_TOOLS_TASKS_N_PROBLEMS', \count($problems)) : Text::_('COM_KUNENA_TOOLS_TASKS_OK') ?>
+                    <?php echo $problems !== [] ? Text::plural('COM_KUNENA_TOOLS_TASKS_N_PROBLEMS', \count($problems)) : Text::_('COM_KUNENA_TOOLS_TASKS_OK') ?>
                 </h2>
                 <p class="kd-hero__meta"><?php echo Text::_('COM_KUNENA_TOOLS_TASKS_INTRO') ?></p>
             </div>

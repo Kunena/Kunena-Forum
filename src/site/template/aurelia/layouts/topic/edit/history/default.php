@@ -74,14 +74,12 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
                         return $attachment->protected != 32; // Exclude private attachments
                     });
 
-                    if (!empty($visibleAttachments)) :
-                        foreach ($visibleAttachments as $attachment) {
-                            if (!$attachment->isInText()) {
-                                $hasVisibleAttachments = true;
-                                break;
-                            }
+                    foreach ($visibleAttachments as $attachment) {
+                        if (!$attachment->isInText()) {
+                            $hasVisibleAttachments = true;
+                            break;
                         }
-                    endif;
+                    }
 
                     if ($hasVisibleAttachments) : ?>
                         <div class="card pb-3 pd-3 mb-3">

@@ -123,12 +123,11 @@ class LogsModel extends ListModel
      * @param   string  $ordering   ordering
      * @param   string  $direction  direction
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = 'id', $direction = 'desc')
+    protected function populateState($ordering = 'id', $direction = 'desc'): void
     {
         $app = Factory::getApplication();
 
@@ -295,7 +294,7 @@ class LogsModel extends ListModel
         // columns): the choice was kept but the list was not grouped, so the count was 0 and every other column empty.
         $group = (array) $this->getState('group');
 
-        if ($group) {
+        if ($group !== []) {
             $query->select('COUNT(*) AS ' . $db->quoteName('count'))->group(array_values($group));
         }
 
@@ -426,7 +425,7 @@ class LogsModel extends ListModel
 
         // The id last: rows with the same value had no order of their own, so one could be on two pages of the list and another on none.
         // (A row of grouped entries has no id of its own.)
-        if (!$group) {
+        if ($group === []) {
             $query->order($db->escape('kl.id ' . $direction));
         }
 

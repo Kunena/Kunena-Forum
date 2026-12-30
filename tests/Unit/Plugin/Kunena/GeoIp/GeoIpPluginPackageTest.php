@@ -14,6 +14,7 @@ namespace Kunena\Tests\Unit\Plugin\Kunena\GeoIp;
 
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use SimpleXMLElement;
 
 /**
  * The GeoIP plugin: the manifest, the files it names, its texts, and the places where it is listed for the package, the build
@@ -86,7 +87,7 @@ class GeoIpPluginPackageTest extends UnitTestCase
         $detail = $xml->xpath('//field[@name="detail"]')[0];
 
         $this->assertSame('city', (string) $detail['default']);
-        $this->assertSame(['country', 'region', 'city'], array_map(static fn ($option): string => (string) $option['value'], iterator_to_array($detail->option, false)));
+        $this->assertSame(['country', 'region', 'city'], array_map(static fn (SimpleXMLElement $option): string => (string) $option['value'], iterator_to_array($detail->option, false)));
     }
 
     public function testThePluginIsInThePackage(): void

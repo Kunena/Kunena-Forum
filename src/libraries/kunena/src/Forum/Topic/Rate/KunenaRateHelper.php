@@ -111,7 +111,7 @@ abstract class KunenaRateHelper
     {
         $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 
@@ -232,7 +232,7 @@ abstract class KunenaRateHelper
             ->where($db->quoteName('topic_id') . ' = ' . $db->quote($id));
         $db->setQuery($query);
 
-        return self::$_counts[$id] = (float) round((float) $db->loadResult());
+        return self::$_counts[$id] = round((float) $db->loadResult());
     }
 
     /**
@@ -291,7 +291,7 @@ abstract class KunenaRateHelper
     {
         $ids = array_values(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0 && !isset(self::$_counts[$id])));
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 

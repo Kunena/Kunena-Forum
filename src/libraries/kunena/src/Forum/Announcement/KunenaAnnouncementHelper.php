@@ -167,7 +167,7 @@ abstract class KunenaAnnouncementHelper
         $chosen = (int) KunenaConfig::getInstance()->bannerAnnouncement;
         $items  = self::getAnnouncements(0, $chosen ? 100 : 1);
 
-        if (!$items) {
+        if ($items === []) {
             return null;
         }
 
@@ -260,12 +260,6 @@ abstract class KunenaAnnouncementHelper
      */
     public static function isVisible(int $id): bool
     {
-        foreach (self::getAnnouncements(0, 100) as $item) {
-            if ((int) $item->id === $id) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(self::getAnnouncements(0, 100), fn (KunenaAnnouncement $item): bool => (int) $item->id === $id);
     }
 }

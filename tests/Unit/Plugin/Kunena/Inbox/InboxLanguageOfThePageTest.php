@@ -28,6 +28,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\TestWith;
+use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
 
 /**
@@ -87,8 +88,8 @@ class InboxLanguageOfThePageTest extends UnitTestCase
         $database->method('loadObjectList')->willReturn([(object) ['id' => 5, 'inbox_id' => 9, 'filename' => 'a.txt', 'size' => 10]]);
 
         Factory::$container = (new Container())
-            ->share(CacheControllerFactoryInterface::class, static fn () => $factory)
-            ->share(DatabaseInterface::class, static fn () => $database);
+            ->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory)
+            ->share(DatabaseInterface::class, static fn (): Stub => $database);
 
         // The site is in the root of its domain.
         (new ReflectionProperty(Uri::class, 'root'))->setValue(null, ['prefix' => 'https://example.org', 'path' => '']);

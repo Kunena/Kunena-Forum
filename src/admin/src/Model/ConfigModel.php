@@ -49,7 +49,7 @@ class ConfigModel extends BaseModel
      */
     public function getComponentModel(): ComponentModel
     {
-        if (!$this->componentModel) {
+        if (!$this->componentModel instanceof ComponentModel) {
             $model = Factory::getApplication()->bootComponent('com_config')->getMVCFactory()
                 ->createModel('Component', 'Administrator', ['ignore_request' => true]);
             $model->setState('component.option', 'com_kunena');

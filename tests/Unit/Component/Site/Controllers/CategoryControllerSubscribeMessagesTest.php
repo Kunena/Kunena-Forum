@@ -62,7 +62,7 @@ class CategoryControllerSubscribeMessagesTest extends UnitTestCase
         $source = Files::read('src/site/src/Controllers/CategoryController.php');
 
         // The name inside htmlspecialchars() is fine; the name as an argument of the text is not.
-        $this->assertSame(0, preg_match('/enqueueMessage\([^;]*(?<!htmlspecialchars\()(?<!\(string\) )\$category->name[,)]/', $source));
+        $this->assertDoesNotMatchRegularExpression('/enqueueMessage\([^;]*(?<!htmlspecialchars\()(?<!\(string\) )\$category->name[,)]/', $source);
     }
 
     /**

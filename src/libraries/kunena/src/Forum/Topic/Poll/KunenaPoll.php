@@ -147,11 +147,11 @@ class KunenaPoll
      */
     public function bind(array $data, array $allow = []): void
     {
-        if (!empty($allow)) {
+        if ($allow !== []) {
             $data = array_intersect_key($data, array_flip($allow));
         }
 
-        foreach ((array) $data as $property => $value) {
+        foreach ($data as $property => $value) {
             $this->{$property} = $value;
         }
     }
@@ -184,7 +184,8 @@ class KunenaPoll
             KunenaError::displayDatabaseError($e);
         }
 
-        $this->myvotes = $this->mytime = [];
+        $this->myvotes = [];
+        $this->mytime  = [];
     }
 
     /**

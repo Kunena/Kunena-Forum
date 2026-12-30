@@ -34,7 +34,6 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 class KunenaAvatarKunena extends KunenaAvatar
 {
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     public bool $css = \true;
@@ -106,7 +105,7 @@ class KunenaAvatarKunena extends KunenaAvatar
             $dir  = \dirname($avatar);
             $file = basename($avatar);
 
-            if ($sizex == $sizey) {
+            if ($sizex === $sizey) {
                 $resized = "resized/size{$sizex}/{$dir}";
             } else {
                 $resized = "resized/size{$sizex}x{$sizey}/{$dir}";

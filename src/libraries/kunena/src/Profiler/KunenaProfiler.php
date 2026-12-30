@@ -41,7 +41,6 @@ class KunenaProfiler extends Profiler
     /**
      * Is the profiler on for this request: null until it is decided for the user (setEnabled()), then the option alone counts.
      *
-     * @var     boolean|null
      * @since   Kunena 8.0
      */
     protected static ?bool $enabled = null;
@@ -489,7 +488,7 @@ JS;
     {
         $items = $this->getAll();
 
-        if (!$items) {
+        if ($items === []) {
             return '';
         }
 
@@ -634,7 +633,7 @@ JS;
             . '<button type="button" class="kp-qtoggle" data-q="similar" title="The same statement with other values">Similar</button>'
             . '<span class="kp-qcount"></span>'
             . '<button type="button" class="kp-copy-sql">Copy SQL</button></div>'
-            . ($queries ? '<div class="kp-scroll"><table class="kp-queries"><thead><tr>'
+            . ($queries !== [] ? '<div class="kp-scroll"><table class="kp-queries"><thead><tr>'
                 . '<th data-qsort="order" class="kp-left">#</th><th data-qsort="at">At</th><th data-qsort="ms">Time</th><th class="kp-left">Query</th>'
                 . '</tr></thead><tbody>' . $queryRows . '</tbody></table></div>'
                 : '<p class="kp-empty">No queries were recorded. Enable the Joomla debug mode or the Kunena debug mode to record them.</p>')
@@ -653,12 +652,7 @@ JS;
     public function sort(array &$array, $property = 'total'): bool
     {
         return usort($array, function ($a, $b) use ($property): int {
-
-            if ($a->{$property} == $b->{$property}) {
-                return 0;
-            }
-
-            return $a->{$property} < $b->{$property} ? 1 : -1;
+            return $b->{$property} <=> $a->{$property};
         });
     }
 

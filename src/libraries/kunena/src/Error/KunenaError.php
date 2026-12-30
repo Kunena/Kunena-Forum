@@ -245,9 +245,9 @@ abstract class KunenaError
                     $error['line']
                 );
                 $parts    = explode('/', $file);
-                $dir      = (string) array_shift($parts);
+                $dir      = array_shift($parts);
 
-                if ($dir == 'administrator') {
+                if ($dir === 'administrator') {
                     $dir = (string) array_shift($parts);
                 }
 
@@ -272,7 +272,8 @@ abstract class KunenaError
                 }
             } else {
                 $errorMsg  = 'Internal Server Error';
-                $extension = $file = '';
+                $extension = '';
+                $file      = '';
             }
 
             while (@ob_end_clean()) {

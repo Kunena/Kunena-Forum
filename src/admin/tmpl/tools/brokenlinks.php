@@ -32,7 +32,7 @@ $answer  = static fn (int $code) => $code === B::NO_HOST ? Text::_('COM_KUNENA_T
 ?>
 
 <div id="kunena" class="kd">
-    <section class="kd-hero kd-diag__hero<?php echo $broken ? ' is-problem' : '' ?>">
+    <section class="kd-hero kd-diag__hero<?php echo $broken !== [] ? ' is-problem' : '' ?>">
         <div class="kd-hero__brand">
             <span class="kd-diag__heroicon fa-solid fa-link-slash" aria-hidden="true"></span>
             <div>
@@ -54,7 +54,7 @@ $answer  = static fn (int $code) => $code === B::NO_HOST ? Text::_('COM_KUNENA_T
                         <?php echo Text::sprintf('COM_KUNENA_TOOLS_LINKS_CHECK_NEXT', min(B::BATCH, $left)) ?>
                     </button>
                 </form>
-                <?php if ($checked) : ?>
+                <?php if ($checked !== []) : ?>
                     <form action="<?php echo KunenaRoute::_('administrator/index.php?option=com_kunena&view=tools') ?>" method="post">
                         <input type="hidden" name="task" value="tools.resetLinks">
                         <?php echo HTMLHelper::_('form.token') ?>
@@ -73,7 +73,7 @@ $answer  = static fn (int $code) => $code === B::NO_HOST ? Text::_('COM_KUNENA_T
     <?php endif ?>
 
     <?php foreach ([[$broken, 'COM_KUNENA_TOOLS_LINKS_BROKEN', 'kd-pill--warn'], [$unsure, 'COM_KUNENA_TOOLS_LINKS_UNSURE', '']] as $i => [$list, $title, $pill]) : ?>
-        <?php if ($list) : ?>
+        <?php if ($list !== []) : ?>
             <section class="kd-panel" aria-labelledby="kd-links-<?php echo $i ?>">
                 <h3 id="kd-links-<?php echo $i ?>" class="kd-panel__title"><?php echo Text::_($title) ?> (<?php echo \count($list) ?>)</h3>
                 <div class="kd-scroll">
@@ -100,7 +100,7 @@ $answer  = static fn (int $code) => $code === B::NO_HOST ? Text::_('COM_KUNENA_T
         <?php endif ?>
     <?php endforeach ?>
 
-    <?php if ($broken) : ?>
+    <?php if ($broken !== []) : ?>
         <p class="kd-form__hint">
             <?php echo Text::_('COM_KUNENA_TOOLS_LINKS_FIX') ?>
             <a href="<?php echo Route::_('index.php?option=com_kunena&view=tools&layout=findreplace') ?>"><?php echo Text::_('COM_KUNENA_TOOLS_REPLACE') ?> ›</a>

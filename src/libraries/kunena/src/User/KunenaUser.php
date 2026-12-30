@@ -526,7 +526,7 @@ class KunenaUser
     {
         $data = array_diff_key($data, array_flip($ignore));
 
-        foreach ((array) $data as $property => $value) {
+        foreach ($data as $property => $value) {
             $this->{$property} = $value;
         }
     }
@@ -832,12 +832,10 @@ class KunenaUser
     public function getLastVisitDate(): KunenaDate
     {
         if (!$this->lastvisitDate || $this->lastvisitDate == "1000-01-01 00:00:00") {
-            $date = KunenaDate::getInstance($this->registerDate);
-        } else {
-            $date = KunenaDate::getInstance($this->lastvisitDate);
+            return KunenaDate::getInstance($this->registerDate);
         }
 
-        return $date;
+        return KunenaDate::getInstance($this->lastvisitDate);
     }
 
     /**
@@ -912,7 +910,7 @@ class KunenaUser
                 $rels = '';
             }
 
-            if ($rels == 'rel="canonical"') {
+            if ($rels === 'rel="canonical"') {
                 $robots = Factory::getApplication()->get('robots');
 
                 if ($robots == 'noindex, follow' || $robots == 'noindex, nofollow') {
@@ -1163,9 +1161,9 @@ class KunenaUser
 
         // The rank of a Joomla user group of the user (it goes before the ranks of the administrators and the moderators, but after
         // a rank which was given to the user himself).
-        $groupRankId = !\in_array($userType, ['guest', 'blocked', 'banned', 'count']) && $this->userid ? KunenaRankGroups::getRankIdForUser((int) $this->userid) : 0;
+        $groupRankId = !\in_array($userType, ['guest', 'blocked', 'banned', 'count'], true) && $this->userid ? KunenaRankGroups::getRankIdForUser((int) $this->userid) : 0;
 
-        if (isset(self::$_ranks[$this->rank]) && !\in_array($userType, ['guest', 'blocked', 'banned', 'count'])) {
+        if (isset(self::$_ranks[$this->rank]) && !\in_array($userType, ['guest', 'blocked', 'banned', 'count'], true)) {
             // Use rank specified to the user.
             $rank = self::$_ranks[$this->rank];
         } elseif ($groupRankId && isset(self::$_ranks[$groupRankId])) {
@@ -1404,7 +1402,9 @@ class KunenaUser
     {
         $view                  = clone $layout;
         $view->config          = $this->_config;
-        $view->userkarma_title = $view->userkarma_minus = $view->userkarma_plus = '';
+        $view->userkarma_title = '';
+        $view->userkarma_minus = '';
+        $view->userkarma_plus  = '';
 
         if ($view->config->showKarma && $this->userid) {
             $view->userkarma_title = Text::_('COM_KUNENA_KARMA') . ': ' . $this->karma;
@@ -1648,7 +1648,7 @@ class KunenaUser
             $type = 'globalmod';
         } elseif (!empty($moderatedCategories[$catid])) {
             $type = 'moderator';
-        } elseif (!$catid && !empty($moderatedCategories)) {
+        } elseif (!$catid && $moderatedCategories !== []) {
             $type = 'moderator';
         } else {
             $type = 'user';
@@ -1696,7 +1696,7 @@ class KunenaUser
     {
         $groups = array_values(array_filter(array_map(intval(...), Access::getGroupsByUser($userid, false))));
 
-        if (!$groups) {
+        if ($groups === []) {
             return '<br/>';
         }
 
@@ -1790,7 +1790,7 @@ class KunenaUser
      */
     public function isAdmin(?KunenaCategory $category = null): bool
     {
-        return KunenaAccess::getInstance()->isAdmin($this, $category && $category->exists() ? $category->id : null);
+        return KunenaAccess::getInstance()->isAdmin($this, $category instanceof KunenaCategory && $category->exists() ? $category->id : null);
     }
 
     /**
@@ -1841,11 +1841,7 @@ class KunenaUser
      */
     public function isBlocked(): bool
     {
-        if ($this->blocked) {
-            return true;
-        }
-
-        return false;
+        return (bool) $this->blocked;
     }
 
     /**
@@ -1860,7 +1856,7 @@ class KunenaUser
      */
     public function isModerator(?KunenaCategory $category = null): bool
     {
-        return KunenaAccess::getInstance()->isModerator($this, $category && $category->exists() ? $category->id : null);
+        return KunenaAccess::getInstance()->isModerator($this, $category instanceof KunenaCategory && $category->exists() ? $category->id : null);
     }
 
     /**
@@ -2440,7 +2436,7 @@ class KunenaUser
         }
 
         // Throw or return the exception.
-        if ($throw && $exception) {
+        if ($throw && $exception instanceof KunenaExceptionAuthorise) {
             throw $exception;
         }
 

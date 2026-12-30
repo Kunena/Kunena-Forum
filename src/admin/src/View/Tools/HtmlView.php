@@ -28,6 +28,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Administrator\Helper\ConfigHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaDiagnostics;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -125,7 +126,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Is the current user an administrator of Kunena (core.admin): only he may run a tool which changes the site.
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     protected bool $canAdmin = false;
@@ -147,7 +147,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Who may delete them: an administrator of Kunena (core.admin).
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     protected bool $canDeleteFiles = false;
@@ -241,7 +240,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The number of rows the check found.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     protected int $itemsTotal = 0;
@@ -459,7 +457,7 @@ class HtmlView extends BaseHtmlView
             case 'restoretokens':
                 $folders = KunenaForum::isDev() ? KunenaTokenRestore::linkedFolders() : [];
 
-                return ['dev' => KunenaForum::isDev(), 'folders' => $folders, 'files' => $folders ? KunenaTokenRestore::find($folders) : []];
+                return ['dev' => KunenaForum::isDev(), 'folders' => $folders, 'files' => $folders !== [] ? KunenaTokenRestore::find($folders) : []];
 
             case 'scheduledtasks':
                 Factory::getApplication()->getLanguage()->load('plg_task_kunena', JPATH_ADMINISTRATOR)
@@ -529,7 +527,7 @@ class HtmlView extends BaseHtmlView
                 $category   = $catid ? KunenaCategoryHelper::get($catid) : null;
 
                 // A guest is user 0: the checker answers for him too.
-                if ($category && $category->exists() && ($userid === 0 || KunenaUserCleanup::summary($userid))) {
+                if ($category instanceof KunenaCategory && $category->exists() && ($userid === 0 || KunenaUserCleanup::summary($userid))) {
                     $user               = KunenaUserHelper::get($userid);
                     // As text: the layout escapes it ("Tom & Jerry" was "Tom &amp; Jerry").
                     $data['userName']   = $userid ? $user->getName('', false) : Text::_('COM_KUNENA_TOOLS_PERMS_GUEST');

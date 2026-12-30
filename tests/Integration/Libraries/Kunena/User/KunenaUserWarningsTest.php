@@ -62,7 +62,7 @@ class KunenaUserWarningsTest extends IntegrationTestCase implements DBTestInterf
 
     protected function tearDown(): void
     {
-        if ($this->savedContainer !== null) {
+        if ($this->savedContainer instanceof Container) {
             Factory::$container = $this->savedContainer;
         }
 
@@ -92,7 +92,7 @@ class KunenaUserWarningsTest extends IntegrationTestCase implements DBTestInterf
 
         $warnings = KunenaUserWarnings::getWarnings(42);
 
-        $this->assertSame(['New', 'Old'], array_map(static fn ($w) => $w->reason, $warnings));
+        $this->assertSame(['New', 'Old'], array_map(static fn (object $w) => $w->reason, $warnings));
         // At 500000 the first one (one day after 1000) expired.
         $this->assertSame(3, KunenaUserWarnings::activePoints($warnings, 500000));
     }

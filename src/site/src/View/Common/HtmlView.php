@@ -25,6 +25,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncement;
 use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncementHelper;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaStatistics;
@@ -146,7 +147,7 @@ class HtmlView extends KunenaView
         if ($this->config->showAnnouncement > 0) {
             $announcement = KunenaAnnouncementHelper::getBanner();
 
-            if (!$announcement) {
+            if (!$announcement instanceof KunenaAnnouncement) {
                 echo ' ';
 
                 return;
@@ -229,7 +230,8 @@ class HtmlView extends KunenaView
         $view   = $this->app->getInput()->getWord('view', 'default');
         $layout = $this->app->getInput()->getWord('layout', 'default');
 
-        $this->breadcrumb = $pathway = $this->app->getPathway();
+        $this->breadcrumb = $this->app->getPathway();
+        $pathway          = $this->breadcrumb;
         $active           = $this->app->getMenu()->getActive();
 
         if (empty($this->pathway)) {
@@ -353,7 +355,7 @@ class HtmlView extends KunenaView
 
         $who = '<strong>' . $members . ' </strong>';
 
-        if ($members == 1) {
+        if ($members === 1) {
             $who .= Text::_('COM_KUNENA_WHO_ONLINE_MEMBER') . '&nbsp;';
         } else {
             $who .= Text::_('COM_KUNENA_WHO_ONLINE_MEMBERS') . '&nbsp;';
@@ -482,7 +484,9 @@ class HtmlView extends KunenaView
             }
 
             return $name;
-        } elseif ($my->userid == 0 && !KunenaFactory::getConfig()->userlistAllowed) {
+        }
+
+        if ($my->userid == 0 && !KunenaFactory::getConfig()->userlistAllowed) {
             return false;
         }
         $link = KunenaFactory::getProfile()->getUserListURL($action);

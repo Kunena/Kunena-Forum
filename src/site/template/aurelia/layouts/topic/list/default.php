@@ -131,7 +131,7 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
         array_diff_key(Uri::getInstance()->getQuery(true), array_flip(['fq', 'fauthor', 'fstatus', 'ftag', 'flang', 'catid', 'start', 'limitstart'])),
         is_scalar(...)
     );
-    $filterResetUrl = $filterBase . ($filterKeep ? '?' . http_build_query($filterKeep) : '');
+    $filterResetUrl = $filterBase . ($filterKeep !== [] ? '?' . http_build_query($filterKeep) : '');
     $statusOptions = [
         ''          => 'COM_KUNENA_FILTER_STATUS_ALL',
         'noreplies' => 'COM_KUNENA_FILTER_STATUS_NOREPLIES',
@@ -157,7 +157,7 @@ if ($this->config->enableForumJump && !$this->embedded && $this->topics) {
             </select>
         </div>
         <?php $filterTags = KunenaTopicTags::isEnabled() ? KunenaTopicTags::getAvailable() : []; ?>
-        <?php if ($filterTags) : ?>
+        <?php if ($filterTags !== []) : ?>
             <div class="col-6 col-md-2">
                 <select name="ftag" class="form-select form-select-sm" aria-label="<?php echo Text::_('COM_KUNENA_FILTER_TAG'); ?>">
                     <option value="0"><?php echo Text::_('COM_KUNENA_FILTER_ALL_TAGS'); ?></option>

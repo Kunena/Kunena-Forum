@@ -43,18 +43,17 @@ class UserEditProfileDisplay extends UserEditDisplay
     /**
      * Prepare profile form items.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
         $bd = $this->profile->birthdate ? explode("-", $this->profile->birthdate) : [];
 
-        if (\count($bd) == 3) {
+        if (\count($bd) === 3) {
             $this->birthdate["year"]  = $bd[0];
             $this->birthdate["month"] = $bd[1];
             $this->birthdate["day"]   = $bd[2];
@@ -70,12 +69,11 @@ class UserEditProfileDisplay extends UserEditDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
 

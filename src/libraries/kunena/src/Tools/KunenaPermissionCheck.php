@@ -178,7 +178,7 @@ class KunenaPermissionCheck
         $groups = Access::getGroupsByUser((int) $user->userid, true);
         $levels = Access::getAuthorisedViewLevels((int) $user->userid);
         $names  = static function (string $table, array $ids) use ($db): array {
-            if (!$ids) {
+            if ($ids === []) {
                 return [];
             }
 
@@ -194,8 +194,8 @@ class KunenaPermissionCheck
         return [
             'groups'    => $names('#__usergroups', $groups),
             'levels'    => $names('#__viewlevels', $levels),
-            'admin'     => (bool) $user->isAdmin($category),
-            'moderator' => (bool) $user->isModerator($category),
+            'admin'     => $user->isAdmin($category),
+            'moderator' => $user->isModerator($category),
             'banned'    => (bool) $user->isBanned(),
         ];
     }

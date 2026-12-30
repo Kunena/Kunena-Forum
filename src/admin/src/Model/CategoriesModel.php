@@ -216,7 +216,7 @@ class CategoriesModel extends KunenaModel
         $lists['accesslists']     = KunenaAccess::getInstance()->getAccessOptions($category);
         $lists['categories']      = HTMLHelper::_('kunenaforum.categorylist', 'parentid', 0, null, $catParams, 'class="inputbox form-select"', 'value', 'text', $category->parentid);
         $lists['channels']        = HTMLHelper::_('kunenaforum.categorylist', 'channels[]', 0, $channelsOptions, $channelsParams, 'class="inputbox form-select" multiple="multiple"', 'value', 'text', explode(',', $category->channels));
-        $lists['aliases']         = $aliases ? HTMLHelper::_('kunenaforum.checklist', 'aliases', $aliases, true, 'category_aliases') : null;
+        $lists['aliases']         = $aliases !== [] ? HTMLHelper::_('kunenaforum.checklist', 'aliases', $aliases, true, 'category_aliases') : null;
         $lists['published']       = HTMLHelper::_('select.genericlist', $published, 'published', 'class="inputbox form-select"', 'value', 'text', $category->published);
         $lists['forumLocked']     = HTMLHelper::_('select.genericlist', $yesno, 'locked', 'class="inputbox form-select" size="1"', 'value', 'text', $category->locked);
         $lists['forumReview']     = HTMLHelper::_('select.genericlist', $yesno, 'review', 'class="inputbox form-select" size="1"', 'value', 'text', $category->review);
@@ -341,7 +341,7 @@ class CategoriesModel extends KunenaModel
 
         $userids = array_map(intval(...), (array) $db->loadColumn());
 
-        return $userids ? KunenaUserHelper::loadUsers($userids) : [];
+        return $userids !== [] ? KunenaUserHelper::loadUsers($userids) : [];
     }
 
     /**
@@ -366,7 +366,7 @@ class CategoriesModel extends KunenaModel
 
         $userids = KunenaCategoryUserHelper::getSubscriberIds($this->getDatabase(), (int) $category->id);
 
-        return $userids ? KunenaUserHelper::loadUsers($userids) : [];
+        return $userids !== [] ? KunenaUserHelper::loadUsers($userids) : [];
     }
 
     /**
@@ -436,10 +436,7 @@ class CategoriesModel extends KunenaModel
      */
     protected function getReorderConditions(Table $table): array
     {
-        $condition   = [];
-        $condition[] = 'parentid = ' . (int) $table->parentid;
-
-        return $condition;
+        return ['parentid = ' . (int) $table->parentid];
     }
 
     /**
@@ -589,11 +586,10 @@ class CategoriesModel extends KunenaModel
      * @param   string  $ordering   ordering
      * @param   string  $direction  direction
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = 'ordering', $direction = 'asc')
+    protected function populateState($ordering = 'ordering', $direction = 'asc'): void
     {
         $app = Factory::getApplication();
 
@@ -737,11 +733,10 @@ class CategoriesModel extends KunenaModel
      * @param   string  $ordering   An optional ordering field.
      * @param   string  $direction  An optional direction (asc|desc).
      *
-     * @return  void
      *
      * @since   Kunena 6.3.0-BETA3
      */
-    protected function populateStateListModel($ordering = null, $direction = null)
+    protected function populateStateListModel($ordering = null, $direction = null): void
     {
         // If the context is set, assume that stateful lists are used.
         if ($this->context) {
@@ -774,7 +769,7 @@ class CategoriesModel extends KunenaModel
                                     // Latest part will be considered the direction
                                     $fullDirection = end($orderingParts);
 
-                                    if (\in_array(strtoupper($fullDirection), ['ASC', 'DESC', ''])) {
+                                    if (\in_array(strtoupper($fullDirection), ['ASC', 'DESC', ''], true)) {
                                         $this->setState('list.direction', $fullDirection);
                                     } else {
                                         $this->setState('list.direction', $direction);
@@ -812,7 +807,7 @@ class CategoriesModel extends KunenaModel
                                 break;
 
                             case 'direction':
-                                if ($value && (!\in_array(strtoupper($value), ['ASC', 'DESC', '']))) {
+                                if ($value && (!\in_array(strtoupper($value), ['ASC', 'DESC', ''], true))) {
                                     $value = $direction;
                                 }
                                 break;
@@ -856,7 +851,7 @@ class CategoriesModel extends KunenaModel
                 // Check if the ordering direction is valid, otherwise use the incoming value.
                 $value = $app->getUserStateFromRequest($this->context . '.orderdirn', 'filter_order_Dir', $direction);
 
-                if (!$value || !\in_array(strtoupper($value), ['ASC', 'DESC', ''])) {
+                if (!$value || !\in_array(strtoupper($value), ['ASC', 'DESC', ''], true)) {
                     $value = $direction;
                     $app->setUserState($this->context . '.orderdirn', $value);
                 }
@@ -874,7 +869,7 @@ class CategoriesModel extends KunenaModel
             // Support old direction field
             $oldDirection = $app->getInput()->get('filter_order_Dir');
 
-            if (!empty($oldDirection) && \in_array(strtoupper($oldDirection), ['ASC', 'DESC', ''])) {
+            if (!empty($oldDirection) && \in_array(strtoupper($oldDirection), ['ASC', 'DESC', ''], true)) {
                 $this->setState('list.direction', $oldDirection);
             }
 

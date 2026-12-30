@@ -162,7 +162,7 @@ class TopicModel extends KunenaModel
     {
         $list = [];
 
-        if (\count($indent) == 1 && $this->getTopic()->getTotal() > $this->getState('list.start') + $this->getState('list.limit')) {
+        if (\count($indent) === 1 && $this->getTopic()->getTotal() > $this->getState('list.start') + $this->getState('list.limit')) {
             $last = -1;
         } else {
             $last = end($this->threaded[$parent]);

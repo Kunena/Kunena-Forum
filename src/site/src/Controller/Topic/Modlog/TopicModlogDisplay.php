@@ -111,12 +111,11 @@ class TopicModlogDisplay extends KunenaControllerDisplay
     /**
      * Load the log entries the user may see.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -248,16 +247,15 @@ class TopicModlogDisplay extends KunenaControllerDisplay
         }
 
         KunenaUserHelper::loadUsers(array_filter($userIds));
-        $this->topics = $topicIds ? KunenaTopicHelper::getTopics(array_values(array_unique(array_filter($topicIds)))) : [];
+        $this->topics = $topicIds !== [] ? KunenaTopicHelper::getTopics(array_values(array_unique(array_filter($topicIds)))) : [];
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setTitle(Text::_('COM_KUNENA_MODLOG'));
         $this->setDescription(Text::_('COM_KUNENA_MODLOG'));

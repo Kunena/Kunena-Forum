@@ -239,16 +239,12 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
      */
     public function displayField(string $field)
     {
-        switch ($field) {
-            case 'id':
-                return \intval($this->id);
-            case 'subject':
-                return KunenaParser::parseText($this->subject);
-            case 'body':
-                return KunenaParser::parseBBCode($this->body, $this);
-        }
-
-        return '';
+        return match ($field) {
+            'id'      => \intval($this->id),
+            'subject' => KunenaParser::parseText($this->subject),
+            'body'    => KunenaParser::parseBBCode($this->body, $this),
+            default   => '',
+        };
     }
 
     /**
@@ -288,13 +284,12 @@ class KunenaPrivateMessage extends KunenaDatabaseObject
     /**
      * Save changes in the relations.
      *
-     * @return void
      *
      * @since   Kunena 6.0
      *
      * @throws Exception
      */
-    protected function saveInternal()
+    protected function saveInternal(): void
     {
         // The finder keeps the messages which it found on this page: a changed one is read again.
         KunenaPrivateMessageFinder::forget();

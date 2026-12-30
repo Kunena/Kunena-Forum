@@ -459,7 +459,7 @@ class TopicController extends KunenaController
         $sent                = $duplicate ? KunenaMessageHelper::get((int) $lastTopic->last_post_id) : null;
 
         // The request before it was stopped after the post was saved, and its private part is not there: it is added, after the checks of its text.
-        $unfinished = $sent && $this->lacksPrivatePart($sent, $fields['private']) ? $sent : null;
+        $unfinished = $sent instanceof KunenaMessage && $this->lacksPrivatePart($sent, $fields['private']) ? $sent : null;
 
         if ($duplicate && !$unfinished) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'), 'error');
@@ -611,7 +611,7 @@ class TopicController extends KunenaController
             $message->hold = 1;
         }
 
-        if ($unfinished) {
+        if ($unfinished instanceof KunenaMessage) {
             $this->finishPrivatePart($unfinished, $private);
 
             return;
@@ -717,7 +717,7 @@ class TopicController extends KunenaController
 
         // A poll is created, never changed here: the poll of the topic is edited with the first post (poll.edit). A reply which sent
         // the fields of a poll wrote them over the poll of the topic and its votes, with the right to create a poll only.
-        $pollAllowed = !empty($poll_options) && trim((string) $poll_title) !== '' && !(int) $topic->poll_id;
+        $pollAllowed = $poll_options !== [] && trim($poll_title) !== '' && !(int) $topic->poll_id;
 
         if ($pollAllowed) {
             try {
@@ -844,7 +844,7 @@ class TopicController extends KunenaController
     {
         $times  = [(int) $this->app->getUserState('com_kunena.lastposttime', 0)];
         $userid = (int) $this->me->userid;
-        $ip     = (string) KunenaUserHelper::getUserIp();
+        $ip     = KunenaUserHelper::getUserIp();
 
         if ($userid > 0 || $ip !== '') {
             $query = $this->db->createQuery()
@@ -1129,7 +1129,9 @@ class TopicController extends KunenaController
             $this->setRedirectBack();
 
             return;
-        } elseif (!$visible) {
+        }
+
+        if (!$visible) {
             if ($hasPrivate) {
                 // Allow empty message if private message part has been filled up.
                 $message->message = trim((string) $message->message) !== '' ? $message->message : "[PRIVATE={$message->userid}]";
@@ -1312,7 +1314,7 @@ class TopicController extends KunenaController
             $poll         = $topic->getPoll();
 
             // Not empty(): the title "0" deleted the poll with its votes.
-            if (!empty($poll_options) && trim((string) $poll_title) !== '') {
+            if ($poll_options !== [] && trim($poll_title) !== '') {
                 $poll->title = $poll_title;
 
                 if ($fields['poll_time_to_live'] === '') {
@@ -1349,7 +1351,7 @@ class TopicController extends KunenaController
                         $this->app->enqueueMessage($e->getMessage(), 'error');
                     }
                 }
-            } elseif ($poll->exists() && (!$poll_options || (string) $poll_title === '')) {
+            } elseif ($poll->exists() && (!$poll_options || $poll_title === '')) {
                 // Delete poll. Not for a title of spaces with its options: the poll stays as it was.
                 try {
                     isset($pollRefusal['poll.edit']) && throw $pollRefusal['poll.edit'];

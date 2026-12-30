@@ -49,7 +49,7 @@ $cleanable = array_filter($items, static fn (array $item): array => array_inters
                     <thead>
                         <tr>
                             <td class="w-1 text-center">
-                                <?php if ($cleanable) : ?>
+                                <?php if ($cleanable !== []) : ?>
                                     <input type="checkbox" class="form-check-input" data-kd-all="kd-ban"
                                            aria-label="<?php echo $this->escape(Text::_('COM_KUNENA_TOOLS_PRUNE_FILES_SELECT_ALL')) ?>">
                                 <?php endif ?>
@@ -100,7 +100,7 @@ $cleanable = array_filter($items, static fn (array $item): array => array_inters
                     </button>
                     <span class="kd-form__hint"><?php echo Text::_('COM_KUNENA_TOOLS_BANS_CLEAN_HINT') ?></span>
                 </div>
-            <?php elseif ($cleanable) : ?>
+            <?php elseif ($cleanable !== []) : ?>
                 <div class="alert alert-info"><?php echo Text::_('COM_KUNENA_TOOLS_ADMIN_ONLY') ?></div>
             <?php endif ?>
         </form>

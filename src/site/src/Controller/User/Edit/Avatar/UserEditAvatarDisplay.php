@@ -79,11 +79,10 @@ class UserEditAvatarDisplay extends UserEditDisplay
     /**
      * Prepare avatar form.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -117,7 +116,7 @@ class UserEditAvatarDisplay extends UserEditDisplay
         $files  = [];
         $images = KunenaAvatarGalleryName::pictures($path, '');
 
-        if ($images) {
+        if ($images !== []) {
             $files[''] = $images;
         }
 
@@ -133,7 +132,7 @@ class UserEditAvatarDisplay extends UserEditDisplay
 
             $images = KunenaAvatarGalleryName::pictures($path, $folder);
 
-            if ($images) {
+            if ($images !== []) {
                 $files[$folder] = $images;
             }
         }
@@ -161,12 +160,11 @@ class UserEditAvatarDisplay extends UserEditDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setTitle($this->headerText);
     }

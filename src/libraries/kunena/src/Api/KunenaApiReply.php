@@ -391,7 +391,7 @@ abstract class KunenaApiReply
         }
 
         // The spam check of the plugins: the reply is rejected or held for a moderator.
-        $spamCheck = $message->dispatchSpamCheck($topic, $category, $me, false, (string) KunenaUserHelper::getUserIp());
+        $spamCheck = $message->dispatchSpamCheck($topic, $category, $me, false, KunenaUserHelper::getUserIp());
 
         if ($spamCheck->getVerdict() === KunenaCheckSpamEvent::REJECT) {
             $reason = $spamCheck->getReason();

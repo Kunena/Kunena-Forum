@@ -519,7 +519,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * Whether save() orders the categories again: not for the save of the counts of the category (update()), whose order did not
      * change.
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     private bool $reorderOnSave = true;
@@ -547,7 +546,7 @@ class KunenaCategory extends KunenaDatabaseObject
         $this->params = $registry;
 
         if (!$this->_name) {
-            $this->_name = $this::class;
+            $this->_name = static::class;
         }
 
         $this->_alias = $this->alias ?? '';
@@ -885,7 +884,7 @@ class KunenaCategory extends KunenaDatabaseObject
 
         $ban = KunenaBan::getBanOfIp(KunenaUserHelper::getUserIp());
 
-        if (!$ban) {
+        if (!$ban instanceof KunenaBan) {
             return null;
         }
 
@@ -1189,7 +1188,6 @@ class KunenaCategory extends KunenaDatabaseObject
 
     /**
      * @see     KunenaDatabaseObject::check()
-     * @return  mixed
      *
      * @since   Kunena 6.0
      *
@@ -1294,7 +1292,7 @@ class KunenaCategory extends KunenaDatabaseObject
         $item = KunenaRoute::resolveAlias($alias);
 
         // Is alias free to be used?
-        if (!$item) {
+        if ($item === []) {
             // The database takes "schon" and "schön" (Unicode aliases) for the same key, which PHP does not: the alias was free here, and the
             // save replaced the one of the other category, whose page was gone.
             $db    = Factory::getContainer()->get('DatabaseDriver');
@@ -1653,7 +1651,7 @@ class KunenaCategory extends KunenaDatabaseObject
         KunenaCategoryHelper::register($this);
 
         // Smart Search did not have the messages of the subcategories which are shown again, until its whole index was made again.
-        if ($shown) {
+        if ($shown !== []) {
             foreach ($shown as $id) {
                 KunenaCategoryHelper::get($id, true);
             }
@@ -1714,22 +1712,15 @@ class KunenaCategory extends KunenaDatabaseObject
      */
     public function displayField(string $field)
     {
-        switch ($field) {
-            case 'id':
-                return \intval($this->id);
-            case 'name':
-                return KunenaParser::parseText((string) $this->name, '', 'category_name');
-            case 'icon':
-                return KunenaParser::parseText((string) $this->name, '', 'category_icon');
-            case 'description':
-                return KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_description');
-            case 'topictemplate':
-                return KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_topictemplate');
-            case 'headerdesc':
-                return KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', $this->isSection() ? 'section_headerdesc' : 'category_headerdesc');
-        }
-
-        return '';
+        return match ($field) {
+            'id'            => \intval($this->id),
+            'name'          => KunenaParser::parseText((string) $this->name, '', 'category_name'),
+            'icon'          => KunenaParser::parseText((string) $this->name, '', 'category_icon'),
+            'description'   => KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_description'),
+            'topictemplate' => KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_topictemplate'),
+            'headerdesc'    => KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', $this->isSection() ? 'section_headerdesc' : 'category_headerdesc'),
+            default         => '',
+        };
     }
 
     /**
@@ -1848,7 +1839,7 @@ class KunenaCategory extends KunenaDatabaseObject
                     $this->_channels['none'][$this->id] = $this;
                 }
 
-                if (!empty($ids)) {
+                if ($ids !== []) {
                     // More category channels
                     $this->_channels['none'] += KunenaCategoryHelper::getCategories(array_keys($ids), null, 'none');
                 }
@@ -2018,7 +2009,7 @@ class KunenaCategory extends KunenaDatabaseObject
             $userlist += $access->getModerators();
         }
 
-        if (empty($userlist)) {
+        if ($userlist === []) {
             return $userlist;
         }
 
@@ -2068,11 +2059,9 @@ class KunenaCategory extends KunenaDatabaseObject
 
         $categories = KunenaCategoryHelper::getChildren(\intval($this->id), -1, ['action' => 'topic.create']);
 
-        if ($categories) {
-            foreach ($categories as $category) {
-                if ($category->isAuthorised('topic.create', null)) {
-                    return $category;
-                }
+        foreach ($categories as $category) {
+            if ($category->isAuthorised('topic.create', null)) {
+                return $category;
             }
         }
 
@@ -2548,7 +2537,7 @@ class KunenaCategory extends KunenaDatabaseObject
             KunenaError::displayDatabaseError($e);
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return 0;
         }
 
@@ -2676,7 +2665,7 @@ class KunenaCategory extends KunenaDatabaseObject
             KunenaError::displayDatabaseError($e);
         }
 
-        return (bool) $saved;
+        return $saved;
     }
 
     /**
@@ -2726,7 +2715,7 @@ class KunenaCategory extends KunenaDatabaseObject
             KunenaError::displayDatabaseError($e);
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return 0;
         }
 
@@ -2879,8 +2868,8 @@ class KunenaCategory extends KunenaDatabaseObject
 
         if ($topicdelta || $postdelta) {
             // Update topic and post count
-            $this->numTopics += (int) $topicdelta;
-            $this->numPosts += (int) $postdelta;
+            $this->numTopics += $topicdelta;
+            $this->numPosts += $postdelta;
             $update          = true;
         }
 

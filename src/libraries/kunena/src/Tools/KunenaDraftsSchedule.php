@@ -102,7 +102,7 @@ class KunenaDraftsSchedule
     {
         $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
-        if (!$ids) {
+        if ($ids === []) {
             return 0;
         }
 
@@ -153,7 +153,7 @@ class KunenaDraftsSchedule
     {
         $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
-        if (!$ids) {
+        if ($ids === []) {
             return ['published' => 0, 'skipped' => 0];
         }
 

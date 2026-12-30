@@ -254,7 +254,7 @@ abstract class KunenaParser
     public static function plainBBCode(string $txt, $len = 0, $target = 'message')
     {
         // Not !$txt: "0" is a text too.
-        if ((string) $txt === '') {
+        if ($txt === '') {
             return false;
         }
 
@@ -290,7 +290,7 @@ abstract class KunenaParser
             // The Joomla content plugins which were chosen: an empty list means all the enabled content plugins.
             $chosen = array_values(array_filter((array) $params->get('jcontentevent_plugins', [])));
 
-            if ($chosen) {
+            if ($chosen !== []) {
                 $content = self::prepareContentWithPlugins($content, $params, 'kunena.contentprepare.' . $target, $chosen);
             } else {
                 $content = HTMLHelper::_('content.prepare', $content, $params, 'kunena.contentprepare.' . $target);
@@ -406,7 +406,7 @@ abstract class KunenaParser
         // a tag of the media ([attachment] alone) is no block which hides the text after it.
         $secret = array_intersect($tags, ['confidential', 'hide', 'hidetext', 'private']);
 
-        if (!$secret) {
+        if ($secret === []) {
             return $txt;
         }
 
@@ -503,7 +503,8 @@ abstract class KunenaParser
 
                 // The closing tag of another block: the blocks around it are never closed.
                 if ($start === null) {
-                    $open = $groups = [];
+                    $open   = [];
+                    $groups = [];
 
                     continue;
                 }
@@ -623,7 +624,7 @@ abstract class KunenaParser
     public static function stripBBCode(string $txt, $len = 0, $html = true, $target = 'message')
     {
         // Not !$txt: "0" is a text too.
-        if ((string) $txt === '') {
+        if ($txt === '') {
             return false;
         }
 

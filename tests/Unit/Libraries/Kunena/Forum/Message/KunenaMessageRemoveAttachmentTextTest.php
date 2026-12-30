@@ -80,7 +80,7 @@ class KunenaMessageRemoveAttachmentTextTest extends UnitTestCase
         // The tag of an upload ([attachment:5]) becomes the tag of the file with its name. The name was a replacement of
         // preg_replace: $0 in it (the upload without JavaScript keeps the name) was replaced by the whole tag.
         $attachment = $this->createPartialMock(KunenaAttachment::class, ['exists', 'save']);
-        $attachment->method('exists')->willReturn(true);
+        $attachment->expects($this->atLeastOnce())->method('exists')->willReturn(true);
         $attachment->expects($this->atLeastOnce())->method('save')->willReturn(true);
         $attachment->id       = 7;
         $attachment->mesid    = 10;

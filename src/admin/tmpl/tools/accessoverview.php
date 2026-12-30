@@ -22,12 +22,12 @@ $nobody     = array_filter($categories, static fn (array $c) => $c['nobody']);
 ?>
 
 <div id="kunena" class="kd">
-    <section class="kd-hero kd-diag__hero<?php echo $nobody ? ' is-problem' : '' ?>">
+    <section class="kd-hero kd-diag__hero<?php echo $nobody !== [] ? ' is-problem' : '' ?>">
         <div class="kd-hero__brand">
             <span class="kd-diag__heroicon fa-solid fa-table-cells" aria-hidden="true"></span>
             <div>
                 <h2 class="kd-hero__title">
-                    <?php echo $nobody ? Text::plural('COM_KUNENA_TOOLS_ACCESS_N_NOBODY', \count($nobody)) : Text::plural('COM_KUNENA_TOOLS_ACCESS_N_CATEGORIES', \count($categories)) ?>
+                    <?php echo $nobody !== [] ? Text::plural('COM_KUNENA_TOOLS_ACCESS_N_NOBODY', \count($nobody)) : Text::plural('COM_KUNENA_TOOLS_ACCESS_N_CATEGORIES', \count($categories)) ?>
                 </h2>
                 <p class="kd-hero__meta"><?php echo Text::_('COM_KUNENA_TOOLS_ACCESS_INTRO') ?></p>
             </div>

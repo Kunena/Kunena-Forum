@@ -26,6 +26,7 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Table\ViewLevel;
 use Joomla\CMS\Uri\Uri;
 use Joomla\Component\Finder\Administrator\Indexer\Indexer;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -95,9 +96,9 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         $driver->setQuery('CREATE TEMPORARY TABLE IF NOT EXISTS #__extensions (type varchar(20), folder varchar(100), element varchar(100), enabled tinyint)')->execute();
         $dispatcher = new Dispatcher();
         $container  = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
 
         $menu = $this->createStub(AbstractMenu::class);
@@ -245,7 +246,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertSame([[1, 'fr-FR', false], [4, 'fr-FR', false], [9, 'fr-FR', false]], $items);
         // And the date of the post, for the filters and the order by date of Smart Search.
-        $this->assertSame(array_map(static fn ($row): string => gmdate('Y-m-d H:i:s', (int) $row['time']), $this->fetchAll('SELECT time FROM #__kunena_messages WHERE id IN (1, 4, 9) ORDER BY id')), $dates);
+        $this->assertSame(array_map(static fn (array $row): string => gmdate('Y-m-d H:i:s', (int) $row['time']), $this->fetchAll('SELECT time FROM #__kunena_messages WHERE id IN (1, 4, 9) ORDER BY id')), $dates);
     }
 
     /**

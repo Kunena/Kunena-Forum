@@ -849,16 +849,12 @@ class KunenaMessage extends KunenaDatabaseObject
      */
     public function displayField(string $field, $html = true, $context = '')
     {
-        switch ($field) {
-            case 'id':
-                return \intval($this->id);
-            case 'subject':
-                return KunenaParser::parseText($this->subject);
-            case 'message':
-                return $html ? KunenaParser::parseBBCode($this->message, $this, 0, $context) : KunenaParser::stripBBCode($this->message, 0, $html);
-        }
-
-        return '';
+        return match ($field) {
+            'id'      => \intval($this->id),
+            'subject' => KunenaParser::parseText($this->subject),
+            'message' => $html ? KunenaParser::parseBBCode($this->message, $this, 0, $context) : KunenaParser::stripBBCode($this->message, 0, $html),
+            default   => '',
+        };
     }
 
     /**
@@ -874,7 +870,7 @@ class KunenaMessage extends KunenaDatabaseObject
             return true;
         }
 
-        return \in_array($subject, array_map(static fn ($version): string => (string) $version->subject, KunenaMessageHistory::getVersions((int) $this->id)), true);
+        return \in_array($subject, array_map(static fn (object $version): string => (string) $version->subject, KunenaMessageHistory::getVersions((int) $this->id)), true);
     }
 
     /**
@@ -1128,7 +1124,7 @@ class KunenaMessage extends KunenaDatabaseObject
     {
         if ($this->_config->readOnly) {
             // Special case to ignore authorisation. ('none' asks for no right: the posts of the trash and of a user were not found.)
-            if ($action != 'read' && $action != 'none') {
+            if ($action !== 'read' && $action !== 'none') {
                 return false;
             }
         }
@@ -1279,15 +1275,16 @@ class KunenaMessage extends KunenaDatabaseObject
 
         if ($fields['quote'] === true && !KunenaMessageQuotes::hiddenForGuest($this)) {
             // The [quote] block of the message, without its confidential and private parts (KunenaMessageQuotes::block).
+            // An empty line below the quote takes the reply (as Multi-quote has it): the cursor could not leave the quote on a phone.
             $message->message = KunenaMessageQuotes::block(
                 (int) $this->id,
                 (int) $useridfromparent,
                 // The author of the message, as Multi-quote names him: the name of the user (userid) was empty for the message of
                 // a visitor, and the quote was "anonymous wrote:". As text, not HTML.
-                (string) $this->getAuthor()->getName('', false),
+                $this->getAuthor()->getName('', false),
                 (string) $this->message,
                 !KunenaUserHelper::getMyself()->exists()
-            );
+            ) . "\n\n";
         } else {
             if (\is_array($safefields)) {
                 $message->bind($safefields);
@@ -1333,7 +1330,8 @@ class KunenaMessage extends KunenaDatabaseObject
             $now   = (int) $this->_db->setQuery($query)->loadResult();
 
             if ($now >= KunenaForum::DELETED) {
-                $this->hold = $this->_hold = $now;
+                $this->hold  = $now;
+                $this->_hold = $now;
 
                 return true;
             }
@@ -1396,7 +1394,8 @@ class KunenaMessage extends KunenaDatabaseObject
                 throw new Exception($e->getMessage(), previous: $e);
             }
 
-            $this->_thread = $this->thread = $topic->id;
+            $this->_thread = $topic->id;
+            $this->thread  = $topic->id;
         } elseif ($isNew) {
             // A moderator deleted the topic or merged it into another one while the reply was sent (its uploads, the spam check): the reply was
             // stored where nobody sees it, counted in the category, and its author read that it was posted.
@@ -1416,7 +1415,7 @@ class KunenaMessage extends KunenaDatabaseObject
         try {
             // One new message of the poster at a time, else messages which are sent together all pass the checks. The one who posts, not
             // the user of the message: an anonymous message has none.
-            $poster = (int) $user->userid ?: (string) KunenaUserHelper::getUserIp();
+            $poster = (int) $user->userid ?: KunenaUserHelper::getUserIp();
             $saved  = $isNew ? KunenaMessageLock::run($this->_db, (string) $poster, fn () => parent::save()) : parent::save();
         } catch (Exception $e) {
             if ($newTopic) {
@@ -1443,7 +1442,7 @@ class KunenaMessage extends KunenaDatabaseObject
 
         // Did we change anything?
         if ($update) {
-            if ($isNew && trim($this->message) == '') {
+            if ($isNew && trim($this->message) === '') {
                 // Oops, no attachments remain and the message becomes empty.
                 // Let's delete the new message and fail on save.
                 $this->delete();

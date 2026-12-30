@@ -69,7 +69,7 @@ trait ToolsFilesTrait
 
         $paths = array_values(array_filter((array) $this->input->post->get('files', [], 'array'), is_string(...)));
 
-        if (!$paths) {
+        if ($paths === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_PRUNE_FILES_NONE_CHOSEN'), 'warning');
             $this->setRedirect($back);
 
@@ -151,7 +151,7 @@ trait ToolsFilesTrait
         $names = array_values(array_filter((array) $this->input->post->get('folders', [], 'array'), is_string(...)));
 
         // emptyOnSite() takes no name as all the folders: with nothing ticked every cache was emptied.
-        if (!$names) {
+        if ($names === []) {
             $this->app->enqueueMessage(Text::_('JLIB_HTML_PLEASE_MAKE_A_SELECTION_FROM_THE_LIST'), 'warning');
 
             return;
@@ -263,7 +263,7 @@ trait ToolsFilesTrait
 
         $files = KunenaLanguageOverrides::parse((array) $this->input->post->get('keys', [], 'array'));
 
-        if (!$files) {
+        if ($files === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOOLS_OVERRIDES_NONE_CHOSEN'), 'warning');
 
             return;

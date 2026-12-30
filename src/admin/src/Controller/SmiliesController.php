@@ -388,7 +388,7 @@ class SmiliesController extends FormController
             }
         }
 
-        if (!$orderings) {
+        if ($orderings === []) {
             return [];
         }
 

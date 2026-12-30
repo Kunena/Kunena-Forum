@@ -43,7 +43,6 @@ class SearchModel extends KunenaModel
     /**
      * The number of different words and phrases which one search looks for.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     public const int MAX_SEARCH_WORDS = 20;
@@ -51,7 +50,6 @@ class SearchModel extends KunenaModel
     /**
      * The number of characters of a search which are looked at.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     public const int MAX_SEARCH_LENGTH = 500;
@@ -197,7 +195,7 @@ class SearchModel extends KunenaModel
             }
         }
 
-        if ($topicids) {
+        if ($topicids !== []) {
             $topics = KunenaTopicHelper::getTopics($topicids);
 
             foreach ($topics as $topic) {
@@ -252,7 +250,7 @@ class SearchModel extends KunenaModel
         $counts = [];
 
         foreach (explode('|', $tags) as $tag) {
-            if (!array_filter(explode('|', $tags), static fn ($other): bool => $other !== $tag && str_starts_with($tag, $other))) {
+            if (!array_filter(explode('|', $tags), static fn (string $other): bool => $other !== $tag && str_starts_with($tag, $other))) {
                 $counts[] = '(LENGTH(' . $lower . ') - LENGTH(REPLACE(' . $lower . ', ' . $db->quote('[' . $tag) . ", ''))) DIV " . (\strlen($tag) + 1);
             }
         }
@@ -372,7 +370,7 @@ class SearchModel extends KunenaModel
 
             // The first post is the one of the topic, as everywhere else: after a merge a reply can be without a parent, after a split the
             // first post can have one.
-            if ($teasers) {
+            if ($teasers !== []) {
                 $querystrings[] = '(m.catid NOT IN (' . implode(',', $teasers) . ') OR m.id IN (SELECT first_post_id FROM #__kunena_topics))';
             }
         }
@@ -447,7 +445,7 @@ class SearchModel extends KunenaModel
         // The search box of a topic sends the topic id in ids[].
         $topic_ids = array_filter(ArrayHelper::toInteger((array) $this->getState('query.ids', [])));
 
-        if ($topic_ids) {
+        if ($topic_ids !== []) {
             $querystrings[] = 'm.thread IN (' . implode(',', $topic_ids) . ')';
         }
 
@@ -579,13 +577,13 @@ class SearchModel extends KunenaModel
         foreach ($state as $param => $value) {
             $paramparts = explode('.', $param);
 
-            if ($paramparts[0] != 'query') {
+            if ($paramparts[0] !== 'query') {
                 continue;
             }
 
             $param = $paramparts[1];
 
-            if ($param == 'catids' || $param == 'ids') {
+            if ($param === 'catids' || $param === 'ids') {
                 $value = implode(' ', $value);
             }
 

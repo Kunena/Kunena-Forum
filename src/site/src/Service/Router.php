@@ -518,7 +518,7 @@ class Router extends RouterView
                     // The name only for a visitor who may open the profile (not for a guest when the profiles are for the
                     // users only).
                     $profile                = KunenaUserHelper::get($userid);
-                    $userSlugCache[$userid] = self::mayName($profile) ? KunenaRoute::stringURLSafe((string) $profile->getName()) : '';
+                    $userSlugCache[$userid] = self::mayName($profile) ? KunenaRoute::stringURLSafe($profile->getName()) : '';
                 }
 
                 $segments[] = $userSlugCache[$userid] === '' ? (string) $userid : $userid . '-' . $userSlugCache[$userid];
@@ -645,7 +645,7 @@ class Router extends RouterView
 
                 $chain = 0;
 
-                if ($variables) {
+                if ($variables !== []) {
                     $sefcats = false;
                     $chain   = (int) ($variables['catid'] ?? 0);
 

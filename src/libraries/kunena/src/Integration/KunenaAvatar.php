@@ -47,13 +47,11 @@ class KunenaAvatar
     protected static ?self $instance = \null;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     public bool $css = \false;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     protected bool $resize = \false;
@@ -90,7 +88,7 @@ class KunenaAvatar
      */
     public static function getInstance(): self
     {
-        if (\null === self::$instance) {
+        if (!self::$instance instanceof self) {
             PluginHelper::importPlugin('kunena');
 
             $avatarEvent = new KunenaGetAvatarEvent('onKunenaGetAvatar');
@@ -100,7 +98,7 @@ class KunenaAvatar
 
             if ($avatar instanceof self) {
                 self::$instance = $avatar;
-            } elseif (\is_array($avatar) && !empty($avatar) && $avatar[0] instanceof self) {
+            } elseif (\is_array($avatar) && $avatar !== [] && $avatar[0] instanceof self) {
                 self::$instance = $avatar[0];
             } else {
                 self::$instance = new self();
@@ -161,17 +159,15 @@ class KunenaAvatar
 
         // The address as an attribute, as srcset(): the address of an integration (Community Builder, JomSocial, EasySocial) went
         // into src="" as it came.
-        $src = htmlspecialchars((string) $avatar, ENT_QUOTES, 'UTF-8');
+        $src = htmlspecialchars($avatar, ENT_QUOTES, 'UTF-8');
 
         if ($topicicontype == 'svg') {
-            $link = '<span' . $class . ' data-bs-toggle="tooltip" title="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '">
+            return '<span' . $class . ' data-bs-toggle="tooltip" title="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '">
 				<img alt="" loading=lazy src="' . $src . '"' . $srcset . ' width="' . $size->x . '" height="' . $size->y . '"></span>';
-        } else {
-            $link = '<img loading=lazy' . $class . ' src="' . $src . '"' . $srcset . ' width="' . $size->x . '" height="' . $size->y . '"
-			  alt="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '" />';
         }
 
-        return $link;
+        return '<img loading=lazy' . $class . ' src="' . $src . '"' . $srcset . ' width="' . $size->x . '" height="' . $size->y . '"
+			  alt="' . Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName()) . '" />';
     }
 
     /**
@@ -236,7 +232,7 @@ class KunenaAvatar
         // never more than its box: a stylesheet which makes the avatar or the icon smaller still wins.
         $style = 'width: ' . $size->x . 'px; height: ' . $size->y . 'px';
 
-        if ($topicicontype == 'fa') {
+        if ($topicicontype === 'fa') {
             return $span . ' style="' . $style . '; font-size: ' . $size->y . 'px" data-bs-toggle="tooltip" title="' . $title . '" role="img" aria-label="' . $title . '">'
                 . '<i class="fas fa-user-circle d-block mw-100 mh-100" aria-hidden="true"></i></span>';
         }
@@ -342,7 +338,7 @@ class KunenaAvatar
         }
 
         // The name as text, which is escaped here: getName() escapes it already, and "Tom & Jerry" was "Tom &amp; Jerry".
-        $title = htmlspecialchars(Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', (string) $user->getName('', false)), ENT_QUOTES, 'UTF-8');
+        $title = htmlspecialchars(Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName('', false)), ENT_QUOTES, 'UTF-8');
         $style = '--kavatar-hue:' . ($hue ?? 0) . ';width:' . $size->x . 'px;height:' . $size->y . 'px';
 
         return '<span class="' . htmlspecialchars($classes, ENT_QUOTES, 'UTF-8') . '" style="' . $style . '" data-bs-toggle="tooltip" title="' . $title

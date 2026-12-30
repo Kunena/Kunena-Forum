@@ -21,11 +21,10 @@ use Joomla\Database\DatabaseInterface;
  *
  * @param   string  $parent  parent
  *
- * @return array
  * @throws Exception
  * @since Kunena 6.2.4
  */
-function kunena_624_2022_01_24_change_collation_columns_on_tables($parent)
+function kunena_624_2022_01_24_change_collation_columns_on_tables($parent): array
 {
     $db = Factory::getContainer()->get(DatabaseInterface::class);
 

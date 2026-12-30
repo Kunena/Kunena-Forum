@@ -17,11 +17,10 @@ use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
 
 /**
- * @return array
  * @throws Exception
  * @since Kunena 7.0.6
  */
-function kunena_706_2026_05_30_add_index_files_in_attachments_directories($parent)
+function kunena_706_2026_05_30_add_index_files_in_attachments_directories($parent): array
 {
     $path = JPATH_ROOT . '/media/kunena/attachments/';
 

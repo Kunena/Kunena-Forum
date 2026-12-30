@@ -77,7 +77,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
 
         if ($category->accesstype == 'joomla.group') {
             $groupname  = (string) $this->getGroupName($category->accesstype, $category->pubAccess);
-            $accessname = Text::sprintf($category->pubRecurse ? 'COM_KUNENA_A_GROUP_X_PLUS' : 'COM_KUNENA_A_GROUP_X_ONLY', $groupname ? Text::_((string) $groupname) : Text::_('COM_KUNENA_NOBODY'));
+            $accessname = Text::sprintf($category->pubRecurse ? 'COM_KUNENA_A_GROUP_X_PLUS' : 'COM_KUNENA_A_GROUP_X_ONLY', $groupname ? Text::_($groupname) : Text::_('COM_KUNENA_NOBODY'));
 
             $list["joomla.group.{$category->pubAccess}"] = [
                 'type'  => 'joomla.group',
@@ -89,7 +89,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             $groupname = (string) $this->getGroupName((string) $category->accesstype, (string) $category->adminAccess);
 
             if ($groupname && $category->pubAccess != $category->adminAccess) {
-                $accessname                                    = Text::sprintf($category->adminRecurse ? 'COM_KUNENA_A_GROUP_X_PLUS' : 'COM_KUNENA_A_GROUP_X_ONLY', Text::_((string) $groupname));
+                $accessname                                    = Text::sprintf($category->adminRecurse ? 'COM_KUNENA_A_GROUP_X_PLUS' : 'COM_KUNENA_A_GROUP_X_ONLY', Text::_($groupname));
                 $list["joomla.group.{$category->adminAccess}"] = [
                     'type'  => 'joomla.group',
                     'id'    => $category->adminAccess,
@@ -130,10 +130,10 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             $query = $db->createQuery();
             $query->select('id, title');
 
-            if ($accesstype == 'joomla.group') {
+            if ($accesstype === 'joomla.group') {
                 $query->from($db->quoteName('#__usergroups'));
                 $db->setQuery($query);
-            } elseif ($accesstype == 'joomla.level') {
+            } elseif ($accesstype === 'joomla.level') {
                 $query->from($db->quoteName('#__viewlevels'));
                 $db->setQuery($query);
             } else {
@@ -360,7 +360,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             $ids    = \is_array($groups) ? $groups : [];
             $ids    = array_values(array_unique(array_filter(array_map(intval(...), array_filter($ids, is_numeric(...))), static fn (int $id): bool => $id > 0)));
 
-            if ($ids) {
+            if ($ids !== []) {
                 $list[(int) $row->id] = $ids;
             }
         }
@@ -517,7 +517,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             }
         }
 
-        if (!$missing) {
+        if ($missing === []) {
             return;
         }
 
@@ -559,7 +559,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
         $post             = array_intersect($groups, (array) $category->params->get('access_post', [2, 6, 8]));
         $reply            = array_intersect($groups, (array) $category->params->get('access_reply', [2, 6, 8]));
 
-        return ['topic.create' => !empty($post), 'topic.reply' => !empty($reply), 'topic.post.reply' => !empty($reply)];
+        return ['topic.create' => $post !== [], 'topic.reply' => $reply !== [], 'topic.post.reply' => $reply !== []];
     }
 
     // Internal functions
@@ -624,9 +624,10 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
      */
     public function authoriseUsers(KunenaDatabaseObject $topic, array $userids): array
     {
-        $allow = $deny = [];
+        $allow = [];
+        $deny  = [];
 
-        if (empty($userids)) {
+        if ($userids === []) {
             return [$allow, $deny];
         }
 
@@ -684,6 +685,6 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             }
         }
 
-        return isset(self::$viewLevels[$viewlevel]) ? self::$viewLevels[$viewlevel] : [];
+        return self::$viewLevels[$viewlevel] ?? [];
     }
 }

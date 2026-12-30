@@ -69,7 +69,6 @@ abstract class KunenaUserName
     /**
      * The id of the custom field with the nickname, once known (0: none).
      *
-     * @var     integer|null
      * @since   Kunena 8.0
      */
     protected static ?int $displayNameField = null;
@@ -279,7 +278,7 @@ abstract class KunenaUserName
 
         $userids = array_diff(array_map(intval(...), $userids), array_keys(self::$displayNames));
 
-        if (!$userids) {
+        if ($userids === []) {
             return;
         }
 

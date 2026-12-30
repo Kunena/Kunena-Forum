@@ -21,6 +21,7 @@ use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\MockObject\Stub;
 use stdClass;
 
 /**
@@ -90,14 +91,14 @@ class KunenaBBCodeEbayCacheTest extends UnitTestCase
         };
 
         $factory = $this->createStub(CacheControllerFactoryInterface::class);
-        $factory->method('createCacheController')->willReturnCallback(function ($type, $options) use ($cache) {
+        $factory->method('createCacheController')->willReturnCallback(function ($type, $options) use ($cache): object {
             $this->options = $options;
 
             return $cache;
         });
 
         $container = new Container();
-        $container->share(CacheControllerFactoryInterface::class, static fn () => $factory);
+        $container->share(CacheControllerFactoryInterface::class, static fn (): Stub => $factory);
 
         $this->container    = Factory::$container;
         $this->replaced     = true;

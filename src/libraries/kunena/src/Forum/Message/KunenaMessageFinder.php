@@ -49,7 +49,6 @@ class KunenaMessageFinder extends KunenaFinder
     /**
      * The user whose own unapproved messages are found besides the holds of $hold, or 0 for nobody.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     protected int $unapprovedOf = 0;
@@ -132,7 +131,7 @@ class KunenaMessageFinder extends KunenaFinder
         }
 
         // Handle an empty list as an impossible filter value: no category means no message.
-        if (!$list) {
+        if ($list === []) {
             $list[] = -1;
         }
 
@@ -219,11 +218,11 @@ class KunenaMessageFinder extends KunenaFinder
      */
     public function filterByTime(?Date $starting = null, ?Date $ending = null): self
     {
-        if ($starting && $ending) {
+        if ($starting instanceof Date && $ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.time') . ' BETWEEN ' . $this->db->quote($starting->toUnix()) . ' AND ' . $this->db->quote($ending->toUnix()));
-        } elseif ($starting) {
+        } elseif ($starting instanceof Date) {
             $this->query->where($this->db->quoteName('a.time') . ' > ' . $this->db->quote($starting->toUnix()));
-        } elseif ($ending) {
+        } elseif ($ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.time') . ' <= ' . $this->db->quote($ending->toUnix()));
         }
 
@@ -301,7 +300,7 @@ class KunenaMessageFinder extends KunenaFinder
     {
         $userids = array_filter(ArrayHelper::toInteger($userids));
 
-        if ($userids) {
+        if ($userids !== []) {
             $this->query->where($this->db->quoteName('a.userid') . ' NOT IN (' . implode(',', $userids) . ')');
         }
 
@@ -326,7 +325,7 @@ class KunenaMessageFinder extends KunenaFinder
         $categories = array_map(intval(...), (array) $user->getAllowedCategories());
 
         // A user without any allowed category sees no message: an empty list must not become "IN ()".
-        if (empty($categories)) {
+        if ($categories === []) {
             $this->query->where('0');
 
             return $this;

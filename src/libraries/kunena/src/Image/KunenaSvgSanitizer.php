@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Image;
 \defined('_JEXEC') or die;
 
 use DOMDocument;
+use DOMElement;
 use enshrined\svgSanitize\Sanitizer;
 use Exception;
 
@@ -64,7 +65,7 @@ class KunenaSvgSanitizer
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
 
-        if (!$loaded || $dom->documentElement === null || $dom->documentElement->localName !== 'svg') {
+        if (!$loaded || !$dom->documentElement instanceof DOMElement || $dom->documentElement->localName !== 'svg') {
             return null;
         }
 

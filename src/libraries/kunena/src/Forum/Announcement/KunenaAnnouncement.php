@@ -313,7 +313,7 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'id' => $this->id,
             // TINYTEXT: 255 bytes (a longer title was an error of a strict database, the announcement was not saved).
             'title'        => mb_strcut((string) $this->title, 0, 255, 'UTF-8'),
@@ -327,8 +327,6 @@ class KunenaAnnouncement extends KunenaDatabaseObject
             'ordering'     => $this->ordering,
             'showdate'     => $this->showdate,
         ];
-
-        return $properties;
     }
 
     /**

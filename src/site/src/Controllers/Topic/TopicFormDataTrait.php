@@ -107,7 +107,7 @@ trait TopicFormDataTrait
             ));
             $words = \array_slice($words, 0, 6);
 
-            if ($words) {
+            if ($words !== []) {
                 $finder = new KunenaTopicFinder();
                 $finder->filterByUserAccess($this->me)
                     ->filterByHold([0])
@@ -127,7 +127,7 @@ trait TopicFormDataTrait
                     $matches      = 0;
 
                     foreach ($words as $word) {
-                        if (mb_strpos($subjectLower, $word) !== false) {
+                        if (str_contains($subjectLower, $word)) {
                             $matches++;
                         }
                     }
@@ -283,7 +283,7 @@ trait TopicFormDataTrait
                     $icon->title     = (string) $attributes->title;
                     $icon->label     = Text::_($icon->title);
                     $icon->fa        = (string) $attributes->fa;
-                    $icon->svg       = (string) KunenaSvgIcons::loadsvg((string) $attributes->svg, 'usertopicIcons', $categoryIconset);
+                    $icon->svg       = KunenaSvgIcons::loadsvg((string) $attributes->svg, 'usertopicIcons', $categoryIconset);
                     $icon->filename  = (string) $attributes->src;
                     $icon->width     = (int) $attributes->width ?: $width;
                     $icon->height    = (int) $attributes->height ?: $height;

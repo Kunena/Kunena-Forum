@@ -48,7 +48,7 @@ class plgKunenaKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR
     {
         $type = strtolower($type);
 
-        if ($type == 'install' || $type == 'discover_install') {
+        if ($type === 'install' || $type === 'discover_install') {
             $this->enablePlugin('plg_kunena_kunena');
         }
     }
@@ -78,7 +78,6 @@ class plgKunenaKunenaInstallerScript extends InstallerScript // phpcs:ignore PSR
     }
 
     /**
-     * @return boolean|false
      * @since  Kunena 6.0
      */
     public function enablePlugin(string $pluginName): bool

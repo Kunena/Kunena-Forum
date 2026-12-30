@@ -155,7 +155,9 @@ abstract class KunenaUserHelper
             $newUser->userid = $id;
 
             return $newUser;
-        } elseif ($reload || empty(self::$_instances[$id])) {
+        }
+
+        if ($reload || empty(self::$_instances[$id])) {
             self::$_instances[$id] = new KunenaUser($id);
 
             // Preload avatar if configured.
@@ -199,7 +201,8 @@ abstract class KunenaUserHelper
             return self::$_instances_name[$name];
         }
 
-        $user->username               = $user->name = $name;
+        $user->username               = $name;
+        $user->name                   = $name;
         self::$_instances_name[$name] = $user;
 
         return $user;
@@ -222,7 +225,7 @@ abstract class KunenaUserHelper
         }
 
         // Check if there's anything to load.
-        if ((\is_array($groupIds) && empty($groupIds)) || (\is_array($userIds) && empty($userIds))) {
+        if ((\is_array($groupIds) && $groupIds === []) || (\is_array($userIds) && $userIds === [])) {
             return [];
         }
 
@@ -391,7 +394,7 @@ abstract class KunenaUserHelper
             $me = self::getMyself();
 
             // The current user is on the forum right now, even when their session row is older than the limit.
-            if ($me && $me->userid > 0 && !isset(self::$_online[$me->userid])) {
+            if ($me instanceof KunenaUser && $me->userid > 0 && !isset(self::$_online[$me->userid])) {
                 self::$_online = [$me->userid => (object) ['userid' => $me->userid, 'time' => Factory::getDate()->toUnix()]] + self::$_online;
             }
         }
@@ -424,7 +427,7 @@ abstract class KunenaUserHelper
         $online = false;
         $me     = self::getMyself();
 
-        if (\intval($user->userid) > 0 && $me && $user->userid == $me->userid) {
+        if (\intval($user->userid) > 0 && $me instanceof KunenaUser && $user->userid == $me->userid) {
             return (int) $user->status;
         }
 
@@ -507,7 +510,7 @@ abstract class KunenaUserHelper
     public static function getTotalCount(bool $asList = false): int
     {
         $hidden = $asList && KunenaFactory::getConfig()->superAdminUserlist ? array_map(intval(...), Access::getUsersByGroup(8)) : [];
-        $key    = $hidden ? 'list' : 'all';
+        $key    = $hidden !== [] ? 'list' : 'all';
 
         if (!\is_array(self::$_total)) {
             self::$_total = [];
@@ -532,7 +535,7 @@ abstract class KunenaUserHelper
                 ->from($db->quoteName('#__users'))
                 ->where($where);
 
-            if ($hidden) {
+            if ($hidden !== []) {
                 $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', $hidden) . ')');
             }
 
@@ -615,7 +618,7 @@ abstract class KunenaUserHelper
             }
         }
 
-        if (!empty($e_userids)) {
+        if ($e_userids !== []) {
             $userlist = implode(',', $e_userids);
 
             $db = Factory::getContainer()->get('DatabaseDriver');
@@ -666,7 +669,7 @@ abstract class KunenaUserHelper
         // The display names (a custom field of the Joomla users) of all the users come with one query, also of the users which
         // were loaded before without their name (the current user): else each of them costs a query of its own later. The name
         // of the current user is on every page (the menu, the links to his profile): it comes with the first batch too.
-        if ($members) {
+        if ($members !== []) {
             if (self::$_me instanceof KunenaUser && self::$_me->userid > 0) {
                 $members[(int) self::$_me->userid] = (int) self::$_me->userid;
             }
@@ -908,7 +911,7 @@ abstract class KunenaUserHelper
             ->innerJoin($db->quoteName('#__users', 'u') . ' ON ' . $db->quoteName('u.id') . ' = ' . $db->quoteName('user_id'))
             ->group($db->quoteName('user_id'));
 
-        if ($userids) {
+        if ($userids !== []) {
             $selectQuery->where($db->quoteName('user_id') . ' IN (' . implode(',', $userids) . ')');
         }
 
@@ -938,11 +941,11 @@ abstract class KunenaUserHelper
         // of one of them wrote it back: the clean-up of a user (his posts deleted for good, then his profile emptied or a ban)
         // left him with all the posts he no longer had.
         $cached = array_filter(
-            $userids ? array_intersect_key(self::$_instances, array_flip($userids)) : self::$_instances,
+            $userids !== [] ? array_intersect_key(self::$_instances, array_flip($userids)) : self::$_instances,
             static fn ($user): bool => $user instanceof KunenaUser && (int) $user->userid > 0
         );
 
-        if ($cached) {
+        if ($cached !== []) {
             $query = $db->createQuery()
                 ->select($db->quoteName(['userid', 'posts']))
                 ->from($db->quoteName('#__kunena_users'))
@@ -1013,7 +1016,7 @@ abstract class KunenaUserHelper
     {
         $cached = array_filter(self::$_instances, static fn ($user): bool => $user instanceof KunenaUser && (int) $user->userid > 0);
 
-        if (!$cached) {
+        if ($cached === []) {
             return;
         }
 
@@ -1055,7 +1058,7 @@ abstract class KunenaUserHelper
             ->set($db->quoteName('u.posts') . ' = 0')
             ->where($db->quoteName('ut.user_id') . ' IS NULL');
 
-        if ($userids) {
+        if ($userids !== []) {
             $query->where($db->quoteName('u.userid') . ' IN (' . implode(',', $userids) . ')');
         }
         $db->setQuery($query);
@@ -1160,7 +1163,7 @@ abstract class KunenaUserHelper
         $public = filter_var((string) ($data['ip'] ?? ''), FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false
             || KunenaFactory::getConfig()->debug;
 
-        if ($type == 'add') {
+        if ($type === 'add') {
             if (!$public) {
                 throw new Exception(Text::_('COM_KUNENA_REPORTSPAM_PRIVATE_IP'));
             }
@@ -1168,7 +1171,7 @@ abstract class KunenaUserHelper
             $datatosend = ['username' => $data['username'], 'ip_addr' => $data['ip'], 'email' => $data['email'], 'api_key' => $data['stopForumSpamKey'], 'evidence' => $data['evidence']];
 
             $response = $http->post('https://www.stopforumspam.com/add', $datatosend);
-        } elseif ($type == 'api') {
+        } elseif ($type === 'api') {
             $datatosend = ['username' => $data['username'], 'ip_addr' => $data['ip'], 'email' => $data['email']];
 
             if (!$public) {

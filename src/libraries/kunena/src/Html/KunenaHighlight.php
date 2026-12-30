@@ -16,6 +16,7 @@ namespace Kunena\Forum\Libraries\Html;
 \defined('_JEXEC') or die();
 
 use DOMDocument;
+use DOMElement;
 use DOMText;
 use DOMXPath;
 
@@ -54,7 +55,7 @@ class KunenaHighlight
 
         // The longest first: "forum" before "for".
         usort($words, static fn ($a, $b): int => mb_strlen($b) <=> mb_strlen($a));
-        $pattern = '/(' . implode('|', array_map(static fn ($word): string => preg_quote($word, '/'), $words)) . ')/iu';
+        $pattern = '/(' . implode('|', array_map(static fn (string $word): string => preg_quote($word, '/'), $words)) . ')/iu';
 
         $document = new DOMDocument();
         $previous = libxml_use_internal_errors(true);
@@ -64,7 +65,7 @@ class KunenaHighlight
 
         $root = $loaded ? $document->getElementById('kunena-highlight') : null;
 
-        if (!$root) {
+        if (!$root instanceof DOMElement) {
             return $html;
         }
 

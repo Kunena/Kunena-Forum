@@ -539,8 +539,6 @@ JSON;
      * @param   string|null  $json      The socials of the user as the Kunena user already has them (loaded in its own
      *                                  query): no query is needed then. Null reads them from the database.
      *
-     * @return  KunenaUserSocials|mixed
-     *
      * @throws  Exception
      * @since   Kunena 6.4
      */
@@ -571,7 +569,7 @@ JSON;
             }
         }
 
-        if (!$instance) {
+        if (!$instance instanceof self) {
             $instance         = new self();
             $instance->userid = $userid;
             $instance->load($json);
@@ -687,7 +685,7 @@ JSON;
 
         $rows = self::getCustomProviderRows();
 
-        if (!$rows) {
+        if ($rows === []) {
             $providers = json_decode(self::getDefaultSocialsJson());
 
             foreach ($providers as $provider) {

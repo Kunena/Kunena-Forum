@@ -256,12 +256,12 @@ abstract class KunenaCategoryHelper
 
                 $allowed = $authoriseCache[$action][$id];
 
-                if (empty($clist) && !$allowed) {
+                if ($clist === [] && !$allowed) {
                     continue;
                 }
 
-                if (!empty($clist) || !$params['search'] || trim((string) $params['search']) === (string) $id || StringHelper::stristr(Transliterate::utf8_latin_to_ascii($instance->name), (string) Transliterate::utf8_latin_to_ascii($params['search'])) || StringHelper::stristr($instance->name, (string) $params['search'])) {
-                    if (!$filtered && (empty($clist) || $params['parents'])) {
+                if ($clist !== [] || !$params['search'] || trim((string) $params['search']) === (string) $id || StringHelper::stristr(Transliterate::utf8_latin_to_ascii($instance->name), (string) Transliterate::utf8_latin_to_ascii($params['search'])) || StringHelper::stristr($instance->name, (string) $params['search'])) {
+                    if (!$filtered && ($clist === [] || $params['parents'])) {
                         $list [$id] = $instance;
                     }
 
@@ -461,11 +461,7 @@ abstract class KunenaCategoryHelper
             return false;
         }
 
-        if (\is_array($categoryinternalItems)) {
-            return true;
-        }
-
-        return false;
+        return \is_array($categoryinternalItems);
     }
 
     /**
@@ -594,7 +590,7 @@ abstract class KunenaCategoryHelper
             return self::$_tree;
         }
 
-        return isset(self::$_tree[$parent]) ? self::$_tree[$parent] : [];
+        return self::$_tree[$parent] ?? [];
     }
 
     /**
@@ -626,7 +622,7 @@ abstract class KunenaCategoryHelper
 
         $parents             = (array) $parents;
         $params              = (array) $params;
-        $optimize            = empty($params);
+        $optimize            = $params === [];
         $params += $defaults;
         $params['published'] = isset($params['published']) ? (int) $params['published'] : (empty($params['unpublished']) ? 1 : null);
 
@@ -688,7 +684,7 @@ abstract class KunenaCategoryHelper
             $roots = $item->getParams()->get('catids', []);
             $roots = array_filter(array_map(intval(...), \is_array($roots) ? $roots : explode(',', (string) $roots)));
 
-            if (!$roots) {
+            if ($roots === []) {
                 return $scope;
             }
 
@@ -848,7 +844,7 @@ abstract class KunenaCategoryHelper
         }
 
         // No category to count: none of them has new topics (KunenaCategory::getNewCount() would count each one again).
-        if (empty($catlist)) {
+        if ($catlist === []) {
             foreach ($categories as $category) {
                 $category->getNewCount(0);
             }
@@ -888,7 +884,7 @@ abstract class KunenaCategoryHelper
         // "mark all read" made it go.
         $ignored = array_filter(array_map(intval(...), KunenaUserIgnore::getIgnored((int) $user->userid)));
 
-        if ($ignored) {
+        if ($ignored !== []) {
             $query->where($db->quoteName('t.first_post_userid') . ' NOT IN (' . implode(',', $ignored) . ')');
         }
 
@@ -1063,7 +1059,7 @@ abstract class KunenaCategoryHelper
         $user = $user ?: KunenaUserHelper::getMyself();
         $ids  = self::getOwnTopicsOnlyIds($user);
 
-        if (!$ids) {
+        if ($ids === []) {
             return '';
         }
 
@@ -1212,7 +1208,7 @@ abstract class KunenaCategoryHelper
             return false;
         }
 
-        if (!$instances) {
+        if ($instances === []) {
             return [];
         }
 
@@ -1283,7 +1279,7 @@ abstract class KunenaCategoryHelper
 
         $categoryIds = array_values(array_filter(array_map(intval(...), $categoryIds)));
 
-        if (empty($categoryIds)) {
+        if ($categoryIds === []) {
             if (!$recountAll) {
                 return 0;
             }
@@ -1301,7 +1297,7 @@ abstract class KunenaCategoryHelper
                 return false;
             }
 
-            if (empty($categoryIds)) {
+            if ($categoryIds === []) {
                 return 0;
             }
         }

@@ -78,6 +78,7 @@ use Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaProfileKunena;
 use RuntimeException;
 use SimpleXMLElement;
 use stdClass;
+use Throwable;
 use UnexpectedValueException;
 
 /**
@@ -223,12 +224,11 @@ class UserController extends KunenaController
     /**
      * @param   integer  $karmaDelta  karma delta
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function karma($karmaDelta)
+    protected function karma($karmaDelta): void
     {
         // Read only mode: karma is hidden like thank yous, but a request with a token still changed it.
         if ($this->config->readOnly) {
@@ -533,7 +533,7 @@ class UserController extends KunenaController
             // We don't allow white space inside passwords
             $valueTrim = trim($value);
 
-            if (\strlen($valueTrim) != $valueLength) {
+            if (\strlen($valueTrim) !== $valueLength) {
                 $this->app->enqueueMessage(
                     Text::_('JFIELD_PASSWORD_SPACES_IN_PASSWORD'),
                     'error'
@@ -625,7 +625,7 @@ class UserController extends KunenaController
 
         $post = array_intersect_key($post, array_flip($allow));
 
-        if (empty($post)) {
+        if ($post === []) {
             return true;
         }
 
@@ -692,12 +692,11 @@ class UserController extends KunenaController
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function saveProfile()
+    protected function saveProfile(): void
     {
         $input  = $this->app->getInput();
         $method = $input->getMethod();
@@ -772,8 +771,8 @@ class UserController extends KunenaController
             // The maximum length of the template (the form only stops typing, a request can send more).
             $maxPersonalText = (int) KunenaFactory::getTemplate()->params->get('maxPersonalText', 50);
 
-            if ($maxPersonalText > 0 && mb_strlen((string) $user->personalText) > $maxPersonalText) {
-                $user->personalText = mb_substr((string) $user->personalText, 0, $maxPersonalText);
+            if ($maxPersonalText > 0 && mb_strlen($user->personalText) > $maxPersonalText) {
+                $user->personalText = mb_substr($user->personalText, 0, $maxPersonalText);
             }
         }
 
@@ -843,12 +842,11 @@ class UserController extends KunenaController
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function saveSettings()
+    protected function saveSettings(): void
     {
         $this->user = KunenaFactory::getUser($this->app->getInput()->getInt('userid', 0));
 
@@ -1236,7 +1234,7 @@ class UserController extends KunenaController
                 // moderator deleted all the posts of a user for ever here.
                 $refusal = KunenaUserCleanup::refusalAnywhere($mes, 'permdelete');
 
-                if ($refusal !== null) {
+                if ($refusal instanceof Throwable) {
                     $refused = $refusal->getMessage();
 
                     continue;
@@ -1500,7 +1498,7 @@ class UserController extends KunenaController
             $values = KunenaMailTemplate::banValues(
                 (string) $this->app->get('sitename'),
                 (string) $this->config->boardTitle,
-                (string) $user->getName('', false),
+                $user->getName('', false),
                 (string) $mailBody,
                 rtrim(KunenaRoute::siteHost(), '/') . KunenaRoute::_('index.php?option=com_kunena&view=home', false)
             );
@@ -1671,6 +1669,15 @@ class UserController extends KunenaController
             }
         }
 
+        // The page of the option of the login plugin: a forum for members only sent the user back to a page he may no longer see.
+        $page = $login->getLogoutReturnURL();
+
+        if ($page !== '') {
+            $this->setRedirect($page);
+
+            return;
+        }
+
         $this->setRedirectBack();
     }
 
@@ -1826,7 +1833,7 @@ class UserController extends KunenaController
             $upload->addExtensions(explode(',', $this->config->avatarTypes));
 
             // addExtensions() refuses svg: an SVG avatar is allowed only when it is configured, and it is cleaned below.
-            $avatarTypes = array_map(static fn ($type): string => strtolower(ltrim(trim($type), '.')), explode(',', $this->config->avatarTypes));
+            $avatarTypes = array_map(static fn (string $type): string => strtolower(ltrim(trim($type), '.')), explode(',', $this->config->avatarTypes));
 
             if (\in_array('svg', $avatarTypes, true)) {
                 $upload->allowSvgAvatar();
@@ -1867,7 +1874,7 @@ class UserController extends KunenaController
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_AVATAR_NOT_IMAGE'), 400);
                     }
 
-                    if (!KunenaImage::canDecode((int) $info[0], (int) $info[1], (string) $uploadFile)) {
+                    if (!KunenaImage::canDecode((int) $info[0], (int) $info[1], $uploadFile)) {
                         File::delete($uploadFile);
 
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_IMAGE_TOO_MANY_PIXELS'), 400);
@@ -1981,12 +1988,11 @@ class UserController extends KunenaController
      *
      * @param   KunenaUser   $user   KunenaUser object
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function deleteOldAvatars(KunenaUser $user)
+    protected function deleteOldAvatars(KunenaUser $user): void
     {
         if (!$user->exists()) {
             throw new RuntimeException('Delete avatar cannot be done, user not exist');

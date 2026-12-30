@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\Utilities\ArrayHelper;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -50,7 +51,7 @@ class Kunenaforum
         // menu item "New topic" offered the sections. The flags are read as their text.
         $flag = static fn (string $name): bool => isset($params[$name]) && filter_var((string) $params[$name], FILTER_VALIDATE_BOOLEAN);
 
-        $preselect     = isset($params['preselect']) ? (bool) ($params['preselect'] && $params['preselect'] != 'false') : true;
+        $preselect     = isset($params['preselect']) ? $params['preselect'] && $params['preselect'] != 'false' : true;
         $unpublished   = $flag('unpublished');
         $sections      = $flag('sections');
         $ordering      = isset($params['ordering']) ? (string) $params['ordering'] : 'ordering';
@@ -94,7 +95,7 @@ class Kunenaforum
                 if ($params['action'] == 'topic.create') {
                     $channels_local = $category->getChannels();
 
-                    if (empty($children) && !isset($channels_local[$category->id])) {
+                    if ($children === [] && !isset($channels_local[$category->id])) {
                         $category = KunenaCategoryHelper::get();
                     }
 
@@ -129,10 +130,10 @@ class Kunenaforum
 
         if ($topleveltxt) {
             $me        = KunenaUserHelper::getMyself();
-            $disabled  = ($action == 'admin' && !$me->isAdmin());
+            $disabled  = ($action === 'admin' && !$me->isAdmin());
             $options[] = HTMLHelper::_('select.option', '0', Text::_($topleveltxt), 'value', 'text', $disabled);
 
-            if ($preselect && empty($selected) && !$disabled) {
+            if ($preselect && $selected === [] && !$disabled) {
                 $selected[] = 0;
             }
 
@@ -146,7 +147,7 @@ class Kunenaforum
         foreach ($categories as $category) {
             $disabled = !$category->isAuthorised($action) || (!$sections && $category->isSection());
 
-            if ($preselect && empty($selected) && !$disabled) {
+            if ($preselect && $selected === [] && !$disabled) {
                 $selected[] = $category->id;
             }
 
@@ -154,7 +155,7 @@ class Kunenaforum
         }
 
         foreach ($channels as $category) {
-            if ($preselect && empty($selected)) {
+            if ($preselect && $selected === []) {
                 $selected[] = $category->id;
             }
 
@@ -182,7 +183,7 @@ class Kunenaforum
 
         $html = '';
 
-        if (!empty($options)) {
+        if ($options !== []) {
             $html .= '<select name="' . $name . '" id="' . $id . '" ' . $attribs . '>';
             $html .= HTMLHelper::_('select.options', $options, $key, $text, $selected, $translate);
             $html .= '</select>';
@@ -208,7 +209,7 @@ class Kunenaforum
         $options  = [HTMLHelper::_('select.option', '0', Text::_('COM_KUNENA_FORUM_TOP'))];
         $category = $selected ? KunenaCategoryHelper::get($selected) : null;
 
-        if ($category && $category->exists() && $category->isAuthorised('read')) {
+        if ($category instanceof KunenaCategory && $category->exists() && $category->isAuthorised('read')) {
             $options[] = HTMLHelper::_('select.option', $category->id, $category->name);
         } else {
             $selected = 0;

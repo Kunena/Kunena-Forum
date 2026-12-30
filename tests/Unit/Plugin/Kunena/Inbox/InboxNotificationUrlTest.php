@@ -26,7 +26,7 @@ class InboxNotificationUrlTest extends UnitTestCase
     {
         $source = Files::read('src/plugins/plg_kunena_inbox/src/Helper/InboxHelper.php');
 
-        $this->assertStringContainsString('$url  = (string) $message->getPermaUrl(null, false);', $source);
-        $this->assertStringNotContainsString('$url  = (string) $message->getPermaUrl();', $source);
+        $this->assertStringContainsString('$url  = $message->getPermaUrl(null, false);', $source);
+        $this->assertStringNotContainsString('$url  = $message->getPermaUrl();', $source);
     }
 }

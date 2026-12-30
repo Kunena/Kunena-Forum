@@ -98,7 +98,7 @@ class Display extends KunenaControllerDisplay
      */
     protected function after()
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
 
         // Use our own browser side cache settings.
         Factory::getApplication()->allowCache(false);
@@ -109,7 +109,7 @@ class Display extends KunenaControllerDisplay
 
         $this->output->appendAfter($this->poweredBy());
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
     }
 
     /**
@@ -120,10 +120,10 @@ class Display extends KunenaControllerDisplay
      */
     protected function before()
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
 
         if (!$this->exists()) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
             throw new RuntimeException("Layout '{$this->input->getWord('view')}/{$this->input->getWord('layout', 'default')}' does not exist!", 404);
         }
 
@@ -187,7 +187,7 @@ class Display extends KunenaControllerDisplay
         // Initialize breadcrumb.
         $this->breadcrumb = $this->app->getPathway();
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
     }
 
     /**
@@ -212,13 +212,13 @@ class Display extends KunenaControllerDisplay
      */
     public function execute(): BaseLayout
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
 
         // Run before executing action.
         $result = $this->before();
 
         if ($result === false) {
-            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+            KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 404);
         }
 
@@ -311,7 +311,7 @@ class Display extends KunenaControllerDisplay
                     $this->setResponseStatus($e->getResponseCode());
                     $this->document->setTitle($e->getResponseStatus());
 
-                    if ($e->getResponseCode() == 401 || $e->getResponseCode() == 403) {
+                    if ($e->getResponseCode() === 401 || $e->getResponseCode() === 403) {
                         $this->document->setMetaData('robots', 'noindex, nofollow');
                     }
                 } else {
@@ -344,7 +344,7 @@ class Display extends KunenaControllerDisplay
         // Run after executing action.
         $this->after();
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
 
         return $this->output;
     }

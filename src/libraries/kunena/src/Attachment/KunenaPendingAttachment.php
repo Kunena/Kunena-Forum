@@ -138,7 +138,7 @@ abstract class KunenaPendingAttachment
         $guest  = $userId ? [] : self::guestUploads();
         $files  = [];
 
-        foreach ($ids ? KunenaAttachmentHelper::getById($ids, 'none') : [] as $attachment) {
+        foreach ($ids !== [] ? KunenaAttachmentHelper::getById($ids, 'none') : [] as $attachment) {
             if (!$attachment->mesid && self::mayAttach((int) $attachment->id, (int) $attachment->userid, $userId, $guest)) {
                 $file = $attachment->getFormFile();
 

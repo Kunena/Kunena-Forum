@@ -90,7 +90,7 @@ class SocialsModel extends AdminModel
             $rows[$index]['enabled'] = (int) (!\array_key_exists('enabled', $row) || !empty($row['enabled']));
         }
 
-        if (!$rows) {
+        if ($rows === []) {
             foreach (KunenaUserSocials::getProviders() as $key => $provider) {
                 $rows[] = [
                     'key'     => $key,

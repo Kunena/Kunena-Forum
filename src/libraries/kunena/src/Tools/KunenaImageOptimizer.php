@@ -174,10 +174,10 @@ class KunenaImageOptimizer
 
             [$width, $height] = $info;
             $size             = (int) filesize($path);
-            [$newW, $newH]    = self::fit((int) $width, (int) $height, $maxWidth, $maxHeight);
+            [$newW, $newH]    = self::fit($width, $height, $maxWidth, $maxHeight);
 
             if ($newW < $width || $size >= self::HEAVY) {
-                $items[] = $row + ['width' => (int) $width, 'height' => (int) $height, 'bytes' => $size, 'newWidth' => $newW, 'newHeight' => $newH, 'tried' => \in_array((int) $row['id'], $tried, true)];
+                $items[] = $row + ['width' => $width, 'height' => $height, 'bytes' => $size, 'newWidth' => $newW, 'newHeight' => $newH, 'tried' => \in_array((int) $row['id'], $tried, true)];
             }
         }
 

@@ -98,7 +98,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwa
             $db->setQuery($query);
             $list = (array) $db->loadObjectList();
 
-            if ($list) {
+            if ($list !== []) {
                 $updateInfo          = new stdClass();
                 $updateInfo->addons  = 0;
                 $updateInfo->version = 0;

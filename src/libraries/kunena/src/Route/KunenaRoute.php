@@ -139,7 +139,6 @@ abstract class KunenaRoute
     public static mixed $current = null;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     public static bool $childlist = false;
@@ -205,12 +204,12 @@ abstract class KunenaRoute
             }
         }
 
-        if (!$wanted) {
+        if ($wanted === []) {
             return;
         }
 
         $db    = Factory::getContainer()->get('DatabaseDriver');
-        $likes = array_map(static fn ($alias): string => $db->quoteName('alias') . ' LIKE ' . $db->quote($alias . '%'), array_values($wanted));
+        $likes = array_map(static fn (string $alias): string => $db->quoteName('alias') . ' LIKE ' . $db->quote($alias . '%'), array_values($wanted));
         $query = $db->createQuery()
             ->select('*')
             ->from($db->quoteName('#__kunena_aliases'))
@@ -456,7 +455,7 @@ abstract class KunenaRoute
 
             // The categories of this forum and their subcategories (the option says so): without them a subcategory had the menu item of
             // another forum, or none, and its links led out of this forum.
-            $cache[$item->id] = $catids ? KunenaCategoryHelper::getCategoriesWithChildren($catids) : [];
+            $cache[$item->id] = $catids !== [] ? KunenaCategoryHelper::getCategoriesWithChildren($catids) : [];
         }
 
         return \intval(empty($cache[$item->id]) || isset($cache[$item->id][$catid]));
@@ -628,8 +627,6 @@ abstract class KunenaRoute
     /**
      * @param   mixed  $item  item
      *
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public static function getHome($item)
@@ -646,7 +643,7 @@ abstract class KunenaRoute
                 self::$parent[$id] = $item;
             } else {
                 $parentid          = $item->parent_id;
-                $parent            = isset(self::$menu[$parentid]) ? self::$menu[$parentid] : null;
+                $parent            = self::$menu[$parentid] ?? null;
                 self::$parent[$id] = self::getHome($parent);
             }
         }
@@ -710,11 +707,11 @@ abstract class KunenaRoute
      */
     public static function getMessageUrl(KunenaMessage $message, $xhtml = true, ?KunenaTopic $topic = null, ?KunenaCategory $category = null)
     {
-        if (!$category) {
+        if (!$category instanceof KunenaCategory) {
             $category = $message->getCategory();
         }
 
-        if (!$topic) {
+        if (!$topic instanceof KunenaTopic) {
             $topic = $message->getTopic();
         }
 
@@ -790,7 +787,7 @@ abstract class KunenaRoute
             $host = $uri->toString(['scheme', 'host', 'port']);
 
             // Referrer should always have host set and it should come from the same base address.
-            if (empty($host) || stripos($base, Uri::base()) !== 0) {
+            if (empty($host) || stripos($base, (string) Uri::base()) !== 0) {
                 $uri = null;
             }
         }
@@ -825,7 +822,7 @@ abstract class KunenaRoute
      */
     public static function getTopicUrl(KunenaTopic $topic, bool $xhtml = true, $action = null, ?KunenaCategory $category = null, $Itemid = 0)
     {
-        if (!$category) {
+        if (!$category instanceof KunenaCategory) {
             $category = $topic->getCategory();
         }
 
@@ -1135,11 +1132,15 @@ abstract class KunenaRoute
             KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             return false;
-        } elseif ($option && $option != 'com_kunena') {
+        }
+
+        if ($option && $option != 'com_kunena') {
             KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             return false;
-        } elseif ($Itemid && (!isset(self::$menu[$Itemid]) || self::$menu[$Itemid]->component != 'com_kunena')) {
+        }
+
+        if ($Itemid && (!isset(self::$menu[$Itemid]) || self::$menu[$Itemid]->component != 'com_kunena')) {
             KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
             return false;

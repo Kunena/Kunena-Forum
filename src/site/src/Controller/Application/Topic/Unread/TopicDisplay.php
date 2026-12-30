@@ -47,11 +47,10 @@ class TopicDisplay extends KunenaControllerDisplay
     /**
      * Redirect unread layout to the page that contains the first unread message.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         $catid = $this->input->getInt('catid', 0);
         $id    = $this->input->getInt('id', 0);
@@ -81,11 +80,10 @@ class TopicDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return void
      *
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->setMetaData('robots', 'follow, noindex');
     }

@@ -34,12 +34,13 @@ use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
 use Kunena\Forum\Libraries\Seo\KunenaStructuredData;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Stringable;
 use Throwable;
 
 /**
  * @since   Kunena 6.0
  */
-abstract class KunenaControllerDisplay extends KunenaControllerBase
+abstract class KunenaControllerDisplay extends KunenaControllerBase implements Stringable
 {
     /**
      * @var     null|KunenaLayout
@@ -86,7 +87,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * The answer of before() when it was run by prepare(): null when it was not run yet.
      *
-     * @var     boolean|null
      * @since   Kunena 8.0
      */
     protected ?bool $prepared = null;
@@ -106,7 +106,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      */
     public function prepare(): void
     {
-        if ($this->prepared !== null || $this->prepareError !== null) {
+        if ($this->prepared !== null || $this->prepareError instanceof Throwable) {
             return;
         }
 
@@ -139,7 +139,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      */
     protected function runBefore(): bool
     {
-        if ($this->prepareError !== null) {
+        if ($this->prepareError instanceof Throwable) {
             throw $this->prepareError;
         }
 
@@ -409,14 +409,14 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
      */
     public function execute()
     {
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
 
         try {
             // Run before executing action (or take its answer when prepare() ran it).
             $result = $this->runBefore();
 
             if ($result === false) {
-                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
 
                 return KunenaLayout::factory('Empty')->setOptions($this->getOptions());
             }
@@ -428,13 +428,13 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
             $this->after();
         } catch (KunenaExceptionAuthorise $e) {
             if ($this->primary) {
-                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+                KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
                 throw $e;
             }
             $this->output = KunenaLayout::factory('Empty')->setOptions($this->getOptions());
         }
 
-        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . $this::class . '::' . __FUNCTION__ . '()') : null;
+        KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . static::class . '::' . __FUNCTION__ . '()') : null;
 
         return $this->output;
     }
@@ -701,29 +701,15 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
             $code = 410;
         }
 
-        switch ((int) $code) {
-            case 400:
-                Factory::getApplication()->setHeader('Status', '400 Bad Request', true);
-                break;
-            case 401:
-                Factory::getApplication()->setHeader('Status', '401 Unauthorized', true);
-                break;
-            case 403:
-                Factory::getApplication()->setHeader('Status', '403 Forbidden', true);
-                break;
-            case 404:
-                Factory::getApplication()->setHeader('Status', '404 Not Found', true);
-                break;
-            case 410:
-                Factory::getApplication()->setHeader('Status', '410 Gone', true);
-                break;
-            case 503:
-                Factory::getApplication()->setHeader('Status', '503 Service Temporarily Unavailable', true);
-                break;
-            case 500:
-            default:
-                Factory::getApplication()->setHeader('Status', '500 Internal Server Error', true);
-        }
+        match ((int) $code) {
+            400     => Factory::getApplication()->setHeader('Status', '400 Bad Request', true),
+            401     => Factory::getApplication()->setHeader('Status', '401 Unauthorized', true),
+            403     => Factory::getApplication()->setHeader('Status', '403 Forbidden', true),
+            404     => Factory::getApplication()->setHeader('Status', '404 Not Found', true),
+            410     => Factory::getApplication()->setHeader('Status', '410 Gone', true),
+            503     => Factory::getApplication()->setHeader('Status', '503 Service Temporarily Unavailable', true),
+            default => Factory::getApplication()->setHeader('Status', '500 Internal Server Error', true),
+        };
 
         Factory::getApplication()->sendHeaders();
     }

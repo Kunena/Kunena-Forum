@@ -19,6 +19,7 @@ use Exception;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
+use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncement;
 use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncementHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -70,7 +71,7 @@ class WidgetAnnouncementDisplay extends KunenaControllerDisplay
 
         $this->announcement = KunenaAnnouncementHelper::getBanner();
 
-        if (!$this->announcement || !$this->announcement->isAuthorised('read')) {
+        if (!$this->announcement instanceof KunenaAnnouncement || !$this->announcement->isAuthorised('read')) {
             return false;
         }
 

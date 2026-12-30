@@ -91,7 +91,7 @@ abstract class KunenaRankGroups
         self::$userRanks[$userid] = 0;
         $links                    = self::getLinks();
 
-        if (!$links) {
+        if ($links === []) {
             return 0;
         }
 
@@ -103,7 +103,7 @@ abstract class KunenaRankGroups
             foreach ([$direct, array_diff($inherited, $direct)] as $groups) {
                 $found = array_keys(array_filter($links, static fn ($group): bool => \in_array($group, $groups, true)));
 
-                if ($found) {
+                if ($found !== []) {
                     sort($found);
                     self::$userRanks[$userid] = (int) $found[0];
 
@@ -141,7 +141,7 @@ abstract class KunenaRankGroups
 
         // The keys are the ids of the ranks (they have to stay text in the JSON of the parameters).
         $params = ComponentHelper::getParams('com_kunena');
-        $params->set('rankgroups', array_combine(array_map(strval(...), array_keys($links)), array_values($links)) ?: []);
+        $params->set('rankgroups', array_combine(array_map(strval(...), array_keys($links)), array_values($links)));
         $json = $params->toString();
 
         $db    = Factory::getContainer()->get(DatabaseInterface::class);

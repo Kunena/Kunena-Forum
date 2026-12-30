@@ -30,6 +30,7 @@ use Kunena\Forum\Libraries\Forum\Message\KunenaMessageFinder;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Pagination\KunenaPagination;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 use Kunena\Forum\Site\Controller\Topic\Listing\ListDisplay;
@@ -72,12 +73,11 @@ class MessageListingRecentDisplay extends ListDisplay
     /**
      * Prepare category list display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -181,7 +181,7 @@ class MessageListingRecentDisplay extends ListDisplay
 
                 // The recent posts of all the users: not those of the users whom the visitor ignores ("the messages and the topics of
                 // this user are hidden for you", as the topic lists leave them out). The posts of one user stay when he is chosen.
-                if (!$user) {
+                if (!$user instanceof KunenaUser) {
                     $finder->filterOutAuthors(KunenaUserIgnore::getIgnored((int) KunenaUserHelper::getMyself()->userid));
                 }
 
@@ -209,7 +209,7 @@ class MessageListingRecentDisplay extends ListDisplay
 
         // The posts of a member who is gone can still be there; without any there is no such list (a page "Recent Posts from ").
         // A member who never visited the forum has no row of the forum, but a date of registration.
-        if ($user && !$user->exists() && !$user->registerDate && !$this->pagination->total && !$this->embedded) {
+        if ($user instanceof KunenaUser && !$user->exists() && !$user->registerDate && !$this->pagination->total && !$this->embedded) {
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_USER_UNKNOWN'), 404);
         }
 
@@ -226,7 +226,7 @@ class MessageListingRecentDisplay extends ListDisplay
             $doc->addHeadLink($pagdata->next->link, 'next');
         }
 
-        if ($this->moreUri) {
+        if ($this->moreUri instanceof Uri) {
             $this->pagination->setUri($this->moreUri);
         }
 
@@ -253,7 +253,8 @@ class MessageListingRecentDisplay extends ListDisplay
 
         $this->topics = KunenaTopicHelper::getTopics($topicIds, 'none');
 
-        $userIds = $mesIds = [];
+        $userIds = [];
+        $mesIds  = [];
 
         foreach ($this->messages as $message) {
             $userIds[(int) $message->userid] = (int) $message->userid;
@@ -338,12 +339,11 @@ class MessageListingRecentDisplay extends ListDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $page  = $this->pagination->pagesCurrent;
         $total = $this->pagination->pagesTotal;

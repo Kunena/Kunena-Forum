@@ -125,7 +125,7 @@ class CategoryModel extends CategoriesModel
                 $allsubcats = KunenaCategoryHelper::getChildren(array_keys($categories [0]), 1);
             }
 
-            if (empty($allsubcats)) {
+            if ($allsubcats === []) {
                 return [];
             }
 
@@ -141,7 +141,7 @@ class CategoryModel extends CategoriesModel
                 foreach ($allsubcats as $subcat) {
                     // Not a moderator who is banned (he may moderate no more).
                     $modUserids                   = array_keys(KunenaAccess::withoutBanned($access->getModerators($subcat->id)));
-                    $catModeratorMap[$subcat->id] = !empty($modUserids) ? array_combine($modUserids, $modUserids) : [];
+                    $catModeratorMap[$subcat->id] = $modUserids !== [] ? array_combine($modUserids, $modUserids) : [];
                 }
             }
 
@@ -311,7 +311,7 @@ class CategoryModel extends CategoriesModel
                 $catid    = array_values(array_diff(array_map(intval(...), $catid), $excluded));
 
                 // None left: no topic (an empty list is every category).
-                if (!$catid) {
+                if ($catid === []) {
                     $this->total  = 0;
                     $this->topics = [];
 
@@ -333,7 +333,7 @@ class CategoryModel extends CategoriesModel
                     $holds[] = '(tt.category_id = ' . (int) $channel->id . ' AND tt.hold IN (' . $access->getAllowedHold($this->me, (int) $channel->id) . '))';
                 }
 
-                if ($holds) {
+                if ($holds !== []) {
                     $params['where'] = ($params['where'] ?? '') . ' AND (' . implode(' OR ', $holds) . ')';
                 }
             }
@@ -352,7 +352,7 @@ class CategoryModel extends CategoriesModel
                 }
 
                 // Prefetch all users/avatars to avoid user by user queries during template iterations
-                if (!empty($userlist)) {
+                if ($userlist !== []) {
                     KunenaUserHelper::loadUsers($userlist);
                 }
 
@@ -412,7 +412,12 @@ class CategoryModel extends CategoriesModel
             $this->getTopics();
         }
 
-        $delete = $approve = $undelete = $move = $permdelete = $status = false;
+        $delete     = false;
+        $approve    = false;
+        $undelete   = false;
+        $move       = false;
+        $permdelete = false;
+        $status     = false;
 
         foreach ($this->topics as $topic) {
             if (!$delete && $topic->isAuthorised('delete')) {
@@ -428,7 +433,8 @@ class CategoryModel extends CategoriesModel
             }
 
             if (!$move && $topic->isAuthorised('move')) {
-                $move = $this->actionMove = true;
+                $move             = true;
+                $this->actionMove = true;
             }
 
             if (!$permdelete && $topic->isAuthorised('permdelete')) {
@@ -470,7 +476,7 @@ class CategoryModel extends CategoriesModel
             $actionDropdown[] = HTMLHelper::_('select.option', 'restore', Text::_('COM_KUNENA_BUTTON_UNDELETE_LONG'));
         }
 
-        if (\count($actionDropdown) == 1) {
+        if (\count($actionDropdown) === 1) {
             return null;
         }
 
@@ -510,7 +516,7 @@ class CategoryModel extends CategoriesModel
         $actionDropdown[] = HTMLHelper::_('select.option', 'none', Text::_('COM_KUNENA_BULK_CHOOSE_ACTION'));
         $actionDropdown[] = HTMLHelper::_('select.option', 'unsubscribe', Text::_('COM_KUNENA_UNSUBSCRIBE_SELECTED'));
 
-        if (\count($actionDropdown) == 1) {
+        if (\count($actionDropdown) === 1) {
             return null;
         }
 

@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Draft\KunenaDraftHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Image\KunenaImage;
 use Kunena\Forum\Libraries\Response\KunenaResponseJson;
@@ -182,12 +183,11 @@ trait TopicAttachmentsTrait
      * @param   KunenaAttachment|KunenaAttachment[]  $attachments  The attachment, or the attachments.
      * @param   integer                              $inline       1 to show the attachment in the text, 0 not.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 5.1
      */
-    protected function changeinline($attachments, $inline)
+    protected function changeinline($attachments, $inline): void
     {
         // Only support JSON requests.
         if ($this->input->getWord('format', 'html') != 'json') {
@@ -258,11 +258,10 @@ trait TopicAttachmentsTrait
      *
      * @param   KunenaAttachment  $attachment  The attachment.
      *
-     * @return void
      * @throws Exception
      * @since Kunena 5.1
      */
-    protected function checkpermissions(KunenaAttachment $attachment)
+    protected function checkpermissions(KunenaAttachment $attachment): void
     {
         if (!$attachment->isAuthorised('delete')) {
             throw new RuntimeException(Text::_('Forbidden'), 403);
@@ -272,7 +271,7 @@ trait TopicAttachmentsTrait
         // after the edit time, in a locked topic, in read only mode. An upload which waits for its message has none.
         $message = (int) $attachment->mesid ? $attachment->getMessage() : null;
 
-        if ($message && $message->exists() && !$message->isAuthorised('edit')) {
+        if ($message instanceof KunenaMessage && $message->exists() && !$message->isAuthorised('edit')) {
             throw new RuntimeException(Text::_('Forbidden'), 403);
         }
     }
@@ -304,7 +303,7 @@ trait TopicAttachmentsTrait
         // alone (its uploader) let the author take the files out of a post which he may edit no more: after the edit time, in a
         // locked topic, in read only mode. An upload which waits for its message has no message to ask.
         $message  = (int) $instance->mesid ? $instance->getMessage() : null;
-        $editable = !$message || !$message->exists() || $message->isAuthorised('edit');
+        $editable = !$message instanceof KunenaMessage || !$message->exists() || $message->isAuthorised('edit');
 
         // The rule of the attachment itself: its uploader (not banned) or a moderator of the category of its message.
         if ($editable && $instance->isAuthorised('delete')) {
@@ -316,7 +315,7 @@ trait TopicAttachmentsTrait
 
             // The file of a saved message is in the count of its topic (the paperclip of the lists): the count went down only when the
             // message was saved with the removal, and the save after this one finds the file no more.
-            if ($success['result'] && $message && $message->exists() && (int) $message->hold === (int) $message->getTopic()->hold) {
+            if ($success['result'] && $message instanceof KunenaMessage && $message->exists() && (int) $message->hold === (int) $message->getTopic()->hold) {
                 $topic              = $message->getTopic();
                 $topic->attachments = max(0, (int) $topic->attachments - 1);
                 $topic->save(false);
@@ -425,7 +424,7 @@ trait TopicAttachmentsTrait
             $mine = KunenaPendingAttachment::guestUploads();
             $own  = 0;
 
-            if ($mine) {
+            if ($mine !== []) {
                 $query = $db->createQuery()
                     ->select('COUNT(*)')
                     ->from($db->quoteName('#__kunena_attachments'))
@@ -570,7 +569,7 @@ trait TopicAttachmentsTrait
 
                     // A picture whose pixels do not fit in the memory of PHP is not decoded (it ended the request in a fatal
                     // error, a picture of a few KB can have very many pixels): the file is removed.
-                    if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, (string) $uploadFile)) {
+                    if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, $uploadFile)) {
                         @unlink($uploadFile);
 
                         throw new RuntimeException(Text::_('COM_KUNENA_UPLOAD_ERROR_IMAGE_TOO_MANY_PIXELS'), 400);
@@ -582,7 +581,7 @@ trait TopicAttachmentsTrait
                     $maxHeight = (int) $this->config->imageHeight > 0 ? (int) $this->config->imageHeight : (int) $imageInfo->height;
 
                     // An animated picture stays as it is (its size in bytes was checked): made smaller it was a still one.
-                    if (($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated((string) $uploadFile)) {
+                    if (($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated($uploadFile)) {
                         // Calculate quality for both JPG and PNG.
                         $quality = $this->config->imageQuality;
 
@@ -657,13 +656,12 @@ trait TopicAttachmentsTrait
     /**
      * Remove orphaned attachments when submit (which have mesid=0).
      *
-     * @return  void
      *
      * @throws  Exception
      *
      * @since   Kunena 6.4
      */
-    protected function removeOrphanedAttachments()
+    protected function removeOrphanedAttachments(): void
     {
         // Not for a guest: user 0 are all the guests, and their pending uploads are all of his kind (the uploads of every guest who
         // was writing were deleted).
@@ -677,7 +675,7 @@ trait TopicAttachmentsTrait
 
         $attachments = KunenaAttachmentHelper::getByUserid($this->me, $params);
 
-        if (!empty($attachments)) {
+        if ($attachments !== []) {
             $held = KunenaDraftHelper::getHeldAttachments((int) $this->me->userid);
 
             foreach ($attachments as $attachment) {

@@ -195,7 +195,7 @@ abstract class KunenaMenuFix
 
         KunenaMenuHelper::cleanCache();
 
-        return !empty($errors) ? $errors : null;
+        return $errors !== [] ? $errors : null;
     }
 
     /**
@@ -255,7 +255,7 @@ abstract class KunenaMenuFix
             if ($item->type == 'component' && $item->component == 'com_kunena' && isset($item->query['view']) && ($item->query['view'] == 'home' || $item->query['view'] == 'entrypage')) {
                 self::$parent[$id] = $item;
             } else {
-                $parent            = isset(self::$items[$item->parent_id]) ? self::$items[$item->parent_id] : null;
+                $parent            = self::$items[$item->parent_id] ?? null;
                 self::$parent[$id] = self::getHome($parent);
             }
         }

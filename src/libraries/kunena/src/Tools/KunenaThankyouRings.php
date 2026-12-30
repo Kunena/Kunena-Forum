@@ -111,7 +111,7 @@ class KunenaThankyouRings
         $ids   = array_values(array_unique(array_merge(array_column($pairs, 'a'), array_column($pairs, 'b'))));
         $names = [];
 
-        if ($ids) {
+        if ($ids !== []) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $ids);
             $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }

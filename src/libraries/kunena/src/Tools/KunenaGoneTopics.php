@@ -103,7 +103,7 @@ class KunenaGoneTopics
     {
         $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
-        if (!$ids) {
+        if ($ids === []) {
             return 0;
         }
 
@@ -139,7 +139,7 @@ class KunenaGoneTopics
             return -1;
         }
 
-        if (!$ids) {
+        if ($ids === []) {
             return 0;
         }
 

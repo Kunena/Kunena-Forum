@@ -254,6 +254,53 @@ test('notifications: one stays while the keyboard is on it', async () => {
 	assert.equal(link.isConnected, false);
 });
 
+/** A page with one popup, with this time of the option "Hide after"; the poll is slower than the test. */
+const hiddenAfter = (hideAfter, more = {}) => notified([{ enabled: true, items: [item(6)], cursor: 6, ...more }], {
+	options: { 'com_kunena.notifications': { url: '/notify?x=1', interval: 3600, hideAfter, userid: 4, labels: { more: '%d more' } } },
+});
+
+test('notifications: without a valid time one goes after 10 seconds', async () => {
+	for (const value of [undefined, null, '', 'x', -5]) {
+		const page = await hiddenAfter(value);
+
+		await page.wait(9999);
+		assert.equal(page.all('.kunena-notify-toast:not(.kunena-notify-out)').length, 1, String(value));
+		await page.wait(301);
+		assert.equal(page.all('.kunena-notify-toast').length, 0, String(value));
+	}
+});
+
+test('notifications: one goes after the time of the option', async () => {
+	const page = await hiddenAfter(20);
+
+	await page.wait(15000);
+	assert.equal(page.all('.kunena-notify-toast:not(.kunena-notify-out)').length, 1);
+	await page.wait(5300);
+	assert.equal(page.all('.kunena-notify-toast').length, 0);
+});
+
+test('notifications: with 0 one stays until it is closed, the number of the others goes', async () => {
+	for (const value of [0, '0']) {
+		const page = await hiddenAfter(value, { more: 3 });
+		const toast = page.find('.kunena-notify-toast');
+
+		assert.deepEqual(page.texts('.kunena-notify-more'), ['3 more']);
+		await page.wait(10000);
+		assert.deepEqual(page.texts('.kunena-notify-more'), []);
+		await page.wait(590000);
+		assert.equal(page.all('.kunena-notify-toast:not(.kunena-notify-out)').length, 1);
+		page.fire(toast, 'mouseenter');
+		page.fire(toast, 'mouseleave');
+		page.find('.kunena-notify-open').focus();
+		page.find('.kunena-notify-open').blur();
+		await page.wait(600000);
+		assert.equal(page.all('.kunena-notify-toast:not(.kunena-notify-out)').length, 1);
+		page.find('.kunena-notify-close').click();
+		await page.wait(300);
+		assert.equal(toast.isConnected, false);
+	}
+});
+
 /* ---- The small ones ---- */
 
 test('categoryanchor: the address goes to the category and opens its section first', async () => {

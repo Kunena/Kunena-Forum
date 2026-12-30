@@ -146,7 +146,7 @@ class KunenaBBCodeAutoDetectUrlsTest extends UnitTestCase
             'a name without a domain'           => ['http://example/', 'http://example/'],
             'only one character after the www.' => ['www.a', 'www.a'],
             // An e-mail address stays text, with everything which is written after it without a space.
-            'an e-mail address'                 => ['mail me@example.org now', 'mail me@example.org now'],
+            'an e-mail address in a sentence'   => ['mail me@example.org now', 'mail me@example.org now'],
             'an address after an e-mail'        => ['my.name@x,http://192.0.2.1/a', 'my.name@x,http://192.0.2.1/a'],
             'one letter is no name'             => ['a@x,http://192.0.2.1/a', 'a@x,{http://192.0.2.1/a}'],
             'a name after a hyphen'             => ['-my.name@x,http://192.0.2.1/a', '-my.name@x,http://192.0.2.1/a'],

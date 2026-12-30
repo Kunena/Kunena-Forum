@@ -45,10 +45,10 @@ class TopicControllerTopicIconsTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controllers/TopicController.php');
 
-        $this->assertSame(1, preg_match('/^[\w\-]+$/', "default\n"), 'What the check without D lets through.');
-        $this->assertSame(0, preg_match('/^[\w\-]+$/D', "default\n"));
+        $this->assertMatchesRegularExpression('/^[\w\-]+$/', "default\n", 'What the check without D lets through.');
+        $this->assertDoesNotMatchRegularExpression('/^[\w\-]+$/D', "default\n");
 
         $this->assertStringContainsString("preg_match('/^[\\w\\-]+\$/D', \$iconset) !== 1", $source);
-        $this->assertSame(0, preg_match('/preg_match\(\'\/\^\[\\\\w\\\\-\]\+\$\/\', \$\w+\)/', $source), 'No check of a folder name is left without D.');
+        $this->assertDoesNotMatchRegularExpression('/preg_match\(\'\/\^\[\\\\w\\\\-\]\+\$\/\', \$\w+\)/', $source, 'No check of a folder name is left without D.');
     }
 }

@@ -68,7 +68,7 @@ class KunenaMessageHistoryTest extends IntegrationTestCase implements DBTestInte
 
     protected function tearDown(): void
     {
-        if ($this->savedContainer !== null) {
+        if ($this->savedContainer instanceof Container) {
             Factory::$container = $this->savedContainer;
         }
 
@@ -128,7 +128,7 @@ class KunenaMessageHistoryTest extends IntegrationTestCase implements DBTestInte
 
         KunenaMessageHistory::anonymize(5, 42);
 
-        $this->assertSame([0, 7], array_map(static fn ($version): int => (int) $version->edited_by, KunenaMessageHistory::getVersions(5)));
+        $this->assertSame([0, 7], array_map(static fn (object $version): int => (int) $version->edited_by, KunenaMessageHistory::getVersions(5)));
 
         $source = str_replace("\r\n", "\n", (string) file_get_contents(\dirname(__DIR__, 6) . '/src/libraries/kunena/src/Forum/Message/KunenaMessage.php'));
         $this->assertStringContainsString('$this->_anonymousAuthor = (int) $this->userid;', $source);

@@ -27,7 +27,7 @@ $keep     = array_filter(
     array_diff_key(Uri::getInstance()->getQuery(true), array_flip(['fop', 'fcat', 'fuser', 'start', 'limitstart'])),
     is_scalar(...)
 );
-$resetUrl = $base . ($keep ? '?' . http_build_query($keep) : '');
+$resetUrl = $base . ($keep !== [] ? '?' . http_build_query($keep) : '');
 
 // Changing a filter reloads the list in the background (the form works without the script too).
 $this->addScript('assets/js/modlog.js');

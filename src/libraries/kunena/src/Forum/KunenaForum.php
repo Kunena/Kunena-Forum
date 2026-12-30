@@ -161,7 +161,7 @@ abstract class KunenaForum
 
         // Only set version name to 'Git Repository' if the version contains development indicators
         if (str_contains(self::$version, 'GIT')) {
-            self::$version_name = ('@kunenaversionname@' == '@' . 'kunenaversionname' . '@') ? 'Git Repository' : '@kunenaversionname@';
+            self::$version_name = ('@kunenaversionname@' === '@' . 'kunenaversionname' . '@') ? 'Git Repository' : '@kunenaversionname@';
         } elseif ((string) self::$version_name === '') {
             // No name: a stable release. (The name was read from the manifest again here: without a manifest every version was
             // "Stable Release", whatever the table of the versions said, and a manifest without a name gave an empty name.)
@@ -379,11 +379,7 @@ abstract class KunenaForum
         }
 
         // Check if future version is needed (remove GIT and DEVn from the current version)
-        if (version_compare($version, preg_replace('/(-DEV\d*)?(-GIT)?/i', '', self::version()), '>')) {
-            return false;
-        }
-
-        return true;
+        return !version_compare($version, preg_replace('/(-DEV\d*)?(-GIT)?/i', '', self::version()), '>');
     }
 
     /**
@@ -453,11 +449,7 @@ abstract class KunenaForum
         $match = [];
         preg_match('/(-DEV)|(-GIT)/i', self::$version, $match);
 
-        if (!empty($match)) {
-            return true;
-        }
-
-        return false;
+        return !empty($match);
     }
 
     /**

@@ -88,6 +88,6 @@ class KunenaSubscriptionsFirstPostTest extends IntegrationTestCase implements DB
     public function testTheToolEndsIt(): void
     {
         $this->assertSame(1, KunenaSubscriptions::unsubscribeOnSite('topic', 7));
-        $this->assertSame([['subscribed' => 0]], array_map(static fn ($row): array => ['subscribed' => (int) $row['subscribed']], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE topic_id = 7')));
+        $this->assertSame([['subscribed' => 0]], array_map(static fn (array $row): array => ['subscribed' => (int) $row['subscribed']], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE topic_id = 7')));
     }
 }

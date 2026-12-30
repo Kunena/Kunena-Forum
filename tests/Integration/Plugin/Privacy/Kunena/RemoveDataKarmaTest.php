@@ -17,6 +17,7 @@ use Joomla\CMS\Event\Privacy\ExportRequestEvent;
 use Joomla\CMS\Event\Privacy\RemoveDataEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\User\User;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
@@ -53,8 +54,8 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share('DatabaseDriver', static fn () => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
 
         $this->savedContainer = Factory::$container;
         Factory::$container   = $container;
@@ -67,7 +68,7 @@ class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
 
     protected function tearDown(): void
     {
-        if ($this->savedContainer !== null) {
+        if ($this->savedContainer instanceof Container) {
             Factory::$container = $this->savedContainer;
             (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->savedConfig);
         }

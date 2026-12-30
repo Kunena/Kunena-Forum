@@ -209,8 +209,9 @@ class KunenaController extends BaseController
                 $common = $this->getView('common', $vFormat, 'site', $config);
                 $model  = $this->getModel('common');
                 $common->setModel($model, true);
-                $view->ktemplate = $common->ktemplate = KunenaFactory::getTemplate();
-                $view->common    = $common;
+                $view->ktemplate   = KunenaFactory::getTemplate();
+                $common->ktemplate = $view->ktemplate;
+                $view->common      = $common;
             }
 
             // Set the view layout.
@@ -303,7 +304,7 @@ class KunenaController extends BaseController
         $this->format = $this->input->getWord('format', 'html');
 
         try {
-            if ($name != 'display') {
+            if ($name !== 'display') {
                 // Make sure that Kunena is online before running any tasks (doesn't affect admins).
                 if (!KunenaForum::enabled(true)) {
                     throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_FORUM_IS_OFFLINE'), 503);

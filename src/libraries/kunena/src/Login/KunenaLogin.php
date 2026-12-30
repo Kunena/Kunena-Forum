@@ -85,8 +85,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public function getLoginURL()
@@ -101,8 +99,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public function getLogoutURL()
@@ -132,6 +128,22 @@ class KunenaLogin
         }
 
         return false;
+    }
+
+    /**
+     * The page which the login plugin has for the user after a logout: empty when it has none.
+     *
+     * @since   Kunena 8.0
+     */
+    public function getLogoutReturnURL(): string
+    {
+        foreach ($this->instances as $login) {
+            if (method_exists($login, 'getLogoutReturnURL')) {
+                return (string) $login->getLogoutReturnURL();
+            }
+        }
+
+        return '';
     }
 
     /**
@@ -167,8 +179,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public function getRemindURL()
@@ -183,8 +193,6 @@ class KunenaLogin
     }
 
     /**
-     * @return  null
-     *
      * @since   Kunena 6.0
      */
     public function getResetURL()

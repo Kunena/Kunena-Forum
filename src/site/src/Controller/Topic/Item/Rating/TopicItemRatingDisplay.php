@@ -41,13 +41,12 @@ class TopicItemRatingDisplay extends KunenaControllerDisplay
     /**
      * Prepare topic actions display.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
     }

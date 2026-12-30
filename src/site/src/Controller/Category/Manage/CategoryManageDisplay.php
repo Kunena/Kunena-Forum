@@ -98,7 +98,7 @@ class CategoryManageDisplay extends KunenaControllerDisplay
     /**
      * Prepare category display.
      *
-     * @return  false|void
+     * @return  false|null
      *
      * @throws  Exception
      * @since   Kunena 5.1
@@ -210,7 +210,7 @@ class CategoryManageDisplay extends KunenaControllerDisplay
         // With the unpublished ones: such a channel had no option, and the next save of the category lost it.
         $lists ['channels']       = HTMLHelper::_('kunenaforum.categorylist', 'channels[]', 0, $channelsOptions, ['catid' => $category->id, 'action' => 'admin', 'unpublished' => 1], 'class="inputbox form-select" multiple="multiple"', 'value', 'text', explode(',', $category->channels));
         // The ticked aliases are kept, as in the backend: this was a list to choose one from, which the save did not use.
-        $lists ['aliases']        = $aliases ? HTMLHelper::_('kunenaforum.checklist', 'aliases', $aliases, true, 'category_aliases') : null;
+        $lists ['aliases']        = $aliases !== [] ? HTMLHelper::_('kunenaforum.checklist', 'aliases', $aliases, true, 'category_aliases') : null;
         $lists ['published']      = HTMLHelper::_('select.genericlist', $published, 'published', 'class="inputbox form-select"', 'value', 'text', $category->published);
         $lists ['forumLocked']    = HTMLHelper::_('select.genericlist', $yesno, 'locked', 'class="inputbox form-select" size="1"', 'value', 'text', $category->locked);
         $lists ['forumReview']    = HTMLHelper::_('select.genericlist', $yesno, 'review', 'class="inputbox form-select" size="1"', 'value', 'text', $category->review);
@@ -247,15 +247,16 @@ class CategoryManageDisplay extends KunenaControllerDisplay
         $lists ['categoryIconset'] = HTMLHelper::_('select.genericlist', $topicIcons, 'iconset', 'class="inputbox form-select" size="1"', 'value', 'text', $value);
 
         $this->lists = $lists;
+
+        return null;
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 5.1
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
 

@@ -105,7 +105,7 @@ class KunenaWarningsOverview
         $ids    = array_values(array_unique(array_filter(array_map(intval(...), array_column($rows, 'user_id')))));
         $banned = [];
 
-        if ($ids) {
+        if ($ids !== []) {
             $sqlNow = Factory::getDate($now)->toSql();
             // GROUP BY instead of SELECT DISTINCT (the same rows): the query of Joomla has no distinct(), and "DISTINCT x" in select() is no column.
             $query  = $db->createQuery()
@@ -124,7 +124,7 @@ class KunenaWarningsOverview
         $names      = [];
         $people     = array_values(array_unique(array_merge(array_keys($users), array_keys($moderators), array_map(intval(...), array_column($recent, 'user_id')))));
 
-        if ($people) {
+        if ($people !== []) {
             $query = $db->createQuery()->select($db->quoteName(['id', 'username']))->from($db->quoteName('#__users'))->whereIn($db->quoteName('id'), $people);
             $names = array_map(strval(...), (array) $db->setQuery($query)->loadAssocList('id', 'username'));
         }

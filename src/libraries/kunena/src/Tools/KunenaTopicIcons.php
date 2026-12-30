@@ -234,7 +234,7 @@ class KunenaTopicIcons
         foreach ($report['sets'] as $name => $set) {
             $ids = array_keys($set['unknown']);
 
-            if (!$ids) {
+            if ($ids === []) {
                 continue;
             }
 

@@ -42,7 +42,6 @@ class KunenaProfile
     protected static ?self $instance = \null;
 
     /**
-     * @var   boolean
      * @since Kunena 5.2
      */
     public bool $enabled = \true;
@@ -69,7 +68,7 @@ class KunenaProfile
      */
     public static function getInstance(): self
     {
-        if (\null === self::$instance) {
+        if (!self::$instance instanceof self) {
             PluginHelper::importPlugin('kunena');
 
             $profileEvent = new KunenaGetProfileEvent('onKunenaGetProfile');
@@ -79,7 +78,7 @@ class KunenaProfile
 
             if ($profile instanceof self) {
                 self::$instance = $profile;
-            } elseif (\is_array($profile) && !empty($profile) && $profile[0] instanceof self) {
+            } elseif (\is_array($profile) && $profile !== [] && $profile[0] instanceof self) {
                 self::$instance = $profile[0];
             } else {
                 // No plugin gives a profile: the profile integration is switched off. The names are the ones of the forum
@@ -157,7 +156,7 @@ class KunenaProfile
             $limit = KunenaFactory::getConfig()->popUserCount;
         }
 
-        return (array) $this->getTopHitsArray($limit);
+        return $this->getTopHitsArray($limit);
     }
 
     /**

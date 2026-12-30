@@ -157,7 +157,7 @@ class KunenaTableMap
     public function add(int $id): self
     {
         if (!\in_array($id, $this->{$this->_tbl_mapped})) {
-            array_push($this->{$this->_tbl_mapped}, (int) $id);
+            $this->{$this->_tbl_mapped}[] = $id;
         }
 
         return $this;
@@ -183,7 +183,7 @@ class KunenaTableMap
     {
         // If the source value is not an array or object return false.
         if (!\is_object($src) && !\is_array($src)) {
-            throw new InvalidArgumentException(\sprintf('%s::bind(*%s*)', $this::class, \gettype($src)));
+            throw new InvalidArgumentException(\sprintf('%s::bind(*%s*)', static::class, \gettype($src)));
         }
 
         // If the source value is an object, get its accessible properties.
@@ -465,7 +465,7 @@ class KunenaTableMap
         foreach ($keys as $field => $value) {
             // Check that $field is in the table.
             if (!\in_array($field, $fields)) {
-                throw new UnexpectedValueException(\sprintf('Missing field in database: %s &#160; %s.', $this::class, $field));
+                throw new UnexpectedValueException(\sprintf('Missing field in database: %s &#160; %s.', static::class, $field));
             }
 
             // Add the search tuple to the query.
@@ -492,7 +492,7 @@ class KunenaTableMap
      */
     protected function remove(int $id): self
     {
-        $key = array_search((int) $id, $this->{$this->_tbl_mapped});
+        $key = array_search($id, $this->{$this->_tbl_mapped});
 
         if ($key !== false) {
             unset($this->{$this->_tbl_mapped}[$key]);
@@ -544,11 +544,7 @@ class KunenaTableMap
         }
 
         // Attempt to store the properties to the database table.
-        if (!$this->store($filter)) {
-            return false;
-        }
-
-        return true;
+        return $this->store($filter);
     }
 
     /**
@@ -580,7 +576,7 @@ class KunenaTableMap
      */
     public function setKey(int $id): self
     {
-        $this->{$this->_tbl_key} = (int) $id;
+        $this->{$this->_tbl_key} = $id;
 
         return $this;
     }
@@ -615,7 +611,7 @@ class KunenaTableMap
         $m = $this->_tbl_mapped;
 
         if (0 == $this->{$k}) {
-            throw new UnexpectedValueException(\sprintf('No key specified: %s.', $this::class));
+            throw new UnexpectedValueException(\sprintf('No key specified: %s.', static::class));
         }
 
         $id    = $this->{$k};
@@ -631,7 +627,7 @@ class KunenaTableMap
             $deleted = array_diff($filtered, $items);
 
             // Create all added items.
-            if ($added) {
+            if ($added !== []) {
                 $values = [];
 
                 foreach ($added as $var) {
@@ -647,7 +643,7 @@ class KunenaTableMap
             }
 
             // Remove all deleted items.
-            if ($deleted) {
+            if ($deleted !== []) {
                 $query = $this->_db->createQuery()
                     ->delete($this->_db->quoteName($this->_tbl))
                     ->where($this->_db->quoteName($this->_tbl_key) . ' = ' . $this->_db->quote((int) $id))

@@ -102,11 +102,10 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
     /**
      * Prepare category display.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -192,7 +191,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
         // The topics of the users whom the logged in user ignores are left out, as in the other lists of topics.
         $ignored = KunenaUserIgnore::getIgnored((int) $this->me->userid);
 
-        if ($ignored) {
+        if ($ignored !== []) {
             $params['where'] = ' AND tt.first_post_userid NOT IN (' . implode(',', array_map(intval(...), $ignored)) . ')';
         }
 
@@ -204,7 +203,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
             $holds[] = '(tt.category_id = ' . (int) $channel->id . ' AND tt.hold IN (' . $access->getAllowedHold($this->me, (int) $channel->id) . '))';
         }
 
-        if ($holds) {
+        if ($holds !== []) {
             $params['where'] = ($params['where'] ?? '') . ' AND (' . implode(' OR ', $holds) . ')';
         }
 
@@ -241,7 +240,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
             }
 
             // Prefetch all users/avatars to avoid user by user queries during template iterations.
-            if (!empty($userlist)) {
+            if ($userlist !== []) {
                 KunenaUserHelper::loadUsers($userlist);
             }
 
@@ -276,12 +275,11 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $page  = $this->pagination->pagesCurrent;
         $pages = $this->pagination->pagesTotal;

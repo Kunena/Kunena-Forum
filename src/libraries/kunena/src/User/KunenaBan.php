@@ -259,7 +259,7 @@ class KunenaBan
     protected function bind($data): void
     {
         foreach ((array) $data as $property => $value) {
-            if (!\is_null($value) && !\in_array($property, ['comments', 'params'])) {
+            if (!\is_null($value) && !\in_array($property, ['comments', 'params'], true)) {
                 $this->{$property} = $value;
             }
         }
@@ -530,7 +530,7 @@ class KunenaBan
             self::storeInstance($instance);
         }
 
-        return isset(self::$_instances[$identifier]) ? self::$_instances[$identifier] : null;
+        return self::$_instances[$identifier] ?? null;
     }
 
     /**
@@ -714,7 +714,7 @@ class KunenaBan
             }
         }
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 
@@ -775,11 +775,7 @@ class KunenaBan
 
         $expiration = new Date($this->expiration);
 
-        if ($expiration->toUnix() > self::$_now->toUnix()) {
-            return true;
-        }
-
-        return false;
+        return $expiration->toUnix() > self::$_now->toUnix();
     }
 
     /**
@@ -855,7 +851,7 @@ class KunenaBan
      */
     public function isLifetime(): bool
     {
-        return $this->expiration == '9999-12-31 23:59:59';
+        return $this->expiration === '9999-12-31 23:59:59';
     }
 
     /**

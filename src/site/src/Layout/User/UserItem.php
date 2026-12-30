@@ -124,7 +124,6 @@ class UserItem extends KunenaLayout
         $moderator = $this->me->isModerator();
 
         // Decide which tabs to display.
-        $showPosts          = true;
         $showSubscriptions  = $this->config->allowSubscriptions && ($myProfile || $moderator);
         $showFavorites      = $this->config->allowFavorites && $myProfile;
         $showThankYou       = $this->config->showThankYou && $this->me->exists();
@@ -143,30 +142,27 @@ class UserItem extends KunenaLayout
         $showBanUser = $showBanHistory && !$myProfile;
 
         // Define all tabs.
-        $tabs = [];
+        $tabs   = [];
+        $params = [
+            'embedded'            => 1,
+            'topics_categories'   => 0,
+            'topics_catselection' => 1,
 
-        if ($showPosts) {
-            $params = [
-                'embedded'            => 1,
-                'topics_categories'   => 0,
-                'topics_catselection' => 1,
+            'userid'           => $this->profile->userid,
+            'mode'             => 'latest',
+            'sel'              => -1,
+            'limit'            => 10,
+            'filter_order'     => 'time',
+            'limitstart'       => 0,
+            'filter_order_Dir' => 'desc',
+            'display'          => $this->state->get('display', ''),
+        ];
 
-                'userid'           => $this->profile->userid,
-                'mode'             => 'latest',
-                'sel'              => -1,
-                'limit'            => 10,
-                'filter_order'     => 'time',
-                'limitstart'       => 0,
-                'filter_order_Dir' => 'desc',
-                'display'          => $this->state->get('display', ''),
-            ];
-
-            $tab           = new stdClass();
-            $tab->title    = Text::_('COM_KUNENA_USERPOSTS');
-            $tab->content  = $this->tabRequest('Message/Listing/Recent', new Input($params), $params);
-            $tab->active   = true;
-            $tabs['posts'] = $tab;
-        }
+        $tab           = new stdClass();
+        $tab->title    = Text::_('COM_KUNENA_USERPOSTS');
+        $tab->content  = $this->tabRequest('Message/Listing/Recent', new Input($params), $params);
+        $tab->active   = true;
+        $tabs['posts'] = $tab;
 
         if ($showSubscriptions) {
             $tab          = new stdClass();
@@ -237,7 +233,7 @@ class UserItem extends KunenaLayout
             $following = KunenaUserFollow::getFollowingList($this->profile->userid);
             $feed      = '';
 
-            if ($following) {
+            if ($following !== []) {
                 $params = [
                     'embedded'            => 1,
                     'topics_categories'   => 0,

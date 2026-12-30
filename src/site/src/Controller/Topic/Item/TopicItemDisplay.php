@@ -133,12 +133,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
     /**
      * Prepare topic display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -279,7 +278,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
 
         // The messages of the same second in the order of their ids: without it the database chose their order for each page, and
         // at the end of a page one of them was shown twice and the other on no page.
-        $direction      = $this->me->getMessageOrdering() == 'asc' ? 1 : -1;
+        $direction      = $this->me->getMessageOrdering() === 'asc' ? 1 : -1;
         $this->messages = $finder
             ->order('time', $direction)
             ->order('id', $direction)
@@ -324,9 +323,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
                         continue;
                     }
 
-                    if (!isset($shown[$post]->pm)) {
-                        $shown[$post]->pm = [];
-                    }
+                    $shown[$post]->pm ??= [];
 
                     $shown[$post]->pm[$pm->id] = $pm;
                 }
@@ -505,16 +502,15 @@ class TopicItemDisplay extends KunenaControllerDisplay
      *
      * @param   int  $mesid  Selected message Id.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareMessages($mesid)
+    protected function prepareMessages($mesid): void
     {
         // The first message of the topic, when it is shown on top of the page: it is loaded with the messages of the page.
         $first = $this->getStickyFirst();
-        $batch = $first ? $this->messages + [(int) $first->id => $first] : $this->messages;
+        $batch = $first instanceof KunenaMessage ? $this->messages + [(int) $first->id => $first] : $this->messages;
 
         // Get thank yous for all messages in the page
         $thankyous = KunenaMessageThankyouHelper::getByMessage($batch);
@@ -588,7 +584,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             }
         }
 
-        if ($first) {
+        if ($first instanceof KunenaMessage) {
             $firstId                             = (int) $first->id;
             $first->replynum                     = 1;
             $first->thankyou                     = isset($thankyous[$firstId]) ? (array) $thankyous[$firstId]->getList() : [];
@@ -666,7 +662,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             return $list;
         }
 
-        if (\count($indent) == 1 && $this->topic->getTotal() > $this->pagination->limitstart + $this->pagination->limit) {
+        if (\count($indent) === 1 && $this->topic->getTotal() > $this->pagination->limitstart + $this->pagination->limit) {
             $last = -1;
         } else {
             $last = end($this->threaded[$parent]);
@@ -796,12 +792,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
     /**
      * After render update topic data for the user.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function after()
+    protected function after(): void
     {
         parent::after();
 
@@ -817,12 +812,11 @@ class TopicItemDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $this->image = '';
         $doc         = $this->app->getDocument();

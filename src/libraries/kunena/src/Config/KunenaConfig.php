@@ -254,6 +254,7 @@ use SimpleXMLElement;
  * @property int    $reportMail                   Send an e-mail to the moderators when a user reports a post
  * @property int    $popupNotifications           Show a popup when the user is mentioned, or gets a reply or a new topic he follows
  * @property int    $popupNotificationsInterval   Seconds between two questions of the browser for new popups
+ * @property int    $popupNotificationsHideAfter  Seconds until a popup hides by itself (0 stays until the user closes it)
  * @property int    $useMailTemplates             Make the e-mails of the forum from the mail templates of Joomla (Users, Mail Templates)
  * @property int    $mentionEmail                 Send an e-mail to the users who are mentioned in a post
  * @property int    $emailForumHeaders            Add the headers X-Forum-* and the threading headers to the e-mails
@@ -334,8 +335,6 @@ class KunenaConfig
      * Public clone method to prevent cloning of this utility class.
      * Throw an exception to make it explicit that cloning is not allowed.
      *
-     * @return  void
-     *
      * @since  7.0.0
      */
     public function __clone()
@@ -356,14 +355,14 @@ class KunenaConfig
         // Check if the key exists in the protected array
         if (\array_key_exists($key, $this->config)) {
             // Ensure array when nothing using default value
-            if (\in_array($key, ['latestCategory', 'rssExcludedCategories', 'rssIncludedCategories'])) {
+            if (\in_array($key, ['latestCategory', 'rssExcludedCategories', 'rssIncludedCategories'], true)) {
                 if (!\is_array($this->config[$key])) {
                     $this->config[$key] = [$this->config[$key]];
                 }
             }
 
             // Ensure minimum value
-            if (\in_array($key, ['messagesPerPage', 'messagesPerPageSearch', 'threadsPerPage'])) {
+            if (\in_array($key, ['messagesPerPage', 'messagesPerPageSearch', 'threadsPerPage'], true)) {
                 $this->config[$key] = max($this->config[$key], 1);
             }
 
@@ -552,7 +551,7 @@ class KunenaConfig
      */
     public function getConfigReport(): array
     {
-        return $this->buildConfig();
+        return self::buildConfig();
     }
 
     /**
@@ -622,7 +621,7 @@ class KunenaConfig
      */
     public static function getInstance(): ?self
     {
-        if (\null === self::$instance) {
+        if (!self::$instance instanceof self) {
             $instance         = new self();
             $instance->config = self::getCachedConfig();
             self::$instance   = $instance;

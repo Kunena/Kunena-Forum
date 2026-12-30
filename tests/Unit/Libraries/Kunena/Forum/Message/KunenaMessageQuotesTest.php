@@ -69,7 +69,7 @@ class KunenaMessageQuotesTest extends UnitTestCase
                 'src/libraries/kunena/src/Forum/Topic/KunenaTopic.php'           => 1,
             ] as $file => $count
         ) {
-            $found = preg_match_all('/\(string\) \$(?:this|message|author)(?:->getAuthor\(\))?->getName\(([^()]*)\)/', Files::read($file), $names);
+            $found = preg_match_all('/^\s+\$(?:this|message|author)(?:->getAuthor\(\))?->getName\(([^()]*)\),\R/m', Files::read($file), $names);
 
             $this->assertSame($count, $found, $file);
 

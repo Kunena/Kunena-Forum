@@ -192,12 +192,11 @@ trait TopicReaderTrait
     /**
      * @param   string  $type  type
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function setThankyou($type)
+    protected function setThankyou($type): void
     {
         if ($this->refusedInReadOnlyMode()) {
             return;
@@ -662,11 +661,13 @@ trait TopicReaderTrait
 
         // Get target object for the report
         if ($this->mesid) {
-            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $message = KunenaMessageHelper::get($this->mesid);
+            $target  = $message;
             $topic   = $target->getTopic();
             $log     = KunenaLog::LOG_POST_REPORT;
         } else {
-            $topic   = $target = KunenaTopicHelper::get($this->id);
+            $topic   = KunenaTopicHelper::get($this->id);
+            $target  = $topic;
             $message = KunenaMessageHelper::get($topic->first_post_id);
             $log     = KunenaLog::LOG_TOPIC_REPORT;
         }
@@ -717,7 +718,8 @@ trait TopicReaderTrait
         }
 
         // A report which is not sent: what he wrote is in the form of the report again. It was lost, and he had to write it once more.
-        $floodCache = $floodKey = null;
+        $floodCache = null;
+        $floodKey   = null;
         $keepReport = function () use (&$floodCache, &$floodKey, $topic, $reason, $text): void {
             // No report was made, so the next try does not wait.
             $floodCache?->remove($floodKey);
@@ -765,16 +767,16 @@ trait TopicReaderTrait
         $handled = (bool) $reportEvent->getArgument('handled', false);
 
         // An inbox stores the report for the moderators, and tells which of them do not want the e-mail as well.
-        $moderatorIds = array_values(array_filter(array_map(static fn ($moderator): int => (int) ($moderator->id ?? 0), (array) $emailToList)));
+        $moderatorIds = array_values(array_filter(array_map(static fn ($moderator): int => (int) ($moderator->id ?? 0), $emailToList)));
         $noMail       = [];
 
-        if ($moderatorIds) {
+        if ($moderatorIds !== []) {
             // With what he wrote: without the e-mail the inbox is the only place where a moderator reads it, and it said only that a post was reported.
             $written = trim(implode("\n", array_filter([(string) $reason, (string) $text], strlen(...))));
             $noMail  = KunenaPrivate::getInstance()->notify($message, 'report', $moderatorIds, (int) $this->me->userid, $written);
 
-            if ($noMail) {
-                $emailToList = array_values(array_filter((array) $emailToList, static fn ($moderator): bool => !\in_array((int) ($moderator->id ?? 0), $noMail, true)));
+            if ($noMail !== []) {
+                $emailToList = array_values(array_filter($emailToList, static fn ($moderator): bool => !\in_array((int) ($moderator->id ?? 0), $noMail, true)));
             }
         }
 
@@ -797,7 +799,7 @@ trait TopicReaderTrait
 
         $mailSent = false;
 
-        if ($canMail && !empty($emailToList)) {
+        if ($canMail && $emailToList !== []) {
             // The name as text (a header, not HTML): getName() escapes it, so a reporter "Tom & Jerry" was "Tom &amp; Jerry".
             $mailnamesender = !empty($this->config->emailSenderName) ? MailHelper::cleanAddress($this->config->emailSenderName) : MailHelper::cleanAddress($this->config->boardTitle . ': ' . $this->me->getName('', false));
             $mailsubject    = "[" . $this->config->boardTitle . " " . Text::_('COM_KUNENA_FORUM') . "] " . Text::_('COM_KUNENA_REPORT_MSG') . ": ";

@@ -92,12 +92,11 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
     /**
      * Prepare category index display.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -214,14 +213,14 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
         }
 
         // Get categories and subcategories.
-        if (empty($sections)) {
+        if ($sections === []) {
             return;
         }
 
         $this->sections = $sections;
         $categories     = KunenaCategoryHelper::getChildren($sectionIds);
 
-        if (empty($categories)) {
+        if ($categories === []) {
             return;
         }
 
@@ -347,7 +346,7 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
                 $moderate = array_intersect_key($categories, $moderate);
             }
 
-            if (!empty($moderate)) {
+            if ($moderate !== []) {
                 // Get pending messages. Not the scheduled replies, which wait for their time and not for a moderator: the list of the link
                 // does not have them (KunenaMessageFinder::filterNotScheduled()).
                 $catlist = implode(',', array_keys($moderate));
@@ -409,12 +408,11 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return void
      *
      * @throws Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
 

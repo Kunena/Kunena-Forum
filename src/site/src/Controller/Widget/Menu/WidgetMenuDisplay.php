@@ -96,7 +96,8 @@ class WidgetMenuDisplay extends KunenaControllerDisplay
     {
         parent::before();
 
-        $this->basemenu = $basemenu = KunenaRoute::getMenu();
+        $this->basemenu = KunenaRoute::getMenu();
+        $basemenu       = $this->basemenu;
 
         if (!$basemenu) {
             return false;

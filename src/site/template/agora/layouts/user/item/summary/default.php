@@ -132,7 +132,7 @@ $type       = $this->profile->getType(0, true);
     </div>
 </div>
 
-<?php if ($stats) : ?>
+<?php if ($stats !== []) : ?>
     <dl class="agora-profile-stats">
         <?php foreach ($stats as [$value, $label]) : ?>
             <div>

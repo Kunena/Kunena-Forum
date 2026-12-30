@@ -341,11 +341,10 @@ class ToolsModel extends AdminModel
     /**
      * Check if php extensions needed by kunena are right loaded
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function getPhpExtensions()
+    protected function getPhpExtensions(): void
     {
         if (\extension_loaded('mbstring')) {
             $this->mbstring = '[u]mbstring:[/u] Enabled';
@@ -461,7 +460,7 @@ class ToolsModel extends AdminModel
             }
         }
 
-        if (!empty($plg)) {
+        if ($plg !== []) {
             $this->plgText = '[quote][b]Plugins:[/b] ' . implode(' | ', $plg) . ' [/quote]';
         } else {
             $this->plgText = '[quote][b]Plugins:[/b] None [/quote]';
@@ -479,7 +478,7 @@ class ToolsModel extends AdminModel
             }
         }
 
-        if (!empty($mod)) {
+        if ($mod !== []) {
             $this->modText = '[quote][b]Modules:[/b] ' . implode(' | ', $mod) . ' [/quote]';
         } else {
             $this->modText = '[quote][b]Modules:[/b] None [/quote]';
@@ -495,7 +494,7 @@ class ToolsModel extends AdminModel
             }
         }
 
-        if (!empty($thirdParty)) {
+        if ($thirdParty !== []) {
             $this->thirdPartyText = '[quote][b]Third-party components:[/b] ' . implode(' | ', $thirdParty) . ' [/quote]';
         } else {
             $this->thirdPartyText = '[quote][b]Third-party components:[/b] None [/quote]';
@@ -512,7 +511,7 @@ class ToolsModel extends AdminModel
             }
         }
 
-        if (!empty($sef)) {
+        if ($sef !== []) {
             $this->sefText = '[quote][b]Third-party SEF components:[/b] ' . implode(' | ', $sef) . ' [/quote]';
         } else {
             $this->sefText = '[quote][b]Third-party SEF components:[/b] None [/quote]';
@@ -572,7 +571,7 @@ class ToolsModel extends AdminModel
 
         $xml = simplexml_load_string((string) file_get_contents(JPATH_SITE . '/templates/' . $template . '/templateDetails.xml'));
 
-        if (!$xml || $xml->getName() != 'extension') {
+        if (!$xml || $xml->getName() !== 'extension') {
             return false;
         }
 
@@ -612,7 +611,7 @@ class ToolsModel extends AdminModel
     {
         $items = KunenaMenuFix::getAll();
 
-        if (!empty($items)) {
+        if ($items !== []) {
             $joomlaMenuDetails = '[table][tr][td][u] ID [/u][/td][td][u] Name [/u][/td][td][u] Menutype [/u][/td][td][u] Link [/u][/td][td][u] Path [/u][/td][td][u] In trash [/u][/td][/tr] ';
 
             foreach ($items as $item) {
@@ -667,7 +666,7 @@ class ToolsModel extends AdminModel
                     $tmp = strpos($row->Type, '(');
 
                     if ($tmp) {
-                        if (\in_array(substr($row->Type, 0, $tmp), $fieldTypes)) {
+                        if (\in_array(substr($row->Type, 0, $tmp), $fieldTypes, true)) {
                             if (!empty($row->Collation) && !preg_match('`utf8mb4`', $row->Collation)) {
                                 $collation .= $table . ' [color=#FF0000]have wrong collation of type ' . $row->Collation . ' [/color] on field ' . $row->Field . '  ';
                             }
@@ -700,7 +699,7 @@ class ToolsModel extends AdminModel
     {
         $config = KunenaConfig::getInstance();
 
-        if ($config) {
+        if ($config instanceof KunenaConfig) {
             $params = $config->getConfigReport();
 
             $kconfigSettings = '[table]';

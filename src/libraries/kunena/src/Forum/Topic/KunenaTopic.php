@@ -852,7 +852,9 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         // Clear authentication cache
-        $this->_authfcache = $this->_authccache = $this->_authcache = [];
+        $this->_authfcache = [];
+        $this->_authccache = [];
+        $this->_authcache  = [];
 
         // NOTE: shadow topic doesn't exist, DO NOT DELETE OR CHANGE ANY EXTERNAL INFORMATION
         if ($this->moved_id == 0) {
@@ -1047,14 +1049,11 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function displayField(string $field)
     {
-        switch ($field) {
-            case 'id':
-                return \intval($this->id);
-            case 'subject':
-                return KunenaParser::parseText($this->subject);
-        }
-
-        return '';
+        return match ($field) {
+            'id'      => \intval($this->id),
+            'subject' => KunenaParser::parseText($this->subject),
+            default   => '',
+        };
     }
 
     /**
@@ -1346,11 +1345,11 @@ class KunenaTopic extends KunenaDatabaseObject
         $me = KunenaUserHelper::getMyself();
 
         if (($this->moved_id || !$me->isModerator($this->getCategory())) && !($me->exists() && $this->hasUnapprovedOf((int) $me->userid))) {
-            if ($mesid == 'first' || $mesid == $this->first_post_id) {
+            if ($mesid == $this->first_post_id) {
                 return $direction == 'asc' ? 0 : $this->posts - 1;
             }
 
-            if ($mesid == 'last' || $mesid == $this->last_post_id) {
+            if ($mesid == $this->last_post_id) {
                 return $direction == 'asc' ? $this->posts - 1 : 0;
             }
 
@@ -1393,7 +1392,7 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function getReplies($hold = null): int
     {
-        return (int) max($this->getTotal($hold) - 1, 0);
+        return max($this->getTotal($hold) - 1, 0);
     }
 
     /**
@@ -1502,7 +1501,7 @@ class KunenaTopic extends KunenaDatabaseObject
     public function getTotal($hold = null): int
     {
         if ($this->moved_id || !KunenaUserHelper::getMyself()->isModerator($this->getCategory())) {
-            return (int) max($this->posts, 0);
+            return max($this->posts, 0);
         }
 
         return KunenaMessageHelper::getLocation($this->last_post_id, 'both', $hold) + 1;
@@ -1664,11 +1663,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
         $read = KunenaTopicUserReadHelper::get($this, $user);
 
-        if ($this->last_post_time <= $read->time) {
-            return false;
-        }
-
-        return true;
+        return $this->last_post_time > $read->time;
     }
 
     /**
@@ -2001,7 +1996,9 @@ class KunenaTopic extends KunenaDatabaseObject
         // Warning: logic in this function is very complicated and even with full understanding its easy to miss some details!
 
         // Clear authentication cache
-        $this->_authfcache = $this->_authccache = $this->_authcache = [];
+        $this->_authfcache = [];
+        $this->_authccache = [];
+        $this->_authcache  = [];
 
         // The categories count the topics which are published only (see save()): a topic which waits for approval or is deleted
         // changes no count when it is moved. It took its topic and posts from the old category and gave them to the new one.
@@ -2063,9 +2060,11 @@ class KunenaTopic extends KunenaDatabaseObject
         $starts       = null;
 
         // Find out where we are moving the messages
-        if (!$target || !$target->exists()) {
+        if (!$target->exists()) {
             throw new Exception(Text::sprintf('COM_KUNENA_MODERATION_ERROR_NO_TARGET', $this->id));
-        } elseif ($target instanceof self) {
+        }
+
+        if ($target instanceof self) {
             // Move messages into another topic (original topic will always remain, either as real one or shadow)
 
             // The same topic, also as another object with the same values (=== would only match this very object).
@@ -2101,7 +2100,7 @@ class KunenaTopic extends KunenaDatabaseObject
             // topic with a poll were refused too.
             $movesFirstPost = !$ids || ($ids instanceof Date
                 ? $this->first_post_time >= $ids->toUnix()
-                : \in_array((int) $this->first_post_id, array_map(intval(...), explode(',', (string) $ids)), true));
+                : \in_array((int) $this->first_post_id, array_map(intval(...), explode(',', $ids)), true));
 
             // The posts which started the target and wait for approval again: only they stay its start (see repairParents()).
             $starts = $this->_db->setQuery(
@@ -2315,7 +2314,7 @@ class KunenaTopic extends KunenaDatabaseObject
             if ($ids instanceof Date) {
                 $moved->where($this->_db->quoteName('time') . ' >= ' . (int) $ids->toUnix());
             } elseif ($ids) {
-                $moved->where($this->_db->quoteName('id') . ' IN (' . implode(',', array_map(intval(...), \is_array($ids) ? $ids : explode(',', (string) $ids))) . ')');
+                $moved->where($this->_db->quoteName('id') . ' IN (' . implode(',', array_map(intval(...), \is_array($ids) ? $ids : explode(',', $ids))) . ')');
             }
 
             KunenaMessageHelper::indexAgain((array) $this->_db->setQuery($moved)->loadColumn());
@@ -2519,7 +2518,7 @@ class KunenaTopic extends KunenaDatabaseObject
             $target->getCategory()->update($target, 0, $published ? $this->posts : 0);
         } else {
             // Both topics have changed and we have no idea how much: force full recount
-            $answer = $newTarget || KunenaTopicAnswer::getAnswer($target) ? 0 : (int) $this->answer_id;
+            $answer = $newTarget || KunenaTopicAnswer::getAnswer($target) instanceof KunenaMessage ? 0 : (int) $this->answer_id;
             $this->recount();
             $target->recount();
 
@@ -2617,13 +2616,14 @@ class KunenaTopic extends KunenaDatabaseObject
             // The quote of the first post as the quotes of the messages make it: without the confidential and the private text, and
             // without the text of [hide] for a visitor (the topic hides it from him, the editor of the reply gave it to him).
             $author           = KunenaUserHelper::get($this->first_post_userid);
+            // An empty line below the quote takes the reply (as Multi-quote has it): the cursor could not leave the quote on a phone.
             $message->message = KunenaMessageQuotes::block(
                 (int) $this->first_post_id,
                 (int) $this->first_post_userid,
-                (string) $author->getName($this->first_post_guest_name, false),
+                $author->getName($this->first_post_guest_name, false),
                 (string) $this->first_post_message,
                 !$message->userid
-            );
+            ) . "\n\n";
         } else {
             if ($safefields) {
                 $message->bind($safefields);
@@ -2979,7 +2979,8 @@ class KunenaTopic extends KunenaDatabaseObject
         // A shadow of a moved topic counts nothing in its category (the recount leaves the shadows out, move() took the topic and its
         // posts from it), but it keeps the posts of the topic: its restore or its delete added or took a topic and those posts.
         if ($this->moved_id) {
-            $topicDelta = $postDelta = 0;
+            $topicDelta = 0;
+            $postDelta  = 0;
         }
 
         $holdBefore = (int) $this->_hold;
@@ -2998,7 +2999,9 @@ class KunenaTopic extends KunenaDatabaseObject
         $this->_loaded = $this->moderated();
 
         // Clear authentication cache
-        $this->_authfcache = $this->_authccache = $this->_authcache = [];
+        $this->_authfcache = [];
+        $this->_authccache = [];
+        $this->_authcache  = [];
 
         if ($cascade) {
             $category = $this->getCategory();
@@ -3081,7 +3084,7 @@ class KunenaTopic extends KunenaDatabaseObject
     public function subscribe(int $value, $user = null): bool
     {
         $usertopic             = $this->getUserTopic($user);
-        $usertopic->subscribed = (int) $value;
+        $usertopic->subscribed = $value;
 
         try {
             $saved = $usertopic->save();
@@ -3107,7 +3110,9 @@ class KunenaTopic extends KunenaDatabaseObject
         }
 
         // Clear authentication cache
-        $this->_authfcache = $this->_authccache = $this->_authcache = [];
+        $this->_authfcache = [];
+        $this->_authccache = [];
+        $this->_authcache  = [];
 
         $db        = Factory::getContainer()->get('DatabaseDriver');
         $queries   = [];
@@ -3479,7 +3484,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             KunenaTopicUserHelper::recount($this->id);
 
-            if ($userids) {
+            if ($userids !== []) {
                 KunenaUserHelper::recount($userids);
             }
         }

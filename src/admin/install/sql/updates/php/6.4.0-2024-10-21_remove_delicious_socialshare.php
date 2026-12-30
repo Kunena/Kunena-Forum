@@ -16,11 +16,10 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
 /**
- * @return array
  * @throws Exception
  * @since Kunena 6.4.0
  */
-function kunena_640_2024_10_21_remove_delicious_socialshare($parent)
+function kunena_640_2024_10_21_remove_delicious_socialshare($parent): array
 {
     $db     = Factory::getContainer()->get('DatabaseDriver');
 

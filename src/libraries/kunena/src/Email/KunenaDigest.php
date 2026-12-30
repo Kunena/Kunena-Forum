@@ -103,7 +103,6 @@ abstract class KunenaDigest
     /**
      * Can the digests be sent on this site (null: not checked yet in this request)?
      *
-     * @var     boolean|null
      * @since   Kunena 8.0
      */
     protected static ?bool $available = null;
@@ -261,7 +260,7 @@ abstract class KunenaDigest
     {
         $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0)));
 
-        if (!$ids) {
+        if ($ids === []) {
             return [];
         }
 
@@ -519,7 +518,7 @@ abstract class KunenaDigest
             $accepted++;
         }
 
-        if (!$topics) {
+        if ($topics === []) {
             return false;
         }
 
@@ -553,11 +552,11 @@ abstract class KunenaDigest
                 foreach ($list as $message) {
                     // The text of the post only with "Include post contents" (mailFull), as the e-mails of the subscriptions: the
                     // digest had a part of it with the option off. It is plain text: strip_tags() cut it at a "<" of the member.
-                    $excerpt = $config->mailFull ? (string) mb_substr(trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $message->message, 0, false))), 0, 200, 'UTF-8') : '';
+                    $excerpt = $config->mailFull ? mb_substr(trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode((string) $message->message, 0, false))), 0, 200, 'UTF-8') : '';
 
                     $items[] = self::postItem(
-                        (string) $message->getAuthor()->getName('', false),
-                        (string) $message->getTime()->toKunena('datetime', $timezone),
+                        $message->getAuthor()->getName('', false),
+                        $message->getTime()->toKunena('datetime', $timezone),
                         KunenaEmail::utm($base . $message->getPermaUrl(null, false)),
                         $excerpt,
                         Text::_('COM_KUNENA_DIGEST_READ')

@@ -92,7 +92,7 @@ abstract class KunenaTemplateHelper
         // the folders) (psalm.xml, TaintedSSRF and TaintedFile).
         $xml = simplexml_load_string((string) file_get_contents($path));
 
-        if (!$xml || $xml->getName() != 'kinstall') {
+        if (!$xml || $xml->getName() !== 'kinstall') {
             return false;
         }
 
@@ -114,11 +114,11 @@ abstract class KunenaTemplateHelper
         $data->thumbnail    = (string) $xml->thumbnail;
         $data->kversion     = (string) $xml->attributes()->version;
 
-        if ($data->version == '@kunenaversion@') {
+        if ($data->version === '@kunenaversion@') {
             $data->version = KunenaForum::version();
         }
 
-        if ($data->creationdate == '@kunenaversiondate@') {
+        if ($data->creationdate === '@kunenaversiondate@') {
             $data->creationdate = KunenaForum::versionDate();
         }
 
@@ -225,10 +225,6 @@ abstract class KunenaTemplateHelper
         }
 
         // Validate that the template version is allowed
-        if (preg_match('/^' . $targetversion . '/', KunenaForum::version())) {
-            return true;
-        }
-
-        return false;
+        return (bool) preg_match('/^' . $targetversion . '/', KunenaForum::version());
     }
 }

@@ -35,11 +35,7 @@ class KunenaVersion
             return false;
         }
 
-        if ($version->state) {
-            return false;
-        }
-
-        return true;
+        return !$version->state;
     }
 
     /**

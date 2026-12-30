@@ -213,7 +213,7 @@ class TemplatesController extends KunenaController
             if (is_dir($tmpKunena)) {
                 $templates = KunenaTemplateHelper::parseXmlFiles($tmpKunena);
 
-                if (!empty($templates)) {
+                if ($templates !== []) {
                     foreach ($templates as $template) {
                         // Never overwrite locked templates, whatever the case of the folder of the package: on Windows and
                         // macOS "Agora" is the folder agora, which was deleted and replaced.

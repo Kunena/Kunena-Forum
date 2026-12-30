@@ -40,7 +40,6 @@ class KunenaUpload
     /**
      * The number of uploads which a user may have started and not finished.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     public const int MAX_UNFINISHED = 10;
@@ -48,7 +47,6 @@ class KunenaUpload
     /**
      * The number of uploads which all the guests together may have started and not finished.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     public const int MAX_UNFINISHED_GUESTS = 40;
@@ -205,7 +203,7 @@ class KunenaUpload
                 // Older WebKit browsers didn't support multipart in HTML5.
                 $exception = $this->checkUpload($_FILES['file']);
 
-                if ($exception) {
+                if ($exception instanceof RuntimeException) {
                     throw $exception;
                 }
 
@@ -415,7 +413,7 @@ class KunenaUpload
         $mod   = 1024;
 
         // Determine unit to use
-        if (($power = array_search((string) $force_unit, $units)) === false) {
+        if (($power = array_search((string) $force_unit, $units, true)) === false) {
             $power = ($bytes > 0) ? min((int) floor(log($bytes, $mod)), \count($units) - 1) : 0;
         }
 
@@ -477,7 +475,7 @@ class KunenaUpload
      */
     protected function checkFileSizeImage(int $fileSize, string $image_type)
     {
-        if ($image_type == 'avatar') {
+        if ($image_type === 'avatar') {
             $config_size = KunenaConfig::getInstance()->avatarSize;
         } else {
             $config_size = KunenaConfig::getInstance()->imageSize;
@@ -643,7 +641,7 @@ class KunenaUpload
     {
         $instance = new self();
 
-        if ($extensions) {
+        if ($extensions !== []) {
             $instance->addExtensions($extensions);
         }
 
@@ -670,7 +668,7 @@ class KunenaUpload
             }
         }
 
-        return $limits ? (int) min($limits) : PHP_INT_MAX;
+        return $limits !== [] ? (int) min($limits) : PHP_INT_MAX;
     }
 
     /**
@@ -913,7 +911,7 @@ class KunenaUpload
         if (!is_uploaded_file($file->tmp_name)) {
             $exception = $this->checkUpload($fileInput);
 
-            if ($exception) {
+            if ($exception instanceof RuntimeException) {
                 throw $exception;
             }
         } elseif ($file->error != 0) {

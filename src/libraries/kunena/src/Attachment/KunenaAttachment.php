@@ -309,7 +309,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 ->where($db->quoteName('attachment_id') . ' = ' . $id);
             $privates = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
-            if ($privates) {
+            if ($privates !== []) {
                 $db->setQuery(
                     $db->createQuery()
                         ->delete($db->quoteName('#__kunena_private_attachment_map'))
@@ -347,40 +347,24 @@ class KunenaAttachment extends KunenaDatabaseObject
             $this->initialize();
         }
 
-        switch ($property) {
-            case 'width':
-                return $this->width;
-            case 'height':
-                return $this->height;
-            case 'filename':
-                return $this->filename;
-            case 'folder':
-                return $this->folder;
-            case 'userid':
-                return $this->userid;
-            case 'mesid':
-                return $this->mesid;
-            case 'protected':
-                return $this->protected;
-            case 'hash':
-                return $this->hash;
-            case 'size':
-                return $this->size;
-            case 'filetype':
-                return $this->filetype;
-            case 'filename_real':
-                return $this->filename_real;
-            case 'inline':
-                return $this->inline;
-            case 'status':
-                return $this->status;
-            case 'typeAlias':
-                return $this->typeAlias;
-            case 'caption':
-                return $this->caption;
-        }
-
-        throw new InvalidArgumentException(\sprintf('Property "%s" is not defined', $property));
+        return match ($property) {
+            'width'         => $this->width,
+            'height'        => $this->height,
+            'filename'      => $this->filename,
+            'folder'        => $this->folder,
+            'userid'        => $this->userid,
+            'mesid'         => $this->mesid,
+            'protected'     => $this->protected,
+            'hash'          => $this->hash,
+            'size'          => $this->size,
+            'filetype'      => $this->filetype,
+            'filename_real' => $this->filename_real,
+            'inline'        => $this->inline,
+            'status'        => $this->status,
+            'typeAlias'     => $this->typeAlias,
+            'caption'       => $this->caption,
+            default         => throw new InvalidArgumentException(\sprintf('Property "%s" is not defined', $property)),
+        };
     }
 
     /**
@@ -666,7 +650,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             return;
         }
 
-        if (self::$_directory != substr($this->folder, 0, \strlen(self::$_directory))) {
+        if (!str_starts_with($this->folder, self::$_directory)) {
             return;
         }
 
@@ -814,13 +798,13 @@ class KunenaAttachment extends KunenaDatabaseObject
     {
         if ($thumb) {
             $path = JPATH_ROOT . "/{$this->folder}/thumb/{$this->filename}";
-            $path = is_file($path) ? $path : false;
-        } else {
-            $path = JPATH_ROOT . "/{$this->folder}/{$this->filename}";
-            $path = is_file($path) ? $path : false;
+
+            return is_file($path) ? $path : false;
         }
 
-        return $path;
+        $path = JPATH_ROOT . "/{$this->folder}/{$this->filename}";
+
+        return is_file($path) ? $path : false;
     }
 
     /**
@@ -853,7 +837,7 @@ class KunenaAttachment extends KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'id'            => $this->id,
             'mesid'         => $this->mesid,
             'userid'        => $this->userid,
@@ -869,8 +853,6 @@ class KunenaAttachment extends KunenaDatabaseObject
             'inline'  => $this->inline,
             'status'  => $this->status,
         ];
-
-        return $properties;
     }
 
     /**
@@ -953,7 +935,8 @@ class KunenaAttachment extends KunenaDatabaseObject
             $this->width     = $imageProperties->width;
             $this->height    = $imageProperties->height;
         } else {
-            $this->width = $this->height = 0;
+            $this->width  = 0;
+            $this->height = 0;
         }
     }
 
@@ -1006,11 +989,7 @@ class KunenaAttachment extends KunenaDatabaseObject
      */
     public function isInline(): bool
     {
-        if ($this->inline) {
-            return true;
-        }
-
-        return false;
+        return (bool) $this->inline;
     }
 
     /**
@@ -1196,7 +1175,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             $this->filename = $old;
         }
 
-        if ($error) {
+        if ($error instanceof Exception) {
             throw $error;
         }
 
@@ -1370,7 +1349,7 @@ class KunenaAttachment extends KunenaDatabaseObject
         // A public file and a file of the access of the message: who may read the message may read the file.
         // The levels are bits: "&", not "&&" (with "&&" every protected file, also a private one, was given to every reader of
         // the message).
-        if ($exception && $this->mesid && ((int) $this->protected & (self::PROTECTION_PUBLIC | self::PROTECTION_ACL))) {
+        if ($exception instanceof KunenaExceptionAuthorise && $this->mesid && ((int) $this->protected & (self::PROTECTION_PUBLIC | self::PROTECTION_ACL))) {
             // Load message authorisation.
             $exception = $this->getMessage()->tryAuthorise('attachment.' . $action, $user, false);
         }
@@ -1555,7 +1534,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 }
 
                 // A picture whose pixels do not fit in the memory of PHP is no attachment (decoded, it ended the request).
-                if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, (string) $stored)) {
+                if (!KunenaImage::canDecode((int) $imageInfo->width, (int) $imageInfo->height, $stored)) {
                     @unlink($stored);
 
                     return false;
@@ -1567,7 +1546,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                 $maxHeight = (int) $config->imageHeight > 0 ? (int) $config->imageHeight : (int) $imageInfo->height;
 
                 // An animated picture which is not too large in bytes stays as it is: made smaller it was a still one.
-                $tooLarge = ($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated((string) $stored);
+                $tooLarge = ($imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight) && !KunenaImage::isAnimated($stored);
 
                 if ($file->size / 1024 > (float) $config->imageSize || $tooLarge) {
                     // Calculate quality for both JPG and PNG.

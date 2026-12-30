@@ -33,7 +33,9 @@ class ModerationLogFilterAddressTest extends UnitTestCase
 
         $uri = new Uri('http://example.org/index.php?option=com_kunena&view=topic&layout=modlog&Itemid=5&fop=LOG_TOPIC_LOCK&fuser=a%26b&start=20');
         $run = static function (string $code) use ($uri): array {
-            $keep = $resetUrl = $base = null;
+            $keep = null;
+            $resetUrl = null;
+            $base = null;
             eval(str_replace('Uri::getInstance()', '$uri', $code));
 
             return [$base, $keep, $resetUrl];

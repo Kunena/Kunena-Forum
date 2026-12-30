@@ -627,7 +627,7 @@
                 validate="number"
                 min="1"
                 max="9999"
-                default="560"
+                default="315"
                 label="COM_KUNENA_EMAIL_HEADER_SIZEY"
                 description="COM_KUNENA_EMAIL_HEADER_SIZEY_DESC" />
             <field
@@ -747,6 +747,17 @@
                 step="5"
                 label="COM_KUNENA_A_POPUP_NOTIFICATIONS_INTERVAL"
                 description="COM_KUNENA_A_POPUP_NOTIFICATIONS_INTERVAL_DESC"
+                showon="popupNotifications:1" />
+            <field
+                name="popupNotificationsHideAfter"
+                type="number"
+                validate="number"
+                default="10"
+                min="0"
+                max="300"
+                step="1"
+                label="COM_KUNENA_A_POPUP_NOTIFICATIONS_HIDE_AFTER"
+                description="COM_KUNENA_A_POPUP_NOTIFICATIONS_HIDE_AFTER_DESC"
                 showon="popupNotifications:1" />
         </fieldset>
     </fieldset>

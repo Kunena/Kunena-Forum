@@ -40,9 +40,9 @@ class MissingPageErrorTest extends UnitTestCase
 
         // The message with the class is in the debug branch, and only there.
         $this->assertSame(1, preg_match_all('/InvalidArgumentException\([^;]*\$classnamespaced/', $block));
-        $this->assertSame(
-            1,
-            preg_match('/if \(JDEBUG && KunenaConfig::getInstance\(\)->debug && KunenaForum::isDebugViewer\(\)\) \{\s*throw new InvalidArgumentException\([^;]*\$classnamespaced[^;]*;\s*\}/s', $block)
+        $this->assertMatchesRegularExpression(
+            '/if \(JDEBUG && KunenaConfig::getInstance\(\)->debug && KunenaForum::isDebugViewer\(\)\) \{\s*throw new InvalidArgumentException\([^;]*\$classnamespaced[^;]*;\s*\}/s',
+            $block
         );
     }
 
@@ -87,7 +87,7 @@ class MissingPageErrorTest extends UnitTestCase
     {
         // The request is cleaned before the name is built, so the debug message has no markup.
         $this->assertStringContainsString(
-            "preg_replace('/[^a-z0-9_]+/i', ' ', (string) \$path)",
+            "preg_replace('/[^a-z0-9_]+/i', ' ', \$path)",
             Files::read('src/libraries/kunena/src/Request/KunenaRequest.php')
         );
     }

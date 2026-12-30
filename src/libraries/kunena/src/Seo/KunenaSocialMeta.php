@@ -82,7 +82,7 @@ abstract class KunenaSocialMeta
         );
         $keep = array_filter($keep, is_scalar(...));
 
-        return $url . ($keep ? '?' . http_build_query($keep) : '');
+        return $url . ($keep !== [] ? '?' . http_build_query($keep) : '');
     }
 
     /**

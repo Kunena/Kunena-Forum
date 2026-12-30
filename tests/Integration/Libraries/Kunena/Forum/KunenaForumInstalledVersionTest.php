@@ -53,7 +53,7 @@ class KunenaForumInstalledVersionTest extends IntegrationTestCase implements DBT
 
     protected function tearDown(): void
     {
-        if ($this->savedContainer !== null) {
+        if ($this->savedContainer instanceof Container) {
             Factory::$container = $this->savedContainer;
         }
 

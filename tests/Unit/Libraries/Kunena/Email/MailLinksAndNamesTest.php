@@ -40,23 +40,23 @@ class MailLinksAndNamesTest extends UnitTestCase
         $digest  = Files::read('src/libraries/kunena/src/Email/KunenaDigest.php');
 
         $this->assertStringContainsString(". \$this->getPermaUrl(null, false);\n        }\n\n        \$topic = \$this->getTopic();", str_replace("\r\n", "\n", $message));
-        $this->assertSame(0, preg_match('/getPermaUrl\(\)/', $message), 'No escaped address in the notifications.');
+        $this->assertDoesNotMatchRegularExpression('/getPermaUrl\(\)/', $message, 'No escaped address in the notifications.');
         $this->assertSame(2, substr_count($digest, '->getPermaUrl(null, false))'));
-        $this->assertSame(0, preg_match('/getPermaUrl\(\)/', $digest), 'No escaped address in the digest.');
+        $this->assertDoesNotMatchRegularExpression('/getPermaUrl\(\)/', $digest, 'No escaped address in the digest.');
     }
 
     public function testTheNameOfAUserIsEscapedOnce(): void
     {
         // The digest has the name in its plain text too: there as it is, in the HTML escaped.
         $digest = Files::read('src/libraries/kunena/src/Email/KunenaDigest.php');
-        $this->assertStringContainsString("(string) \$message->getAuthor()->getName('', false),", $digest);
+        $this->assertStringContainsString("\$message->getAuthor()->getName('', false),", $digest);
         $this->assertStringContainsString("'<li><strong>' . self::escape(\$author) . '</strong>", $digest);
 
         foreach (['src/admin/src/Controller/CategoryController.php', 'src/admin/tmpl/attachments/default.php'] as $file) {
             $source = Files::read($file);
 
-            $this->assertSame(0, preg_match('/escape\([^;\n]*->getName\(\)\)/', $source), $file);
-            $this->assertSame(1, preg_match('/escape\([^;\n]*->getName\(\'\', false\)\)/', $source), $file);
+            $this->assertDoesNotMatchRegularExpression('/escape\([^;\n]*->getName\(\)\)/', $source, $file);
+            $this->assertMatchesRegularExpression('/escape\([^;\n]*->getName\(\'\', false\)\)/', $source, $file);
         }
     }
 }

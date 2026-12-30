@@ -326,7 +326,7 @@ return new class () implements ServiceProviderInterface {
                     $state       = '';
                     $sampleData  = 0;
 
-                    if ($upgrade == 1) {
+                    if ($upgrade === 1) {
                         $sampleData = 1;
                     } else {
                         // In case of a clean install the ranks and smileys needs to be inserted in the table to avoid else emoticons/ranks not appears
@@ -555,11 +555,10 @@ return new class () implements ServiceProviderInterface {
                  *
                  * @param   string  $installedVersion  version
                  *
-                 * @return  void
                  *
                  * @since   7.0.0
                  */
-                protected function deleteRemovedFolder(string $installedVersion)
+                protected function deleteRemovedFolder(string $installedVersion): void
                 {
                     if (version_compare($installedVersion, '6.3.0', '<') && version_compare($installedVersion, '6.0.0', '>=')) {
                         // Set and delete the following folders
@@ -763,7 +762,8 @@ return new class () implements ServiceProviderInterface {
                 {
                     $app = Factory::getApplication();
 
-                    $major = $minor = 0;
+                    $major = 0;
+                    $minor = 0;
 
                     foreach ($this->versions[$name] as $major => $minor) {
                         if (!$major || version_compare($version, $major, '<')) {

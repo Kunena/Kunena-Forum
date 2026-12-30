@@ -76,12 +76,11 @@ class UserAttachmentsDisplay extends KunenaControllerDisplay
     /**
      * Prepare user attachments list.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -119,7 +118,7 @@ class UserAttachmentsDisplay extends KunenaControllerDisplay
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), 403);
         }
 
-        if ($this->moreUri) {
+        if ($this->moreUri instanceof Uri) {
             $this->pagination->setUri($this->moreUri);
         }
 
@@ -158,7 +157,7 @@ class UserAttachmentsDisplay extends KunenaControllerDisplay
 
             // Each file links to its message in the topic: the places of the messages come with one query, not one per link (with
             // the places which the other lists of the page need, when the page prepares several lists: the tabs of a profile).
-            if ($messages) {
+            if ($messages !== []) {
                 if (KunenaTopicListPreload::isCollecting()) {
                     KunenaTopicListPreload::add([], [], [], array_keys($messages));
                 } else {
@@ -171,12 +170,11 @@ class UserAttachmentsDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
 

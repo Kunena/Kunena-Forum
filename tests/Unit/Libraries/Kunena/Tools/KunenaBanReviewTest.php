@@ -45,7 +45,7 @@ class KunenaBanReviewTest extends UnitTestCase
 
         // Ban 5 ended, ban 6 has nothing to check.
         $this->assertSame(5, $review['active']);
-        $this->assertSame([1, 3, 4, 2], array_map(static fn ($item): int => (int) $item['ban']['id'], $review['items']));
+        $this->assertSame([1, 3, 4, 2], array_map(static fn (array $item): int => (int) $item['ban']['id'], $review['items']));
         $this->assertSame(['soon'], $review['items'][0]['problems']);
         $this->assertSame(['moderator', 'subscribed'], $review['items'][1]['problems']);
         $this->assertSame(['subscribed'], $review['items'][2]['problems']);

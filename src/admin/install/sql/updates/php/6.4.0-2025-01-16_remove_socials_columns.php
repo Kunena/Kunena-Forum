@@ -16,11 +16,10 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 
 /**
- * @return array
  * @throws Exception
  * @since Kunena 6.4.0
  */
-function kunena_640_2025_01_16_remove_socials_columns($parent)
+function kunena_640_2025_01_16_remove_socials_columns($parent): array
 {
     $db     = Factory::getContainer()->get('DatabaseDriver');
 

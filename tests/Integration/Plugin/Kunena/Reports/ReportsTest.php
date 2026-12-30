@@ -17,6 +17,7 @@ use Joomla\CMS\Event\GenericEvent;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\QueryMonitorInterface;
 use Joomla\DI\Container;
@@ -78,8 +79,8 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
 
         $driver    = $this->getDBDriver();
         $container = new Container();
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
 
         // The texts are their keys (with the placeholders of two of them); the language of the plugin is loaded already.
         $language = $this->createStub(Language::class);
@@ -211,8 +212,8 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
     public function testTheReportOfAnotherUserAtTheSameMomentIsCounted(): void
     {
         $driver = $this->getDBDriver();
-        $driver->setMonitor(new class ($driver->getConnection(), $driver->replacePrefix('#__kunena_reports')) implements QueryMonitorInterface {
-            public function __construct(private readonly object $connection, private readonly string $table)
+        $driver->setMonitor(new readonly class ($driver->getConnection(), $driver->replacePrefix('#__kunena_reports')) implements QueryMonitorInterface {
+            public function __construct(private object $connection, private string $table)
             {
             }
 

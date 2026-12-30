@@ -266,7 +266,7 @@ class TemplateOptionDetailsTest extends UnitTestCase
     {
         foreach (['Bold', 'Italic', 'Underline', 'Link_Unlink', 'Image', 'Code', 'Spoiler'] as $button) {
             $this->assertArrayHasKey($button, self::fields());
-            $this->assertSame(['0', '1'], array_map(static fn ($option): string => (string) $option['value'], iterator_to_array(self::fields()[$button]->option, false)));
+            $this->assertSame(['0', '1'], array_map(static fn (SimpleXMLElement $option): string => (string) $option['value'], iterator_to_array(self::fields()[$button]->option, false)));
         }
     }
 }

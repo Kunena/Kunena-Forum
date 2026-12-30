@@ -101,7 +101,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         $controller = Files::read('src/admin/src/Controller/ToolsController.php');
         $form       = Files::read('src/admin/tmpl/tools/findreplace.php');
 
-        $this->assertStringContainsString("'last' => \$batch ? (int) end(\$batch) : (int) \$options['after']", $tool);
+        $this->assertStringContainsString("'last' => \$batch !== [] ? (int) end(\$batch) : (int) \$options['after']", $tool);
         $this->assertStringContainsString("'&after=' . (int) \$result['last']", $controller);
         $this->assertStringContainsString('name="after" value="<?php echo (int) $options[\'after\'] ?>"', $form);
     }
@@ -138,7 +138,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
 
         $this->assertSame(
             [[5, 'LINKS'], [9, 'Title of a moderator'], [20, 'LINKS of a moderator'], [30, 'Another title']],
-            array_map(static fn ($row): array => [(int) $row['id'], $row['subject']], $this->fetchAll('SELECT id, subject FROM #__kunena_topics ORDER BY id'))
+            array_map(static fn (array $row): array => [(int) $row['id'], $row['subject']], $this->fetchAll('SELECT id, subject FROM #__kunena_topics ORDER BY id'))
         );
         $this->assertSame('With LINKS', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 31')[0]['message']);
     }
@@ -188,7 +188,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         $this->assertSame(
             [[5, 'Links', ' example.com '], [9, 'Links', 'See www. for it'], [12, 'example.com', 'Hello']],
             array_map(
-                static fn ($row): array => [(int) $row['id'], $row['subject'], $row['message']],
+                static fn (array $row): array => [(int) $row['id'], $row['subject'], $row['message']],
                 $this->fetchAll('SELECT m.id, m.subject, t.message FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON t.mesid = m.id ORDER BY m.id')
             )
         );

@@ -90,7 +90,7 @@ class KunenaBanReview
                 $problems[] = 'subscribed';
             }
 
-            if ($problems) {
+            if ($problems !== []) {
                 $items[] = ['ban' => $ban, 'problems' => $problems, 'end' => $lifetime ? 0 : $end];
             }
         }
@@ -124,7 +124,7 @@ class KunenaBanReview
         $subs  = [];
         $names = [];
 
-        if ($users) {
+        if ($users !== []) {
             $query = $db->createQuery()->select('DISTINCT ' . $db->quoteName('user_id'))->from($db->quoteName('#__kunena_user_categories'))
                 ->where($db->quoteName('role') . ' = 1')->whereIn($db->quoteName('user_id'), $users);
             $mods = (array) $db->setQuery($query)->loadColumn();
@@ -158,7 +158,7 @@ class KunenaBanReview
         $result = ['moderator' => 0, 'subscriptions' => 0];
         $ids    = array_values(array_unique(array_filter(array_map(intval(...), $ids))));
 
-        if (!$ids) {
+        if ($ids === []) {
             return $result;
         }
 
@@ -172,7 +172,7 @@ class KunenaBanReview
             ->andWhere([$db->quoteName('expiration') . ' = ' . $db->quote(self::LIFETIME), $db->quoteName('expiration') . ' > ' . $db->quote($now)], 'OR');
         $banned = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
-        if (!$banned) {
+        if ($banned === []) {
             return $result;
         }
 

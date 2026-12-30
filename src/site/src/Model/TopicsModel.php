@@ -87,13 +87,12 @@ class TopicsModel extends KunenaModel
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function getPosts()
+    protected function getPosts(): void
     {
         $this->topics = [];
 
@@ -147,7 +146,8 @@ class TopicsModel extends KunenaModel
 
         $this->topics = KunenaTopicHelper::getTopics($topicids, $authorise);
 
-        $userlist = $postlist = [];
+        $userlist = [];
+        $postlist = [];
 
         foreach ($this->messages as $message) {
             $userlist[\intval($message->userid)] = \intval($message->userid);
@@ -171,20 +171,19 @@ class TopicsModel extends KunenaModel
     {
         $ignored = array_filter(array_map(intval(...), KunenaUserIgnore::getIgnored((int) $this->me->userid)));
 
-        return $ignored ? Factory::getContainer()->get('DatabaseDriver')->quoteName($column) . ' NOT IN (' . implode(',', $ignored) . ')' : '';
+        return $ignored !== [] ? Factory::getContainer()->get('DatabaseDriver')->quoteName($column) . ' NOT IN (' . implode(',', $ignored) . ')' : '';
     }
 
     /**
      * @param   array  $userlist  userlist
      * @param   array  $postlist  postlist
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function _common(array $userlist = [], array $postlist = [])
+    protected function _common(array $userlist = [], array $postlist = []): void
     {
         if ($this->total > 0) {
             // Collect user ids for avatar prefetch when integrated
@@ -197,7 +196,7 @@ class TopicsModel extends KunenaModel
             }
 
             // Prefetch all users/avatars to avoid user by user queries during template iterations
-            if (!empty($userlist)) {
+            if ($userlist !== []) {
                 KunenaUserHelper::loadUsers($userlist);
             }
 
@@ -274,13 +273,12 @@ class TopicsModel extends KunenaModel
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function getUserTopics()
+    protected function getUserTopics(): void
     {
         $limitstart = $this->getState('list.start');
         $limit      = $this->listLimit();
@@ -335,13 +333,12 @@ class TopicsModel extends KunenaModel
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function getRecentTopics()
+    protected function getRecentTopics(): void
     {
         $limitstart = $this->getState('list.start');
         $limit      = $this->listLimit();
@@ -387,7 +384,7 @@ class TopicsModel extends KunenaModel
             case 'unapproved':
                 $allowed = KunenaCategoryHelper::getCategories(false, false, 'topic.approve');
 
-                if (empty($allowed)) {
+                if ($allowed === []) {
                     return;
                 }
 
@@ -399,7 +396,7 @@ class TopicsModel extends KunenaModel
                 // The categories where the user sees the deleted topics ("Show deleted messages").
                 $allowed = KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'topic.undelete'), KunenaUserHelper::getMyself());
 
-                if (empty($allowed)) {
+                if ($allowed === []) {
                     return;
                 }
 
@@ -446,7 +443,11 @@ class TopicsModel extends KunenaModel
             $this->getTopics();
         }
 
-        $delete = $approve = $undelete = $move = $permdelete = false;
+        $delete     = false;
+        $approve    = false;
+        $undelete   = false;
+        $move       = false;
+        $permdelete = false;
 
         foreach ($this->topics as $topic) {
             if (!$delete && $topic->isAuthorised('delete')) {
@@ -462,7 +463,8 @@ class TopicsModel extends KunenaModel
             }
 
             if (!$move && $topic->isAuthorised('move')) {
-                $move = $this->actionMove = true;
+                $move             = true;
+                $this->actionMove = true;
             }
 
             if (!$permdelete && $topic->isAuthorised('permdelete')) {
@@ -504,7 +506,7 @@ class TopicsModel extends KunenaModel
             $actionDropdown[] = HTMLHelper::_('select.option', 'restore', Text::_('COM_KUNENA_BUTTON_UNDELETE_LONG'));
         }
 
-        if (\count($actionDropdown) == 1) {
+        if (\count($actionDropdown) === 1) {
             return null;
         }
 
@@ -524,7 +526,10 @@ class TopicsModel extends KunenaModel
             $this->getPosts();
         }
 
-        $delete = $approve = $undelete = $permdelete = false;
+        $delete     = false;
+        $approve    = false;
+        $undelete   = false;
+        $permdelete = false;
 
         foreach ($this->messages as $message) {
             if (!$delete && $message->isAuthorised('delete')) {
@@ -566,7 +571,7 @@ class TopicsModel extends KunenaModel
             $actionDropdown[] = HTMLHelper::_('select.option', 'restore_posts', Text::_('COM_KUNENA_BUTTON_UNDELETE_LONG'));
         }
 
-        if (\count($actionDropdown) == 1) {
+        if (\count($actionDropdown) === 1) {
             return null;
         }
 
@@ -591,13 +596,12 @@ class TopicsModel extends KunenaModel
      * @param   string|null  $ordering
      * @param   string|null  $direction
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws Exception
      */
-    protected function populateState($ordering = null, $direction = null)
+    protected function populateState($ordering = null, $direction = null): void
     {
         $params = $this->getParameters();
         $this->setState('params', $params);
@@ -671,7 +675,7 @@ class TopicsModel extends KunenaModel
                 $latestCategoryIn = $params->get('topics_catselection', -1);
 
                 if (\is_array($klatestCategory)) {
-                    if (\count($klatestCategory) == 1) {
+                    if (\count($klatestCategory) === 1) {
                         if ($klatestCategory[0] == '-1') {
                             $klatestCategory = [];
                         }
@@ -717,7 +721,7 @@ class TopicsModel extends KunenaModel
                     }
 
                     // Check if it selected show all, else show only the category(ies) selected in the list are shown
-                    if (\is_array($latestCategory) && \count($latestCategory) == 1 && $latestCategory[0] == 0) {
+                    if (\is_array($latestCategory) && \count($latestCategory) === 1 && $latestCategory[0] == 0) {
                         $latestCategory = false;
                     }
 
@@ -742,7 +746,7 @@ class TopicsModel extends KunenaModel
                 $excluded = $positive($this->config->rssExcludedCategories);
                 $included = $positive($this->config->rssIncludedCategories);
 
-                if ($included) {
+                if ($included !== []) {
                     // Only these, without the excluded ones: with an excluded category the included ones were not looked at, and the
                     // feeds had the topics of all the other categories. None left: no topic (-1 is no category).
                     $latestCategory   = array_values(array_diff($included, $excluded)) ?: [-1];

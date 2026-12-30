@@ -424,7 +424,7 @@ abstract class KunenaTopicHelper
     {
         $user = KunenaUserHelper::get($user);
 
-        if (!KunenaFactory::getConfig()->showNew || empty($topics) || !$user->exists()) {
+        if (!KunenaFactory::getConfig()->showNew || $topics === [] || !$user->exists()) {
             return [];
         }
 
@@ -449,7 +449,7 @@ abstract class KunenaTopicHelper
             $ids[] = $topic->id;
         }
 
-        if ($ids) {
+        if ($ids !== []) {
             $idstr = implode(",", $ids);
 
             $db = Factory::getContainer()->get('DatabaseDriver');
@@ -474,7 +474,7 @@ abstract class KunenaTopicHelper
                     $newer[] = '(' . $db->quoteName('m.thread') . ' = ' . (int) $read->id . ' AND ' . $db->quoteName('m.time') . ' > ' . (int) $read->readtime . ')';
                 }
 
-                if ($newer) {
+                if ($newer !== []) {
                     // The number of the new messages of each topic and the time of the first one, from the key of the topic alone (the
                     // key has the column moved too, so no message is read from the table).
                     $query = $db->createQuery()
@@ -493,7 +493,7 @@ abstract class KunenaTopicHelper
                         $first[] = '(' . $db->quoteName('m.thread') . ' = ' . (int) $id . ' AND ' . $db->quoteName('m.time') . ' = ' . (int) $item->time . ')';
                     }
 
-                    if ($first) {
+                    if ($first !== []) {
                         // The first unread message is the earliest in time, by id when two have the same time: a scheduled reply keeps
                         // the id it got when it was written and is published later, so the lowest id sent the link past the earlier
                         // unread replies. (All the ids of the new messages were sorted for the first one: 20,000 of a big topic.)
@@ -664,7 +664,7 @@ abstract class KunenaTopicHelper
 
         $catlist = static::listedCategoryIds($categories, (bool) $exclude, $reverse);
 
-        if (!$catlist) {
+        if ($catlist === []) {
             // No readable category: the topics of other categories must not be listed.
             KunenaProfiler::enabled() ? KunenaProfiler::instance()->stop('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
@@ -704,7 +704,7 @@ abstract class KunenaTopicHelper
         }
 
         $wheretime = ($starttime ? " AND {$post_time_field}>{$db->quote($starttime)}" : '');
-        $whereuser = ($whereuser ? ' AND ' . $db->quoteName('ut.user_id') . ' = ' . $db->quote($user->userid) . ' AND (' . implode(' OR ', $whereuser) . ')' : '');
+        $whereuser = ($whereuser !== [] ? ' AND ' . $db->quoteName('ut.user_id') . ' = ' . $db->quote($user->userid) . ' AND (' . implode(' OR ', $whereuser) . ')' : '');
 
         // The exclude option is already applied in the category list above.
         $where = $db->quoteName('tt.hold') . " IN ({$hold}) {$catlist} {$whereuser} {$wheretime} {$where}";
@@ -884,7 +884,7 @@ abstract class KunenaTopicHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -941,7 +941,7 @@ abstract class KunenaTopicHelper
             // An empty list means that there is nothing to recount (not "everything", and not an empty IN () clause).
             $ids = array_values(array_filter(array_map(intval(...), $ids)));
 
-            if (!$ids) {
+            if ($ids === []) {
                 return 0;
             }
 
@@ -951,7 +951,8 @@ abstract class KunenaTopicHelper
             $threads = [$db->quoteName('m.thread') . ' = ' . $db->quote((int) $ids)];
             $empty   = [$db->quoteName('tt.id') . ' = ' . $db->quote((int) $ids)];
         } else {
-            $threads = $empty = [];
+            $threads = [];
+            $empty   = [];
         }
 
         if ($end) {
@@ -974,7 +975,7 @@ abstract class KunenaTopicHelper
             ->from($db->quoteName('#__kunena_messages', 'm'))
             ->group($db->quoteName('m.thread'));
 
-        if ($threads) {
+        if ($threads !== []) {
             $subQuery->where($threads);
         }
 
@@ -1175,13 +1176,7 @@ abstract class KunenaTopicHelper
             $query->where($ownTopicsWhere);
         }
 
-        foreach ((array) $db->setQuery($query)->loadColumn() as $candidate) {
-            if (mb_strtolower(trim((string) $candidate)) === $subject) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any((array) $db->setQuery($query)->loadColumn(), fn ($candidate): bool => mb_strtolower(trim((string) $candidate)) === $subject);
     }
 
     /**

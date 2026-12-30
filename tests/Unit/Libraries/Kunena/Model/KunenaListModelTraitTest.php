@@ -103,7 +103,7 @@ class TraitListModel extends ListModel
 
     protected function _getList($query, $limitstart = 0, $limit = 0)
     {
-        if ($this->error) {
+        if ($this->error instanceof \RuntimeException) {
             throw $this->error;
         }
 
@@ -114,7 +114,7 @@ class TraitListModel extends ListModel
 
     protected function _getListCount($query)
     {
-        if ($this->error) {
+        if ($this->error instanceof \RuntimeException) {
             throw $this->error;
         }
 

@@ -53,7 +53,7 @@ class KunenaAttachmentFinder extends KunenaFinder
      *
      * @since   Kunena 6.0
      *
-     * @throws  Exception|void
+     * @throws  Exception
      */
     public function find()
     {

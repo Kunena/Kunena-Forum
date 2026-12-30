@@ -111,12 +111,10 @@ abstract class KunenaFactory
                     break;
             }
 
-            $app = Factory::getContainer()->get($applicationClass);
-        } else {
-            $app = Factory::getApplication();
+            return Factory::getContainer()->get($applicationClass);
         }
 
-        return $app;
+        return Factory::getApplication();
     }
 
     /**
@@ -333,7 +331,7 @@ abstract class KunenaFactory
 
         $lang->_strings = array_merge($lang->_strings, $strings);
 
-        return !empty($strings);
+        return $strings !== [];
     }
 
     /**

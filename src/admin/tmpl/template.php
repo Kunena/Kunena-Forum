@@ -69,22 +69,13 @@ class KunenaAdminTemplate
     public function paginationItem(PaginationObject $item)
     {
         // Special cases for "Start", "Prev", "Next", "End".
-        switch ($item->text) {
-            case Text::_('JLIB_HTML_START'):
-                $display = '<i class="icon-first"></i>';
-                break;
-            case Text::_('JPREV'):
-                $display = '<i class="icon-previous"></i>';
-                break;
-            case Text::_('JNEXT'):
-                $display = '<i class="icon-next"></i>';
-                break;
-            case Text::_('JLIB_HTML_END'):
-                $display = '<i class="icon-last"></i>';
-                break;
-            default:
-                $display = $item->text;
-        }
+        $display = match ($item->text) {
+            Text::_('JLIB_HTML_START') => '<i class="icon-first"></i>',
+            Text::_('JPREV') => '<i class="icon-previous"></i>',
+            Text::_('JNEXT') => '<i class="icon-next"></i>',
+            Text::_('JLIB_HTML_END') => '<i class="icon-last"></i>',
+            default => $item->text,
+        };
 
         // Check if the item can be clicked.
         if ($item->base !== null) {

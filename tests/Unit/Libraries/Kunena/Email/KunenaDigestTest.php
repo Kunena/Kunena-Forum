@@ -59,7 +59,7 @@ class KunenaDigestTest extends UnitTestCase
     {
         [$now, $digest] = KunenaDigest::split([self::recipient(5), self::recipient(6)], [5 => KunenaDigest::DAILY]);
 
-        $this->assertSame([6], array_map(static fn ($r): int => $r->id, $now));
+        $this->assertSame([6], array_map(static fn (object $r): int => $r->id, $now));
         $this->assertSame([5], $digest);
     }
 

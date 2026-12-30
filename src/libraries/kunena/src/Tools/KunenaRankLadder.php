@@ -51,13 +51,7 @@ class KunenaRankLadder
      */
     public static function isAutomatic(string $image): bool
     {
-        foreach (self::AUTOMATIC as $word) {
-            if (str_contains($image, $word)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(self::AUTOMATIC, fn (string $word): bool => str_contains($image, $word));
     }
 
     /**
@@ -109,7 +103,7 @@ class KunenaRankLadder
 
         return [
             'ladder'  => $ladder,
-            'same'    => array_filter($byMin, static fn ($ids): bool => \count($ids) > 1),
+            'same'    => array_filter($byMin, static fn (array $ids): bool => \count($ids) > 1),
             'noStart' => $ladder !== [] && (int) $ladder[0]['rankMin'] > 0,
             'unused'  => $unused,
             'images'  => $images,
@@ -143,13 +137,7 @@ class KunenaRankLadder
                 return false;
             }
 
-            foreach ($folders as $folder) {
-                if (is_file($folder . '/' . $image)) {
-                    return true;
-                }
-            }
-
-            return false;
+            return array_any($folders, fn ($folder): bool => is_file($folder . '/' . $image));
         };
 
         $result = self::check($ranks, $given, $exists);
@@ -158,7 +146,7 @@ class KunenaRankLadder
         $result['unused'] = array_values(array_filter($result['unused'], static fn (int $id): bool => !isset($linked[$id])));
         $groups           = [];
 
-        if ($linked) {
+        if ($linked !== []) {
             $query  = $db->createQuery()->select($db->quoteName(['id', 'title']))->from($db->quoteName('#__usergroups'))->whereIn($db->quoteName('id'), array_values($linked));
             $titles = (array) $db->setQuery($query)->loadAssocList('id', 'title');
             $groups = array_map(static fn (int $group): string => (string) ($titles[$group] ?? '#' . $group), $linked);
@@ -178,7 +166,7 @@ class KunenaRankLadder
     {
         $ids = array_keys(self::checkOnSite()['unknown']);
 
-        if (!$ids) {
+        if ($ids === []) {
             return 0;
         }
 

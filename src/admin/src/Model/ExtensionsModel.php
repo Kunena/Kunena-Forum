@@ -204,7 +204,7 @@ class ExtensionsModel extends BaseDatabaseModel
     {
         $elements = array_values(array_unique(array_filter(array_column($items, 'element'))));
 
-        if (!$elements) {
+        if ($elements === []) {
             return [];
         }
 

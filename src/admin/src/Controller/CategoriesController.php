@@ -25,6 +25,7 @@ use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Administrator\Model\CategoriesModel;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Tables\TableKunenaCategories;
@@ -94,7 +95,7 @@ class CategoriesController extends KunenaController
             return;
         }
 
-        if (empty($cid)) {
+        if ($cid === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_NO_CATEGORIES_SELECTED'), 'notice');
 
             return;
@@ -147,7 +148,7 @@ class CategoriesController extends KunenaController
             }
         }
 
-        if ($count == 1 && $name) {
+        if ($count === 1 && $name) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_SAVED', $this->escape($name)), 'success');
         }
 
@@ -397,7 +398,7 @@ class CategoriesController extends KunenaController
             }
         }
 
-        if ($count == 1 && $name) {
+        if ($count === 1 && $name) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_DELETED', $this->escape($name)), 'success');
         }
 
@@ -779,7 +780,7 @@ class CategoriesController extends KunenaController
             $count = 0;
 
             foreach (KunenaCategoryHelper::getCategories($cid) as $category) {
-                if ($category->accesstype == 'joomla.level' && (int) $category->access == $level) {
+                if ($category->accesstype == 'joomla.level' && (int) $category->access === $level) {
                     continue;
                 }
 
@@ -827,7 +828,7 @@ class CategoriesController extends KunenaController
                 // A category cannot become a child of itself or of one of its own descendants.
                 $isLoop = false;
 
-                for ($ancestor = $target, $guard = 0; $ancestor && $ancestor->id && $guard < 100; $ancestor = $ancestor->getParent(), $guard++) {
+                for ($ancestor = $target, $guard = 0; $ancestor instanceof KunenaCategory && $ancestor->id && $guard < 100; $ancestor = $ancestor->getParent(), $guard++) {
                     if ($ancestor->id == $cat) {
                         $isLoop = true;
                         break;

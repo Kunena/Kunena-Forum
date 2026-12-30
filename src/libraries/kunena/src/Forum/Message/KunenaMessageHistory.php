@@ -150,7 +150,7 @@ abstract class KunenaMessageHistory
             ->order($db->quoteName('id') . ' DESC');
         $old = \array_slice(array_map(intval(...), (array) $db->setQuery($query)->loadColumn()), self::MAX_VERSIONS);
 
-        if ($old) {
+        if ($old !== []) {
             $query = $db->createQuery()
                 ->delete($db->quoteName('#__kunena_messages_history'))
                 ->whereIn($db->quoteName('id'), $old);
@@ -222,7 +222,7 @@ abstract class KunenaMessageHistory
     {
         $ids = array_values(array_unique(array_filter(array_map(intval(...), $ids), static fn (int $id): bool => $id > 0)));
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 

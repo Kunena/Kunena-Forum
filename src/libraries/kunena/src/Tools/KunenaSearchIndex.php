@@ -103,7 +103,7 @@ class KunenaSearchIndex
             ->where($db->quoteName('t.title') . ' = ' . $db->quote(self::TYPE_TITLE));
         $ids = (array) $db->setQuery($query)->loadColumn();
 
-        if (!$ids) {
+        if ($ids === []) {
             return 0;
         }
 

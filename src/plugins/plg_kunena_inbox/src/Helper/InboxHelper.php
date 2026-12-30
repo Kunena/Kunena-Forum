@@ -744,7 +744,7 @@ class InboxHelper
             ->bind(':now', $now, ParameterType::INTEGER)
             ->bind(':user', $userid, ParameterType::INTEGER);
 
-        if ($ids) {
+        if ($ids !== []) {
             $ids = array_map(intval(...), $ids);
             $query->whereIn($db->quoteName('id'), $ids);
         }
@@ -764,7 +764,7 @@ class InboxHelper
     {
         $ids = array_map(intval(...), $ids);
 
-        if (!$ids) {
+        if ($ids === []) {
             return;
         }
 
@@ -855,14 +855,14 @@ class InboxHelper
 
             // The subject and the link only while the user may read the message (the topic can be deleted, moved into a
             // closed category, or the access of the user can change after the notification).
-            if ($message && $message->exists() && $message->isAuthorised('read', KunenaUserHelper::get($userid))) {
+            if ($message instanceof KunenaMessage && $message->exists() && $message->isAuthorised('read', KunenaUserHelper::get($userid))) {
                 // The address as text (the JSON of the list; the script escapes it): as HTML it had &amp; for each &, and without
                 // the SEF addresses the link opened the wrong page.
-                $url  = (string) $message->getPermaUrl(null, false);
+                $url  = $message->getPermaUrl(null, false);
 
                 // A visitor, an anonymous post or a deleted account has no name of its own: the one which the topic shows.
                 if ($name === '' && (int) $row->sender_id === (int) $message->userid) {
-                    $name = (string) $message->getAuthor()->getName((string) $message->name, false);
+                    $name = $message->getAuthor()->getName((string) $message->name, false);
                 }
 
                 $name = $name !== '' ? $name : $gone();

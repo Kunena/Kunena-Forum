@@ -63,11 +63,10 @@ class CategoryDisplay extends KunenaControllerDisplay
     /**
      * Prepare the content of the feed.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         $this->config = KunenaFactory::getConfig();
         $this->checkForumIsOpen();
@@ -159,11 +158,10 @@ class CategoryDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return void
      *
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $title = Text::_('COM_KUNENA_THREADS_IN_FORUM') . ': ' . $this->category->name;
         $this->setTitle($title);
@@ -218,7 +216,7 @@ class CategoryDisplay extends KunenaControllerDisplay
             // The text of [private] is shown to nobody: without HTML the feed gives the stored text.
             $description = KunenaParser::removeBlocks((string) $description, ['confidential', 'hide', 'private']);
             // Also with a title or a language, and in capitals: [spoiler=The end]...[/spoiler] was given away.
-            $description = KunenaParser::removeBlocks((string) $description, ['spoiler', 'code']);
+            $description = KunenaParser::removeBlocks($description, ['spoiler', 'code']);
 
             if ((bool) $this->config->rssAllowHtml) {
                 $description = KunenaParser::parseBBCode($description, null, (int) $this->config->rssWordCount);
@@ -230,7 +228,7 @@ class CategoryDisplay extends KunenaControllerDisplay
             } else {
                 // The stored text: without the images and the files which the parser hides from a guest.
                 if (!KunenaUserHelper::getMyself()->exists()) {
-                    $description = KunenaGuestMedia::remove((string) $description);
+                    $description = KunenaGuestMedia::remove($description);
                 }
 
                 $description = KunenaParser::parseText($description, (int) $this->config->rssWordCount);

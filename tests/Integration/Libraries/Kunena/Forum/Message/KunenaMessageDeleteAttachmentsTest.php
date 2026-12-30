@@ -214,7 +214,7 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
     {
         $this->insertRow('#__kunena_users', [
             'userid' => self::AUTHOR,
-            'posts'  => \count(array_filter($messages, static fn ($message): bool => $message[2] == KunenaForum::PUBLISHED)),
+            'posts'  => \count(array_filter($messages, static fn (array $message): bool => $message[2] == KunenaForum::PUBLISHED)),
         ]);
         $this->insertRow('#__kunena_categories', [
             'id'        => self::CATEGORY,
@@ -227,7 +227,7 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
         ]);
         $this->insertRow('#__kunena_aliases', ['alias' => '2-category', 'type' => 'catid', 'item' => self::CATEGORY]);
 
-        $visible   = array_filter($messages, static fn ($message): bool => $message[2] == $topicHold);
+        $visible   = array_filter($messages, static fn (array $message): bool => $message[2] == $topicHold);
         $first     = reset($visible);
         $last      = end($visible);
 
@@ -258,19 +258,6 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
             ]);
             $this->insertRow('#__kunena_messages_text', ['mesid' => $id, 'message' => "Message $id"]);
         }
-    }
-
-    /**
-     * The counters of the topic, the category, the user topic of the author and the author, as they are in the database.
-     */
-    private function counters(): array
-    {
-        return [
-            'topic'     => $this->fetchAll('SELECT hold, posts FROM #__kunena_topics WHERE id = ' . self::TOPIC),
-            'category'  => $this->fetchAll('SELECT numTopics, numPosts FROM #__kunena_categories WHERE id = ' . self::CATEGORY),
-            'usertopic' => $this->fetchAll('SELECT posts FROM #__kunena_user_topics WHERE user_id = ' . self::AUTHOR . ' AND topic_id = ' . self::TOPIC),
-            'user'      => $this->fetchAll('SELECT posts FROM #__kunena_users WHERE userid = ' . self::AUTHOR),
-        ];
     }
 
     public function testAMessageWhoseFileIsMissingIsDeletedWithItsFilesAndText(): void

@@ -88,7 +88,7 @@ class KunenaMessageFinderThankeeTest extends IntegrationTestCase implements DBTe
 
     protected function tearDown(): void
     {
-        if ($this->savedContainer !== null) {
+        if ($this->savedContainer instanceof Container) {
             Factory::$container = $this->savedContainer;
             (new ReflectionProperty(KunenaConfig::class, 'instance'))->setValue(null, $this->savedConfig);
         }

@@ -79,7 +79,7 @@ abstract class KunenaAttachmentHelper
             return false;
         }
 
-        if (empty($results)) {
+        if ($results === []) {
             return true;
         }
 
@@ -249,7 +249,7 @@ abstract class KunenaAttachmentHelper
             $ids = [$ids];
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return [];
         }
 
@@ -297,7 +297,7 @@ abstract class KunenaAttachmentHelper
             $ids = [$ids];
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return [];
         }
 
@@ -678,7 +678,7 @@ abstract class KunenaAttachmentHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -778,7 +778,7 @@ abstract class KunenaAttachmentHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -837,12 +837,10 @@ abstract class KunenaAttachmentHelper
         if ($len > ($front + \strlen($filler) + $back)) {
             // In characters, as the length: a cut in bytes fell inside a character of a name which is not in ASCII (invalid UTF-8,
             // which the escaping of the page made an empty name).
-            $output = mb_substr($filename, 0, $front) . $filler . mb_substr($filename, $len - $back, $back);
-        } else {
-            $output = $filename;
+            return mb_substr($filename, 0, $front) . $filler . mb_substr($filename, $len - $back, $back);
         }
 
-        return $output;
+        return $filename;
     }
 
     /**
@@ -874,24 +872,15 @@ abstract class KunenaAttachmentHelper
         uasort(
             $attachments,
             static function ($a, $b) use ($by, $dates): int {
-                switch ($by) {
-                    case 'date':
-                        $result = ($dates[$a->id] ?? 0) <=> ($dates[$b->id] ?? 0);
-                        break;
-                    case 'name':
-                        $result = strnatcasecmp($a->getFilename(false), $b->getFilename(false));
-                        break;
-                    case 'size':
-                        $result = (int) $a->size <=> (int) $b->size;
-                        break;
-                    case 'type':
-                        // Group by file type (image/png, application/pdf, ...) and sort by name inside a type.
-                        $result = strcasecmp((string) $a->filetype, (string) $b->filetype)
-                            ?: strnatcasecmp($a->getFilename(false), $b->getFilename(false));
-                        break;
-                    default:
-                        $result = 0;
-                }
+                $result = match ($by) {
+                    'date' => ($dates[$a->id] ?? 0) <=> ($dates[$b->id] ?? 0),
+                    'name' => strnatcasecmp($a->getFilename(false), $b->getFilename(false)),
+                    'size' => (int) $a->size <=> (int) $b->size,
+                    // Group by file type (image/png, application/pdf, ...) and sort by name inside a type.
+                    'type' => strcasecmp((string) $a->filetype, (string) $b->filetype)
+                        ?: strnatcasecmp($a->getFilename(false), $b->getFilename(false)),
+                    default => 0,
+                };
 
                 // The id keeps equal attachments in the order they were uploaded.
                 return $result ?: ((int) $a->id <=> (int) $b->id);

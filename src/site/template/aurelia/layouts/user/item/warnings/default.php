@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Date\KunenaDate;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -63,7 +64,7 @@ $now = time();
                             <td><?php echo (int) $warning->points; ?></td>
                             <td>
                                 <?php echo $this->escape((string) $warning->reason); ?>
-                                <?php if ($message && $message->exists() && $message->isAuthorised('read')) : ?>
+                                <?php if ($message instanceof KunenaMessage && $message->exists() && $message->isAuthorised('read')) : ?>
                                     <br/><a href="<?php echo $message->getUrl(); ?>"><?php echo Text::_('COM_KUNENA_WARNING_MESSAGE'); ?></a>
                                 <?php endif; ?>
                             </td>

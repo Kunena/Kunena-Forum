@@ -25,6 +25,7 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Component\Scheduler\Administrator\Event\ExecuteTaskEvent;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
@@ -91,11 +92,11 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
 
             return $user;
         });
-        $container->share('DatabaseDriver', static fn () => $driver);
-        $container->share(DatabaseInterface::class, static fn () => $driver);
-        $container->share(DispatcherInterface::class, static fn () => $dispatcher);
+        $container->share('DatabaseDriver', static fn (): DatabaseDriver => $driver);
+        $container->share(DatabaseInterface::class, static fn (): DatabaseDriver => $driver);
+        $container->share(DispatcherInterface::class, static fn (): Dispatcher => $dispatcher);
         $container->share(CacheControllerFactoryInterface::class, fn (): Stub => $this->createStub(CacheControllerFactoryInterface::class));
-        $container->share(UserFactoryInterface::class, static fn () => $userFactory);
+        $container->share(UserFactoryInterface::class, static fn (): Stub => $userFactory);
 
         $language = $this->createStub(Language::class);
         $language->method('transliterate')->willReturnArgument(0);

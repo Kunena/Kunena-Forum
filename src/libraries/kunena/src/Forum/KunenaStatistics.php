@@ -269,8 +269,9 @@ class KunenaStatistics
     public function loadCategoryCount(): array
     {
         if ($this->sectionCount === null) {
-            $this->sectionCount = $this->categoryCount = 0;
-            $categories         = KunenaCategoryHelper::getCategories(false, false, 'none');
+            $this->sectionCount  = 0;
+            $this->categoryCount = 0;
+            $categories          = KunenaCategoryHelper::getCategories(false, false, 'none');
 
             foreach ($categories as $category) {
                 if ($category->published != 1) {
@@ -375,7 +376,10 @@ class KunenaStatistics
                 $this->yesterdayTopicCount = (int) $counts->yesterdayTopicCount;
                 $this->yesterdayReplyCount = (int) $counts->yesterdayReplyCount;
             } else {
-                $this->todayTopicCount = $this->todayReplyCount = $this->yesterdayTopicCount = $this->yesterdayReplyCount = 0;
+                $this->todayTopicCount     = 0;
+                $this->todayReplyCount     = 0;
+                $this->yesterdayTopicCount = 0;
+                $this->yesterdayReplyCount = 0;
             }
         }
     }
@@ -442,7 +446,7 @@ class KunenaStatistics
             // he may not read were left out, so a poll of a hidden category took a place (fewer polls, or none).
             $categories = array_map(intval(...), array_keys(KunenaAccess::getInstance()->getAllowedCategories()));
 
-            if (!$categories) {
+            if ($categories === []) {
                 return [];
             }
 

@@ -52,8 +52,8 @@ class MiscDisplayHiddenTextTest extends LibraryTestCase
         $application->method('getDocument')->willReturn($this->createStub(HtmlDocument::class));
         $application->method('getDispatcher')->willReturn(Factory::getApplication()->getDispatcher());
         // SiteApplication::getParams() is not in CMSApplication, and SiteApplication is final.
-        $page = new class ($application, new Registry(['body' => 'Open [hide]SECRET[/hide]' . "\n<b>", 'body_format' => $format])) {
-            public function __construct(private readonly CMSApplication $application, private readonly Registry $params)
+        $page = new readonly class ($application, new Registry(['body' => 'Open [hide]SECRET[/hide]' . "\n<b>", 'body_format' => $format])) {
+            public function __construct(private CMSApplication $application, private Registry $params)
             {
             }
 

@@ -70,12 +70,11 @@ class UserBanManagerDisplay extends KunenaControllerDisplay
     /**
      * Prepare ban manager.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -101,7 +100,7 @@ class UserBanManagerDisplay extends KunenaControllerDisplay
         $this->pagination = new KunenaPagination(KunenaBan::countBannedUsers(), $start, $limit);
         $this->userBans   = KunenaBan::getBannedUsers($this->pagination->limitstart, $this->pagination->limit);
 
-        if ($this->moreUri) {
+        if ($this->moreUri instanceof Uri) {
             $this->pagination->setUri($this->moreUri);
         }
 
@@ -113,12 +112,11 @@ class UserBanManagerDisplay extends KunenaControllerDisplay
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
 

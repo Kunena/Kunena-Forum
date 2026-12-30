@@ -111,7 +111,7 @@ class SecurityScanFindingsTest extends UnitTestCase
 
         $this->assertStringContainsString('$categoryAliasCache[$catid] = self::mayName($category) ? (string) $category->alias : \'\';', $source);
         $this->assertStringContainsString('self::mayName($topic) ? KunenaRoute::stringURLSafe((string) $topic->subject) : \'\';', $source);
-        $this->assertStringContainsString('self::mayName($profile) ? KunenaRoute::stringURLSafe((string) $profile->getName()) : \'\';', $source);
+        $this->assertStringContainsString('self::mayName($profile) ? KunenaRoute::stringURLSafe($profile->getName()) : \'\';', $source);
         $this->assertStringContainsString("return (bool) \$object->isAuthorised('read');", $source);
         $this->assertStringContainsString('KunenaConfig::getInstance()->regOnly && !KunenaUserHelper::getMyself()->exists()', $source);
     }

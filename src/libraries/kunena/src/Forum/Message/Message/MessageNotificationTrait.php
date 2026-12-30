@@ -252,7 +252,9 @@ trait MessageNotificationTrait
     {
         if ($this->hold > 1) {
             return [[], false, []];
-        } elseif ($this->hold == 1) {
+        }
+
+        if ($this->hold == 1) {
             $mailsubs   = 0;
             $mailmods   = $this->_config->mailModerators >= 0;
             $mailadmins = $this->_config->mailAdministrators >= 0;
@@ -312,7 +314,7 @@ trait MessageNotificationTrait
         // The followers of the author get an e-mail about a new topic of him (if they may read the category and do not
         // get the e-mail already as subscribers of the category).
         if (!$this->parent && !$this->hold && KunenaUserFollow::isEnabled()) {
-            $known    = array_map(static fn ($recipient): int => (int) $recipient->id, (array) $emailToList);
+            $known    = array_map(static fn ($recipient): int => (int) $recipient->id, $emailToList);
             $category = $this->getCategory();
 
             foreach (KunenaUserFollow::getRecipients((int) $this->userid) as $follower) {
@@ -339,9 +341,9 @@ trait MessageNotificationTrait
 
         // Nobody gets subscription e-mails about the posts of a user whom he ignores (moderators and administrators
         // still get the e-mails they get because of their task).
-        $ignoredBy = $emailToList ? KunenaUserIgnore::getIgnoredBy((int) $this->userid) : [];
+        $ignoredBy = $emailToList !== [] ? KunenaUserIgnore::getIgnoredBy((int) $this->userid) : [];
 
-        if ($ignoredBy) {
+        if ($ignoredBy !== []) {
             foreach ($emailToList as $key => $emailTo) {
                 if (!\in_array((int) $emailTo->id, $ignoredBy, true)) {
                     continue;
@@ -368,17 +370,15 @@ trait MessageNotificationTrait
 
         $sentusers = [];
 
-        if ($emailToList) {
-            foreach ($emailToList as $emailTo) {
-                if (!$emailTo->email || !MailHelper::isEmailAddress($emailTo->email)) {
-                    continue;
-                }
+        foreach ($emailToList as $emailTo) {
+            if (!$emailTo->email || !MailHelper::isEmailAddress($emailTo->email)) {
+                continue;
+            }
 
-                // A category subscriber gets the next posts of the topic anyway: his topic subscription is not marked as sent.
-                // Nor by the e-mail of a new topic, which goes by the option of the category: its replies have their own.
-                if ($this->parent && empty($emailTo->categorySubscriber)) {
-                    $sentusers[] = $emailTo->id;
-                }
+            // A category subscriber gets the next posts of the topic anyway: his topic subscription is not marked as sent.
+            // Nor by the e-mail of a new topic, which goes by the option of the category: its replies have their own.
+            if ($this->parent && empty($emailTo->categorySubscriber)) {
+                $sentusers[] = $emailTo->id;
             }
         }
 
@@ -681,21 +681,20 @@ trait MessageNotificationTrait
         $mbString = \extension_loaded('mbstring');
 
         if ($mbString) {
-            $title = mb_substr($string, $start, $length);
-        } else {
-            $title2 = substr($string, $start, $length);
-            $title  = preg_replace(
-                '/[\x00-\x08\x10\x0B\x0C\x0E-\x19\x7F]' .
-                    '|[\x00-\x7F][\x80-\xBF]+' .
-                    '|([\xC0\xC1]|[\xF0-\xFF])[\x80-\xBF]*' .
-                    '|[\xC2-\xDF]((?![\x80-\xBF])|[\x80-\xBF]{2,})' .
-                    '|[\xE0-\xEF](([\x80-\xBF](?![\x80-\xBF]))|(?![\x80-\xBF]{2})|[\x80-\xBF]{3,})/S',
-                '',
-                $title2
-            );
+            return mb_substr($string, $start, $length);
         }
 
-        return $title;
+        $title2 = substr($string, $start, $length);
+
+        return preg_replace(
+            '/[\x00-\x08\x10\x0B\x0C\x0E-\x19\x7F]' .
+                '|[\x00-\x7F][\x80-\xBF]+' .
+                '|([\xC0\xC1]|[\xF0-\xFF])[\x80-\xBF]*' .
+                '|[\xC2-\xDF]((?![\x80-\xBF])|[\x80-\xBF]{2,})' .
+                '|[\xE0-\xEF](([\x80-\xBF](?![\x80-\xBF]))|(?![\x80-\xBF]{2})|[\x80-\xBF]{3,})/S',
+            '',
+            $title2
+        );
     }
 
     /**
@@ -770,7 +769,7 @@ trait MessageNotificationTrait
             foreach (array_unique($inboxUsers) as $inboxType) {
                 $noMail = KunenaPrivate::getInstance()->notify($this, $inboxType, array_keys(array_filter($inboxUsers, static fn (string $type): bool => $type === $inboxType)));
 
-                if ($noMail) {
+                if ($noMail !== []) {
                     $emailToList = array_values(array_filter($emailToList, static fn ($emailTo): bool => !\in_array((int) ($emailTo->id ?? 0), $noMail, true)));
                 }
             }
@@ -887,7 +886,7 @@ trait MessageNotificationTrait
 
         if ($publishedBefore) {
             $versions = KunenaMessageHistory::getVersions((int) $this->id);
-            $old      = $versions ? (string) end($versions)->message : (string) $this->message;
+            $old      = $versions !== [] ? (string) end($versions)->message : (string) $this->message;
         }
 
         // As a new message only at its first approval: nobody gets the e-mail of a message which was published before, so a subscriber whom
@@ -918,7 +917,7 @@ trait MessageNotificationTrait
         $userids = array_diff(self::getMentionedUserIds(self::mentionText((string) $this->message)), self::getMentionedUserIds(self::mentionText($oldText)));
         $userids = \array_slice($userids, 0, 10);
 
-        if (!$userids) {
+        if ($userids === []) {
             return 0;
         }
 
@@ -931,7 +930,7 @@ trait MessageNotificationTrait
         $private = KunenaPrivate::getInstance();
         $userids = array_filter($userids, static fn (int $userid): bool => !$private->isBlocked($userid, $author));
 
-        if (!$userids) {
+        if ($userids === []) {
             return 0;
         }
 
@@ -982,7 +981,7 @@ trait MessageNotificationTrait
         // An inbox stores the notification for them, and tells which of them do not want the e-mail as well.
         // The subscribers with a digest are asked too: one who wants no e-mail, or blocked the author, got the e-mail of the mention.
         $told   = array_values(array_unique([...$recipients, ...array_intersect(array_map(intval(...), $userids), $digest)]));
-        $noMail = $told ? KunenaPrivate::getInstance()->notify($this, 'mention', $told) : [];
+        $noMail = $told !== [] ? KunenaPrivate::getInstance()->notify($this, 'mention', $told) : [];
 
         if (empty($this->_config->mentionEmail) || !$this->_config->sendEmails || !Factory::getApplication()->getConfig()->get('mailonline')) {
             return 0;
@@ -1229,7 +1228,7 @@ trait MessageNotificationTrait
         // next post: he got no e-mail any more until he opened the topic by himself.
         $untold = $once ? array_intersect($untold, array_map(intval(...), (array) $sentusers)) : [];
 
-        if ($untold) {
+        if ($untold !== []) {
             $this->markFirstPostSent($untold, false);
         }
 

@@ -30,6 +30,7 @@ use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Request\KunenaRequest;
 use RuntimeException;
+use Stringable;
 use Throwable;
 
 /**
@@ -63,7 +64,7 @@ use Throwable;
  * @since   Kunena 6.0
  */
 #[AllowDynamicProperties]
-class KunenaBase extends KunenaLayoutBase
+class KunenaBase extends KunenaLayoutBase implements Stringable
 {
     /**
      * Layout name.
@@ -224,7 +225,7 @@ class KunenaBase extends KunenaLayoutBase
     public function __toString(): string
     {
         try {
-            return (string) $this->render();
+            return $this->render();
         } catch (Exception $e) {
             return $this->renderException($e);
         } catch (Throwable $t) {
@@ -416,7 +417,7 @@ class KunenaBase extends KunenaLayoutBase
             $ex      = explode('/', $path);
             $subpart = '';
 
-            if (\count($ex) == 3) {
+            if (\count($ex) === 3) {
                 $subpart = $ex[1] . '\\';
             }
 

@@ -78,7 +78,7 @@ class UserModel extends KunenaModel
             $db->setQuery($query);
             $superadmins = (array) $db->loadColumn();
 
-            if (!$superadmins) {
+            if ($superadmins === []) {
                 $superadmins = [0];
             }
 
@@ -224,12 +224,10 @@ class UserModel extends KunenaModel
             // has it anywhere.
             $where[] = KunenaUserName::getSearchCondition((string) $search, 'u', false, (bool) KunenaFactory::getConfig()->userlistSearchFromStart);
 
-            $where = 'AND (' . implode(' OR ', $where) . ')';
-        } else {
-            $where = '';
+            return 'AND (' . implode(' OR ', $where) . ')';
         }
 
-        return $where;
+        return '';
     }
 
     /**

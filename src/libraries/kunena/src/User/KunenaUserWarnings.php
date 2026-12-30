@@ -295,7 +295,7 @@ abstract class KunenaUserWarnings
             KunenaUserHelper::recountBanned();
         }
 
-        return (bool) $saved;
+        return $saved;
     }
 
     /**

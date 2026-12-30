@@ -146,7 +146,6 @@ abstract class KunenaMediaEmbed
     /**
      * The handles asked in this request.
      *
-     * @var    integer
      * @since  Kunena 8.0
      */
     public static int $blueskyLookups = 0;
@@ -211,7 +210,7 @@ abstract class KunenaMediaEmbed
             return null;
         }
 
-        if (self::$blueskyResolver) {
+        if (self::$blueskyResolver instanceof Closure) {
             return self::$blueskyLookups++ < self::MAX_BLUESKY_LOOKUPS ? (self::$blueskyResolver)($handle) : null;
         }
 

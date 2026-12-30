@@ -148,7 +148,7 @@ class TemplateModel extends AdminModel
     private static function fieldText(string $content): string
     {
         if (!mb_check_encoding($content, 'UTF-8')) {
-            $content = (string) mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
+            $content = mb_convert_encoding($content, 'UTF-8', 'Windows-1252');
         }
 
         return htmlspecialchars($content, ENT_COMPAT, 'UTF-8');
@@ -162,12 +162,11 @@ class TemplateModel extends AdminModel
      * @param   string|null  $ordering   ordering
      * @param   string|null  $direction  direction
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = null, $direction = null)
+    protected function populateState($ordering = null, $direction = null): void
     {
         // List state information.
         $context = 'com_kunena.admin.templates';

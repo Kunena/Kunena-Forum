@@ -108,7 +108,7 @@ abstract class KunenaTopicUserHelper
         $user = KunenaUserHelper::get($user);
 
         if ($ids === false) {
-            return isset(self::$_instances[$user->userid]) ? self::$_instances[$user->userid] : [];
+            return self::$_instances[$user->userid] ?? [];
         }
 
         if (!\is_array($ids)) {
@@ -209,7 +209,7 @@ abstract class KunenaTopicUserHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -234,9 +234,7 @@ abstract class KunenaTopicUserHelper
             if (isset($results[$id])) {
                 $instance = new KunenaTopicUser();
 
-                if (!empty($results)) {
-                    $instance->bind($results[$id]);
-                }
+                $instance->bind($results[$id]);
 
                 $instance->exists(true);
                 self::$_instances [$user->userid][$id] = self::$_topics [$id][$user->userid] = $instance;
@@ -402,7 +400,7 @@ abstract class KunenaTopicUserHelper
             // An empty list means that there is nothing to recount (not "everything", and not an empty IN () clause).
             $topicids = array_values(array_filter(array_map(intval(...), $topicids)));
 
-            if (!$topicids) {
+            if ($topicids === []) {
                 return 0;
             }
 

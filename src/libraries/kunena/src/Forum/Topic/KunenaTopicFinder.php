@@ -165,7 +165,7 @@ class KunenaTopicFinder extends KunenaFinder
     {
         $userids = array_filter(ArrayHelper::toInteger($userids));
 
-        $this->query->where($this->db->quoteName('a.first_post_userid') . ' IN (' . ($userids ? implode(',', $userids) : '-1') . ')');
+        $this->query->where($this->db->quoteName('a.first_post_userid') . ' IN (' . ($userids !== [] ? implode(',', $userids) : '-1') . ')');
 
         return $this;
     }
@@ -292,7 +292,7 @@ class KunenaTopicFinder extends KunenaFinder
         }
 
         // Without words nothing is similar.
-        $this->query->where($conditions ? '(' . implode(' OR ', $conditions) . ')' : '0');
+        $this->query->where($conditions !== [] ? '(' . implode(' OR ', $conditions) . ')' : '0');
 
         return $this;
     }
@@ -386,11 +386,11 @@ class KunenaTopicFinder extends KunenaFinder
     {
         $name = $lastPost ? 'last' : 'first';
 
-        if ($starting && $ending) {
+        if ($starting instanceof Date && $ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.' . $name . '_post_time') . ' BETWEEN ' . $this->db->quote($starting->toUnix()) . ' AND ' . $this->db->quote($ending->toUnix()));
-        } elseif ($starting) {
+        } elseif ($starting instanceof Date) {
             $this->query->where($this->db->quoteName('a.' . $name . '_post_time') . ' > ' . $this->db->quote($starting->toUnix()));
-        } elseif ($ending) {
+        } elseif ($ending instanceof Date) {
             $this->query->where($this->db->quoteName('a.' . $name . '_post_time') . ' <= ' . $this->db->quote($ending->toUnix()));
         }
 
@@ -494,7 +494,7 @@ class KunenaTopicFinder extends KunenaFinder
         $categories = array_map(intval(...), (array) $user->getAllowedCategories());
 
         // A user without any allowed category sees no topic: an empty list must not remove the filter.
-        if (empty($categories)) {
+        if ($categories === []) {
             $this->query->where('0');
 
             return $this;
@@ -574,7 +574,7 @@ class KunenaTopicFinder extends KunenaFinder
     {
         $userids = array_filter(ArrayHelper::toInteger($userids));
 
-        if ($userids) {
+        if ($userids !== []) {
             $this->query->where($this->db->quoteName('a.first_post_userid') . ' NOT IN (' . implode(',', $userids) . ')');
         }
 
@@ -595,7 +595,7 @@ class KunenaTopicFinder extends KunenaFinder
         // Only integer ids are kept, and an empty list excludes nothing (NOT IN () is a syntax error).
         $ids = array_filter(array_map(intval(...), explode(',', $topicsId)));
 
-        if ($ids) {
+        if ($ids !== []) {
             $this->query->where($this->db->quoteName('a.id') . ' NOT IN (' . implode(',', $ids) . ')');
         }
 

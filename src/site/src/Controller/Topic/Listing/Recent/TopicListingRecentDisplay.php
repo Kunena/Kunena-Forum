@@ -50,13 +50,12 @@ class TopicListingRecentDisplay extends ListDisplay
     /**
      * Prepare recent topics list.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -335,13 +334,12 @@ class TopicListingRecentDisplay extends ListDisplay
     }
 
     /**
-     * @return  void
      *
      * @since   Kunena 6.0
      *
      * @throws  Exception
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $page       = $this->pagination->pagesCurrent;
         $total      = $this->pagination->pagesTotal;

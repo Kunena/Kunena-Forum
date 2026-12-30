@@ -120,7 +120,7 @@ abstract class KunenaTopicTags
     {
         $levels = array_map(intval(...), Factory::getApplication()->getIdentity()->getAuthorisedViewLevels());
 
-        if (!$levels) {
+        if ($levels === []) {
             return [];
         }
 
@@ -236,7 +236,7 @@ abstract class KunenaTopicTags
 
         $levels = array_map(intval(...), Factory::getApplication()->getIdentity()->getAuthorisedViewLevels());
 
-        if (!$levels) {
+        if ($levels === []) {
             return;
         }
 
@@ -279,7 +279,7 @@ abstract class KunenaTopicTags
 
         $tags = self::get($topicId);
 
-        if (!$tags) {
+        if ($tags === []) {
             return '';
         }
 
@@ -318,7 +318,7 @@ abstract class KunenaTopicTags
             $remove = array_diff(array_intersect($existing, $available), $chosen);
             $add    = array_diff($chosen, $existing);
 
-            if ($remove) {
+            if ($remove !== []) {
                 $db->setQuery(
                     $db->createQuery()
                         ->delete($db->quoteName('#__contentitem_tag_map'))

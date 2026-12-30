@@ -73,7 +73,7 @@ if (!empty($this->config->googleMapApiKey)) {
     $map_type   = isset($params['type']) ? strtoupper($params['type']) : 'ROADMAP';
     $map_typeId = ['HYBRID', 'ROADMAP', 'SATELLITE', 'TERRAIN'];
 
-    if (!\in_array($map_type, $map_typeId)) {
+    if (!\in_array($map_type, $map_typeId, true)) {
         $map_type = 'ROADMAP';
     }
 

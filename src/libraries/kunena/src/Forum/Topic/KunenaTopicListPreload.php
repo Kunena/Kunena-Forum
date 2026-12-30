@@ -34,7 +34,6 @@ abstract class KunenaTopicListPreload
     /**
      * How many collections are open (a collection can be opened inside another one): the loading waits for the last one.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     protected static int $depth = 0;
@@ -81,7 +80,6 @@ abstract class KunenaTopicListPreload
     /**
      * Is the page surveying its lists (their finders note what they found and show nothing)?
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     protected static bool $surveying = false;
@@ -89,7 +87,6 @@ abstract class KunenaTopicListPreload
     /**
      * Did a finder note something since the last question (takeFound)?
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     protected static bool $found = false;
@@ -337,7 +334,7 @@ abstract class KunenaTopicListPreload
 
         $topicIds = array_keys($collected['topics']);
 
-        if ($topicIds) {
+        if ($topicIds !== []) {
             KunenaTopicHelper::getUserTopics($topicIds);
             KunenaTopicTags::preload($topicIds);
         }

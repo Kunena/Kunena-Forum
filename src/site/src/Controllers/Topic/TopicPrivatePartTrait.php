@@ -153,7 +153,7 @@ trait TopicPrivatePartTrait
             KunenaDraftHelper::delete($draftId, $this->me->userid);
         }
 
-        $this->setRedirect($message->isAuthorised('read', null, false) ? $message->getUrl(null, false) : $message->getCategory()->getUrl(null, false));
+        $this->setRedirect($message->isAuthorised('read', null) ? $message->getUrl(null, false) : $message->getCategory()->getUrl(null, false));
     }
 
     /**
@@ -162,12 +162,11 @@ trait TopicPrivatePartTrait
      * @param   KunenaMessage  $message  message
      * @param   string         $body     The text of the private part, checked as the text of the message is.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function postPrivate(KunenaMessage $message, string $body)
+    protected function postPrivate(KunenaMessage $message, string $body): void
     {
         // Not with the private messages off in the configuration: only the tab of the editor was hidden, and a post with the field
         // message_private (the hidden field of the editor, a request by hand) got its private part all the same.
@@ -261,7 +260,7 @@ trait TopicPrivatePartTrait
     {
         $ids = array_filter(array_map(intval(...), $ids));
 
-        if (!$ids) {
+        if ($ids === []) {
             return [];
         }
 
@@ -295,12 +294,11 @@ trait TopicPrivatePartTrait
      * @param   KunenaMessage  $message  The edited message.
      * @param   string         $body     The text of the private part, checked as the text of the message is.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function editPrivate(KunenaMessage $message, string $body)
+    protected function editPrivate(KunenaMessage $message, string $body): void
     {
         // Not with the private messages off (postPrivate()): the private part of the message stays as it is.
         if (!$this->me->userid || !$this->config->privateMessage) {

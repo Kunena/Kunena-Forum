@@ -69,7 +69,7 @@ class SiteRobotsTest extends UnitTestCase
     public function testThePagesWithoutRobotsOfTheirOwnHaveThoseOfTheSiteOrOfTheMenuItem(string $file, string $class): void
     {
         $this->requireJoomla();
-        $this->assertMatchesRegularExpression('/function prepareDocument\(\)\s*\{\s*\$this->setRobots\(\);/', Files::read('src/site/src/Controller/' . $file . '.php'));
+        $this->assertMatchesRegularExpression('/function prepareDocument\(\): void\s*\{\s*\$this->setRobots\(\);/', Files::read('src/site/src/Controller/' . $file . '.php'));
 
         foreach ([['', '', 'index, follow'], ['noindex, nofollow', '', 'noindex, nofollow'], ['', 'noindex, follow', 'noindex, follow'], ['noindex, nofollow', 'index, follow', 'index, follow']] as [$site, $menu, $expected]) {
             $item = $this->createStub(MenuItem::class);

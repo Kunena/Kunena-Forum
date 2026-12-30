@@ -73,7 +73,7 @@ class KunenaBBCodeMapParamsTest extends UnitTestCase
         $rules   = (new ReflectionClass(KunenaBBCodeLibrary::class))->getDefaultProperties()['default_tag_rules'];
         $pattern = $rules['map']['allow']['mode'];
 
-        $this->assertSame(1, preg_match($pattern, '12'));
-        $this->assertSame(0, preg_match($pattern, '1 onload=x'));
+        $this->assertMatchesRegularExpression($pattern, '12');
+        $this->assertDoesNotMatchRegularExpression($pattern, '1 onload=x');
     }
 }

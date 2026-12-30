@@ -81,7 +81,6 @@ class TableKunenaCategories extends KunenaTable
     public mixed $accesstype = null;
 
     /**
-     * @var     integer
      * @since   Kunena 6.0
      */
     public int $access;
@@ -368,13 +367,13 @@ class TableKunenaCategories extends KunenaTable
 
             while ($id) {
                 if (\in_array($id, $recurse)) {
-                    throw new Exception($this::class . Text::_('COM_KUNENA_RECURSION'));
+                    throw new Exception(static::class . Text::_('COM_KUNENA_RECURSION'));
                 }
 
                 $recurse[] = $id;
 
                 if (!isset($list[$id])) {
-                    throw new Exception($this::class . Text::_('COM_KUNENA_LIB_TABLE_CATEGORIES_ERROR_INVALID'));
+                    throw new Exception(static::class . Text::_('COM_KUNENA_LIB_TABLE_CATEGORIES_ERROR_INVALID'));
                 }
 
                 $id = $list[$id]->parentid;

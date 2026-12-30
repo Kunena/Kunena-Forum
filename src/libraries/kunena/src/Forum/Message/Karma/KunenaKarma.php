@@ -98,7 +98,7 @@ class KunenaKarma
      */
     public function bind(array $properties)
     {
-        foreach ((array) $properties as $k => $v) {
+        foreach ($properties as $k => $v) {
             $this->{$k} = $v;
         }
 

@@ -98,7 +98,7 @@ class KunenaSvgIcons
             $uses[$svg]   = '<svg' . $attributes . '><use href="#' . $id . '"></use></svg>';
         }
 
-        if (!$uses) {
+        if ($uses === []) {
             return $html;
         }
 
@@ -138,17 +138,17 @@ class KunenaSvgIcons
         // The name of one folder of the icon sets, as a category keeps it ("/default" of the old versions is "default").
         $iconset = KunenaTopicIcons::setName($iconset);
 
-        if ($group == 'default') {
+        if ($group === 'default') {
             $file = JPATH_SITE . '/media/kunena/core/svg/' . $svgname;
-        } elseif ($group == 'social') {
+        } elseif ($group === 'social') {
             $file = JPATH_SITE . '/media/kunena/core/images/social/' . $svgname;
-        } elseif ($group == 'systemtopicIcons') {
+        } elseif ($group === 'systemtopicIcons') {
             $file = JPATH_SITE . '/media/kunena/topic_icons/' . $iconset . '/system/svg/' . $svgname;
 
             if (!file_exists($file . '.svg')) {
                 $file = JPATH_SITE . '/media/kunena/core/svg/' . $svgname;
             }
-        } elseif ($group == 'usertopicIcons') {
+        } elseif ($group === 'usertopicIcons') {
             $file = JPATH_SITE . '/media/kunena/topic_icons/' . $iconset . '/user/svg/' . $svgname;
 
             if (!file_exists($file . '.svg')) {

@@ -48,7 +48,7 @@ class TopicReportInboxTest extends UnitTestCase
         $body = self::report();
 
         $this->assertStringContainsString('if (KunenaEmail::send($groupMail, [$receiver])) {', $body);
-        $this->assertSame(0, preg_match('/^\s*KunenaEmail::send\(/m', $body), 'The result of every mail is read.');
+        $this->assertDoesNotMatchRegularExpression('/^\s*KunenaEmail::send\(/m', $body, 'The result of every mail is read.');
         $this->assertSame(1, preg_match_all('/^ +if \(KunenaEmail::send\([^\n]+\{\n +\$mailSent = true;\n/m', $body));
         $this->assertSame(2, substr_count($body, '$mailSent = true;'), 'Only in the two ifs of the result.');
     }

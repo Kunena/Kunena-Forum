@@ -140,7 +140,7 @@ class UsersController extends KunenaController
 
         $failed = false;
 
-        if ($cid) {
+        if ($cid !== []) {
             foreach ($cid as $id) {
                 // All the messages of the user, the ones which wait for approval too (only the published ones were trashed: one
                 // approval of the queue published the others of a spammer).
@@ -190,7 +190,7 @@ class UsersController extends KunenaController
         // A text in the request is the id 0: no user (the messages of all the users were trashed or moved).
         $cid = array_filter(ArrayHelper::toInteger($cid, []), static fn (int $id): bool => $id > 0);
 
-        if (empty($cid)) {
+        if ($cid === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NO_USER'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
@@ -381,7 +381,7 @@ class UsersController extends KunenaController
             $usernames[] = $user->username;
         }
 
-        if (!empty($usernames)) {
+        if ($usernames !== []) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_USER_DELETE_DONE_SUCCESSFULLY', implode(', ', $usernames)), 'success');
         }
 
@@ -852,7 +852,7 @@ class UsersController extends KunenaController
         // A text in the request is the id 0: no user.
         $cid = array_filter(ArrayHelper::toInteger($cid, []), static fn (int $id): bool => $id > 0);
 
-        if (empty($cid)) {
+        if ($cid === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NO_USER'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
@@ -900,7 +900,7 @@ class UsersController extends KunenaController
         // A text in the request is the id 0: no user.
         $cid = array_filter(ArrayHelper::toInteger($cid, []), static fn (int $id): bool => $id > 0);
 
-        if (empty($cid)) {
+        if ($cid === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_PROFILE_NO_USER'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
@@ -960,7 +960,7 @@ class UsersController extends KunenaController
         $categories = $catids ? KunenaCategoryHelper::getCategories($catids) : [];
         $done       = false;
 
-        if (empty($categories)) {
+        if ($categories === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_USERS_BATCH_NO_CATEGORIES_SELECTED'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 

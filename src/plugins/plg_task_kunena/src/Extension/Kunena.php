@@ -361,7 +361,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             ->setLimit(500);
         $cid = array_map(intval(...), (array) $db->setQuery($query)->loadColumn());
 
-        if (!empty($cid)) {
+        if ($cid !== []) {
             $result = $trashsModel->purgeMessages($cid, $age);
 
             if (!$result) {
@@ -413,7 +413,9 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             $this->logTask(Text::_('PLG_TASK_SENDNOTIFICATIONSKUNENA_NO_EMAIL'), 'error');
 
             return Status::KNOCKOUT;
-        } elseif (!MailHelper::isEmailAddress($config->email)) {
+        }
+
+        if (!MailHelper::isEmailAddress($config->email)) {
             KunenaError::warning(Text::_('COM_KUNENA_EMAIL_INVALID'));
             $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_EMAIL_INVALID', $config->email), 'error');
 
@@ -438,7 +440,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 ->setLimit($batchSize);
 
             // Failed entries stay queued for a later run but are not retried within this run
-            if (!empty($failedIds)) {
+            if ($failedIds !== []) {
                 $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', array_map(intval(...), $failedIds)) . ')');
             }
 
@@ -541,7 +543,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             }
 
             // Mark the notifications as send
-            if (!empty($processedIds)) {
+            if ($processedIds !== []) {
                 $updateQuery = $db->createQuery()
                     ->update($db->quoteName('#__kunena_notifications_mailsqueue'))
                     ->set($db->quoteName('send') . ' = ' . $db->quote('1'))
@@ -568,7 +570,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             // A batch of which no mail could be sent (addresses which the server refuses) does not end the run: the next run began
             // with the same rows again, so the queue never went past them and the later notifications were never sent. The loop
             // goes on with the rows after them (this run leaves out the ones which failed).
-            if (\count($mailsToSend) >= $batchSize && !empty($processedIds)) {
+            if (\count($mailsToSend) >= $batchSize && $processedIds !== []) {
                 if ($processedCount > 0) {
                     $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_PROCESSED', $processedCount));
                 }
@@ -583,7 +585,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         }
 
         // The failed ones stay in the queue for the next run: the task itself went on with the others.
-        if (!empty($failedIds)) {
+        if ($failedIds !== []) {
             $this->logTask(Text::_('PLG_TASK_SENDNOTIFICATIONSKUNENA_DELIVERY_FAILED'), 'warning');
         }
 
@@ -625,7 +627,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             // The uploads of the drafts wait for the post of the draft: a draft which was continued after a day had lost its files.
             $held = KunenaDraftHelper::getHeldAttachments();
 
-            if ($held) {
+            if ($held !== []) {
                 $query->where($db->quoteName('id') . ' NOT IN (' . implode(',', $held) . ')');
             }
 

@@ -196,37 +196,39 @@ trait MessageAuthoriseTrait
 
         // User is only allowed to edit post within time specified in the configuration
 
-        if (\intval($this->_config->userEdit) != 1) {
+        if (\intval($this->_config->userEdit) !== 1) {
             // Edit never allowed
-            if (\intval($this->_config->userEdit) == 0) {
+            if (\intval($this->_config->userEdit) === 0) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_EDIT_NOT_ALLOWED'), 403);
             }
 
             // Edit allowed if replies
-            if (\intval($this->_config->userEdit) == 2 && $this->getTopic()->getReplies()) {
+            if (\intval($this->_config->userEdit) === 2 && $this->getTopic()->getReplies()) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_EDIT_ALLOWED_IF_REPLIES'), 403);
             }
 
             // Edit allowed for the first message of the topic
-            if (\intval($this->_config->userEdit) == 4 && $this->id != $this->getTopic()->first_post_id) {
+            if (\intval($this->_config->userEdit) === 4 && $this->id != $this->getTopic()->first_post_id) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_EDIT_ALLOWED_ONLY_FIRST_MESSAGE_OF_TOPIC'), 403);
             }
 
             // Edit allowed for the last message of the topic
-            if (\intval($this->_config->userEdit) == 3 && !$this->isLastOfTopic()) {
+            if (\intval($this->_config->userEdit) === 3 && !$this->isLastOfTopic()) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_EDIT_ALLOWED_ONLY_LAST_MESSAGE_OF_TOPIC'), 403);
             }
         }
 
-        if (\intval($this->_config->userEditTime) != 0) {
+        if (\intval($this->_config->userEditTime) !== 0) {
             // Check whether edit is in time: from the post or from the last edit of its author. The edit of a moderator gave the
             // author a new time for his old post (also to undo the correction).
             $ownEdit = $this->modified_time && (int) $this->modified_by === (int) $this->userid;
             $modtime = $ownEdit ? $this->modified_time : $this->time;
 
-            if ($modtime + \intval($this->_config->userEditTime) < Factory::getDate()->toUnix() && \intval($this->_config->userEditTimeGrace) == 0) {
+            if ($modtime + \intval($this->_config->userEditTime) < Factory::getDate()->toUnix() && \intval($this->_config->userEditTimeGrace) === 0) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_EDIT_NOT_ALLOWED'), 403);
-            } elseif (\intval($this->_config->userEditTimeGrace) != 0 && $modtime + \intval($this->_config->userEditTime) + \intval($this->_config->userEditTimeGrace) < Factory::getDate()->toUnix()) {
+            }
+
+            if (\intval($this->_config->userEditTimeGrace) !== 0 && $modtime + \intval($this->_config->userEditTime) + \intval($this->_config->userEditTimeGrace) < Factory::getDate()->toUnix()) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_EDIT_NOT_ALLOWED'), 403);
             }
         }

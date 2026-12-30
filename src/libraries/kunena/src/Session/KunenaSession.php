@@ -70,7 +70,6 @@ class KunenaSession
     public mixed $allowedcats = null;
 
     /**
-     * @var     mixed
      * @since   Kunena 6.0
      */
     private static ?self $_instance = null;
@@ -125,7 +124,7 @@ class KunenaSession
      */
     public function bind(array $properties)
     {
-        foreach ((array) $properties as $k => $v) {
+        foreach ($properties as $k => $v) {
             $this->{$k} = $v;
         }
 
@@ -177,7 +176,7 @@ class KunenaSession
      */
     public static function getInstance($update = false, $userid = null): self
     {
-        if (!self::$_instance) {
+        if (!self::$_instance instanceof self) {
             $my              = Factory::getApplication()->getIdentity();
             self::$_instance = new self($userid ?? $my->id);
 

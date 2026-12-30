@@ -250,7 +250,7 @@ class AllConfigOptionsTest extends UnitTestCase
 
             $choices = self::values(self::fields()[$target]);
 
-            if ($choices) {
+            if ($choices !== []) {
                 foreach (explode(',', $value) as $one) {
                     $this->assertContains($one, $choices, "The option $name is shown for $target=$one, which is no choice of $target.");
                 }
@@ -340,7 +340,7 @@ class AllConfigOptionsTest extends UnitTestCase
             $names[$name] = ($names[$name] ?? 0) + 1;
         }
 
-        $twice = array_keys(array_filter($names, static fn ($times): bool => $times > 1));
+        $twice = array_keys(array_filter($names, static fn (int $times): bool => $times > 1));
 
         $this->assertSame([], $twice, 'These options are defined twice: ' . implode(', ', $twice));
         $this->assertCount($count, self::fields());
@@ -414,12 +414,12 @@ class AllConfigOptionsTest extends UnitTestCase
     public function testTheOptionIsReadByTheCode(string $name): void
     {
         if (\in_array($name, self::NOT_READ_YET, true)) {
-            $this->assertSame(0, preg_match('/(?:->|[\'"_])' . $name . '\b/', self::code()), "$name is read now: take it out of NOT_READ_YET.");
+            $this->assertDoesNotMatchRegularExpression('/(?:->|[\'"_])' . $name . '\b/', self::code(), "$name is read now: take it out of NOT_READ_YET.");
 
             return;
         }
 
-        $this->assertSame(1, preg_match('/(?:->|[\'"_])' . $name . '\b/', self::code()), "No code reads the option $name.");
+        $this->assertMatchesRegularExpression('/(?:->|[\'"_])' . $name . '\b/', self::code(), "No code reads the option $name.");
     }
 
     /**

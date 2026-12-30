@@ -16,7 +16,6 @@ namespace Kunena\Forum\Site\Controller\Topic\Form\Edit;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Registry\Registry;
@@ -102,12 +101,11 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
     /**
      * Prepare topic edit form.
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         parent::before();
 
@@ -277,18 +275,16 @@ class TopicFormEditDisplay extends KunenaControllerDisplay
 
         $this->UserCanPostImage = $this->me->checkUserAllowedLinksImages();
 
-        /** @var HtmlDocument $doc */
         $this->doc = $this->app->getDocument();
         $this->wa  = $this->doc->getWebAssetManager();
     }
 
     /**
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function prepareDocument()
+    protected function prepareDocument(): void
     {
         $menu_item = $this->app->getMenu()->getActive();
 

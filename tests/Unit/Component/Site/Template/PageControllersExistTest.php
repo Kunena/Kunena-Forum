@@ -39,7 +39,7 @@ class PageControllersExistTest extends UnitTestCase
             foreach ($m[1] as $path) {
                 $count++;
                 $words = explode(' ', ucwords(strtolower(trim(preg_replace('/[^a-z0-9_]+/i', ' ', $path . '/Display')))));
-                $sub   = \count($words) == 4 ? $words[2] . '\\' : '';
+                $sub   = \count($words) === 4 ? $words[2] . '\\' : '';
                 $class = 'Kunena\\Forum\\Site\\Controller\\' . $words[0] . '\\' . $words[1] . '\\' . $sub . implode('', $words);
 
                 if (!class_exists($class)) {

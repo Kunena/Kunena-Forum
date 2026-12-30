@@ -158,7 +158,6 @@ class KunenaBBCode extends BBCode
     /**
      * Leave the codes of the emoticons of the forum out of the text: for the plain text of a post (KunenaParser::stripBBCode()).
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     public bool $withoutEmoticons = false;
@@ -166,7 +165,6 @@ class KunenaBBCode extends BBCode
     /**
      * The next text is BBCode already: its Markdown and HTML were converted before (KunenaParser::stripBBCode()).
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     public bool $converted = false;
@@ -265,7 +263,7 @@ class KunenaBBCode extends BBCode
         $chunks = $this->splitAddresses($text, false);
 
         // The text could not be split.
-        if (!$chunks) {
+        if ($chunks === []) {
             return $text;
         }
 
@@ -709,11 +707,7 @@ class KunenaBBCode extends BBCode
             return $this->IsValidEmail(explode('?', substr($string, 7))[0]);
         }
 
-        if (preg_match($re, $string)) {
-            return true;
-        }
-
-        return false;
+        return (bool) preg_match($re, $string);
     }
 
     /**
@@ -735,7 +729,7 @@ class KunenaBBCode extends BBCode
         $html     = isset($this->config->enableHtml) && $this->config->enableHtml;
 
         if (($markdown || $html) && !$this->converted) {
-            $string = KunenaMarkup::toBBCode((string) $string, (bool) $markdown, (bool) $html);
+            $string = KunenaMarkup::toBBCode((string) $string, $markdown, $html);
         }
 
         $this->converted = false;
@@ -856,7 +850,7 @@ class KunenaBBCode extends BBCode
             $itemid = '';
 
             if (!empty($path[1])) {
-                if ($path[1] == 'itm') {
+                if ($path[1] === 'itm') {
                     // An item number is digits (is_numeric() took 1e400 or a number beyond an int of PHP: renderEbayLayout() threw
                     // a TypeError and the post was an error for every reader).
                     if (isset($path[3]) && KunenaBBCodeLibrary::isEbayItemId($path[3])) {

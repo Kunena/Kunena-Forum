@@ -66,7 +66,7 @@ class TopicListingRecentCanonicalTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controller/Message/Listing/Recent/MessageListingRecentDisplay.php');
 
-        $this->assertStringContainsString('if ($user && !$user->exists() && !$user->registerDate && !$this->pagination->total && !$this->embedded) {', $source);
+        $this->assertStringContainsString('if ($user instanceof KunenaUser && !$user->exists() && !$user->registerDate && !$this->pagination->total && !$this->embedded) {', $source);
         $this->assertMatchesRegularExpression('/if \(!\$this->messages\) \{\s+\$this->keepOutOfIndex\(\);/', $source);
         $this->assertStringContainsString('$this->setTitle($title . $pageText);', $source);
         $this->assertStringContainsString('$this->setTitle($params_title . $pageText);', $source);

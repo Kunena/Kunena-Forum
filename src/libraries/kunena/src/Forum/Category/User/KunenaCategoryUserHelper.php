@@ -148,7 +148,7 @@ abstract class KunenaCategoryUserHelper
             }
         }
 
-        if (empty($ids)) {
+        if ($ids === []) {
             return;
         }
 
@@ -255,7 +255,7 @@ abstract class KunenaCategoryUserHelper
             }
         }
 
-        if ($updateList) {
+        if ($updateList !== []) {
             $idlist = implode(',', $updateList);
             $query  = $db->createQuery();
             $query
@@ -272,7 +272,7 @@ abstract class KunenaCategoryUserHelper
             }
         }
 
-        if ($insertList) {
+        if ($insertList !== []) {
             $query = $db->createQuery();
             $query
                 ->insert($db->quoteName('#__kunena_user_categories'))

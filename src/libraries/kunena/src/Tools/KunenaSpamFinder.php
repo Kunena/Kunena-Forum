@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Factory;
 use Joomla\Database\ParameterType;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
@@ -212,7 +213,7 @@ class KunenaSpamFinder
             $user = $userid > 0 ? KunenaUserHelper::get($userid) : null;
 
             // Also a moderator of one category: isModerator() without a category is true for the global moderators only.
-            if ($user && ($user->isAdmin() || $user->isModeratorAnywhere())) {
+            if ($user instanceof KunenaUser && ($user->isAdmin() || $user->isModeratorAnywhere())) {
                 $staff[$userid] = true;
             }
         }

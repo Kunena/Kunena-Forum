@@ -383,12 +383,10 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
         $userParams = json_decode($params);
 
         if (!empty($userParams->language)) {
-            $language = $userParams->language;
-        } else {
-            $language = Factory::getApplication()->getLanguage()->getTag();
+            return $userParams->language;
         }
 
-        return $language;
+        return Factory::getApplication()->getLanguage()->getTag();
     }
 
     /**

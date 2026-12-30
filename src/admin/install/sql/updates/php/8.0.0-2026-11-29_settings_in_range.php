@@ -27,12 +27,10 @@ use Kunena\Forum\Libraries\Tools\KunenaSettingsSnapshot;
  *
  * @param   mixed  $parent  The installer.
  *
- * @return  array
- *
  * @throws  Exception
  * @since   Kunena 8.0
  */
-function kunena_800_2026_11_29_settings_in_range($parent)
+function kunena_800_2026_11_29_settings_in_range($parent): array
 {
     $name   = Text::_('COM_KUNENA_INSTALL_800_SETTINGS_IN_RANGE');
     $db     = Factory::getContainer()->get('DatabaseDriver');

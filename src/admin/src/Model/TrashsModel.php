@@ -47,19 +47,16 @@ class TrashsModel extends ListModel
     protected $option = 'com_kunena';
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     protected bool $internalItems = false;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     protected bool $internalItemsOrder = false;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     protected bool $internalObject = false;
@@ -139,12 +136,11 @@ class TrashsModel extends ListModel
      * @param   string  $ordering   ordering
      * @param   string  $direction  direction
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function populateState($ordering = 'id', $direction = 'asc')
+    protected function populateState($ordering = 'id', $direction = 'asc'): void
     {
         $app = Factory::getApplication();
 
@@ -323,7 +319,7 @@ class TrashsModel extends ListModel
             }
         }
 
-        if ($topicIds) {
+        if ($topicIds !== []) {
             KunenaTopicHelper::recount($topicIds);
             KunenaCategoryHelper::recountBatch(array_values($categories));
             KunenaUserHelper::recount();

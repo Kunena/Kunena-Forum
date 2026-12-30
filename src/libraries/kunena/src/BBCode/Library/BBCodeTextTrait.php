@@ -168,13 +168,13 @@ trait BBCodeTextTrait
         if ($action == BBCode::BBCODE_CHECK) {
             if (!\is_string($default) || \strlen($default) === 0) {
                 return true;
-            } elseif (isset($list_styles[$default])) {
-                return true;
-            } elseif (isset($ci_list_styles[strtolower($default)])) {
+            }
+
+            if (isset($list_styles[$default])) {
                 return true;
             }
 
-            return false;
+            return isset($ci_list_styles[strtolower($default)]);
         }
 
         // Choose a list element (<ul> or <ol>) and a style.
@@ -289,7 +289,7 @@ trait BBCodeTextTrait
         }
 
         // Support bbcode quote tag done in K5.1 and first versions of K5.2
-        if ($userid == 0 && $postid == 0) {
+        if ($userid === 0 && $postid === 0) {
             // $default was escaped at the start of the method: escaped again, "Tom & Jerry" showed as "Tom &amp; Jerry".
             $user  = $default ?: false;
 

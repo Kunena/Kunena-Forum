@@ -26,7 +26,7 @@ class UserBanHistoryTitleTest extends UnitTestCase
     {
         $source = Files::read('src/site/src/Controller/User/Ban/History/UserBanHistoryDisplay.php');
 
-        $this->assertSame(1, preg_match('/protected function prepareDocument\(\)\s*\{(.*?)\n    \}\n/s', str_replace("\r\n", "\n", $source), $m));
+        $this->assertSame(1, preg_match('/protected function prepareDocument\(\): void\s*\{(.*?)\n    \}\n/s', str_replace("\r\n", "\n", $source), $m));
 
         $this->assertStringContainsString("\$headerText = Text::sprintf('COM_KUNENA_BAN_BANHISTORYFOR', \$this->profile->getName('', false));", $m[1]);
         $this->assertStringContainsString('$this->setTitle($headerText);', $m[1]);

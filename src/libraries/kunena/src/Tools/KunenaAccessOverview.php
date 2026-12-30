@@ -83,13 +83,7 @@ class KunenaAccessOverview
      */
     public static function everybody(array $readers, array $tree): bool
     {
-        foreach ($readers as $group => $children) {
-            if ($children && isset($tree[$group]) && (int) $tree[$group] === 0) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($readers, fn (bool $children, $group): bool => $children && isset($tree[$group]) && (int) $tree[$group] === 0);
     }
 
     /**

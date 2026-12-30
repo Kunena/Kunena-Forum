@@ -77,12 +77,11 @@ class AttachmentsModel extends ListModel
      * @param   string  $ordering   ordering
      * @param   string  $direction  direction
      *
-     * @return  void
      *
      * @throws  Exception
      * @since   Kunena 1.6
      */
-    protected function populateState($ordering = 'filename', $direction = 'asc')
+    protected function populateState($ordering = 'filename', $direction = 'asc'): void
     {
         $app = Factory::getApplication();
 

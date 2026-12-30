@@ -71,7 +71,7 @@ class SmileyModel extends AdminModel
 
         $smileyPath = $template->getSmileyPath();
         $files1     = (array) Folder::Files(JPATH_SITE . '/' . $smileyPath, false, false, false, ['index.php', 'index.html']);
-        $files1     = (array) array_flip($files1);
+        $files1     = array_flip($files1);
 
         foreach ($files1 as $key => &$path) {
             $path = $smileyPath . $key;
@@ -80,7 +80,7 @@ class SmileyModel extends AdminModel
 
         $smileyPath = 'media/kunena/emoticons/';
         $files2     = (array) Folder::Files(JPATH_SITE . '/' . $smileyPath, false, false, false, ['index.php', 'index.html']);
-        $files2     = (array) array_flip($files2);
+        $files2     = array_flip($files2);
 
         foreach ($files2 as $key => &$path) {
             $path = $smileyPath . $key;

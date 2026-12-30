@@ -23,7 +23,7 @@
     </files>
     <config>
         <fields name="params">
-            <fieldset name="basic">
+            <fieldset name="basic" addfieldprefix="Joomla\Component\Menus\Administrator\Field">
                 <field
                     name="access"
                     type="list"
@@ -43,6 +43,17 @@
                     class="inputbox">
                     <option value="0">JNO</option>
                     <option value="1">JYES</option>
+                </field>
+                <field
+                    name="logout"
+                    type="modal_menu"
+                    label="PLG_KUNENA_JOOMLA_LOGOUT"
+                    description="PLG_KUNENA_JOOMLA_LOGOUT_DESC"
+                    disable="separator,alias,heading,url"
+                    select="true"
+                    clear="true"
+                    showon="login:1">
+                    <option value="">JOPTION_SELECT_MENU_ITEM</option>
                 </field>
             </fieldset>
         </fields>

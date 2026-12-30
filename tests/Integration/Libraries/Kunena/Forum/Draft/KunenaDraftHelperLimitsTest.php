@@ -76,7 +76,7 @@ class KunenaDraftHelperLimitsTest extends IntegrationTestCase implements DBTestI
 
         $this->assertGreaterThan(0, $id);
 
-        $fields = json_decode((string) $this->fetchAll('SELECT fields FROM #__kunena_drafts WHERE id = ' . (int) $id)[0]['fields'], true);
+        $fields = json_decode((string) $this->fetchAll('SELECT fields FROM #__kunena_drafts WHERE id = ' . $id)[0]['fields'], true);
 
         $this->assertSame(KunenaDraftHelper::MAX_LENGTH, mb_strlen($fields['private']));
         $this->assertSame(255, mb_strlen($fields['modified_reason']));

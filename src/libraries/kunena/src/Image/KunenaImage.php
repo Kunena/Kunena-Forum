@@ -52,7 +52,7 @@ class KunenaImage extends Image
         // (a fatal error), and every page which showed the avatar failed for every visitor, again on each visit.
         $perPixel = $file !== null && self::isTurned($file) ? 12.0 : 5.0;
 
-        $limit = trim((string) \ini_get('memory_limit'));
+        $limit = trim(\ini_get('memory_limit'));
         $bytes = (float) $limit;
 
         switch (strtolower(substr($limit, -1))) {
@@ -261,8 +261,8 @@ class KunenaImage extends Image
                 $this->rotate($angle, -1, false);
             }
 
-            if ($flip != 0) {
-                if ($flip == 1) {
+            if ($flip !== 0) {
+                if ($flip === 1) {
                     $this->flip(IMG_FLIP_HORIZONTAL, false);
                 } else {
                     $this->flip(IMG_FLIP_VERTICAL, false);
@@ -312,7 +312,8 @@ class KunenaImage extends Image
 
         // Instantiate offset.
         $offset    = new stdClass();
-        $offset->x = $offset->y = 0;
+        $offset->x = 0;
+        $offset->y = 0;
 
         // Get true color handle
         $handle = imagecreatetruecolor($dimensions->width, $dimensions->height);

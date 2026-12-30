@@ -126,7 +126,7 @@ class KunenaSchemaTest extends IntegrationTestCase implements DBTestInterface
         $expected = SchemaGenerator::primaryKey(SchemaGenerator::tables()[$name]);
         $keys     = $this->fetchAll('SHOW KEYS FROM ' . $db->quoteName('#__' . $name) . " WHERE Key_name = 'PRIMARY'");
 
-        usort($keys, static fn ($a, $b): int => (int) $a['Seq_in_index'] <=> (int) $b['Seq_in_index']);
+        usort($keys, static fn (array $a, array $b): int => (int) $a['Seq_in_index'] <=> (int) $b['Seq_in_index']);
 
         $this->assertSame($expected, array_column($keys, 'Column_name'), "The primary key of $name is not the primary key of the schema.");
     }

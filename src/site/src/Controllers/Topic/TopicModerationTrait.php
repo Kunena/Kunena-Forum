@@ -22,6 +22,7 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
@@ -32,6 +33,7 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicLockReason;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Log\KunenaLog;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
@@ -70,8 +72,8 @@ trait TopicModerationTrait
         // moderator of some categories only is a moderator too: isModerator() without a category is true only for the moderators of
         // the whole forum, and the address, the e-mail address and the name of a moderator of another category were sent.
         if (
-            !$category || empty($this->config->stopForumSpamKey) || !$this->me->exists() || !$this->me->isModerator($category)
-            || $message->userid == $this->me->userid || ($author && $author->isModeratorAnywhere())
+            !$category instanceof KunenaCategory || empty($this->config->stopForumSpamKey) || !$this->me->exists() || !$this->me->isModerator($category)
+            || $message->userid == $this->me->userid || ($author instanceof KunenaUser && $author->isModeratorAnywhere())
         ) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_REPORTSPAM_NOT_ALLOWED'), 'error');
             $this->setRedirectBack();
@@ -102,12 +104,12 @@ trait TopicModerationTrait
         $evidence = $url . ' - ' . (\function_exists('mb_substr') ? mb_substr($text, 0, 800) : substr($text, 0, 800));
 
         $data = [
-            'username'         => $author ? $author->username : (string) $message->name,
+            'username'         => $author instanceof KunenaUser ? $author->username : (string) $message->name,
             'ip'               => $ip,
-            'email'            => $author ? $author->email : (string) $message->email,
+            'email'            => $author instanceof KunenaUser ? $author->email : (string) $message->email,
             'stopForumSpamKey' => $this->config->stopForumSpamKey,
             'evidence'         => $evidence,
-            'userid'           => $author ? (int) $author->id : 0,
+            'userid'           => $author instanceof KunenaUser ? (int) $author->id : 0,
         ];
 
         try {
@@ -599,17 +601,19 @@ trait TopicModerationTrait
 
         if ($this->mesid) {
             // Delete message
-            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $message = KunenaMessageHelper::get($this->mesid);
+            $target  = $message;
             $topic   = $message->getTopic();
             $log     = KunenaLog::LOG_POST_DELETE;
             $hold    = KunenaForum::DELETED;
             $msg     = Text::_('COM_KUNENA_POST_SUCCESS_DELETE');
         } else {
             // Delete topic
-            $topic = $target = KunenaTopicHelper::get($this->id);
-            $log   = KunenaLog::LOG_TOPIC_DELETE;
-            $hold  = KunenaForum::TOPIC_DELETED;
-            $msg   = Text::_('COM_KUNENA_TOPIC_SUCCESS_DELETE');
+            $topic  = KunenaTopicHelper::get($this->id);
+            $target = $topic;
+            $log    = KunenaLog::LOG_TOPIC_DELETE;
+            $hold   = KunenaForum::TOPIC_DELETED;
+            $msg    = Text::_('COM_KUNENA_TOPIC_SUCCESS_DELETE');
 
             if ($this->movedMeanwhile($topic)) {
                 return;
@@ -698,15 +702,17 @@ trait TopicModerationTrait
 
         if ($this->mesid) {
             // Undelete message
-            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $message = KunenaMessageHelper::get($this->mesid);
+            $target  = $message;
             $topic   = $message->getTopic();
             $log     = KunenaLog::LOG_POST_UNDELETE;
             $msg     = Text::_('COM_KUNENA_POST_SUCCESS_UNDELETE');
         } else {
             // Undelete topic
-            $topic = $target = KunenaTopicHelper::get($this->id);
-            $log   = KunenaLog::LOG_TOPIC_UNDELETE;
-            $msg   = Text::_('COM_KUNENA_TOPIC_SUCCESS_UNDELETE');
+            $topic  = KunenaTopicHelper::get($this->id);
+            $target = $topic;
+            $log    = KunenaLog::LOG_TOPIC_UNDELETE;
+            $msg    = Text::_('COM_KUNENA_TOPIC_SUCCESS_UNDELETE');
         }
 
         $category = $topic->getCategory();
@@ -785,13 +791,15 @@ trait TopicModerationTrait
 
         if ($this->mesid) {
             // Delete message
-            $message = $target = KunenaMessageHelper::get($this->mesid);
+            $message = KunenaMessageHelper::get($this->mesid);
+            $target  = $message;
             $log     = KunenaLog::LOG_POST_DESTROY;
             $topic   = KunenaTopicHelper::get($target->getTopic());
         } else {
             // Delete topic
-            $topic = $target = KunenaTopicHelper::get($this->id);
-            $log   = KunenaLog::LOG_TOPIC_DESTROY;
+            $topic  = KunenaTopicHelper::get($this->id);
+            $target = $topic;
+            $log    = KunenaLog::LOG_TOPIC_DESTROY;
 
             if ($this->movedMeanwhile($topic)) {
                 return;
@@ -992,10 +1000,12 @@ trait TopicModerationTrait
         $targetTopic    = $this->app->getInput()->getInt('targettopic', 0);
 
         if ($messageId) {
-            $message = $object = KunenaMessageHelper::get($messageId);
+            $message = KunenaMessageHelper::get($messageId);
+            $object  = $message;
             $topic   = $message->getTopic();
         } else {
-            $topic   = $object = KunenaTopicHelper::get($topicId);
+            $topic   = KunenaTopicHelper::get($topicId);
+            $object  = $topic;
             $message = KunenaMessageHelper::get($topic->first_post_id);
 
             // Moved meanwhile: this is the link which stays in the old category. The link was moved, the topic was not, and the page told that

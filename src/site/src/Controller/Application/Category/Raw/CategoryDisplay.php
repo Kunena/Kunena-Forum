@@ -50,11 +50,10 @@ class CategoryDisplay extends KunenaControllerDisplay
     /**
      * Prepare the json content with topics list.
      *
-     * @return  void
      *
      * @since   Kunena 6.0
      */
-    protected function before()
+    protected function before(): void
     {
         $this->checkForumIsOpen();
 

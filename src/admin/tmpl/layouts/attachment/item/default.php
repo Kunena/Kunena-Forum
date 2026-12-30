@@ -30,7 +30,8 @@ if (!preg_match('#^(https?:)?/#', $attachment->getUrl())) {
     $url = Route::_('index.php?option=com_kunena&task=attachments.preview&id=' . (int) $attachment->id);
     $src = Route::_('index.php?option=com_kunena&task=attachments.preview&thumb=1&id=' . (int) $attachment->id);
 } else {
-    $url = $src = $attachment->getUrl();
+    $url = $attachment->getUrl();
+    $src = $url;
 }
 
 if ($config->accessComponent) {

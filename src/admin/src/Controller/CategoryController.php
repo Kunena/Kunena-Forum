@@ -402,7 +402,7 @@ class CategoryController extends KunenaController
 
                         $iconFile = $this->input->files->get('icon_image', [], 'raw');
 
-                        if (\is_array($iconFile) && !empty($iconFile)) {
+                        if (\is_array($iconFile) && $iconFile !== []) {
                             KunenaCategoryIcon::save((int) $category->id, $iconFile);
                         }
                     } catch (RuntimeException $e) {
@@ -724,7 +724,7 @@ class CategoryController extends KunenaController
             return;
         }
 
-        if (empty($cid)) {
+        if ($cid === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_NO_CATEGORIES_SELECTED'), 'notice');
 
             return;
@@ -770,7 +770,7 @@ class CategoryController extends KunenaController
             }
         }
 
-        if ($count == 1 && $name) {
+        if ($count === 1 && $name) {
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_SAVED', $this->escape($name)), 'success');
         }
 

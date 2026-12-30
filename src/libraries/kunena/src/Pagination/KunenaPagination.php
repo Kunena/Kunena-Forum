@@ -17,7 +17,6 @@ namespace Kunena\Forum\Libraries\Pagination;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\CMS\Factory;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Pagination\PaginationObject;
@@ -152,9 +151,9 @@ class KunenaPagination
     public function __construct(int $total, $limitstart, int $limit, $prefix = '')
     {
         // Value/type checking.
-        $this->total      = (int) $total;
+        $this->total      = $total;
         $this->limitstart = (int) max($limitstart, 0);
-        $this->limit      = (int) max($limit, 0);
+        $this->limit      = max($limit, 0);
         $this->prefix     = $prefix;
 
         if ($this->limit > $this->total) {
@@ -189,7 +188,7 @@ class KunenaPagination
         $this->setDisplayedPages();
 
         // If we are viewing all records set the view all flag to true.
-        if ($limit == 0) {
+        if ($limit === 0) {
             $this->viewall = true;
         }
     }
@@ -324,7 +323,6 @@ class KunenaPagination
      */
     public function getLimitBox($all = false): string
     {
-        $app    = Factory::getApplication();
         $limits = [];
 
         // Make the option list.
@@ -342,29 +340,15 @@ class KunenaPagination
         $selected = $this->viewall ? 0 : $this->limit;
 
         // Build the select list.
-        if ($app->isClient('administrator')) {
-            $html = HTMLHelper::_(
-                'select.genericlist',
-                $limits,
-                $this->prefix . 'limit',
-                'class="inputbox input-mini form-control" size="1" data-kunena-submit',
-                'value',
-                'text',
-                $selected
-            );
-        } else {
-            $html = HTMLHelper::_(
-                'select.genericlist',
-                $limits,
-                $this->prefix . 'limit',
-                'class="inputbox input-mini form-control" size="1" data-kunena-submit',
-                'value',
-                'text',
-                $selected
-            );
-        }
-
-        return $html;
+        return HTMLHelper::_(
+            'select.genericlist',
+            $limits,
+            $this->prefix . 'limit',
+            'class="inputbox input-mini form-control" size="1" data-kunena-submit',
+            'value',
+            'text',
+            $selected
+        );
     }
 
     /**
@@ -615,10 +599,10 @@ class KunenaPagination
     protected function setChrome(): void
     {
         $template                 = KunenaFactory::getTemplate();
-        $this->itemActiveChrome   = [$template, 'getPaginationItemActive'];
-        $this->itemInactiveChrome = [$template, 'getPaginationItemInactive'];
-        $this->listChrome         = [$template, 'getPaginationListRender'];
-        $this->footerChrome       = [$template, 'getPaginationListFooter'];
+        $this->itemActiveChrome   = $template->getPaginationItemActive(...);
+        $this->itemInactiveChrome = $template->getPaginationItemInactive(...);
+        $this->listChrome         = $template->getPaginationListRender(...);
+        $this->footerChrome       = $template->getPaginationListFooter(...);
     }
 
     /**

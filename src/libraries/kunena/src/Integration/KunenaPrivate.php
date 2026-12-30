@@ -70,7 +70,7 @@ class KunenaPrivate
      */
     public static function getInstance(): self
     {
-        if (\null === self::$instance) {
+        if (!self::$instance instanceof self) {
             PluginHelper::importPlugin('kunena');
 
             $privateEvent = new KunenaGetPrivateEvent('onKunenaGetPrivate');
@@ -80,7 +80,7 @@ class KunenaPrivate
 
             if ($private instanceof self) {
                 self::$instance = $private;
-            } elseif (\is_array($private) && !empty($private) && $private[0] instanceof self) {
+            } elseif (\is_array($private) && $private !== [] && $private[0] instanceof self) {
                 self::$instance = $private[0];
             } else {
                 self::$instance = new self();
@@ -177,7 +177,7 @@ class KunenaPrivate
         $my = Factory::getApplication()->getIdentity();
 
         // Don't send messages from/to anonymous and to yourself
-        if ($my->id == 0 || $userid == 0 || $userid == $my->id) {
+        if ($my->id == 0 || $userid === 0 || $userid == $my->id) {
             return '';
         }
 
@@ -224,7 +224,7 @@ class KunenaPrivate
         $onclick = $this->getOnClick($userid);
 
         // No PMS enabled or PM not allowed
-        if (empty($url) || $my->id == 0 || $userid == 0) {
+        if (empty($url) || $my->id == 0 || $userid === 0) {
             return '';
         }
 

@@ -114,11 +114,9 @@ class MessageItem extends KunenaLayout
     public function getNumlink($location)
     {
         if ($this->config->orderingSystem == 'mesid') {
-            $numlink = $location;
-        } else {
-            $numlink = $this->message->replynum;
+            return $location;
         }
 
-        return $numlink;
+        return $this->message->replynum;
     }
 }

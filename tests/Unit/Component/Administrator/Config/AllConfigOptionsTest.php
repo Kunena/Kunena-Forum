@@ -18,6 +18,9 @@ use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionMethod;
 use SimpleXMLElement;
+use DOMDocument;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 /**
  * Every option of the configuration of the forum (src/admin/config.xml): one test case for each option. A new option which has
@@ -299,7 +302,7 @@ class AllConfigOptionsTest extends UnitTestCase
 
         $this->assertStringNotContainsString('\n', $default);
 
-        $document = new \DOMDocument();
+        $document = new DOMDocument();
         $previous = libxml_use_internal_errors(true);
         $loaded   = $document->loadXML('<root>' . $default . '</root>');
         libxml_use_internal_errors($previous);
@@ -388,7 +391,7 @@ class AllConfigOptionsTest extends UnitTestCase
             self::$code = '';
             $root       = Files::path('src');
 
-            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \RecursiveDirectoryIterator::SKIP_DOTS)) as $file) {
+            foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, RecursiveDirectoryIterator::SKIP_DOTS)) as $file) {
                 $path = str_replace('\\', '/', $file->getPathname());
 
                 if (

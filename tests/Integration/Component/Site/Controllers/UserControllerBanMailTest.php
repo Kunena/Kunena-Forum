@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Site\Controllers\UserController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 use ReflectionProperty;
+use Closure;
 
 /**
  * "Send a mail to the user when he is banned and unbanned": each mail has a text.
@@ -60,7 +61,7 @@ class UserControllerBanMailTest extends ControllerTestCase
 
         // As PHPMailer: a mail without a text is refused.
         $mailer = new class (true) extends Mail {
-            public ?\Closure $report = null;
+            public ?Closure $report = null;
 
             public function send()
             {

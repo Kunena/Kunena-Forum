@@ -24,6 +24,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 use PHPUnit\Framework\Attributes\TestWith;
 use ReflectionMethod;
 use ReflectionProperty;
+use RuntimeException;
 
 /**
  * What others do while a reply is being sent (its uploads, the spam check): another reply was not counted, and the lock or the move of a
@@ -329,7 +330,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
     public function testAReplyIsWholeWhenAPluginFailsAfterItsSave(): void
     {
         Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterSave', static function (): never {
-            throw new \RuntimeException('Deadlock found when trying to get lock');
+            throw new RuntimeException('Deadlock found when trying to get lock');
         });
         $this->runTask('post', self::AUTHOR, ['catid' => self::CATEGORY, 'parentid' => 1, 'subject' => 'Re: Topic', 'message' => 'My answer'], 'post', 'site');
 

@@ -31,6 +31,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
 use ReflectionProperty;
 use RuntimeException;
+use Throwable;
 
 /**
  * Two lists of users. The ignore list: a user who became a moderator after he was put on it is ignored no more (moderators can
@@ -190,7 +191,7 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
             // The rows of the query are kept before the links of the list are made (which need the template of a site).
             try {
                 $statistics->loadTopThankyous(5);
-            } catch (\Throwable $e) {
+            } catch (Throwable $e) {
                 $this->assertNotNull($statistics->topThanks, 'The query ran before: ' . $e->getMessage());
             }
         } finally {

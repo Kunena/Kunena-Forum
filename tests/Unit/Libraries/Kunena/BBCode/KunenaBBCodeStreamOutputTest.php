@@ -17,6 +17,9 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use PHPUnit\Framework\Attributes\DataProvider;
+use AllowDynamicProperties;
+use DOMDocument;
+use DOMNodeList;
 
 /**
  * The short output of [spoiler] and [file] in an activity stream (forceMinimal, used by the JomSocial plugin). The parser encodes
@@ -49,10 +52,10 @@ class KunenaBBCodeStreamOutputTest extends UnitTestCase
         }
     }
 
-    private function links(string $html): \DOMNodeList
+    private function links(string $html): DOMNodeList
     {
         $previous = libxml_use_internal_errors(true);
-        $dom      = new \DOMDocument();
+        $dom      = new DOMDocument();
         $dom->loadHTML('<?xml encoding="UTF-8"><html><body>' . $html . '</body></html>');
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
@@ -65,7 +68,7 @@ class KunenaBBCodeStreamOutputTest extends UnitTestCase
      */
     private function layout(string $file, array $properties): string
     {
-        $view = new #[\AllowDynamicProperties] class () {
+        $view = new #[AllowDynamicProperties] class () {
             public function escape($text): string
             {
                 return htmlspecialchars((string) $text, ENT_COMPAT, 'UTF-8');

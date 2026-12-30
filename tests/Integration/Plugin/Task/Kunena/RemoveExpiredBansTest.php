@@ -49,6 +49,8 @@ use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
+use Closure;
+use RuntimeException;
 
 /**
  * The scheduled task "Remove the expired bans": a ban which has ended unblocks the account of Joomla and clears the ban of the
@@ -226,7 +228,7 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
         $userFactory = $this->createStub(UserFactoryInterface::class);
         $userFactory->method('loadUserById')->willReturnCallback(static function (int $id) use ($test): User {
             $user = new class () extends User {
-                public ?\Closure $saved = null;
+                public ?Closure $saved = null;
 
                 public function save($updateOnly = false)
                 {
@@ -237,7 +239,7 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
             $user->block = 1;
             $user->saved = static function (User $user) use ($test): bool {
                 if (\in_array((int) $user->id, $test->failing, true)) {
-                    throw new \RuntimeException('A user plugin failed.');
+                    throw new RuntimeException('A user plugin failed.');
                 }
 
                 if (\in_array((int) $user->id, $test->refused, true)) {

@@ -14,6 +14,8 @@ namespace Kunena\Tests\Unit\Component\Site\Controller;
 
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Tests\Unit\UnitTestCase;
+use ReflectionClass;
+use ReflectionMethod;
 
 /**
  * A poll without an end keeps it when its topic is edited. Its end is stored as 1000-01-01, and the poll dialog of CKEditor sends
@@ -30,9 +32,9 @@ class TopicPollEndDateTest extends UnitTestCase
 
     private function endDate(string $value, string ...$stored): ?string
     {
-        $controller = (new \ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
+        $controller = (new ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
 
-        return (new \ReflectionMethod(TopicController::class, 'pollEndDate'))->invoke($controller, $value, ...$stored);
+        return (new ReflectionMethod(TopicController::class, 'pollEndDate'))->invoke($controller, $value, ...$stored);
     }
 
     public function testTheDateOfNoEndIsNoEnd(): void

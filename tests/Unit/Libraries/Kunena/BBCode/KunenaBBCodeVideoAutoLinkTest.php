@@ -16,6 +16,7 @@ use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
+use ReflectionClass;
 
 /**
  * [video] leaves the counter of the links (autoLink_disable) as it is. The tag has an "allow" list, which the parser checks itself:
@@ -50,7 +51,7 @@ class KunenaBBCodeVideoAutoLinkTest extends UnitTestCase
     public function testTheVideoLeavesTheCounterOfTheLinks(): void
     {
         // The parser checks a tag with an "allow" list by that list only (Nbbc BBCode::doTag()).
-        $rules = (new \ReflectionClass(KunenaBBCodeLibrary::class))->getDefaultProperties()['default_tag_rules'] ?? null;
+        $rules = (new ReflectionClass(KunenaBBCodeLibrary::class))->getDefaultProperties()['default_tag_rules'] ?? null;
         $this->assertIsArray($rules['video']['allow'] ?? null, 'the video has an allow list');
 
         $library = self::bare(KunenaBBCodeLibrary::class);

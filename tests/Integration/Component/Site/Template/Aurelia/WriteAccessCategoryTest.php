@@ -31,6 +31,7 @@ use Kunena\Tests\Unit\Support\Files;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 use ReflectionProperty;
+use Exception;
 
 /**
  * The box "Forum Access" (the template option "Write Access") of the page of a category: the layout took the id of the category as
@@ -126,7 +127,7 @@ class WriteAccessCategoryTest extends LibraryTestCase
     {
         $category = $this->createStub(KunenaCategory::class);
         $category->method('isAuthorised')->willReturnCallback(static fn ($action): bool => \in_array($action, $allowed, true));
-        $category->method('tryAuthorise')->willReturnCallback(static fn ($action): ?\Exception => \in_array($action, $allowed, true) ? null : new \Exception('no'));
+        $category->method('tryAuthorise')->willReturnCallback(static fn ($action): ?Exception => \in_array($action, $allowed, true) ? null : new Exception('no'));
         $category->method('exists')->willReturn(true);
 
         return $category;

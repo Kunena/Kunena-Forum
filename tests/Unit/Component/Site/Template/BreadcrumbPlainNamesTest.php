@@ -14,6 +14,9 @@ namespace Kunena\Tests\Unit\Component\Site\Template;
 
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 /**
  * The breadcrumb gets the names of the categories and the subject of a topic as text: the pages gave displayField('name'), which is
@@ -24,7 +27,7 @@ class BreadcrumbPlainNamesTest extends UnitTestCase
 {
     public function testNoBreadcrumbGetsAnEscapedField(): void
     {
-        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src/site/template'), \FilesystemIterator::SKIP_DOTS));
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src/site/template'), FilesystemIterator::SKIP_DOTS));
         $pages = 0;
 
         foreach ($files as $file) {

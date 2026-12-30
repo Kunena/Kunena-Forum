@@ -45,6 +45,7 @@ use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
 use RuntimeException;
+use ReflectionMethod;
 
 /**
  * A scheduled reply (issue #9830) is published by the scheduler task when its time has come, as if its author posted it then: it is
@@ -396,7 +397,7 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
         $message = KunenaMessageHelper::get(self::REPLY, true);
         $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET hold = 2, scheduled_time = 0 WHERE id = ' . self::REPLY)->execute();
 
-        $publishOne = new \ReflectionMethod(KunenaMessageSchedule::class, 'publishOne');
+        $publishOne = new ReflectionMethod(KunenaMessageSchedule::class, 'publishOne');
 
         $this->assertFalse($publishOne->invoke(null, $message, self::NOW));
         $this->assertSame(2, (int) $this->fetchAll('SELECT hold FROM #__kunena_messages WHERE id = ' . self::REPLY)[0]['hold']);

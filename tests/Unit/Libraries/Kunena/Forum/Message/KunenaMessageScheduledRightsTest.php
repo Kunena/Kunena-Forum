@@ -21,6 +21,9 @@ use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Exception;
+use ReflectionMethod;
+use ReflectionProperty;
 
 /**
  * The author of a scheduled reply can correct or cancel it until it is published. The limits for published posts (within some
@@ -93,10 +96,10 @@ class KunenaMessageScheduledRightsTest extends UnitTestCase
             $message->{$name} = $value;
         }
 
-        (new \ReflectionProperty(KunenaMessage::class, '_config'))->setValue($message, $config);
+        (new ReflectionProperty(KunenaMessage::class, '_config'))->setValue($message, $config);
 
-        $answer = (new \ReflectionMethod(KunenaMessage::class, 'authorise' . $right))->invoke($message, $author);
+        $answer = (new ReflectionMethod(KunenaMessage::class, 'authorise' . $right))->invoke($message, $author);
 
-        $this->assertSame($allowed, !$answer instanceof \Exception);
+        $this->assertSame($allowed, !$answer instanceof Exception);
     }
 }

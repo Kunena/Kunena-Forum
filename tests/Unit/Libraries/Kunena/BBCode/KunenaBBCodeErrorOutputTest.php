@@ -24,6 +24,7 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use ReflectionProperty;
+use Throwable;
 
 /**
  * The error of a [map] without a place and of an [ebay] with a wrong item id is the output of the tag, in the post. It was printed
@@ -111,7 +112,7 @@ class KunenaBBCodeErrorOutputTest extends UnitTestCase
 
         try {
             $html = (string) self::bare(KunenaBBCodeLibrary::class)->DoMap($bbcode, BBCode::BBCODE_OUTPUT, 'map', null, [], 'Eindhoven');
-        } catch (\Throwable $error) {
+        } catch (Throwable $error) {
             $html = 'The layout was searched: ' . $error->getMessage();
         } finally {
             Factory::$application = $saved;

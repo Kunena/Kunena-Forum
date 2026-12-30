@@ -14,6 +14,9 @@ namespace Kunena\Tests\Unit\Component\Administrator;
 
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 /**
  * Each right which the forum asks of com_kunena can be given in its permissions: "Configure Options Only" opens the configuration, but was
@@ -25,7 +28,7 @@ class AccessActionsTest extends UnitTestCase
     {
         $asked = [];
 
-        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src/admin'), \FilesystemIterator::SKIP_DOTS)) as $file) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src/admin'), FilesystemIterator::SKIP_DOTS)) as $file) {
             if ($file->getExtension() === 'php') {
                 preg_match_all("/authorise\('(core\.[a-z.]+)', 'com_kunena'\)/", (string) file_get_contents($file->getPathname()), $matches);
                 $asked = array_merge($asked, $matches[1]);

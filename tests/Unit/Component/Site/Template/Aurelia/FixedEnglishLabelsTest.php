@@ -14,6 +14,9 @@ namespace Kunena\Tests\Unit\Component\Site\Template\Aurelia;
 
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 /**
  * The names of the buttons which close an alert, and the tooltips of the login and of the download of a sound or a film, are in the
@@ -26,7 +29,7 @@ class FixedEnglishLabelsTest extends UnitTestCase
         $found = [];
 
         foreach (['aurelia', 'agora', 'system'] as $template) {
-            $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src/site/template/' . $template), \FilesystemIterator::SKIP_DOTS));
+            $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src/site/template/' . $template), FilesystemIterator::SKIP_DOTS));
 
             foreach ($files as $file) {
                 if ($file->getExtension() === 'php' && preg_match('/ (?:title|aria-label)="(?:Close|Download|Username|password)"/', file_get_contents($file->getPathname()))) {

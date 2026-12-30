@@ -14,6 +14,9 @@ namespace Kunena\Tests\Unit\Component\Site\Controller;
 
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 /**
  * A page asked without an Itemid is sent to the menu item of the forum ("SEF redirect") only when there is one: without a menu item
@@ -28,7 +31,7 @@ class MissingItemidRedirectTest extends UnitTestCase
             . '(params|redirect)' . preg_quote(')), false), 301);', '/') . '$/';
         $pages    = 0;
 
-        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src/site/src/Controller'), \FilesystemIterator::SKIP_DOTS));
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src/site/src/Controller'), FilesystemIterator::SKIP_DOTS));
 
         foreach ($files as $file) {
             $file = (string) $file;

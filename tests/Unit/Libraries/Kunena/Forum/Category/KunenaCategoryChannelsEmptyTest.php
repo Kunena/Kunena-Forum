@@ -16,6 +16,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use ReflectionClass;
 
 /**
  * A category whose channels are all taken away in the form shows its own topics again. The browser sends nothing for a list without
@@ -25,7 +26,7 @@ class KunenaCategoryChannelsEmptyTest extends UnitTestCase
 {
     public function testTheEmptyValueOfTheFormIsNoChannel(): void
     {
-        $category           = (new \ReflectionClass(KunenaCategory::class))->newInstanceWithoutConstructor();
+        $category           = (new ReflectionClass(KunenaCategory::class))->newInstanceWithoutConstructor();
         $category->channels = '4,5';
         $category->params   = new Registry();
 

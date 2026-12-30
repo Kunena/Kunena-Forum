@@ -55,6 +55,7 @@ use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
+use stdClass;
 
 /**
  * The e-mails of the messages: the e-mail to a user who is mentioned in a post ([mention userid=43]name[/mention]) and the headers of
@@ -731,7 +732,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->option('emailVisibleAddress', 'forum@forum.example');
 
         // 43 subscribed to the category (and to the topic), 44 to the topic only.
-        $recipient = static fn (int $id): \stdClass => (object) ['id' => $id, 'email' => "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0];
+        $recipient = static fn (int $id): stdClass => (object) ['id' => $id, 'email' => "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0];
         $access    = $this->createStub(KunenaAccess::class);
         $access->method('getSubscribers')->willReturn([$recipient(self::MENTIONED), $recipient(44)]);
         $access->method('loadSubscribers')->willReturn([(string) self::MENTIONED]);
@@ -878,7 +879,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->option('emailVisibleAddress', 'forum@forum.example');
         DBTestHelper::markDirty('#__kunena_notifications_mailsqueue');
 
-        $lists = array_map(static fn (array $list): array => array_map(static fn (int $id): \stdClass => (object) [
+        $lists = array_map(static fn (array $list): array => array_map(static fn (int $id): stdClass => (object) [
             'id' => $id, 'email' => $id === self::MENTIONED ? 'anna@forum.example' : "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0,
         ], $list), $ids);
         $access = $this->createStub(KunenaAccess::class);
@@ -1029,7 +1030,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         $this->option('mailAdministrators', -1);
         $this->option('emailVisibleAddress', 'user44@forum.example');
 
-        $recipient = static fn (int $id): \stdClass => (object) ['id' => $id, 'email' => "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0];
+        $recipient = static fn (int $id): stdClass => (object) ['id' => $id, 'email' => "user$id@forum.example", 'subscription' => 1, 'moderator' => 0, 'admin' => 0];
         $access    = $this->createStub(KunenaAccess::class);
         $access->method('getSubscribers')->willReturn([$recipient(self::MENTIONED), $recipient(44)]);
         $access->method('loadSubscribers')->willReturn([]);

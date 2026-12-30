@@ -45,6 +45,7 @@ use Kunena\Tests\Unit\Support\Files;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
+use Exception;
 
 /**
  * Approving a message counts it once (issue #9619): the first post of an unapproved topic, which publishes the topic, and a reply in
@@ -374,7 +375,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         try {
             $message->check();
             $this->fail('The flood limit refuses the message of a user who has just posted.');
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $this->assertSame(429, $e->getCode());
         }
 
@@ -410,7 +411,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
             try {
                 $this->assertTrue($message->check());
                 $this->assertFalse($refused, "hold $hold");
-            } catch (\Exception $e) {
+            } catch (Exception $e) {
                 $this->assertSame([409, true], [$e->getCode(), $refused], "hold $hold: " . $e->getMessage());
             }
         }
@@ -556,7 +557,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
 
         try {
             KunenaTopicHelper::get(self::TOPIC)->move(KunenaTopicHelper::get(2));
-        } catch (\Exception) {
+        } catch (Exception) {
             $refused = true;
         }
 
@@ -638,7 +639,7 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         try {
             $message->save();
             $this->fail('The same text again is refused.');
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             $this->assertSame('COM_KUNENA_POST_DUPLICATE_IGNORED', $e->getMessage());
         }
 

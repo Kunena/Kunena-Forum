@@ -25,6 +25,9 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
+use ReflectionClass;
+use ReflectionMethod;
+use stdClass;
 
 /**
  * The limit of the links of a post (maxLinks) counts all its links. A post with an eBay or X widget skipped the count, and in the
@@ -91,7 +94,7 @@ class TopicMaxLinksTest extends UnitTestCase
 
     private function check(string $text): bool
     {
-        $controller = (new \ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
+        $controller = (new ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
 
         $me = $this->createStub(KunenaUser::class);
         $me->method('isAdmin')->willReturn(false);
@@ -101,7 +104,7 @@ class TopicMaxLinksTest extends UnitTestCase
         $topic->method('getCategory')->willReturn($this->createStub(KunenaCategory::class));
         $topic->method('isAuthorised')->willReturn(false);
 
-        $config = new \stdClass();
+        $config = new stdClass();
         $config->maxLinks = 1;
 
         foreach (['me' => $me, 'config' => $config] as $name => $value) {
@@ -109,7 +112,7 @@ class TopicMaxLinksTest extends UnitTestCase
             $property->setValue($controller, $value);
         }
 
-        $method = new \ReflectionMethod(TopicController::class, 'checkMaxLinks');
+        $method = new ReflectionMethod(TopicController::class, 'checkMaxLinks');
 
         return $method->invoke($controller, $text, $topic);
     }

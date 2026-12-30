@@ -17,6 +17,9 @@ use Kunena\Tests\Unit\UnitTestCase;
 use Phing\Io\DirectoryScanner;
 use Phing\Phing;
 use SimpleXMLElement;
+use FilesystemIterator;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 /**
  * The media folder of a checkout which a test site is linked to has the uploads of that site: the build put the attachments and the
@@ -35,9 +38,9 @@ class PackageMediaFilesTest extends UnitTestCase
 
     protected function tearDown(): void
     {
-        $files = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($this->folder, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST,
+        $files = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($this->folder, FilesystemIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
 
         foreach ($files as $file) {

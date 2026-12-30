@@ -15,6 +15,7 @@ namespace Kunena\Tests\Unit\Plugin\Task\Kunena;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Assert;
+use PlgTaskKunenaInstallerScript;
 
 /**
  * An update leaves the plugin of the tasks switched off, and does not make a task again which an administrator deleted ("Trash purge" deletes
@@ -27,7 +28,7 @@ class TaskUpdateKeepsChoiceTest extends UnitTestCase
         $this->requireJoomla();
         require_once Files::path('src/plugins/plg_task_kunena/script.php');
 
-        $script = new class () extends \PlgTaskKunenaInstallerScript {
+        $script = new class () extends PlgTaskKunenaInstallerScript {
             public bool $update = true;
 
             public array $tasks = [];
@@ -71,7 +72,7 @@ class TaskUpdateKeepsChoiceTest extends UnitTestCase
         $this->assertCount(7, $script->tasks);
 
         foreach ($script->tasks as $task) {
-            $this->assertTrue(method_exists(\PlgTaskKunenaInstallerScript::class, $task), $task);
+            $this->assertTrue(method_exists(PlgTaskKunenaInstallerScript::class, $task), $task);
         }
     }
 }

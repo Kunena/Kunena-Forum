@@ -25,6 +25,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\MockObject\Stub;
+use stdClass;
 
 /**
  * The language whose topics the page lists, which the numbers of the categories follow. An address with a list of languages (flang[]=x) gave
@@ -41,7 +42,7 @@ class KunenaMultilanguageListedTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        $languages = array_map(static fn (string $code): \stdClass => (object) ['lang_code' => $code, 'title' => $code, 'published' => 1, 'ordering' => 1], ['en-GB', 'nl-NL']);
+        $languages = array_map(static fn (string $code): stdClass => (object) ['lang_code' => $code, 'title' => $code, 'published' => 1, 'ordering' => 1], ['en-GB', 'nl-NL']);
         $cache     = new class ($languages) extends OutputController {
             public function __construct(private readonly array $languages)
             {

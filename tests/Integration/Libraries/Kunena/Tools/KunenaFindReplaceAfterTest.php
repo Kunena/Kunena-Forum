@@ -31,6 +31,8 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use Kunena\Tests\Unit\Support\Files;
 use PHPUnit\Framework\MockObject\Stub;
+use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * Find and replace in batches: the next batch starts after the last message of the one before. A replacement which contains the
@@ -204,7 +206,7 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
         DBTestHelper::markDirty('#__kunena_messages_history');
         $this->getDBDriver()->setQuery("UPDATE #__kunena_messages_text SET message = 'Nothing' WHERE mesid = 5")->execute();
 
-        $plugins = new \ReflectionProperty(PluginHelper::class, 'plugins');
+        $plugins = new ReflectionProperty(PluginHelper::class, 'plugins');
         $before  = $plugins->getValue();
         $plugins->setValue(null, []);
         $saved = [];
@@ -226,17 +228,17 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
      */
     public function testTheMessagesAreReadForThePluginsOnly(): void
     {
-        $plugins = new \ReflectionProperty(PluginHelper::class, 'plugins');
+        $plugins = new ReflectionProperty(PluginHelper::class, 'plugins');
         $before  = $plugins->getValue();
         $plugins->setValue(null, []);
-        $kept       = new \ReflectionProperty(KunenaMessageHelper::class, '_instances');
+        $kept       = new ReflectionProperty(KunenaMessageHelper::class, '_instances');
         $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
         $kept->setValue(null, []);
 
         // A bare configuration and application (the messages read them).
-        $instance = new \ReflectionProperty(KunenaConfig::class, 'instance');
+        $instance = new ReflectionProperty(KunenaConfig::class, 'instance');
         $config   = $instance->getValue();
-        $instance->setValue(null, (new \ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
+        $instance->setValue(null, (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
         $application = Factory::$application;
         $stub        = $this->createStub(CMSApplicationInterface::class);
         $stub->method('getDispatcher')->willReturn($dispatcher);
@@ -295,13 +297,13 @@ class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestIn
      */
     private function apply(array $options): array
     {
-        $editor         = (new \ReflectionClass(KunenaUser::class))->newInstanceWithoutConstructor();
+        $editor         = (new ReflectionClass(KunenaUser::class))->newInstanceWithoutConstructor();
         $editor->userid = 1;
 
         // A bare configuration of the forum (the message reads it).
-        $instance = new \ReflectionProperty(KunenaConfig::class, 'instance');
+        $instance = new ReflectionProperty(KunenaConfig::class, 'instance');
         $config   = $instance->getValue();
-        $instance->setValue(null, (new \ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
+        $instance->setValue(null, (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor());
         $application          = Factory::$application;
         $stub                 = $this->createStub(CMSApplicationInterface::class);
         $stub->method('getDispatcher')->willReturn(new Dispatcher());

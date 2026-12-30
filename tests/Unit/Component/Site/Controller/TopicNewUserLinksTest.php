@@ -21,6 +21,9 @@ use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Random\Engine\Mt19937;
 use Random\Randomizer;
+use ReflectionClass;
+use ReflectionMethod;
+use ReflectionProperty;
 
 /**
  * A new user who may not post links and images (newUsersPreventPostUrlImages) posts none: every [url], [img] and [email] in any case
@@ -65,10 +68,10 @@ class TopicNewUserLinksTest extends UnitTestCase
     #[DataProvider('links')]
     public function testTheLinkIsTakenOut(string $link): void
     {
-        $controller = (new \ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
-        (new \ReflectionProperty(TopicController::class, 'app'))->setValue($controller, $this->createStub(CMSApplicationInterface::class));
+        $controller = (new ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(TopicController::class, 'app'))->setValue($controller, $this->createStub(CMSApplicationInterface::class));
 
-        $text = (new \ReflectionMethod(TopicController::class, 'removeLinksInMessage'))->invoke($controller, "Hello $link world");
+        $text = (new ReflectionMethod(TopicController::class, 'removeLinksInMessage'))->invoke($controller, "Hello $link world");
 
         $this->assertStringNotContainsString('93.184', $text);
         $this->assertStringNotContainsString('8.8.8.8', $text);
@@ -93,11 +96,11 @@ class TopicNewUserLinksTest extends UnitTestCase
     #[DataProvider('slowTexts')]
     public function testALongTextTakesNoLongTime(string $piece, string $end): void
     {
-        $controller = (new \ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
-        (new \ReflectionProperty(TopicController::class, 'app'))->setValue($controller, $this->createStub(CMSApplicationInterface::class));
+        $controller = (new ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(TopicController::class, 'app'))->setValue($controller, $this->createStub(CMSApplicationInterface::class));
         $start = microtime(true);
 
-        (new \ReflectionMethod(TopicController::class, 'removeLinksInMessage'))->invoke($controller, str_repeat($piece, intdiv(60000, \strlen($piece))) . $end);
+        (new ReflectionMethod(TopicController::class, 'removeLinksInMessage'))->invoke($controller, str_repeat($piece, intdiv(60000, \strlen($piece))) . $end);
 
         $this->assertLessThan(2, microtime(true) - $start);
     }
@@ -162,9 +165,9 @@ class TopicNewUserLinksTest extends UnitTestCase
     {
         $application = $this->createMock(CMSApplicationInterface::class);
         $application->expects($told ? $this->once() : $this->never())->method('enqueueMessage');
-        $controller = (new \ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
-        (new \ReflectionProperty(TopicController::class, 'app'))->setValue($controller, $application);
+        $controller = (new ReflectionClass(TopicController::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(TopicController::class, 'app'))->setValue($controller, $application);
 
-        $this->assertSame($expected, (new \ReflectionMethod(TopicController::class, 'removeLinksInMessage'))->invoke($controller, $text));
+        $this->assertSame($expected, (new ReflectionMethod(TopicController::class, 'removeLinksInMessage'))->invoke($controller, $text));
     }
 }

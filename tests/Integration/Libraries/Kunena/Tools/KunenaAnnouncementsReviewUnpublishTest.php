@@ -25,6 +25,7 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionProperty;
+use Closure;
 
 /**
  * The tool "Announcements review" empties the cache of the layouts when it unpublishes announcements, as a save of an announcement
@@ -55,7 +56,7 @@ class KunenaAnnouncementsReviewUnpublishTest extends IntegrationTestCase impleme
         // The cache records the groups which it empties.
         // (clean() of the cache is a magic method of the controller of Joomla: a subclass has it.)
         $output = new class () extends OutputController {
-            public ?\Closure $onClean = null;
+            public ?Closure $onClean = null;
 
             public function __construct()
             {

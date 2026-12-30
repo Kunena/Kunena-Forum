@@ -59,7 +59,6 @@ return ECSConfig::configure()
             '*/InboxAttachmentsFolderTest.php',
         ],
         // The tests do not follow these rules yet.
-        GlobalNamespaceImportFixer::class => ['*/tests/*'],
         OrderedImportsFixer::class        => ['*/tests/*'],
         // These methods are called by their names: by NBBC, the diagnostics, the layouts and the tasks of the requests.
         CamelCapsMethodNameSniff::class => ['*/src/BBCode/*', '*/KunenaDiagnostics.php', '*/KunenaIcons.php', '*/KunenaTemplate.php', '*/site/src/Controllers/TopicsController.php'],

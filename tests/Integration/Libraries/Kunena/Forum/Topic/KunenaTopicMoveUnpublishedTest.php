@@ -33,6 +33,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
+use Exception;
 
 /**
  * Moving a topic which waits for approval (or is deleted) changes no count of the categories: they count the published topics only.
@@ -201,7 +202,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
         try {
             KunenaTopicHelper::get(self::UNAPPROVED)->move(KunenaTopicHelper::get(7));
             $refused = false;
-        } catch (\Exception) {
+        } catch (Exception) {
             $refused = true;
         }
 
@@ -245,7 +246,7 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
         try {
             KunenaTopicHelper::get(self::TARGET)->move(KunenaTopicHelper::get(self::UNAPPROVED));
             $refused = false;
-        } catch (\Exception) {
+        } catch (Exception) {
             $refused = true;
         }
 

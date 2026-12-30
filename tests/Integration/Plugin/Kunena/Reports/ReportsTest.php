@@ -37,6 +37,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
+use Closure;
 
 /**
  * The plugin Kunena - Reports, which makes a topic of the reports of a post in a category of the moderators.
@@ -250,7 +251,7 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         (new ReflectionProperty(Reports::class, 'params'))->setValue($plugin, new Registry(['category' => self::REPORTS, 'holdThreshold' => $holdThreshold]));
         $held   = false;
 
-        $name = static fn (string $name): \Closure => static fn ($visitorname = '', $escape = true): string => $escape ? htmlspecialchars($name, ENT_COMPAT, 'UTF-8') : $name;
+        $name = static fn (string $name): Closure => static fn ($visitorname = '', $escape = true): string => $escape ? htmlspecialchars($name, ENT_COMPAT, 'UTF-8') : $name;
 
         $author = $this->createStub(KunenaUser::class);
         $author->method('getName')->willReturnCallback($name($authorName));

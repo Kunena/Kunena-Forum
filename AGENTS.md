@@ -51,13 +51,13 @@ the link), then uninstall.
 ```bash
 composer validate --no-check-all --strict
 KUNENA_TEST_JOOMLA=/path/to/joomla vendor/bin/phpunit --testsuite Unit
-vendor/bin/ecs check path/to/changed/File.php
+vendor/bin/ecs check
 vendor/bin/rector process --dry-run
 ```
 
 - The unit tests need the framework of a Joomla installation in `KUNENA_TEST_JOOMLA`; without it some tests fail.
 - `bash factory/checks.sh` runs these checks the way the software factory does (it reads `KUNENA_TEST_JOOMLA` from the
-  environment or from `factory/checks.env`), plus `php -l` and ECS on the PHP files the branch changed, Psalm, Rector, ESLint, Stylelint, the JavaScript tests and the `Integration` suite
+  environment or from `factory/checks.env`), plus `php -l` on the PHP files the branch changed, ECS, Psalm, Rector, ESLint, Stylelint, the JavaScript tests and the `Integration` suite
   on the database `<database of that Joomla>_phpunit` (a skipped integration test fails the checks). A mistake in
   the code style fails the checks, as in the CI.
 - The Cypress tests need a Joomla site. `bash factory/checks.sh` does not run them; the gate of the software factory does

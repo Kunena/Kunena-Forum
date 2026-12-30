@@ -652,12 +652,7 @@ JS;
     public function sort(array &$array, $property = 'total'): bool
     {
         return usort($array, function ($a, $b) use ($property): int {
-
-            if ($a->{$property} == $b->{$property}) {
-                return 0;
-            }
-
-            return $a->{$property} < $b->{$property} ? 1 : -1;
+            return $b->{$property} <=> $a->{$property};
         });
     }
 

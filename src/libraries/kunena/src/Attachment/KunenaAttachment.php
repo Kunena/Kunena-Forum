@@ -837,7 +837,7 @@ class KunenaAttachment extends KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'id'            => $this->id,
             'mesid'         => $this->mesid,
             'userid'        => $this->userid,
@@ -853,8 +853,6 @@ class KunenaAttachment extends KunenaDatabaseObject
             'inline'  => $this->inline,
             'status'  => $this->status,
         ];
-
-        return $properties;
     }
 
     /**

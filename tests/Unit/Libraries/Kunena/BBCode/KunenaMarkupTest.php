@@ -334,6 +334,26 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * The marks at the end of a heading are no text only behind a space: "What is new in C#" lost its last letter.
+     */
+    public static function headingEnds(): array
+    {
+        return [
+            'a name which ends with the mark' => ['## What is new in C#', 'What is new in C#'],
+            'such a name and closing marks'   => ['## What is new in C# ##', 'What is new in C#'],
+            'closing marks'                   => ['## Head ##', 'Head'],
+            'closing marks and spaces'        => ['## Head  #  ', 'Head'],
+            'spaces only'                     => ['## Head  ', 'Head'],
+        ];
+    }
+
+    #[DataProvider('headingEnds')]
+    public function testTheEndOfAHeading(string $text, string $expected): void
+    {
+        $this->assertSame('[size=5][b]' . $expected . '[/b][/size]', KunenaMarkup::toBBCode($text, true, false));
+    }
+
+    /**
      * The values of a table stay in their column: with an empty first cell in the header, and with a "\|" in the text of a cell.
      */
     public function testTheCellsOfATable(): void

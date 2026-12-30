@@ -640,8 +640,8 @@ final class KunenaMarkup
 
             $closeLists();
 
-            // Heading.
-            if (preg_match('/^[ \t]{0,3}(#{1,6})[ \t]+(.+?)[ \t]*#*[ \t]*$/', $line, $m)) {
+            // Heading. The marks at its end are closing marks only behind a space: "What is new in C#" lost its last letter.
+            if (preg_match('/^[ \t]{0,3}(#{1,6})[ \t]+(.+?)(?:[ \t]++#++)?[ \t]*+$/', $line, $m)) {
                 $sizes = [1 => 6, 2 => 5, 3 => 4, 4 => 3, 5 => 3, 6 => 2];
                 $out[] = '[size=' . $sizes[\strlen($m[1])] . '][b]' . $this->inline($m[2]) . '[/b][/size]';
 

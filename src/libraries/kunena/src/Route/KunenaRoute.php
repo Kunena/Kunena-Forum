@@ -787,7 +787,7 @@ abstract class KunenaRoute
             $host = $uri->toString(['scheme', 'host', 'port']);
 
             // Referrer should always have host set and it should come from the same base address.
-            if (empty($host) || stripos($base, Uri::base()) !== 0) {
+            if (empty($host) || stripos($base, (string) Uri::base()) !== 0) {
                 $uri = null;
             }
         }

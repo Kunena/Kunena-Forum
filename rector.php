@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 use Rector\CodeQuality\Rector\Assign\CombinedAssignRector;
 use Rector\CodeQuality\Rector\BooleanAnd\RepeatedAndNotEqualToNotInArrayRector;
+use Rector\CodeQuality\Rector\BooleanNot\NegatedAndsToPositiveOrsRector;
+use Rector\CodeQuality\Rector\BooleanNot\SimplifyDeMorganBinaryRector;
 use Rector\CodeQuality\Rector\BooleanOr\RepeatedOrEqualToInArrayRector;
 use Rector\CodeQuality\Rector\Catch_\ThrowWithPreviousExceptionRector;
 use Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector;
@@ -134,12 +136,14 @@ return RectorConfig::configure()
         ExplicitNullableObjectInstanceRector::class,
         ExplicitReturnNullRector::class,
         InlineArrayReturnAssignRector::class,
+        NegatedAndsToPositiveOrsRector::class,
         OwnClassNameToSelfRector::class,
         OwnClassTypeToSelfRector::class,
         RemoveAlwaysElseRector::class,
         RepeatedAndNotEqualToNotInArrayRector::class,
         RepeatedOrEqualToInArrayRector::class,
         SimplifyArraySearchRector::class,
+        SimplifyDeMorganBinaryRector::class,
         SimplifyEmptyCheckOnEmptyArrayRector::class,
         SimplifyIfReturnBoolRector::class,
         SplitDoubleAssignRector::class,

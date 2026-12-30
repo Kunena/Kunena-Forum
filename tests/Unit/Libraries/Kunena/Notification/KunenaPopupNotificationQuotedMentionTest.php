@@ -55,7 +55,7 @@ class KunenaPopupNotificationQuotedMentionTest extends UnitTestCase
 
         $this->assertStringContainsString('KunenaMessage::getMentionedUserIds(KunenaMessage::mentionText((string) $message->message))', $source);
         $this->assertStringContainsString(" AS ' . \$db->quoteName('catsub')", $source);
-        $this->assertStringContainsString('if (!$row->own && !($row->topicsub > 0) && !(!$row->parent && (int) ($row->catsub ?? 0) === 1)) {', $source);
+        $this->assertStringContainsString('if (!$row->own && !($row->topicsub > 0) && ($row->parent || (int) ($row->catsub ?? 0) !== 1)) {', $source);
     }
 
     /**

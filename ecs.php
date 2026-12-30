@@ -10,7 +10,6 @@ use PhpCsFixer\Fixer\CastNotation\CastSpacesFixer;
 use PhpCsFixer\Fixer\ClassNotation\ClassDefinitionFixer;
 use PhpCsFixer\Fixer\Comment\NoTrailingWhitespaceInCommentFixer;
 use PhpCsFixer\Fixer\ControlStructure\TrailingCommaInMultilineFixer;
-use PhpCsFixer\Fixer\FunctionNotation\NativeFunctionInvocationFixer;
 use PhpCsFixer\Fixer\Import\FullyQualifiedStrictTypesFixer;
 use PhpCsFixer\Fixer\Import\GlobalNamespaceImportFixer;
 use PhpCsFixer\Fixer\LanguageConstruct\CombineConsecutiveIssetsFixer;
@@ -36,7 +35,6 @@ return ECSConfig::configure()
         CombineConsecutiveUnsetsFixer::class,
         FullyQualifiedStrictTypesFixer::class,
         GlobalNamespaceImportFixer::class,
-        NativeFunctionInvocationFixer::class,
         NoTrailingCommaInSinglelineFixer::class,
         NoWhitespaceInBlankLineFixer::class,
         TrailingCommaInMultilineFixer::class,
@@ -50,13 +48,6 @@ return ECSConfig::configure()
         '*/kunena/External/*',
         NoTrailingWhitespaceInCommentFixer::class => $templates,
         StatementIndentationFixer::class          => $templates,
-        NativeFunctionInvocationFixer::class      => [
-            ...$templates,
-            // The functions of these tests replace the ones of PHP and call them with the backslash.
-            '*/ToolsControllerEmptyCachesTest.php',
-            '*/KunenaAttachmentDeleteFileTest.php',
-            '*/InboxAttachmentsFolderTest.php',
-        ],
         // These methods are called by their names: by NBBC, the diagnostics, the layouts and the tasks of the requests.
         CamelCapsMethodNameSniff::class => ['*/src/BBCode/*', '*/KunenaDiagnostics.php', '*/KunenaIcons.php', '*/KunenaTemplate.php', '*/site/src/Controllers/TopicsController.php'],
         // Joomla and Kunena load the installer scripts and the template classes by these names.

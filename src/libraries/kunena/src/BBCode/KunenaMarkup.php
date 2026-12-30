@@ -615,7 +615,21 @@ final class KunenaMarkup
                         $out[] = '[/li][/' . $list['type'] . ']';
                     }
 
-                    $out[] = '[/li]' . $item;
+                    // An item of the other kind starts a list of its own: a number behind a bullet was a bullet, and the next number was text.
+                    if (end($stack)['type'] === $type) {
+                        $out[] = '[/li]' . $item;
+
+                        continue;
+                    }
+
+                    // Less deep than the list which ended here, but still deeper than this one: the new list is in its item.
+                    if ($indent <= end($stack)['indent']) {
+                        $list  = array_pop($stack);
+                        $out[] = '[/li][/' . $list['type'] . ']';
+                    }
+
+                    $stack[] = ['type' => $type, 'indent' => $indent];
+                    $out[]   = '[' . $type . ']' . $item;
                 }
 
                 continue;

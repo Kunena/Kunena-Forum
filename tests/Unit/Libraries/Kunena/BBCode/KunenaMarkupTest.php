@@ -214,6 +214,26 @@ class KunenaMarkupTest extends UnitTestCase
         $this->assertSame("0. zero\n[ol][li]one\n[/li][li]two\n[/li][/ol]", KunenaMarkup::toBBCode("0. zero\n1. one\n2. two", true, false));
     }
 
+    /**
+     * An item of the other kind starts a list of its own: a number behind a bullet became a bullet, and a bullet behind a number got a number.
+     */
+    public static function mixedLists(): array
+    {
+        return [
+            'a number behind a bullet'    => ["- a\n1. b\n2. c", "[ul][li]a\n[/li][/ul]\n[ol][li]b\n[/li][li]c\n[/li][/ol]"],
+            'a bullet behind a number'    => ["1. a\n- b", "[ol][li]a\n[/li][/ol]\n[ul][li]b\n[/li][/ul]"],
+            'in a list'                   => ["- a\n  - b\n  1. c\n- d", "[ul][li]a\n[ul][li]b\n[/li][/ul]\n[ol][li]c\n[/li][/ol]\n[/li][li]d\n[/li][/ul]"],
+            'less deep, still in an item' => ["- a\n    - b\n  1. c", "[ul][li]a\n[ul][li]b\n[/li][/ul]\n[ol][li]c\n[/li][/ol]\n[/li][/ul]"],
+            'the same kind'               => ["1. a\n   - b\n2. c", "[ol][li]a\n[ul][li]b\n[/li][/ul]\n[/li][li]c\n[/li][/ol]"],
+        ];
+    }
+
+    #[DataProvider('mixedLists')]
+    public function testAnItemOfTheOtherKindStartsAList(string $text, string $expected): void
+    {
+        $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, false));
+    }
+
     public static function slowTexts(): array
     {
         return [

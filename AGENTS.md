@@ -97,6 +97,8 @@ vendor/bin/rector process --dry-run
   frontend in `src/site/language` (`com_kunena.templates.ini` for the layouts, `kunena_tmpl_<template>.ini` for the keys of one
   template), the backend in `src/admin/language`. A key is defined once in all of them (`LanguageKeysOnceTest`: the last one
   wins), and a line with a wrong quote breaks the whole file for Joomla (`LanguageFilesTest`).
+- Language freeze of 8.0 (since 2026-12-30): add no new language key on `K8.0`. Use an existing key which fits; a change which
+  needs a new one waits for 8.1. Never write the text in the code instead.
 - A change in a layout of one template usually needs the same change in the other templates.
 - Commit messages are one line and start with the branch: `[K8.0] Keep recent uploads in the clean-up of pending attachments`.
   The titles of pull requests too. No `Co-Authored-By` line in a commit, no "Generated with" line in a pull request.

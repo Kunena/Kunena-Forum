@@ -25,7 +25,7 @@ class QuickiconUpdateStaysOffTest extends UnitTestCase
         $this->requireJoomla();
         require_once Files::path('src/plugins/plg_quickicon_kunena/script.php');
 
-        $script = new class () extends \plgQuickiconKunenaInstallerScript {
+        $script = new class () extends \PlgQuickiconKunenaInstallerScript {
             public int $enabled = 0;
 
             public function __construct()

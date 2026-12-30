@@ -206,6 +206,14 @@ class KunenaMarkupTest extends UnitTestCase
         $this->assertStringContainsString('[li]b', KunenaMarkup::toBBCode("1. a\n2. b", true, false));
     }
 
+    /**
+     * The number 0 is not the first one of a list either: "0. zero" was shown as "1. zero", and the items behind it one too high.
+     */
+    public function testTheNumberZeroStays(): void
+    {
+        $this->assertSame("0. zero\n[ol][li]one\n[/li][li]two\n[/li][/ol]", KunenaMarkup::toBBCode("0. zero\n1. one\n2. two", true, false));
+    }
+
     public static function slowTexts(): array
     {
         return [

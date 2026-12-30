@@ -599,10 +599,10 @@ final class KunenaMarkup
 
             // List item.
             // A list starts with 1: "2. No, that is wrong" (an answer to the second question) was shown as "1. No, that is wrong". Such a line
-            // stays text, with its number.
+            // stays text, with its number. So does a 0.
             $found = $this->listItem($line);
 
-            if ($found && ($found[1] === 'ul' || $found[3] <= 1 || ($stack && $this->continuesList($stack, $found[0], $found[1])))) {
+            if ($found && ($found[1] === 'ul' || $found[3] === 1 || ($stack && $this->continuesList($stack, $found[0], $found[1])))) {
                 [$indent, $type, $content] = $found;
                 $item                      = '[li]' . $this->inline($content);
 

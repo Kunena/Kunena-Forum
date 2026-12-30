@@ -426,11 +426,10 @@ class KunenaUpload
      *
      * @param   int  $fileSize  filesize
      *
-     * @return boolean
      * @throws Exception
      * @since Kunena 6.0
      */
-    protected function checkFileSizeAvatar(int $fileSize)
+    protected function checkFileSizeAvatar(int $fileSize): false|int
     {
         if ($fileSize > \intval(KunenaConfig::getInstance()->avatarSize * 1024)) {
             return false;
@@ -445,12 +444,10 @@ class KunenaUpload
      *
      * @param   int  $fileSize  The size of file in bytes
      *
-     * @return  integer
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
-    protected function checkFileSizeFileAttachment(int $fileSize)
+    protected function checkFileSizeFileAttachment(int $fileSize): false|int
     {
         $file = $fileSize > KunenaConfig::getInstance()->fileSize * 1024;
 
@@ -468,12 +465,10 @@ class KunenaUpload
      * @param   int     $fileSize    The size of file in bytes
      * @param   string  $image_type  The type of image : avatar or attachment image
      *
-     * @return  boolean
-     *
      * @throws Exception
      * @since   Kunena 6.0
      */
-    protected function checkFileSizeImage(int $fileSize, string $image_type)
+    protected function checkFileSizeImage(int $fileSize, string $image_type): false|int
     {
         if ($image_type === 'avatar') {
             $config_size = KunenaConfig::getInstance()->avatarSize;
@@ -496,11 +491,10 @@ class KunenaUpload
      *
      * @param   int  $filesize  The size of file in bytes
      *
-     * @return boolean
      * @throws Exception
      * @since Kunena 6.0
      */
-    protected function checkFileSizeImageAttachment($filesize)
+    protected function checkFileSizeImageAttachment($filesize): false|int
     {
         $image = $filesize > \intval(KunenaConfig::getInstance()->imageSize * 1024);
 

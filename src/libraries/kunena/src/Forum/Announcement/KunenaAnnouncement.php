@@ -150,12 +150,11 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseNotBanned(KunenaUser $user)
+    protected function authoriseNotBanned(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         $banned = $user->isBanned();
 
@@ -175,12 +174,11 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseRead(KunenaUser $user)
+    protected function authoriseRead(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         if (!$this->exists()) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 404);
@@ -446,11 +444,9 @@ class KunenaAnnouncement extends KunenaDatabaseObject
     }
 
     /**
-     * @return  boolean
-     *
      * @since   Kunena 6.0
      */
-    protected function saveInternal()
+    protected function saveInternal(): bool
     {
         $options = ['defaultgroup' => 'com_kunena'];
         $cache   = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController('output', $options);

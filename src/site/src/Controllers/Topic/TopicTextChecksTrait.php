@@ -191,10 +191,9 @@ trait TopicTextChecksTrait
     /**
      * Remove links in message content
      *
-     * @return array|string|string[]|null
      * @since Kunena 5.2.0
      */
-    protected function removeLinksInMessage($text)
+    protected function removeLinksInMessage($text): string
     {
         // Every tag of a link, an image or an e-mail address, in any case and also without a value ([img]http://93.184.216.34/a[/img],
         // [URL=...]): only [url=...] and [img=...] in lower case went, and the pattern below finds no address of an IP or of a
@@ -283,12 +282,10 @@ trait TopicTextChecksTrait
      * @param   string  $text   text
      * @param   object  $topic  topic
      *
-     * @return  boolean
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function checkMaxLinks($text, $topic)
+    protected function checkMaxLinks($text, $topic): bool
     {
         $category = $topic->getCategory();
 

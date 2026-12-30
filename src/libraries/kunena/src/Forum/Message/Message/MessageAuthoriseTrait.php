@@ -38,12 +38,11 @@ trait MessageAuthoriseTrait
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseAttachmentsFile(KunenaUser $user)
+    protected function authoriseAttachmentsFile(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         if (empty($this->_config->fileUpload)) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ATTACHMENTS_NOT_ALLOWED'), 403);
@@ -77,12 +76,11 @@ trait MessageAuthoriseTrait
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseAttachmentsImage(KunenaUser $user)
+    protected function authoriseAttachmentsImage(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         if (empty($this->_config->imageUpload)) {
             return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ATTACHMENTS_NOT_ALLOWED'), 403);
@@ -114,12 +112,11 @@ trait MessageAuthoriseTrait
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseDelete(KunenaUser $user)
+    protected function authoriseDelete(KunenaUser $user): ?KunenaExceptionAuthorise
     {
 
         if (!$user->isModerator($this->getCategory()) && $this->_config->userDeleteMessage != '2') {
@@ -176,12 +173,10 @@ trait MessageAuthoriseTrait
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|boolean|null
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseEditTime(KunenaUser $user)
+    protected function authoriseEditTime(KunenaUser $user): false|KunenaExceptionAuthorise|null
     {
         // Do not perform rest of the checks to moderators and admins
         if ($user->isModerator($this->getCategory())) {
@@ -239,12 +234,11 @@ trait MessageAuthoriseTrait
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseGuestWrite(KunenaUser $user)
+    protected function authoriseGuestWrite(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check if user is guest and they can create or reply topics
         if ($user->userid == 0 && !$this->_config->pubWrite) {
@@ -257,11 +251,10 @@ trait MessageAuthoriseTrait
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
-    protected function authoriseNotHold(KunenaUser $user)
+    protected function authoriseNotHold(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         if ($this->hold) {
             // Nobody can reply to unapproved or deleted post
@@ -274,12 +267,11 @@ trait MessageAuthoriseTrait
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseOwn(KunenaUser $user)
+    protected function authoriseOwn(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Guests cannot own posts.
         if (!$user->exists()) {
@@ -300,12 +292,10 @@ trait MessageAuthoriseTrait
      *
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|bool|null
-     *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authorisePermdelete(KunenaUser $user)
+    protected function authorisePermdelete(KunenaUser $user): false|KunenaExceptionAuthorise|null
     {
         // The administrators always; a moderator (also a global one) when the option allows it to the moderators.
         if ($user->isAdmin()) {
@@ -322,12 +312,11 @@ trait MessageAuthoriseTrait
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseRead(KunenaUser $user)
+    protected function authoriseRead(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // A message of a topic the user can not read, in a category where the users only see their own topics.
         if ($this->getCategory()->params->get('ownTopicsOnly')) {
@@ -358,12 +347,11 @@ trait MessageAuthoriseTrait
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function authoriseThankyouEnabled(KunenaUser $user)
+    protected function authoriseThankyouEnabled(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // The removal of a thank you too, when the thank yous are off: only the button followed the option, a request removed the
         // thank yous (of anybody, for a moderator) all the same.
@@ -377,11 +365,10 @@ trait MessageAuthoriseTrait
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 6.0
      */
-    protected function authoriseThankyou(KunenaUser $user)
+    protected function authoriseThankyou(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Check that message is not your own
         if (!$this->_config->showThankYou) {

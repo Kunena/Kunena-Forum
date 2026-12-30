@@ -200,7 +200,7 @@ class KunenaPagination
      *
      * @since   1.5
      */
-    protected function buildDataObject()
+    protected function buildDataObject(): stdClass
     {
         $data = new stdClass();
 

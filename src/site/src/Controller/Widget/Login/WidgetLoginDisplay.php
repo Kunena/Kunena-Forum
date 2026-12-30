@@ -125,7 +125,7 @@ class WidgetLoginDisplay extends KunenaControllerDisplay
      *
      * @throws  Exception
      */
-    protected function before()
+    protected function before(): bool
     {
         parent::before();
 

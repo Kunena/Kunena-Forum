@@ -370,11 +370,10 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @since   Kunena 4.0
      */
-    protected function authoriseExists(KunenaUser $user)
+    protected function authoriseExists(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Checks if KunenaAttachment exists
         if (!$this->exists()) {
@@ -387,12 +386,11 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 4.0
      */
-    protected function authoriseOwn(KunenaUser $user)
+    protected function authoriseOwn(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // The upload of a guest which waits for its message is his in the session which made it, as when it goes into his message: he could
         // not remove it from the form, and a file which he put into the text was listed under the post a second time.
@@ -495,12 +493,11 @@ class KunenaAttachment extends KunenaDatabaseObject
     /**
      * @param   KunenaUser  $user  user
      *
-     * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
      * @since   Kunena 4.0
      */
-    protected function authoriseRead(KunenaUser $user)
+    protected function authoriseRead(KunenaUser $user): ?KunenaExceptionAuthorise
     {
         // Checks if KunenaAttachment exists
         if (!$this->exists()) {

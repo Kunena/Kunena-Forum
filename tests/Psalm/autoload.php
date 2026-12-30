@@ -72,7 +72,7 @@ $map = $joomlaRoot . '/administrator/cache/autoload_psr4.php';
 if (!is_file($map) && is_file($joomlaRoot . '/libraries/namespacemap.php')) {
     require_once $joomlaRoot . '/libraries/namespacemap.php';
 
-    (new \JNamespacePsr4Map())->create();
+    (new JNamespacePsr4Map())->create();
 }
 
 if (is_file($map) && $loader instanceof ClassLoader) {

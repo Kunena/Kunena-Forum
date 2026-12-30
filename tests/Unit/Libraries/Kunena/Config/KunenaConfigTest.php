@@ -63,7 +63,7 @@ class KunenaConfigTest extends UnitTestCase
 
     protected function tearDown(): void
     {
-        if ($this->components instanceof \ReflectionProperty) {
+        if ($this->components instanceof ReflectionProperty) {
             $this->components->setValue(null, $this->savedComponents);
             $this->components = null;
         }

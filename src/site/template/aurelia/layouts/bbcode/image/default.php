@@ -38,7 +38,7 @@ $attributesImg  = ' style="' . ((int) $config->imageHeight > 0 ? 'max-height: ' 
 // The words of alt=... as the text of the image and its tooltip; without them the text of the image is the title of the layout.
 $altText        = $alt ? (string) $alt : (string) $title;
 ?>
-<div class="kmsgimage<?php echo($style ? ' float' : ''); ?>">
+<div class="kmsgimage<?php echo $style ? ' float' : ''; ?>">
     <?php if ($canLink) :
         ?>
     <a href="<?php echo $this->escape($url); ?>" data-bs-toggle="tooltip"<?php echo $alt ? ' title="' . $this->escape((string) $alt) . '"' : ''; ?><?php echo $attributesLink; ?>>

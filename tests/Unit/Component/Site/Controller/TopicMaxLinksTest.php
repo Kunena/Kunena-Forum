@@ -105,7 +105,7 @@ class TopicMaxLinksTest extends UnitTestCase
         $config->maxLinks = 1;
 
         foreach (['me' => $me, 'config' => $config] as $name => $value) {
-            $property = new \ReflectionProperty(TopicController::class, $name);
+            $property = new ReflectionProperty(TopicController::class, $name);
             $property->setValue($controller, $value);
         }
 
@@ -180,8 +180,8 @@ class TopicMaxLinksTest extends UnitTestCase
 
     public function testATextWhichCanNotBeReadIsRefused(): void
     {
-        $limit = ini_get('pcre.backtrack_limit');
-        $jit   = ini_get('pcre.jit');
+        $limit = \ini_get('pcre.backtrack_limit');
+        $jit   = \ini_get('pcre.jit');
         ini_set('pcre.backtrack_limit', '100');
         ini_set('pcre.jit', '0');
 

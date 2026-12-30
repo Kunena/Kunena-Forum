@@ -87,7 +87,7 @@ class HtmlView extends BaseHtmlView
         )
             ->listCheck(true);
 
-        /** @var  DropdownButton $dropdown */
+        /** @var DropdownButton $dropdown */
         $dropdown = $toolbar->dropdownButton('status-group')
             ->text('JTOOLBAR_CHANGE_STATUS')
             ->toggleSplit(false)

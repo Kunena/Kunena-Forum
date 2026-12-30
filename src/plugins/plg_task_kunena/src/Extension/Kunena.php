@@ -209,7 +209,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         }
 
         try {
-            /** @var DatabaseDriver */
+            /** @var DatabaseDriver $db */
             $db  = $this->getDatabase();
             $now = new Date();
 
@@ -613,7 +613,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         }
 
         try {
-            /** @var DatabaseDriver */
+            /** @var DatabaseDriver $db */
             $db    = $this->getDatabase();
             $query = $db->createQuery()
                 ->select('id')
@@ -763,7 +763,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         }
 
         try {
-            /** @var DatabaseDriver */
+            /** @var DatabaseDriver $db */
             $db        = $this->getDatabase();
             $threshold = (new Date('now'))->modify('-' . $years . ' years')->toSql();
 

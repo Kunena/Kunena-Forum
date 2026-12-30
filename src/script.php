@@ -43,10 +43,7 @@ return new class () implements ServiceProviderInterface {
     {
         $container->set(
             InstallerScriptInterface::class,
-            new class (
-                $container->get(AdministratorApplication::class),
-                $container->get(DatabaseInterface::class),
-            ) implements InstallerScriptInterface {
+            new class ($container->get(AdministratorApplication::class), $container->get(DatabaseInterface::class)) implements InstallerScriptInterface {
                 private readonly AdministratorApplication $app;
                 private readonly DatabaseInterface $db;
 

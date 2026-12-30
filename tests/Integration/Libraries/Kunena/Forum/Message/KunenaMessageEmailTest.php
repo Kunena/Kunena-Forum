@@ -558,7 +558,7 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
         // The message as makeAnonymous() leaves it, in the request of the post.
         $message         = KunenaMessageHelper::get(self::REPLY);
         $message->userid = 0;
-        (new \ReflectionProperty($message, '_anonymousAuthor'))->setValue($message, self::AUTHOR);
+        (new ReflectionProperty($message, '_anonymousAuthor'))->setValue($message, self::AUTHOR);
 
         $message->sendMentionNotifications('', false);
 

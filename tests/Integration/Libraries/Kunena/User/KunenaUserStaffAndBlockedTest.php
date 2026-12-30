@@ -171,7 +171,7 @@ class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTes
         $profile = new \Kunena\Forum\Plugin\Kunena\Kunena\Helper\KunenaProfileKunena(new \Joomla\Registry\Registry());
         $this->assertSame([self::MODERATOR, self::MEMBER], array_map(intval(...), array_column($profile->getTopHits(5), 'id')));
 
-        $language = $this->createStub(\Joomla\CMS\Language\Language::class);
+        $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
         $saved             = Factory::$language;
         Factory::$language = $language;

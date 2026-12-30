@@ -39,7 +39,7 @@ class BootstrapTest extends UnitTestCase
 
     public function testTheTestsAreFoundByTheirNamespace(): void
     {
-        $this->assertTrue(class_exists(\Kunena\Tests\Unit\Support\Files::class));
+        $this->assertTrue(class_exists(Support\Files::class));
         $this->assertTrue(class_exists(UnitTestCase::class));
     }
 

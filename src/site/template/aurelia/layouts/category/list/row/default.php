@@ -17,7 +17,9 @@ namespace Kunena\Forum\Site;
 
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 
+/** @var KunenaTopic $topic */
 $topic  = $this->category->getLastTopic();
 // The avatar of the last poster, whose profile its link opens (it was the picture of the author of the topic).
 $avatar = $this->config->avatarOnCategory ? $topic->getLastPostAuthor()->getAvatarImage(KunenaFactory::getTemplate()->params->get('avatarType'), 'thumb') : null;

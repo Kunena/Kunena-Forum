@@ -301,7 +301,7 @@ class KunenaView extends HtmlView
 
         KunenaProfiler::enabled() ? $this->profiler->start("display {$viewName}/{$layoutName}") : null;
 
-        if (!$this->embedded && isset($this->common)) {
+        if (!$this->embedded && $this->common !== null) {
             if ($this->config->boardOffline && !$this->me->isAdmin()) {
                 // Forum is offline
                 Factory::getApplication()->setHeader('Status', '503 Service Temporarily Unavailable', true);

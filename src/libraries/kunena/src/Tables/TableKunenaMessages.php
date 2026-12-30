@@ -231,7 +231,7 @@ class TableKunenaMessages extends KunenaTable
             $this->time = Factory::getDate()->toUnix();
         }
 
-        if (isset($this->modified_reason)) {
+        if ($this->modified_reason !== null) {
             $this->modified_reason = trim((string) $this->modified_reason);
         }
 

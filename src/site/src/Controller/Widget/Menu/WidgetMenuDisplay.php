@@ -113,8 +113,8 @@ class WidgetMenuDisplay extends KunenaControllerDisplay
         $this->list      = KunenaMenuHelper::getList($parameters);
         $this->menu      = $this->app->getMenu();
         $this->active    = $this->menu->getActive();
-        $this->active_id = isset($this->active) ? $this->active->id : $this->menu->getDefault()?->id;
-        $this->path      = isset($this->active) ? $this->active->tree : [];
+        $this->active_id = $this->active !== null ? $this->active->id : $this->menu->getDefault()?->id;
+        $this->path      = $this->active !== null ? $this->active->tree : [];
         $this->showAll   = $parameters->get('showAllChildren');
 
         if ($parameters->get('pageclass_sfx') !== null) {

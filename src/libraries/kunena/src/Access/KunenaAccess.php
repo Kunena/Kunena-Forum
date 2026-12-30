@@ -143,7 +143,7 @@ class KunenaAccess
         }
 
         // If values were not cached (or users permissions have been changed), force reload
-        if (!isset($this->adminsByCatid)) {
+        if ($this->adminsByCatid === null) {
             $this->clearCache();
         }
 

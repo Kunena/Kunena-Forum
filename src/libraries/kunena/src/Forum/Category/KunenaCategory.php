@@ -1769,7 +1769,7 @@ class KunenaCategory extends KunenaDatabaseObject
      */
     public function getAliases(): ?array
     {
-        if (!isset($this->_aliases)) {
+        if ($this->_aliases === null) {
             $db    = Factory::getContainer()->get('DatabaseDriver');
             $query = $db->createQuery();
             $query->select('*')

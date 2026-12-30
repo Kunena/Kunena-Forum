@@ -91,7 +91,7 @@ class KunenaParserProfilerTest extends UnitTestCase
         $this->replace(Factory::class, 'application', $application);
         $this->replace(Factory::class, 'language', $language);
 
-        // The profiler starts empty: no items and no open item. KunenaProfilerItem is in the file of KunenaProfiler.
+        // The profiler starts empty: no items and no open item.
         $heap       = new ReflectionProperty(KunenaProfiler::class, '_heap');
         $this->heap = $heap->getValue(KunenaProfiler::instance('Kunena'));
         $heap->setValue(KunenaProfiler::instance('Kunena'), []);

@@ -35,9 +35,6 @@ class KunenaProfilerRenderTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        // KunenaProfilerItem is in the file of KunenaProfiler.
-        class_exists(KunenaProfiler::class);
-
         $instances   = new ReflectionProperty(KunenaProfilerItem::class, '_instances');
         $heap        = new ReflectionProperty(KunenaProfiler::class, '_heap');
         $this->items = $instances->getValue();

@@ -43,6 +43,7 @@ use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
+use ReflectionMethod;
 use ReflectionProperty;
 use RuntimeException;
 
@@ -396,7 +397,7 @@ class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInt
         $message = KunenaMessageHelper::get(self::REPLY, true);
         $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET hold = 2, scheduled_time = 0 WHERE id = ' . self::REPLY)->execute();
 
-        $publishOne = new \ReflectionMethod(KunenaMessageSchedule::class, 'publishOne');
+        $publishOne = new ReflectionMethod(KunenaMessageSchedule::class, 'publishOne');
 
         $this->assertFalse($publishOne->invoke(null, $message, self::NOW));
         $this->assertSame(2, (int) $this->fetchAll('SELECT hold FROM #__kunena_messages WHERE id = ' . self::REPLY)[0]['hold']);

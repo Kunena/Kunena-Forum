@@ -12,8 +12,11 @@
 
 namespace Kunena\Tests\Unit\Component\Site\Template;
 
+use FilesystemIterator;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 /**
  * With the date format "None" (postDateFormat 'none') the Dense and Columns layout sets of Agora showed no date, as the other
@@ -36,7 +39,7 @@ class AgoraDateFormatNoneTest extends UnitTestCase
      */
     public function testNoSeparatorBeforeAnEmptyDate(): void
     {
-        $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(\dirname(__DIR__, 5) . '/src/site/template/agora/layoutsets', \FilesystemIterator::SKIP_DOTS));
+        $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(\dirname(__DIR__, 5) . '/src/site/template/agora/layoutsets', FilesystemIterator::SKIP_DOTS));
         $found    = 0;
 
         foreach ($iterator as $file) {

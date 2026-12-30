@@ -163,20 +163,3 @@ class CategoryChangesTest extends ControllerTestCase
         $this->assertFalse($this->strangerReads());
     }
 }
-
-/**
- * Runs a piece of code as a task: with the user, the rights and the session of a request.
- */
-class CategoryChangesCode
-{
-    public static ?Closure $code = null;
-
-    public static mixed $result = null;
-
-    protected ?string $redirect = null;
-
-    public function go(): void
-    {
-        self::$result = (self::$code)();
-    }
-}

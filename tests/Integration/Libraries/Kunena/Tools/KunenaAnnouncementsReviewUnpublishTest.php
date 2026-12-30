@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Tools;
 
+use Closure;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Cache\Controller\OutputController;
 use Joomla\CMS\Factory;
@@ -55,7 +56,7 @@ class KunenaAnnouncementsReviewUnpublishTest extends IntegrationTestCase impleme
         // The cache records the groups which it empties.
         // (clean() of the cache is a magic method of the controller of Joomla: a subclass has it.)
         $output = new class () extends OutputController {
-            public ?\Closure $onClean = null;
+            public ?Closure $onClean = null;
 
             public function __construct()
             {

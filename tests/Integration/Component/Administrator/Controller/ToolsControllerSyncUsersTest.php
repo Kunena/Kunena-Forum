@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 
+use Closure;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Language;
@@ -87,7 +88,7 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
         // The accounts: their delete of Joomla is recorded (its clean-up is the work of the plugins, tested with them).
         $userFactory->method('loadUserById')->willReturnCallback(function (int $id): User {
             $user = new class () extends User {
-                public ?\Closure $onDelete = null;
+                public ?Closure $onDelete = null;
 
                 public function authorise($action, $assetname = null)
                 {
@@ -123,7 +124,7 @@ class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTest
         $application->setContainer($container);
         // The administrator 1 of the forum, who may delete the users of Joomla (or not), and is no super user.
         $me = new class () extends User {
-            public ?\Closure $may = null;
+            public ?Closure $may = null;
 
             public function authorise($action, $assetname = null)
             {

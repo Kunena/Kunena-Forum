@@ -16,6 +16,7 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
+use ReflectionMethod;
 
 /**
  * In read-only mode ("Allow users only to read messages") the tasks which change the forum are refused by the controller: their
@@ -45,7 +46,7 @@ class KunenaControllerReadOnlyTest extends UnitTestCase
 
         $reflection = new ReflectionClass($class);
         $tasks      = $reflection->getProperty('readOnlyRefusedTasks')->getDefaultValue();
-        $methods    = array_map(strtolower(...), array_map(static fn (\ReflectionMethod $method): string => $method->getName(), $reflection->getMethods()));
+        $methods    = array_map(strtolower(...), array_map(static fn (ReflectionMethod $method): string => $method->getName(), $reflection->getMethods()));
 
         foreach ($tasks as $task) {
             $this->assertContains($task, $methods, "$task is a task of $class");

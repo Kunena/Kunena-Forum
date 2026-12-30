@@ -20,6 +20,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Tests\Unit\Support\LoadsRoute;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionProperty;
+use Throwable;
 
 /**
  * The REST API has no menu: Joomla throws an exception for it. The class of the addresses asked for it when it was loaded, in the middle
@@ -48,7 +49,7 @@ class KunenaRouteApiTest extends UnitTestCase
             $config->setValue(null, $this->bare(KunenaConfig::class));
             KunenaRoute::initialize();
             $started = KunenaRoute::$adminApp;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $error = $e->getMessage();
         } finally {
             [Factory::$application, KunenaRoute::$adminApp, $before] = $saved;

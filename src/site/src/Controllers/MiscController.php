@@ -19,7 +19,6 @@ use Exception;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
-use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -105,9 +104,6 @@ class MiscController extends KunenaController
     {
         $id  = $this->input->getString('id', '');
         $key = $this->input->getString('key', '');
-
-        // KunenaBBCodeLibrary is in the file of KunenaBBCode.
-        class_exists(KunenaBBCode::class);
 
         // The ids of X have 19 digits since 2022: any id which is an integer of PHP (renderTweet() takes an int).
         if (!ctype_digit($id) || (string) (int) $id !== $id || !hash_equals(KunenaBBCodeLibrary::tweetKey($id), $key)) {

@@ -12,10 +12,13 @@
 
 namespace Kunena\Tests\Unit\Codebase;
 
+use FilesystemIterator;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Phing\Io\DirectoryScanner;
 use Phing\Phing;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 use SimpleXMLElement;
 
 /**
@@ -35,9 +38,9 @@ class PackageMediaFilesTest extends UnitTestCase
 
     protected function tearDown(): void
     {
-        $files = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($this->folder, \FilesystemIterator::SKIP_DOTS),
-            \RecursiveIteratorIterator::CHILD_FIRST,
+        $files = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($this->folder, FilesystemIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::CHILD_FIRST,
         );
 
         foreach ($files as $file) {

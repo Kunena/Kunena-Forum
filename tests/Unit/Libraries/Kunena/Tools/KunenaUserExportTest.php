@@ -15,6 +15,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 use Kunena\Forum\Libraries\Tools\KunenaUserExport as E;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use stdClass;
 
 /**
  * The tool "User data export" turns the domains of the privacy plugin of Kunena into plain data, and names the files of
@@ -24,7 +25,7 @@ class KunenaUserExportTest extends UnitTestCase
 {
     public function testTheDomainsBecomePlainData(): void
     {
-        $field = static fn (string $name, $value): \stdClass => (object) ['name' => $name, 'value' => $value];
+        $field = static fn (string $name, $value): stdClass => (object) ['name' => $name, 'value' => $value];
         $item  = new readonly class ([$field('id', 5), $field('subject', 'Hello')]) {
             public function __construct(private array $fields)
             {

@@ -110,9 +110,6 @@ class KunenaBBCodeCheck
      */
     public static function tagsOnSite(): array
     {
-        // The library is declared in the file of KunenaBBCode: the autoloader finds it through that class.
-        class_exists(KunenaBBCode::class);
-
         $defaults = (new ReflectionClass(KunenaBBCodeLibrary::class))->getDefaultProperties();
 
         return self::tags((array) ($defaults['default_tag_rules'] ?? []));

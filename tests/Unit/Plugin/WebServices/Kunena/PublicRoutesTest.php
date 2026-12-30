@@ -20,6 +20,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Plugin\WebServices\Kunena\Extension\Kunena;
 use Kunena\Tests\Unit\UnitTestCase;
 use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * Joomla logs the user of an API token in only on a route which is not public. The lists were public for every request, so the token was
@@ -40,7 +41,7 @@ class PublicRoutesTest extends UnitTestCase
 
         $input  = new Input([]);
         $values = new Input($server);
-        (new \ReflectionProperty(Input::class, 'inputs'))->setValue($input, ['server' => $values]);
+        (new ReflectionProperty(Input::class, 'inputs'))->setValue($input, ['server' => $values]);
 
         $app = $this->createStub(CMSApplication::class);
         $app->method('getInput')->willReturn($input);

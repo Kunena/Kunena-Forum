@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
+use Closure;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Component\ComponentRecord;
 use Joomla\CMS\Factory;
@@ -60,7 +61,7 @@ class UserControllerBanMailTest extends ControllerTestCase
 
         // As PHPMailer: a mail without a text is refused.
         $mailer = new class (true) extends Mail {
-            public ?\Closure $report = null;
+            public ?Closure $report = null;
 
             public function send()
             {

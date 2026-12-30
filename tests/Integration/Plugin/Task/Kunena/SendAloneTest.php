@@ -26,6 +26,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
 use mysqli;
 use ReflectionClass;
 use ReflectionMethod;
+use ReflectionProperty;
 
 /**
  * Joomla starts a task again when its run takes more than five minutes, also when that run is still busy: both runs of the mail queue
@@ -67,7 +68,7 @@ class SendAloneTest extends LibraryTestCase
         Factory::$container->share('config', static fn (): Registry => new Registry());
         $this->replace(ComponentHelper::class, 'components', ['com_kunena' => (object) ['id' => 1, 'enabled' => 1]]);
         $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
-        (new \ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['email' => 'forum@example.org', 'sendEmails' => $sendEmails, 'emailBatchSize' => 50, 'profiler' => 0, 'fallbackEnglish' => 0, 'debug' => 0]);
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['email' => 'forum@example.org', 'sendEmails' => $sendEmails, 'emailBatchSize' => 50, 'profiler' => 0, 'fallbackEnglish' => 0, 'debug' => 0]);
         $this->replace(KunenaConfig::class, 'instance', $config);
 
         $this->insertRow('#__kunena_notifications_mailsqueue', [

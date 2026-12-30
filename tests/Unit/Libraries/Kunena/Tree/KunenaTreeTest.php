@@ -14,6 +14,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Tree;
 
 use Kunena\Forum\Libraries\Tree\KunenaTree;
 use Kunena\Tests\Unit\UnitTestCase;
+use stdClass;
 
 /**
  * The tree of the categories: the order, the levels and the lines in front of the names (the list of the categories of the backend, the
@@ -26,7 +27,7 @@ class KunenaTreeTest extends UnitTestCase
      */
     private function tree(array $parents): KunenaTree
     {
-        return new KunenaTree(array_map(static fn (int $id, int $parent): \stdClass => (object) ['id' => $id, 'parentid' => $parent], array_keys($parents), $parents));
+        return new KunenaTree(array_map(static fn (int $id, int $parent): stdClass => (object) ['id' => $id, 'parentid' => $parent], array_keys($parents), $parents));
     }
 
     public function testTheChildrenComeRightAfterTheirParent(): void

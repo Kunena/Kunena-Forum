@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Integration\Component\Site\Template\Aurelia;
 
 use Closure;
+use Exception;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\Input\Input;
@@ -126,7 +127,7 @@ class WriteAccessCategoryTest extends LibraryTestCase
     {
         $category = $this->createStub(KunenaCategory::class);
         $category->method('isAuthorised')->willReturnCallback(static fn ($action): bool => \in_array($action, $allowed, true));
-        $category->method('tryAuthorise')->willReturnCallback(static fn ($action): ?\Exception => \in_array($action, $allowed, true) ? null : new \Exception('no'));
+        $category->method('tryAuthorise')->willReturnCallback(static fn ($action): ?Exception => \in_array($action, $allowed, true) ? null : new Exception('no'));
         $category->method('exists')->willReturn(true);
 
         return $category;

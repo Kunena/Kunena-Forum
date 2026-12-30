@@ -20,7 +20,6 @@ use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
 use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Forum\Topic\User\Read\KunenaRead;
-use Kunena\Forum\Libraries\Tables\KunenaUserRead;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -92,26 +91,5 @@ class KunenaReadDuplicateTest extends IntegrationTestCase implements DBTestInter
 
         $this->assertTrue($read->save());
         $this->assertSame([['message_id' => 8, 'time' => 2000]], $this->fetchAll('SELECT message_id, time FROM #__kunena_user_read WHERE user_id = 42 AND topic_id = 5'));
-    }
-}
-
-/**
- * The mark of the test: its user and its topic are not checked (the helpers of the users and topics need a whole site).
- */
-class UncheckedRead extends KunenaRead
-{
-    public function getTable($type = 'Kunena\\Forum\\Libraries\\Tables\\', $prefix = 'KunenaUserRead'): KunenaUserRead
-    {
-        return new class (Factory::getContainer()->get(DatabaseInterface::class)) extends KunenaUserRead {
-            public function check(): bool
-            {
-                return true;
-            }
-        };
-    }
-
-    public function load($topic_id = null, $user = null): bool
-    {
-        return true;
     }
 }

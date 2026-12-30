@@ -12,8 +12,11 @@
 
 namespace Kunena\Tests\Unit\Component\Site\Controller;
 
+use FilesystemIterator;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
 
 /**
  * A page without an Itemid is not redirected when the visitor sees no menu item of the forum: its parameters ($params) must still
@@ -26,7 +29,7 @@ class MissingItemidPageParamsTest extends UnitTestCase
 {
     public function testTheParametersOfThePageAreNotTheRedirect(): void
     {
-        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src/site/src/Controller'), \FilesystemIterator::SKIP_DOTS));
+        $files = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src/site/src/Controller'), FilesystemIterator::SKIP_DOTS));
         $pages = 0;
 
         foreach ($files as $file) {

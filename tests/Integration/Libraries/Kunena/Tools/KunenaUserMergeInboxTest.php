@@ -29,6 +29,8 @@ use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
+use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * The tool "Merge users" and the plugin Inbox: the private messages, the notifications, the files and the blocks of the merged account
@@ -74,8 +76,8 @@ class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInte
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
 
-        $config = (new \ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
-        (new \ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['ratingEnabled' => 0, 'readOnly' => 0]);
+        $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['ratingEnabled' => 0, 'readOnly' => 0]);
 
         $this->saved = [
             'container'   => Factory::$container,
@@ -110,7 +112,7 @@ class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInte
      */
     private function replace(string $class, string $name, mixed $value): mixed
     {
-        $property = new \ReflectionProperty($class, $name);
+        $property = new ReflectionProperty($class, $name);
         $old      = $property->getValue();
         $property->setValue(null, $value);
 

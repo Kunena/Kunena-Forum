@@ -24,8 +24,8 @@ use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
 use Joomla\Event\DispatcherInterface;
-use Joomla\Registry\Registry;
 use Joomla\Input\Input;
+use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
@@ -45,9 +45,9 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\DBTestHelper;
 use Kunena\Tests\Integration\LibraryTestCase;
 use Kunena\Tests\Integration\SchemaGenerator;
+use PHPUnit\Framework\MockObject\Stub;
 use Psr\Log\NullLogger;
 use ReflectionProperty;
-use PHPUnit\Framework\MockObject\Stub;
 
 /**
  * A test which runs a task of a controller against the database of the tests: the request, its token and the user of the test are

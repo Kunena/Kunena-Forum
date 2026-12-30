@@ -13,7 +13,6 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Html;
 
 use Joomla\CMS\Uri\Uri;
-use Kunena\Forum\Libraries\Html\KunenaLinkPreview;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
@@ -137,16 +136,5 @@ class KunenaLinkPreviewDeadlineTest extends UnitTestCase
 
         $this->assertLessThan(3, microtime(true) - $start, 'The fetch ends with its time.');
         $this->assertStringStartsWith('x', (string) $html, 'What came in time is read.');
-    }
-}
-
-/**
- * The link preview with the address of the test server as a public address (the server of the test is on this computer).
- */
-class LocalLinkPreview extends KunenaLinkPreview
-{
-    protected static function isPublicAddress(string $ip): bool
-    {
-        return true;
     }
 }

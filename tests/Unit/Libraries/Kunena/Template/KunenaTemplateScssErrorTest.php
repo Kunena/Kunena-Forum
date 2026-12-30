@@ -13,8 +13,8 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Template;
 
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
-use KunenaScssPhp\ScssPhp\Compiler;
 use Kunena\Tests\Unit\UnitTestCase;
+use KunenaScssPhp\ScssPhp\Compiler;
 use ReflectionProperty;
 
 /**

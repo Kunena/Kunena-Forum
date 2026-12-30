@@ -14,6 +14,7 @@ namespace Kunena\Tests\Unit\Plugin\Quickicon\Kunena;
 
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
+use PlgQuickiconKunenaInstallerScript;
 
 /**
  * The quick icon is switched on when it is installed, not at an update of the forum: an administrator may have switched it off.
@@ -25,7 +26,7 @@ class QuickiconUpdateStaysOffTest extends UnitTestCase
         $this->requireJoomla();
         require_once Files::path('src/plugins/plg_quickicon_kunena/script.php');
 
-        $script = new class () extends \PlgQuickiconKunenaInstallerScript {
+        $script = new class () extends PlgQuickiconKunenaInstallerScript {
             public int $enabled = 0;
 
             public function __construct()

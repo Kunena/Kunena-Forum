@@ -20,14 +20,13 @@ use Joomla\Database\DatabaseDriver;
 use Joomla\Database\DatabaseInterface;
 use Joomla\DI\Container;
 use Joomla\Event\Dispatcher;
+use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
-use RuntimeException;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Integration\KunenaProfile;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
-use Joomla\Registry\Registry;
-use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
-use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxHelper;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\KunenaPrivateInbox;
 use Kunena\Tests\Integration\DBTestInterface;
@@ -36,6 +35,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
+use RuntimeException;
 
 /**
  * The names in the inbox: the page puts every value of the JSON into the page escaped (esc() of its script), so the names come as

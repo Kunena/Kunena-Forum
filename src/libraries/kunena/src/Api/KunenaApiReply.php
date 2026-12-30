@@ -20,7 +20,6 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Uri\Uri;
-use Kunena\Forum\Libraries\BBCode\KunenaBBCode;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLibrary;
 use Kunena\Forum\Libraries\BBCode\KunenaBBCodeLinks;
 use Kunena\Forum\Libraries\Event\KunenaCheckSpamEvent;
@@ -129,7 +128,6 @@ abstract class KunenaApiReply
         }
 
         // Only the tags of the forum: "[Solved]" is text, which the page shows as it is.
-        class_exists(KunenaBBCode::class);
         $tags = (new ReflectionClass(KunenaBBCodeLibrary::class))->getDefaultProperties()['default_tag_rules'];
         $tags = implode('|', array_map(static fn (int|string $tag): string => preg_quote((string) $tag, '/'), array_keys($tags)));
 

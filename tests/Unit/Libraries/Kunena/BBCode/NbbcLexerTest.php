@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\BBCode;
 
+use Exception;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
@@ -44,7 +45,7 @@ class NbbcLexerTest extends UnitTestCase
     public function testTheExceptionOfTheLexerExists(): void
     {
         $this->assertTrue(class_exists(BBCodeException::class));
-        $this->assertTrue(is_subclass_of(BBCodeException::class, \Exception::class));
+        $this->assertTrue(is_subclass_of(BBCodeException::class, Exception::class));
     }
 
     public function testAnUnclosedTagWithManyQuotesIsText(): void

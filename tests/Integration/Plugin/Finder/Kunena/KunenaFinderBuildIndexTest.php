@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Plugin\Finder\Kunena;
 
+use Closure;
 use Joomla\CMS\Application\AdministratorApplication;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
@@ -50,6 +51,7 @@ use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionMethod;
 use ReflectionProperty;
+use stdClass;
 
 /**
  * The index of Smart Search, built in batches (Smart Search > Index, or the indexer of the scheduler): every message is indexed once.
@@ -196,7 +198,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
 
         // The state of the indexer of Joomla: batches of 2 messages, 3 messages to index.
-        $state               = new \stdClass();
+        $state               = new stdClass();
         $state->batchSize    = 2;
         $state->batchOffset  = 0;
         $state->totalItems   = 3;
@@ -235,7 +237,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         });
         (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
 
-        $state              = new \stdClass();
+        $state              = new stdClass();
         $state->batchSize   = 10;
         $state->batchOffset = 0;
         $state->totalItems  = 3;
@@ -278,7 +280,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         });
         (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
 
-        $state              = new \stdClass();
+        $state              = new stdClass();
         $state->batchSize   = 10;
         $state->batchOffset = 0;
         $state->totalItems  = 3;
@@ -325,7 +327,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         });
         (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
 
-        $state              = new \stdClass();
+        $state              = new stdClass();
         $state->batchSize   = 10;
         $state->batchOffset = 0;
         $state->totalItems  = 3;
@@ -370,7 +372,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         (new ReflectionProperty(Kunena::class, 'indexer'))->setValue($plugin, $indexer);
 
         // Batches of 2 messages, 4 messages to index (the message 2 has no text).
-        $state               = new \stdClass();
+        $state               = new stdClass();
         $state->batchSize    = 2;
         $state->batchOffset  = 0;
         $state->totalItems   = 4;
@@ -473,7 +475,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
 
             // A new topic gets its first post after the message was saved (and indexed as a reply): where the guests see only the first
             // post, it is indexed again, else they do not find it. Not in the other categories.
-            $first = static fn (int $id): \Closure => static fn () => $db->setQuery('UPDATE #__kunena_topics SET first_post_id = ' . $id . ' WHERE id = 1')->execute();
+            $first = static fn (int $id): Closure => static fn () => $db->setQuery('UPDATE #__kunena_topics SET first_post_id = ' . $id . ' WHERE id = 1')->execute();
             $this->saveTopic($plugin, $first(4));
             $this->assertSame([], $items);
             KunenaCategoryHelper::get(3)->params = new Registry(['teaser' => '1']);
@@ -717,7 +719,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         try {
             foreach ([false, true] as $multilingual) {
                 Multilanguage::$enabled = $multilingual;
-                $state                  = new \stdClass();
+                $state                  = new stdClass();
                 $state->batchSize       = 1;
                 $state->batchOffset     = 0;
                 $state->totalItems      = 1;

@@ -17,6 +17,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Site\Controllers\UserController;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 use Kunena\Tests\Unit\Support\Files;
+use ReflectionProperty;
 
 /**
  * The numbers of the topics and posts of a category on a multilingual site: they counted all the languages, and the list under them showed
@@ -59,7 +60,7 @@ class KunenaCategoryLanguageCountsTest extends ControllerTestCase
 
         foreach (KunenaCategoryHelper::$_instances as $instance) {
             foreach (['_topics', '_posts', '_lastcat'] as $property) {
-                (new \ReflectionProperty(KunenaCategory::class, $property))->setValue($instance, false);
+                (new ReflectionProperty(KunenaCategory::class, $property))->setValue($instance, false);
             }
         }
 
@@ -114,7 +115,7 @@ class KunenaCategoryLanguageCountsTest extends ControllerTestCase
     {
         $this->numbers(self::CATEGORY, null);
         $section = KunenaCategoryHelper::get(self::SECTION);
-        $counted = new \ReflectionProperty(KunenaCategory::class, '_topics');
+        $counted = new ReflectionProperty(KunenaCategory::class, '_topics');
         $counted->setValue($section, false);
 
         $this->assertTrue($section->isSection());

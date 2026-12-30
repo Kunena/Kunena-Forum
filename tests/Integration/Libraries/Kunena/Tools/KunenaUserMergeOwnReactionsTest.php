@@ -29,6 +29,8 @@ use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use PHPUnit\Framework\MockObject\Stub;
+use ReflectionClass;
+use ReflectionProperty;
 
 /**
  * The tool "Merge users": a reaction of one account on a post of the other becomes a reaction of the user on his own post, which
@@ -73,8 +75,8 @@ class KunenaUserMergeOwnReactionsTest extends IntegrationTestCase implements DBT
         $language = $this->createStub(Language::class);
         $language->method('_')->willReturnArgument(0);
 
-        $config = (new \ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
-        (new \ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['ratingEnabled' => 0, 'readOnly' => 0]);
+        $config = (new ReflectionClass(KunenaConfig::class))->newInstanceWithoutConstructor();
+        (new ReflectionProperty(KunenaConfig::class, 'config'))->setValue($config, ['ratingEnabled' => 0, 'readOnly' => 0]);
 
         $this->saved = [
             'container'   => Factory::$container,
@@ -116,7 +118,7 @@ class KunenaUserMergeOwnReactionsTest extends IntegrationTestCase implements DBT
      */
     private function replace(string $class, string $name, mixed $value): mixed
     {
-        $property = new \ReflectionProperty($class, $name);
+        $property = new ReflectionProperty($class, $name);
         $old      = $property->getValue();
         $property->setValue(null, $value);
 

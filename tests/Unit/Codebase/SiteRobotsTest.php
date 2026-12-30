@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Unit\Codebase;
 
+use FilesystemIterator;
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Menu\AbstractMenu;
@@ -20,6 +21,9 @@ use Joomla\Registry\Registry;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\TestWith;
+use RecursiveDirectoryIterator;
+use RecursiveIteratorIterator;
+use ReflectionMethod;
 
 /**
  * The option "Robots" of the site is in the global configuration, which the application gives. The component com_config has no such
@@ -31,7 +35,7 @@ class SiteRobotsTest extends UnitTestCase
     {
         $wrong = [];
 
-        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src'), \FilesystemIterator::SKIP_DOTS)) as $file) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src'), FilesystemIterator::SKIP_DOTS)) as $file) {
             if ($file->getExtension() === 'php' && str_contains((string) file_get_contents($file->getPathname()), "getParams('com_config')")) {
                 $wrong[] = $file->getPathname();
             }
@@ -47,7 +51,7 @@ class SiteRobotsTest extends UnitTestCase
     {
         $wrong = [];
 
-        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(Files::path('src/site/src/Controller'), \FilesystemIterator::SKIP_DOTS)) as $file) {
+        foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(Files::path('src/site/src/Controller'), FilesystemIterator::SKIP_DOTS)) as $file) {
             $source = (string) file_get_contents($file->getPathname());
 
             if (str_contains($source, "'index, follow'") && !str_contains($source, "app->get('robots')")) {
@@ -82,13 +86,13 @@ class SiteRobotsTest extends UnitTestCase
             $app->method('get')->willReturn($site);
             $document = new HtmlDocument();
             $page     = self::bare($class, ['app' => $app, 'document' => $document]);
-            (new \ReflectionMethod($class, 'setRobots'))->invoke($page);
+            (new ReflectionMethod($class, 'setRobots'))->invoke($page);
 
             $this->assertSame($expected, $document->getMetaData('robots'));
 
             // The home page of the site is the active item of a forum without a menu item: its choice is not for the forum.
             $item->component = 'com_content';
-            (new \ReflectionMethod($class, 'setRobots'))->invoke($page);
+            (new ReflectionMethod($class, 'setRobots'))->invoke($page);
             $this->assertSame($site ?: 'index, follow', $document->getMetaData('robots'));
         }
     }

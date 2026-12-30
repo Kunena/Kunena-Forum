@@ -22,6 +22,7 @@ use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use Nbbc\BBCode;
 use PHPUnit\Framework\Attributes\DataProvider;
+use ReflectionProperty;
 use Throwable;
 
 /**
@@ -77,7 +78,7 @@ class KunenaBBCodeMailTest extends UnitTestCase
         $parser          = self::bare(KunenaBBCode::class);
         $parser->context = 'subscription';
         $params          = null;
-        $plugins         = new \ReflectionProperty(\Joomla\CMS\Plugin\PluginHelper::class, 'plugins');
+        $plugins         = new ReflectionProperty(\Joomla\CMS\Plugin\PluginHelper::class, 'plugins');
         $saved           = $plugins->getValue();
         $plugins->setValue(null, [(object) ['type' => 'content', 'name' => 'emailcloak', 'params' => '{"mode":1}']]);
 

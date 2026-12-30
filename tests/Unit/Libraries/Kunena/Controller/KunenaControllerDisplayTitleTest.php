@@ -14,19 +14,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Controller;
 
 use Joomla\CMS\Application\CMSApplication;
 use Joomla\CMS\Document\HtmlDocument;
-use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Tests\Unit\UnitTestCase;
-
-/**
- * A display controller of the tests, made without a request.
- */
-class TitleDisplay extends KunenaControllerDisplay
-{
-    protected function display()
-    {
-        return null;
-    }
-}
 
 /**
  * The title of a page is plain text, which Joomla escapes: a "<" in it (the subject "I <3 this forum") is a part of it. The title was

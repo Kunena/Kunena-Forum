@@ -686,7 +686,7 @@ class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestIn
         $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
         $plugin->setDatabase($this->getDBDriver());
 
-        $this->assertSame('The subject of the topic', (new \ReflectionMethod(Kunena::class, 'getThreadSubject'))->invoke($plugin, 70));
+        $this->assertSame('The subject of the topic', (new ReflectionMethod(Kunena::class, 'getThreadSubject'))->invoke($plugin, 70));
     }
 
     /**

@@ -247,7 +247,7 @@ class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterfac
         try {
             InboxHelper::getThread(10, 1);
             $this->fail('A deleted message is not shown.');
-        } catch (\RuntimeException $e) {
+        } catch (RuntimeException $e) {
             $this->assertSame('PLG_KUNENA_INBOX_ERROR', $e->getMessage());
         }
 

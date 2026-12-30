@@ -52,7 +52,6 @@ jobs:
         php-version: ${{ matrix.php-versions }}
         extensions: intl, fileinfo, mbstring, mysqli, gd, zip, dom, simplexml
         ini-values: post_max_size=256M, upload_max_filesize=256M, max_execution_time=300, max_input_time=300
-        tools: cs2pr
     - name: Check PHP Version
       run: php -v
     - name: Composer & Npm Install
@@ -77,16 +76,6 @@ jobs:
       # Also when a unit test fails: both results in one run. A skipped test fails: without its database the suite is skipped.
       if: ${{ !cancelled() }}
       run: vendor/bin/phpunit --testsuite Integration --no-progress --fail-on-skipped --display-deprecations
-    - name: Check the code style (php-cs-fixer)
-      # Also when a test fails. A mistake in the style fails the job; the next step shows where it is.
-      if: ${{ !cancelled() && startsWith(matrix.database, 'mysql') }}
-      # PHP CS Fixer does not support PHP 8.6 yet and stops there without the option.
-      run: |
-        vendor/bin/php-cs-fixer fix --dry-run --allow-unsupported-php-version=yes --config=.php-cs-fixer.dist.php --format=checkstyle > $GITHUB_WORKSPACE/php-cs-fixer-report.xml
-    - name: Show the code style results in PR
-      if: ${{ !cancelled() && startsWith(matrix.database, 'mysql') }}
-      continue-on-error: true
-      run: cs2pr $GITHUB_WORKSPACE/php-cs-fixer-report.xml --graceful-warnings --colorize
 
   javascript:
     runs-on: ubuntu-latest
@@ -109,7 +98,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7.0.1
     - name: Install PHP
-      # One version: Psalm and phpcs give the same result on each of them. The versions of PHP are tested above.
+      # One version: Psalm and ECS give the same result on each of them. The versions of PHP are tested above.
       uses: shivammathur/setup-php@v2
       with:
         php-version: '8.4'
@@ -120,9 +109,9 @@ jobs:
     - name: Packages with a known vulnerability (composer audit)
       # It can fail without a change of Kunena: when a vulnerability becomes known. An abandoned package is only reported.
       run: composer audit --locked --abandoned=report
-    - name: Code style (phpcs)
+    - name: Code style (ECS)
       if: ${{ !cancelled() }}
-      run: vendor/bin/phpcs -q
+      run: vendor/bin/ecs check --no-progress-bar
     - name: Unpack Joomla and link Kunena into it
       # For Psalm, which reads the classes of Joomla.
       if: ${{ !cancelled() }}

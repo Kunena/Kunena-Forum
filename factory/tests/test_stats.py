@@ -48,7 +48,7 @@ class StatsTest(unittest.TestCase):
         good = {"checks": "GATE: PASS", "review-code": "VERDICT: PASS", "review-ui": "VERDICT: PASS"}
         self.job(1, rounds=[good])
         self.job(2, rounds=[{**good, "review-ui": "VERDICT: CHANGES"}, good])
-        self.job(3, rounds=[{"checks": "GATE: FAIL"}, good], log="== phpcs (on the changed files)\n== cypress (all specs)\n  1) fails\n")
+        self.job(3, rounds=[{"checks": "GATE: FAIL"}, good], log="== ecs\n== cypress (all specs)\n  1) fails\n")
         self.job(4, "rejected", intake=None)
         result = self.lessons()
         self.assertEqual(result["first"], {"built": 3, "passed": 1, "recent": 3, "recent_passed": 1})

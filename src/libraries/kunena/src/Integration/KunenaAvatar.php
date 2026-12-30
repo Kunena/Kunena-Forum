@@ -75,7 +75,7 @@ class KunenaAvatar
      *
      * @since   Kunena 6.0
      */
-    protected function _getURL(KunenaUser $user, int $sizex, int $sizey): string // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore
+    protected function _getURL(KunenaUser $user, int $sizex, int $sizey): string
     {
         return '';
     }

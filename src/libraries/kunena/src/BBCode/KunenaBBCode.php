@@ -15,8 +15,6 @@ namespace Kunena\Forum\Libraries\BBCode;
 
 \defined('_JEXEC') or die();
 
-// phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- The parser of NBBC calls the methods of the tags by the names in the list of the tags (DoQuote...).
-
 use Exception;
 use Joomla\CMS\Document\HtmlDocument;
 use Joomla\CMS\Factory;
@@ -969,7 +967,7 @@ class KunenaBBCode extends BBCode
 /**
  * @since   Kunena 6.0
  */
-class KunenaBBCodeLibrary extends BBCodeLibrary // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleClasses
+class KunenaBBCodeLibrary extends BBCodeLibrary
 {
     use BBCodeFilesTrait;
     use BBCodeHiddenTrait;

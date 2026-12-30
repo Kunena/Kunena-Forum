@@ -150,7 +150,7 @@ class KunenaParserStripBBCodeTest extends UnitTestCase
             public function loadObjectList($key = '', $class = stdClass::class): array
             {
                 return array_map(
-                    static fn (string $code): \stdClass => (object) ['code' => $code, 'location' => 'emoticon.png'],
+                    static fn (string $code): stdClass => (object) ['code' => $code, 'location' => 'emoticon.png'],
                     [':)', ':D', ':rolleyes:', ':neutral:'],
                 );
             }

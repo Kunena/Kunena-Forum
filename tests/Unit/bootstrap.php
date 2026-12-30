@@ -18,8 +18,6 @@
  * @link            https://www.kunena.org
  **/
 
-// phpcs:disable PSR1.Files.SideEffects
-
 \define('_JEXEC', 1);
 
 // Maximise error reporting.
@@ -31,7 +29,7 @@ ini_set('precision', '14');
 
 $root = \dirname(__DIR__, 2);
 
-/** @var \Composer\Autoload\ClassLoader $kunenaLoader */
+/** @var Composer\Autoload\ClassLoader $kunenaLoader */
 $kunenaLoader = require $root . '/vendor/autoload.php';
 
 // The code of Kunena: Kunena\Forum\Libraries\Html\KunenaParser is src/libraries/kunena/src/Html/KunenaParser.php.
@@ -79,7 +77,7 @@ if ($joomlaRoot !== '' && is_file($joomlaRoot . '/libraries/loader.php')) {
 
     JLoader::setup();
 
-    /** @var \Composer\Autoload\ClassLoader $joomlaLoader */
+    /** @var Composer\Autoload\ClassLoader $joomlaLoader */
     $joomlaLoader = require JPATH_LIBRARIES . '/vendor/autoload.php';
 
     // The loader of Joomla decorates the one of Composer; the one of Composer is taken out first (as Joomla does).
@@ -87,15 +85,15 @@ if ($joomlaRoot !== '' && is_file($joomlaRoot . '/libraries/loader.php')) {
 
     $joomlaLoader->unregister();
 
-    spl_autoload_register([new \Joomla\CMS\Autoload\ClassLoader($joomlaLoader), 'loadClass'], true, true);
+    spl_autoload_register([new Joomla\CMS\Autoload\ClassLoader($joomlaLoader), 'loadClass'], true, true);
 
     // The namespaces of the extensions which are installed in that Joomla.
     require_once JPATH_LIBRARIES . '/namespacemap.php';
 
-    $extensionLoader = new \JNamespacePsr4Map();
+    $extensionLoader = new JNamespacePsr4Map();
     $extensionLoader->load();
 
-    \defined('JVERSION') or \define('JVERSION', (new \Joomla\CMS\Version())->getShortVersion());
+    \defined('JVERSION') or \define('JVERSION', (new Joomla\CMS\Version())->getShortVersion());
 
     // The classes of Kunena are those of this checkout, also when the Joomla installation has its own copy. The loader is taken
     // out first: registering a loader which is already registered does not move it to the front.

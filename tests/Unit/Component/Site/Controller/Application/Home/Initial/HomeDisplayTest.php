@@ -56,7 +56,7 @@ class HomeDisplayTest extends UnitTestCase
 
     protected function tearDown(): void
     {
-        if ($this->config instanceof \ReflectionProperty) {
+        if ($this->config instanceof ReflectionProperty) {
             Factory::$application = $this->application;
             $this->config->setValue(null, $this->savedConfig);
         }

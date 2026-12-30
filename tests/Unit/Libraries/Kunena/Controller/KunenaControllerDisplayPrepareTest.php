@@ -39,7 +39,7 @@ class KunenaControllerDisplayPrepareTest extends UnitTestCase
             {
                 $this->befores++;
 
-                if ($this->error instanceof \Throwable) {
+                if ($this->error instanceof Throwable) {
                     throw $this->error;
                 }
 

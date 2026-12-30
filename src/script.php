@@ -25,9 +25,7 @@ use Joomla\Filesystem\Folder;
 use Kunena\Forum\Libraries\Install\KunenaModelInstall;
 use Kunena\Forum\Libraries\Menu\KunenaMenuFix;
 
-// phpcs:disable PSR1.Files.SideEffects
 \defined('_JEXEC') or die;
-// phpcs:enable PSR1.Files.SideEffects
 
 return new class () implements ServiceProviderInterface {
     /**
@@ -43,10 +41,7 @@ return new class () implements ServiceProviderInterface {
     {
         $container->set(
             InstallerScriptInterface::class,
-            new class (
-                $container->get(AdministratorApplication::class),
-                $container->get(DatabaseInterface::class),
-            ) implements InstallerScriptInterface {
+            new class ($container->get(AdministratorApplication::class), $container->get(DatabaseInterface::class)) implements InstallerScriptInterface {
                 private readonly AdministratorApplication $app;
                 private readonly DatabaseInterface $db;
 

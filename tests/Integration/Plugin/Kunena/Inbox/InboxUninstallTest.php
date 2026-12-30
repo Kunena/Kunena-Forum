@@ -28,14 +28,14 @@ class InboxUninstallTest extends LibraryTestCase
 
         require_once Files::path('src/plugins/plg_kunena_inbox/script.php');
         $code = Files::read('src/plugins/plg_kunena_inbox/script.php');
-        $this->assertTrue(method_exists('plgKunenaInboxInstallerScript', 'uninstall'));
+        $this->assertTrue(method_exists('PlgKunenaInboxInstallerScript', 'uninstall'));
 
         // The folder is the one of the attachments. The site of the tests can have real files there: nothing is deleted here.
         $this->assertStringContainsString("JPATH_ROOT . '/media/kunena/inbox'", $code);
         $this->assertStringContainsString("JPATH_ROOT . '/media/kunena/inbox'", Files::read('src/plugins/plg_kunena_inbox/src/Helper/InboxAttachments.php'));
 
         if (!is_dir(JPATH_ROOT . '/media/kunena/inbox')) {
-            $this->assertTrue((new \plgKunenaInboxInstallerScript())->uninstall($this->createStub(InstallerAdapter::class)));
+            $this->assertTrue((new \PlgKunenaInboxInstallerScript())->uninstall($this->createStub(InstallerAdapter::class)));
         }
     }
 }

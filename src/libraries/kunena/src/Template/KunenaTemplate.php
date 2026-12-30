@@ -769,8 +769,8 @@ class KunenaTemplate
         $filenamescss = JPATH_SITE . "/components/com_kunena/template/{$this->name}/assets/scss/custom.scss";
 
         if (file_exists($filenamescss) && 0 != fileSize($filenamescss)) {
+            // The template adds it to the page, after kunena.css: added here, it was before it and the own styles of the site lost.
             $this->compileScss('assets/scss/custom.scss', 'kunena-custom.css');
-            $this->addStyleSheet('kunena-custom.css');
         }
     }
 

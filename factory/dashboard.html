@@ -804,7 +804,7 @@ function drawLoop(open) {
   const gate = back.find((b) => b.who === 'checks') || { rounds: 0, jobs: [] }
   const reviewers = back.filter((b) => b.who !== 'checks' && b.rounds)
   const again = open.filter((o) => o.job.round > 1 && ['build', 'gate', 'review'].includes(o.job.stage))
-  const STEP = { cypress: 'the browser tests', phpunit: 'the PHP tests', phpcs: 'the coding standard', psalm: 'the static analysis' }
+  const STEP = { cypress: 'the browser tests', phpunit: 'the PHP tests', ecs: 'the code style', psalm: 'the static analysis' }
   put('loop', `<svg viewBox="0 0 1000 540" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="500" cy="290" rx="235" ry="135"/><path d="M500 90V130M760 385L800 420M240 385L200 420"/></svg>
     <div class="heart" style="--x: 50%; --y: 53%"><p>Repair loop</p><h2>Sent back until it is right</h2><p>${maxRounds ? `at most ${maxRounds} rounds` : ''}</p></div>
     <div class="node" style="--x: 50%; --y: 29%"><b>Build</b><span>write it, or repair it</span></div>
@@ -1201,7 +1201,7 @@ addEventListener('hashchange', openHash)
 
 const share = (part, all) => all ? `${Math.round(100 * part / all)}%` : ''
 const JUDGES = { checks: 'Checks', ...Object.fromEntries(Object.entries(REVIEWERS).map(([k, v]) => [k, `${v} review`])) }
-const CHECKS = { cypress: 'Browser tests (Cypress)', phpunit: 'PHP tests', 'php-cs-fixer': 'Code style', phpcs: 'Coding standard', psalm: 'Static analysis' }
+const CHECKS = { cypress: 'Browser tests (Cypress)', phpunit: 'PHP tests', ecs: 'Code style', psalm: 'Static analysis' }
 // The newest jobs of a row, to open.
 const refs = (ids) => [...new Set(ids)].sort().reverse().slice(0, 6).map((id) => `<button class="ref" data-job="${esc(id)}">${esc(id.split('-')[0])}</button>`).join(' ')
 

@@ -142,22 +142,15 @@ rmdir "$lock" 2>/dev/null || true
 
 # A mistake in the code style fails the checks, as in the CI.
 if [ "${#changed[@]}" -gt 0 ]; then
-  echo "== php-cs-fixer (dry run on the changed files)"
-  vendor/bin/php-cs-fixer fix --dry-run --diff --using-cache=no --config=.php-cs-fixer.dist.php \
-    --path-mode=intersection -- "${changed[@]}" || {
-      echo "php-cs-fixer: the files above differ from the code style." >&2
-      exit 1
-    }
-
-  # phpcs checks src and tests (phpcs.xml); a changed file elsewhere is not for it.
+  # ECS checks src and tests (ecs.php); a changed file elsewhere is not for it.
   styled=()
   for file in "${changed[@]}"; do
     case "$file" in src/* | tests/*) styled+=("$file") ;; esac
   done
 
   if [ "${#styled[@]}" -gt 0 ]; then
-    echo "== phpcs (on the changed files)"
-    vendor/bin/phpcs -q -- "${styled[@]}"
+    echo "== ecs (on the changed files)"
+    vendor/bin/ecs check --no-progress-bar "${styled[@]}"
   fi
 fi
 

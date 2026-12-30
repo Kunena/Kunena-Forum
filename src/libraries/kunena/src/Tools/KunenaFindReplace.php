@@ -63,7 +63,7 @@ class KunenaFindReplace
     /**
      * The options from a request. "after": the next batch starts after the last message of the one before (see applyOnSite()).
      *
-     * @param   array  $input  The request.
+     * @param   array<string, mixed>  $input  The request.
      *
      * @return  array{search: string, replace: string, subjects: bool, case: bool, after: int}
      *
@@ -83,7 +83,7 @@ class KunenaFindReplace
     /**
      * Can the text be searched?
      *
-     * @param   array  $options  The options.
+     * @param   array<string, mixed>  $options  The options.
      *
      * @return  string|null  The language key of the error, null when it can.
      *
@@ -158,7 +158,7 @@ class KunenaFindReplace
     /**
      * The messages which contain the text: the first ones with a preview, and their number.
      *
-     * @param   array  $options  The options.
+     * @param   array<string, mixed>  $options  The options.
      *
      * @return  array{total: int, items: array}
      *
@@ -200,8 +200,8 @@ class KunenaFindReplace
     /**
      * Replaces the text in the messages, at most BATCH of them: the old text goes to the history of each message first.
      *
-     * @param   array       $options  The options.
-     * @param   KunenaUser  $editor   Who changes them.
+     * @param   array<string, mixed>  $options  The options.
+     * @param   KunenaUser            $editor   Who changes them.
      *
      * @return  array{changed: int, empty: int, failed: int, left: int, last: int}  The messages kept because they would be empty, and the last
      *          message of the batch: the next one starts after it.
@@ -334,7 +334,7 @@ class KunenaFindReplace
     /**
      * The ids of the messages which contain the text (the database finds without the case, PHP checks the case when asked).
      *
-     * @param   array  $options  The options.
+     * @param   array<string, mixed>  $options  The options.
      *
      * @return  int[]
      *
@@ -418,8 +418,8 @@ class KunenaFindReplace
      * Replaces the text in the titles of the topics whose first post has a new subject. In the title itself: a moderator gives a topic a title
      * of its own ("Moderate", a split), and the subject of the first post was written over it, in every topic with a changed message.
      *
-     * @param   int[]  $ids      The messages whose subject is changed.
-     * @param   array  $options  The options.
+     * @param   int[]                 $ids      The messages whose subject is changed.
+     * @param   array<string, mixed>  $options  The options.
      *
      * @since   Kunena 8.0
      */

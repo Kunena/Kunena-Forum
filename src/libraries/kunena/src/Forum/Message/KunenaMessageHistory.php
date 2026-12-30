@@ -92,8 +92,8 @@ abstract class KunenaMessageHistory
     /**
      * Whether an edit changed the subject or the text: only then is the old version kept.
      *
-     * @param   array          $previous  The subject and the text before the edit.
-     * @param   KunenaMessage  $message   The message after the edit.
+     * @param   array<string, string>  $previous  The subject and the text before the edit.
+     * @param   KunenaMessage          $message   The message after the edit.
      *
      * @since   Kunena 8.0
      */
@@ -107,9 +107,9 @@ abstract class KunenaMessageHistory
      * Keep the version before an edit, when the edit changed the subject or the text, and remove the oldest versions beyond
      * MAX_VERSIONS.
      *
-     * @param   KunenaMessage  $message   The message after the edit (saved).
-     * @param   array          $previous  The subject and the text before the edit.
-     * @param   KunenaUser     $editor    The user who edited.
+     * @param   KunenaMessage          $message   The message after the edit (saved).
+     * @param   array<string, string>  $previous  The subject and the text before the edit.
+     * @param   KunenaUser             $editor    The user who edited.
      *
      * @return  boolean  Whether a version was kept.
      *

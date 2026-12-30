@@ -280,8 +280,8 @@ class KunenaCategoryTransfer
     /**
      * The channels of an imported category with the new ids (a list of ids, or a word: THIS, CHILDREN, none).
      *
-     * @param   string  $channels  The channels of the file.
-     * @param   array   $map       Old id => new id.
+     * @param   string           $channels  The channels of the file.
+     * @param   array<int, int>  $map       Old id => new id.
      *
      * @since   Kunena 8.0
      */
@@ -350,10 +350,10 @@ class KunenaCategoryTransfer
     /**
      * Imports a file on this site: the categories below a parent (unpublished when asked), the configuration when asked.
      *
-     * @param   array  $data         The file (validate() passed).
-     * @param   int    $parent       The parent of the top categories of the file (0: a section at the top).
-     * @param   bool   $unpublished  The categories are imported unpublished.
-     * @param   bool   $withConfig   The configuration of the file is imported too.
+     * @param   array<string, mixed>  $data         The file (validate() passed).
+     * @param   int                   $parent       The parent of the top categories of the file (0: a section at the top).
+     * @param   bool                  $unpublished  The categories are imported unpublished.
+     * @param   bool                  $withConfig   The configuration of the file is imported too.
      *
      * @return  array{categories: int, failed: int, config: int}
      *
@@ -462,7 +462,7 @@ class KunenaCategoryTransfer
     /**
      * Saves a new category: with the alias of the file when it is free, else with one made from the name.
      *
-     * @param   array  $values  The columns.
+     * @param   array<string, mixed>  $values  The columns.
      *
      * @since   Kunena 8.0
      */

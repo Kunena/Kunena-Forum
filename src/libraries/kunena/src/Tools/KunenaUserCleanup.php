@@ -88,7 +88,7 @@ class KunenaUserCleanup
     /**
      * The options of apply() from a request: only known values, the defaults keep everything.
      *
-     * @param   array  $input  The request.
+     * @param   array<string, mixed>  $input  The request.
      *
      * @return  array{messages: string, attachments: bool, profile: bool, account: string}
      *
@@ -110,7 +110,7 @@ class KunenaUserCleanup
     /**
      * Does apply() change anything with these options?
      *
-     * @param   array  $options  The options (options()).
+     * @param   array<string, mixed>  $options  The options (options()).
      *
      * @since   Kunena 8.0
      */
@@ -279,8 +279,8 @@ class KunenaUserCleanup
     /**
      * Cleans up the user.
      *
-     * @param   int    $userid   The user.
-     * @param   array  $options  The options (options()).
+     * @param   int                   $userid   The user.
+     * @param   array<string, mixed>  $options  The options (options()).
      *
      * @return  array{messages: int, attachments: int, profile: bool, account: string}  What was done.
      *

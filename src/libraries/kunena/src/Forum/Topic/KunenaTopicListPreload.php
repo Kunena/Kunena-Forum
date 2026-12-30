@@ -187,7 +187,7 @@ abstract class KunenaTopicListPreload
      * Load the topics and the messages of a survey, without the check of the access: the finders check it when the lists are
      * prepared for real.
      *
-     * @param   array  $surveyed  topics and messages (ids by id).
+     * @param   array<string, int[]>  $surveyed  topics and messages (ids by id).
      *
      * @throws  Exception
      * @since   Kunena 8.0
@@ -321,7 +321,7 @@ abstract class KunenaTopicListPreload
     /**
      * Load a collection: what ListDisplay::prepareTopics() loads for one list, for all the lists.
      *
-     * @param   array  $collected  users, topics, messages and locations.
+     * @param   array<string, mixed>  $collected  users, topics, messages and locations.
      *
      * @throws  Exception
      * @since   Kunena 8.0

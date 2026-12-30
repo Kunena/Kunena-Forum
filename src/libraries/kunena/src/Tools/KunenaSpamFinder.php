@@ -86,9 +86,9 @@ class KunenaSpamFinder
     /**
      * The points of a message and the signs which gave them.
      *
-     * @param   array  $row       The message: subject, message, time, hold, userid, posts (of the author), registered (time of the
-     *                            registration of the author, 0 for a guest), ip.
-     * @param   int    $ipUsers  The number of users who posted from the address of the message.
+     * @param   array<string, mixed>  $row       The message: subject, message, time, hold, userid, posts (of the author), registered (time of the
+     *                                           registration of the author, 0 for a guest), ip.
+     * @param   int                   $ipUsers  The number of users who posted from the address of the message.
      *
      * @return  array{score: int, signs: string[]}
      *

@@ -68,8 +68,8 @@ class KunenaActionLog
     /**
      * The message of the action log for an entry of the Kunena log, or null when the entry is no moderation entry.
      *
-     * @param   array  $data   The data of the entry (KunenaEntry::getData()).
-     * @param   array  $names  The names of the entry (KunenaEntry::getNames()).
+     * @param   array<string, mixed>   $data   The data of the entry (KunenaEntry::getData()).
+     * @param   array<string, string>  $names  The names of the entry (KunenaEntry::getNames()).
      *
      * @return  array|null  ['key' => the language key, 'message' => the values of its placeholders]
      *

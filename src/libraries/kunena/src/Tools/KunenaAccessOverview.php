@@ -31,8 +31,8 @@ class KunenaAccessOverview
     /**
      * The groups which can read a category, each with "and its child groups" or not.
      *
-     * @param   array  $category  The category (accesstype, access, pubAccess, pubRecurse, adminAccess, adminRecurse).
-     * @param   array  $levels    The access levels: id => list of group ids (their rules).
+     * @param   array              $category  The category (accesstype, access, pubAccess, pubRecurse, adminAccess, adminRecurse).
+     * @param   array<int, int[]>  $levels    The access levels: id => list of group ids (their rules).
      *
      * @return  array<int, bool>  group id => the child groups too.
      *

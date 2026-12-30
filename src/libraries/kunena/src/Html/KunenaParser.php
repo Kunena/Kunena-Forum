@@ -552,11 +552,11 @@ abstract class KunenaParser
      * the closing tag is for the first one with its name in the last group. An opening tag which is cut off by a block is whole only
      * after the round of that block: in [hide=[private]x[/private] [hide]y[/hide] the closing tag is for the second [hide].
      *
-     * @param   string  $name    The name of the closing tag.
-     * @param   int     $group   The place of the last group.
-     * @param   array   $open    The opening tags which are not closed yet (name => places). The ones in the block are taken out.
-     * @param   array   $rounds  The round in which a block goes, one after the last block in it (place => round). Only the rounds
-     *                           which are higher than, or as high as, all the rounds behind them are kept: the others never count.
+     * @param   string                $name    The name of the closing tag.
+     * @param   int                   $group   The place of the last group.
+     * @param   array<string, int[]>  $open    The opening tags which are not closed yet (name => places). The ones in the block are taken out.
+     * @param   array                 $rounds  The round in which a block goes, one after the last block in it (place => round). Only the rounds
+     *                                         which are higher than, or as high as, all the rounds behind them are kept: the others never count.
      *
      * @return  int|null  The place of the opening tag, null when the closing tag is for no tag of the group.
      *

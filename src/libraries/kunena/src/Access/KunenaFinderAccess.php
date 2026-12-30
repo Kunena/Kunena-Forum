@@ -33,11 +33,11 @@ abstract class KunenaFinderAccess
     public const NOBODY = 0;
 
     /**
-     * @param   string   $accessType  accesstype of the category: joomla.level, joomla.group, ...
-     * @param   integer  $access      The view level of a category of the type joomla.level.
-     * @param   integer  $pubAccess   The group which may read a category of the type joomla.group.
-     * @param   array    $levels      All view levels of the site: id => list of the groups of the level.
-     * @param   array    $groups      For joomla.group: the rules of the category and the groups of the site, see groupLevel().
+     * @param   string             $accessType  accesstype of the category: joomla.level, joomla.group, ...
+     * @param   integer            $access      The view level of a category of the type joomla.level.
+     * @param   integer            $pubAccess   The group which may read a category of the type joomla.group.
+     * @param   array<int, int[]>  $levels      All view levels of the site: id => list of the groups of the level.
+     * @param   array              $groups      For joomla.group: the rules of the category and the groups of the site, see groupLevel().
      *
      * @return  integer  The id of a view level, or NOBODY.
      *
@@ -68,11 +68,11 @@ abstract class KunenaFinderAccess
      * category "this group only" to the groups under it, and those of a category of a group to the other groups of the level.
      * Of the levels which may be used, one with the group of the category, the narrowest, the lowest id; when none, nobody.
      *
-     * @param   integer  $pubAccess  The group of the category.
-     * @param   array    $levels     The view levels: id => groups.
-     * @param   array    $groups     'parents' (group id => id of its parent group; without it each group has no group under it),
-     *                               'pubRecurse' (default true), 'adminAccess' (0: none), 'adminRecurse' (default true) and 'always'
-     *                               (the groups which read every category: the administrators of the site).
+     * @param   integer               $pubAccess  The group of the category.
+     * @param   array                 $levels     The view levels: id => groups.
+     * @param   array<string, mixed>  $groups     'parents' (group id => id of its parent group; without it each group has no group under it),
+     *                                            'pubRecurse' (default true), 'adminAccess' (0: none), 'adminRecurse' (default true) and 'always'
+     *                                            (the groups which read every category: the administrators of the site).
      *
      * @since   Kunena 8.0
      */
@@ -150,11 +150,11 @@ abstract class KunenaFinderAccess
      * becomes the narrowest level which the registered users have and the guests have not; another level which the guests have
      * becomes nobody. A level which the guests do not have stays.
      *
-     * @param   integer  $level       The view level of the item.
-     * @param   array    $levels      All view levels of the site: id => list of the groups of the level.
-     * @param   array    $parents     The parent of each user group: id => id of its parent.
-     * @param   integer  $guestGroup  The user group of the guests (the option of the users of Joomla).
-     * @param   integer  $registered  The user group of the registered users.
+     * @param   integer            $level       The view level of the item.
+     * @param   array<int, int[]>  $levels      All view levels of the site: id => list of the groups of the level.
+     * @param   array              $parents     The parent of each user group: id => id of its parent.
+     * @param   integer            $guestGroup  The user group of the guests (the option of the users of Joomla).
+     * @param   integer            $registered  The user group of the registered users.
      *
      * @return  integer  The id of a view level, or NOBODY.
      *

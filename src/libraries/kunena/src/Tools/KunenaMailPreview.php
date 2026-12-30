@@ -100,10 +100,10 @@ class KunenaMailPreview
      * The values of a mail as a notification of Kunena has them (KunenaMessage::getMailTemplateData()): the text values, and
      * the HTML ones, in which the message, the footer and the link to unsubscribe are HTML.
      *
-     * @param   array   $samples      The samples (samples()), the address to unsubscribe in "unsubscribe".
-     * @param   string  $description  The text before the link to unsubscribe.
-     * @param   string  $label        The text of the link to unsubscribe.
-     * @param   string  $quote        The title of the message (COM_KUNENA_MESSAGE).
+     * @param   array<string, string>  $samples      The samples (samples()), the address to unsubscribe in "unsubscribe".
+     * @param   string                 $description  The text before the link to unsubscribe.
+     * @param   string                 $label        The text of the link to unsubscribe.
+     * @param   string                 $quote        The title of the message (COM_KUNENA_MESSAGE).
      *
      * @return  array{html: array, plain: array, unsafe: string[]}  unsafe: the tags which Joomla escapes in the HTML.
      *
@@ -131,9 +131,9 @@ class KunenaMailPreview
     /**
      * The values of a digest with one topic and two posts, as KunenaDigest::send() has them.
      *
-     * @param   array     $samples   The samples (samples()).
-     * @param   Language  $lang      The language of the mail.
-     * @param   string    $settings  The address of the settings of the profile.
+     * @param   array<string, string>  $samples   The samples (samples()).
+     * @param   Language               $lang      The language of the mail.
+     * @param   string                 $settings  The address of the settings of the profile.
      *
      * @return  array{html: array, plain: array, unsafe: string[]}
      *
@@ -268,10 +268,10 @@ class KunenaMailPreview
      * The HTML of a mail as Joomla makes it: from the HTML body of the template, or, when it has none, from the text (its lines
      * and its values escaped). The layout of Joomla around it is not shown.
      *
-     * @param   string  $htmlbody  The HTML body, empty when the template has none.
-     * @param   string  $body      The text.
-     * @param   array   $values    mailValues().
-     * @param   array   $tags      The tags of the template.
+     * @param   string                $htmlbody  The HTML body, empty when the template has none.
+     * @param   string                $body      The text.
+     * @param   array<string, mixed>  $values    mailValues().
+     * @param   array                 $tags      The tags of the template.
      *
      * @since   Kunena 8.0
      */
@@ -367,9 +367,9 @@ class KunenaMailPreview
      * Saves the texts of a template for a language of this site, as Joomla does (System, Mail Templates): a row of the template
      * for the language, which Joomla sends instead of the texts of Kunena.
      *
-     * @param   string  $id        The template.
-     * @param   string  $language  The language tag.
-     * @param   array   $texts     subject, body, htmlbody.
+     * @param   string                 $id        The template.
+     * @param   string                 $language  The language tag.
+     * @param   array<string, string>  $texts     subject, body, htmlbody.
      *
      * @return  string  Empty when saved, else the language key of the error.
      *

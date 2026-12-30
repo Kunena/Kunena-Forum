@@ -65,7 +65,7 @@ class KunenaModerationQueue
     /**
      * A report from its row of the log: the message, the reason, the text (the data of the log is JSON).
      *
-     * @param   array  $row  The row of #__kunena_logs.
+     * @param   array<string, mixed>  $row  The row of #__kunena_logs.
      *
      * @return  array{mesid: int, reason: string, text: string}
      *

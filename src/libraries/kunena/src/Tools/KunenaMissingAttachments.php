@@ -46,7 +46,7 @@ class KunenaMissingAttachments
      * The path of the file of an attachment from the root of the site; empty when the folder or the name is not one which
      * Kunena writes (".." or a folder out of media/kunena).
      *
-     * @param   array  $row  folder, filename.
+     * @param   array<string, mixed>  $row  folder, filename.
      *
      * @since   Kunena 8.0
      */

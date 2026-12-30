@@ -1018,8 +1018,8 @@ abstract class KunenaRoute
      * gives all the variables of the menu item in Itemid to the request: view=topic&id=9&Itemid=<index> got layout=list, a page
      * which a topic does not have (a 404), and a category under the index had no topics.
      *
-     * @param   array  $menuQuery  The variables of the link of the menu item.
-     * @param   array  $get        The variables of the address itself.
+     * @param   array<string, mixed>  $menuQuery  The variables of the link of the menu item.
+     * @param   array<string, mixed>  $get        The variables of the address itself.
      *
      * @return  array  The names.
      *

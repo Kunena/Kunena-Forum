@@ -121,9 +121,9 @@ abstract class KunenaMailTemplate
     /**
      * The values of the words of a mail template (LABELS) in a language: text, not HTML.
      *
-     * @param   string    $templateId  The id of the mail template.
-     * @param   Language  $language    The language (language()).
-     * @param   array     $values      The values of the other tags: the texts of a mention have the author and the topic.
+     * @param   string                $templateId  The id of the mail template.
+     * @param   Language              $language    The language (language()).
+     * @param   array<string, mixed>  $values      The values of the other tags: the texts of a mention have the author and the topic.
      *
      * @return  array<string, string>
      *

@@ -62,7 +62,7 @@ class KunenaInactiveUsers
     /**
      * The criteria from a request.
      *
-     * @param   array  $input  The request.
+     * @param   array<string, mixed>  $input  The request.
      *
      * @return  array{kind: string, months: int}
      *
@@ -82,7 +82,7 @@ class KunenaInactiveUsers
     /**
      * The accounts which match, without the staff: their number and the first BATCH of them.
      *
-     * @param   array  $criteria  The criteria (criteria()).
+     * @param   array<string, mixed>  $criteria  The criteria (criteria()).
      *
      * @return  array{total: int, items: array}
      *

@@ -241,6 +241,6 @@ abstract class KunenaTemplateChecksums
             return false;
         }
 
-        return array_all(explode('/', $path), fn ($segment): bool => !($segment === '..' || $segment === '.'));
+        return array_all(explode('/', $path), fn ($segment): bool => $segment !== '..' && $segment !== '.');
     }
 }

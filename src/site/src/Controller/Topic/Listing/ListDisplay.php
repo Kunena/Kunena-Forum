@@ -255,9 +255,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             KunenaTopicListPreload::add((array) $this->topics, $userIds, $lastIds, $mesIds + $moderatedLastIds);
         } else {
             // Prefetch all users/avatars to avoid user by user queries during template iterations.
-            if ($userIds !== []) {
-                KunenaUserHelper::loadUsers($userIds);
-            }
+            KunenaUserHelper::loadUsers($userIds);
 
             $topicIds = array_values(array_map(static fn ($topic): int => (int) $topic->id, (array) $this->topics));
             KunenaTopicHelper::getUserTopics($topicIds);

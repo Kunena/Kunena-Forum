@@ -1345,11 +1345,11 @@ class KunenaTopic extends KunenaDatabaseObject
         $me = KunenaUserHelper::getMyself();
 
         if (($this->moved_id || !$me->isModerator($this->getCategory())) && !($me->exists() && $this->hasUnapprovedOf((int) $me->userid))) {
-            if ($mesid == 'first' || $mesid == $this->first_post_id) {
+            if ($mesid == $this->first_post_id) {
                 return $direction == 'asc' ? 0 : $this->posts - 1;
             }
 
-            if ($mesid == 'last' || $mesid == $this->last_post_id) {
+            if ($mesid == $this->last_post_id) {
                 return $direction == 'asc' ? $this->posts - 1 : 0;
             }
 

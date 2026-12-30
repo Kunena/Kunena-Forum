@@ -271,8 +271,8 @@ class KunenaUserCleanup
             'attachments' => ['total' => (int) ($attachments['total'] ?? 0), 'bytes' => (int) ($attachments['bytes'] ?? 0)],
             'ips'         => $ips,
             'others'      => $others,
-            'banned'      => $ban && $ban->id && $ban->isEnabled(),
-            'banBlocks'   => $ban && $ban->id && $ban->isEnabled() && $ban->blocked,
+            'banned'      => $ban instanceof KunenaBan && $ban->id && $ban->isEnabled(),
+            'banBlocks'   => $ban instanceof KunenaBan && $ban->id && $ban->isEnabled() && $ban->blocked,
         ];
     }
 

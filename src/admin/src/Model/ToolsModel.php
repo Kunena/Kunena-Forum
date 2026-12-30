@@ -699,7 +699,7 @@ class ToolsModel extends AdminModel
     {
         $config = KunenaConfig::getInstance();
 
-        if ($config) {
+        if ($config instanceof KunenaConfig) {
             $params = $config->getConfigReport();
 
             $kconfigSettings = '[table]';

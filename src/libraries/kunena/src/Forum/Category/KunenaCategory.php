@@ -884,7 +884,7 @@ class KunenaCategory extends KunenaDatabaseObject
 
         $ban = KunenaBan::getBanOfIp(KunenaUserHelper::getUserIp());
 
-        if (!$ban) {
+        if (!$ban instanceof KunenaBan) {
             return null;
         }
 

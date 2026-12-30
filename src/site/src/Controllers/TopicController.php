@@ -1100,7 +1100,7 @@ class TopicController extends KunenaController
                 $fields['private'] = $this->removeLinksInMessage($fields['private']);
             }
 
-            if ((string) $message->message === '' && trim($fields['private']) === '' && !$this->hasPrivateFile($message)) {
+            if ($message->message === '' && trim($fields['private']) === '' && !$this->hasPrivateFile($message)) {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_MESSAGE_EMPTY_LINKS_IMAGES_REMOVED_NOT_ALLOWED'), 'error');
                 $this->setRedirectBack();
 

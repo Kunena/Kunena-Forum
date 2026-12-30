@@ -450,6 +450,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_aliasMissingCategory(?QueryInterface $query = null): array
@@ -463,6 +465,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -478,6 +482,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_categoryMissingAlias(?QueryInterface $query = null): array
@@ -491,6 +497,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -506,6 +514,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_categoryWrongAlias(?QueryInterface $query = null): array
@@ -519,6 +529,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -534,6 +546,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_messageBodyMissingMessage(?QueryInterface $query = null): array
@@ -547,6 +561,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -562,6 +578,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_messageOrphaned(?QueryInterface $query = null): array
@@ -575,6 +593,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -590,6 +610,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_movedAndMessages(?QueryInterface $query = null): array
@@ -603,6 +625,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -618,6 +642,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_pollOptionOrphaned(?QueryInterface $query = null): array
@@ -631,6 +657,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -646,6 +674,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_pollTopicMismatch(?QueryInterface $query = null): array
@@ -659,6 +689,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -674,6 +706,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_ratingOrphaned(?QueryInterface $query = null): array
@@ -687,6 +721,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -702,6 +738,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_reactionOrphaned(?QueryInterface $query = null): array
@@ -715,6 +753,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -730,6 +770,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_digestOrphaned(?QueryInterface $query = null): array
@@ -743,6 +785,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -758,6 +802,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_topicInSection(?QueryInterface $query = null): array
@@ -771,6 +817,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -786,6 +834,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_topicMissingMessages(?QueryInterface $query = null): array
@@ -799,6 +849,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -814,6 +866,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_topicPollMismatch(?QueryInterface $query = null): array
@@ -827,6 +881,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -842,6 +898,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_userCategoryUserOrphaned(?QueryInterface $query = null): array
@@ -855,6 +913,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -870,6 +930,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_ignoreOrphaned(?QueryInterface $query = null): array
@@ -883,6 +945,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -898,6 +962,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_userCategoryOrphaned(?QueryInterface $query = null): array
@@ -911,6 +977,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -926,6 +994,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_userReadWrongCategory(?QueryInterface $query = null): array
@@ -940,6 +1010,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 6.0
      */
     protected static function fields_userTopicOrphaned(?QueryInterface $query = null): array
@@ -953,6 +1025,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 6.0
      */
@@ -1178,6 +1252,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_warningOrphaned(?QueryInterface $query = null): array
@@ -1216,6 +1292,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -1256,6 +1334,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_privateUserOrphaned(?QueryInterface $query = null): array
@@ -1294,6 +1374,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -1334,6 +1416,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_privateAttachmentOrphaned(?QueryInterface $query = null): array
@@ -1373,6 +1457,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -1415,6 +1501,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_banOrphaned(?QueryInterface $query = null): array
@@ -1452,6 +1540,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_categoryTranslationOrphaned(?QueryInterface $query = null): array
@@ -1488,6 +1578,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -1527,6 +1619,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_karmaOrphaned(?QueryInterface $query = null): array
@@ -1564,6 +1658,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -1605,6 +1701,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -1648,6 +1746,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_categoryWrongCounts(?QueryInterface $query = null): array
@@ -1690,6 +1790,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -1737,6 +1839,8 @@ abstract class KunenaDiagnostics
     /**
      * @param   QueryInterface|null  $query  query
      *
+     * @return  array<string, string>
+     *
      * @since   Kunena 8.0
      */
     protected static function fields_categoryLoop(?QueryInterface $query = null): array
@@ -1765,6 +1869,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -1817,6 +1923,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */
@@ -1940,6 +2048,8 @@ abstract class KunenaDiagnostics
     }
 
     /**
+     * @return  string[]
+     *
      * @since   Kunena 6.0
      */
     public static function getList(): array
@@ -2589,6 +2699,8 @@ abstract class KunenaDiagnostics
 
     /**
      * @param   QueryInterface|null  $query  query
+     *
+     * @return  array<string, string>
      *
      * @since   Kunena 8.0
      */

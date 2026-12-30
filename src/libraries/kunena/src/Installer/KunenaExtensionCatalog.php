@@ -167,14 +167,8 @@ final class KunenaExtensionCatalog
             return (bool) preg_match('/^' . $major . '\.' . $minor . '(\.|-|$)/', $version);
         }
 
-        foreach ($tokens as $token) {
-            // 8.0, 8.0.x, 8.0.2, 8.x, 8
-            if (preg_match('/^' . $major . '(\.x|\.' . $minor . '(\.[\dx]+)?)?$/', $token)) {
-                return true;
-            }
-        }
-
-        return false;
+        // 8.0, 8.0.x, 8.0.2, 8.x, 8
+        return array_any($tokens, static fn (string $token): bool => (bool) preg_match('/^' . $major . '(\.x|\.' . $minor . '(\.[\dx]+)?)?$/', $token));
     }
 
     /**

@@ -96,7 +96,7 @@ class KunenaDatabaseObjectDeleteTest extends UnitTestCase
         $table->method('delete')->willReturn(true);
         $called = 0;
 
-        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterDelete', static function () use (&$called): void {
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterDelete', static function () use (&$called): never {
             $called++;
 
             throw new RuntimeException('Deadlock');

@@ -32,8 +32,8 @@ class UserControllerLogoutPageTest extends ControllerTestCase
     private function logoutTo(string $option, array $request = [], string $token = 'post'): ?string
     {
         $login = self::bareLogin();
-        (new ReflectionProperty(KunenaLogin::class, 'instances'))->setValue($login, [new class ($option) {
-            public function __construct(private readonly string $page)
+        (new ReflectionProperty(KunenaLogin::class, 'instances'))->setValue($login, [new readonly class ($option) {
+            public function __construct(private string $page)
             {
             }
 

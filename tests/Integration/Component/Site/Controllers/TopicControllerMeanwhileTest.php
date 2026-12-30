@@ -328,7 +328,7 @@ class TopicControllerMeanwhileTest extends ControllerTestCase
      */
     public function testAReplyIsWholeWhenAPluginFailsAfterItsSave(): void
     {
-        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterSave', static function (): void {
+        Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaAfterSave', static function (): never {
             throw new \RuntimeException('Deadlock found when trying to get lock');
         });
         $this->runTask('post', self::AUTHOR, ['catid' => self::CATEGORY, 'parentid' => 1, 'subject' => 'Re: Topic', 'message' => 'My answer'], 'post', 'site');

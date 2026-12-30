@@ -32,6 +32,7 @@ use Kunena\Forum\Libraries\Event\KunenaUserTabsEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserName;
 use Kunena\Forum\Plugin\Kunena\Inbox\Helper\InboxAttachments;
@@ -178,7 +179,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
 
         // The name which the forum shows (the username is the name with which the user logs in, and the forum may keep it for
         // itself): the form sends the number of the user with it.
-        $toName = $to && $to->exists() ? $to->getName('', false) : '';
+        $toName = $to instanceof KunenaUser && $to->exists() ? $to->getName('', false) : '';
         $toId   = $toName !== '' ? (int) $to->userid : 0;
 
         $messages      = (int) $this->params->get('private', 1);

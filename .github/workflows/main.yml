@@ -134,3 +134,6 @@ jobs:
     - name: Static and taint analysis (Psalm)
       if: ${{ !cancelled() }}
       run: vendor/bin/psalm --no-progress --output-format=github
+    - name: Rules of rector.php (Rector)
+      if: ${{ !cancelled() }}
+      run: vendor/bin/rector process --dry-run --no-progress-bar

@@ -71,7 +71,7 @@ class RefusedCategoryDeleteTest extends ControllerTestCase
         $before = $this->fetchAll($sql);
 
         if ($plugin) {
-            Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaBeforeDelete', static function (): void {
+            Factory::getContainer()->get(DispatcherInterface::class)->addListener('onKunenaBeforeDelete', static function (): never {
                 throw new RuntimeException('No');
             });
         } else {

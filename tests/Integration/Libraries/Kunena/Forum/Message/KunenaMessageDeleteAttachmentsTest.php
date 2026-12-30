@@ -260,19 +260,6 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
         }
     }
 
-    /**
-     * The counters of the topic, the category, the user topic of the author and the author, as they are in the database.
-     */
-    private function counters(): array
-    {
-        return [
-            'topic'     => $this->fetchAll('SELECT hold, posts FROM #__kunena_topics WHERE id = ' . self::TOPIC),
-            'category'  => $this->fetchAll('SELECT numTopics, numPosts FROM #__kunena_categories WHERE id = ' . self::CATEGORY),
-            'usertopic' => $this->fetchAll('SELECT posts FROM #__kunena_user_topics WHERE user_id = ' . self::AUTHOR . ' AND topic_id = ' . self::TOPIC),
-            'user'      => $this->fetchAll('SELECT posts FROM #__kunena_users WHERE userid = ' . self::AUTHOR),
-        ];
-    }
-
     public function testAMessageWhoseFileIsMissingIsDeletedWithItsFilesAndText(): void
     {
         $this->seed(KunenaForum::PUBLISHED, 2, 1, 2, [[10, 0, KunenaForum::PUBLISHED, 1000], [11, 10, KunenaForum::PUBLISHED, 1100]]);

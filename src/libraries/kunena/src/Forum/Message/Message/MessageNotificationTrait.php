@@ -370,17 +370,15 @@ trait MessageNotificationTrait
 
         $sentusers = [];
 
-        if ($emailToList) {
-            foreach ($emailToList as $emailTo) {
-                if (!$emailTo->email || !MailHelper::isEmailAddress($emailTo->email)) {
-                    continue;
-                }
+        foreach ($emailToList as $emailTo) {
+            if (!$emailTo->email || !MailHelper::isEmailAddress($emailTo->email)) {
+                continue;
+            }
 
-                // A category subscriber gets the next posts of the topic anyway: his topic subscription is not marked as sent.
-                // Nor by the e-mail of a new topic, which goes by the option of the category: its replies have their own.
-                if ($this->parent && empty($emailTo->categorySubscriber)) {
-                    $sentusers[] = $emailTo->id;
-                }
+            // A category subscriber gets the next posts of the topic anyway: his topic subscription is not marked as sent.
+            // Nor by the e-mail of a new topic, which goes by the option of the category: its replies have their own.
+            if ($this->parent && empty($emailTo->categorySubscriber)) {
+                $sentusers[] = $emailTo->id;
             }
         }
 

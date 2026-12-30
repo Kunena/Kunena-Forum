@@ -650,7 +650,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             return;
         }
 
-        if (self::$_directory != substr($this->folder, 0, \strlen(self::$_directory))) {
+        if (!str_starts_with($this->folder, self::$_directory)) {
             return;
         }
 
@@ -837,7 +837,7 @@ class KunenaAttachment extends KunenaDatabaseObject
      */
     protected function getTableProperties(): array
     {
-        $properties = [
+        return [
             'id'            => $this->id,
             'mesid'         => $this->mesid,
             'userid'        => $this->userid,
@@ -853,8 +853,6 @@ class KunenaAttachment extends KunenaDatabaseObject
             'inline'  => $this->inline,
             'status'  => $this->status,
         ];
-
-        return $properties;
     }
 
     /**

@@ -53,8 +53,8 @@ class KunenaMessageAttachmentNotSavedTest extends UnitTestCase
     {
         // A new file, as the upload left it when it refused it: no folder, no name (its table refuses to save it).
         $attachment = $this->createPartialMock(KunenaAttachment::class, ['exists', 'save', 'IsImage']);
-        $attachment->method('exists')->willReturn(false);
-        $attachment->method('IsImage')->willReturn(false);
+        $attachment->expects($this->atLeastOnce())->method('exists')->willReturn(false);
+        $attachment->expects($this->atLeastOnce())->method('IsImage')->willReturn(false);
         $attachment->expects($this->once())->method('save')->willThrowException(new UnexpectedValueException('No folder'));
         $attachment->mesid = 0;
 

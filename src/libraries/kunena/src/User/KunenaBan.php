@@ -259,7 +259,7 @@ class KunenaBan
     protected function bind($data): void
     {
         foreach ((array) $data as $property => $value) {
-            if (!\is_null($value) && !\in_array($property, ['comments', 'params'])) {
+            if (!\is_null($value) && !\in_array($property, ['comments', 'params'], true)) {
                 $this->{$property} = $value;
             }
         }

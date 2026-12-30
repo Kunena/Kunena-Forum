@@ -30,6 +30,7 @@ use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use Kunena\Forum\Libraries\Request\KunenaRequest;
 use RuntimeException;
+use Stringable;
 use Throwable;
 
 /**
@@ -63,7 +64,7 @@ use Throwable;
  * @since   Kunena 6.0
  */
 #[AllowDynamicProperties]
-class KunenaBase extends KunenaLayoutBase
+class KunenaBase extends KunenaLayoutBase implements Stringable
 {
     /**
      * Layout name.

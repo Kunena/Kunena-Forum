@@ -98,7 +98,7 @@ class CategoryManageDisplay extends KunenaControllerDisplay
     /**
      * Prepare category display.
      *
-     * @return  false|void
+     * @return  false|null
      *
      * @throws  Exception
      * @since   Kunena 5.1
@@ -247,6 +247,8 @@ class CategoryManageDisplay extends KunenaControllerDisplay
         $lists ['categoryIconset'] = HTMLHelper::_('select.genericlist', $topicIcons, 'iconset', 'class="inputbox form-select" size="1"', 'value', 'text', $value);
 
         $this->lists = $lists;
+
+        return null;
     }
 
     /**

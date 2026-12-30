@@ -531,8 +531,6 @@ trait BBCodeMediaTrait
      * @param   int          $ItemID  The eBay ID of object to query
      * @param   KunenaConfig $config  Kunena configuration object
      *
-     * @return  string
-     *
      * @since   Kunena 6.0
      * @throws Exception
      */

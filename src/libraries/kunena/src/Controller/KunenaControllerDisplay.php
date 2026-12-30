@@ -34,12 +34,13 @@ use Kunena\Forum\Libraries\Seo\KunenaSocialMeta;
 use Kunena\Forum\Libraries\Seo\KunenaStructuredData;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
+use Stringable;
 use Throwable;
 
 /**
  * @since   Kunena 6.0
  */
-abstract class KunenaControllerDisplay extends KunenaControllerBase
+abstract class KunenaControllerDisplay extends KunenaControllerBase implements Stringable
 {
     /**
      * @var     null|KunenaLayout

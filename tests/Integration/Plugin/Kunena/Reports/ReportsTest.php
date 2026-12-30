@@ -93,7 +93,7 @@ class ReportsTest extends IntegrationTestCase implements DBTestInterface
         // The category of the reports and the deleted topic of the reports of the post.
         $category = $this->createStub(KunenaCategory::class);
         $category->method('exists')->willReturn(true);
-        $category->method('newTopic')->willReturnCallback(function ($fields): array {
+        $category->method('newTopic')->willReturnCallback(function (?array $fields): array {
             $this->done[]  = 'topic';
             $this->fields = $fields;
             $topic        = $this->createStub(KunenaTopic::class);

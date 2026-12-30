@@ -17,6 +17,7 @@ use Rector\CodeQuality\Rector\Identical\SimplifyArraySearchRector;
 use Rector\CodeQuality\Rector\If_\ArrayExplicitBoolCompareRector;
 use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\CodeQuality\Rector\If_\SimplifyIfReturnBoolRector;
+use Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector;
 use Rector\CodeQuality\Rector\Ternary\UnnecessaryTernaryExpressionRector;
 use Rector\CodingStyle\Rector\Assign\SplitDoubleAssignRector;
 use Rector\CodingStyle\Rector\FuncCall\StrictArraySearchRector;
@@ -137,6 +138,7 @@ return RectorConfig::configure()
         ExplicitNullableObjectInstanceRector::class,
         ExplicitReturnNullRector::class,
         InlineArrayReturnAssignRector::class,
+        IssetOnPropertyObjectToPropertyExistsRector::class,
         NegatedAndsToPositiveOrsRector::class,
         OwnClassNameToSelfRector::class,
         OwnClassTypeToSelfRector::class,

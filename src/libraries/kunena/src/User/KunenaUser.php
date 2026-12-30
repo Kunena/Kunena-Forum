@@ -771,7 +771,7 @@ class KunenaUser
      */
     public function getEmailLink(): string
     {
-        if (!isset($this->_email)) {
+        if ($this->_email === null) {
             $me = KunenaUserHelper::getMyself();
 
             $this->_email = '';
@@ -1089,7 +1089,7 @@ class KunenaUser
      */
     public function getPrivateMsgLink(): string
     {
-        if (!isset($this->_pm)) {
+        if ($this->_pm === null) {
             $private = KunenaFactory::getPrivateMessaging();
 
             if (!$this->userid) {
@@ -1553,7 +1553,7 @@ class KunenaUser
      */
     public function getTime(): KunenaDate
     {
-        if (!isset($this->_time)) {
+        if ($this->_time === null) {
             // In the time zone of the site first: an unknown zone of the member (an offset of an old Joomla, like "5.5") ended his profile page with an
             // error for everybody, as Joomla's date refuses it too.
             $timezone    = Factory::getApplication()->get('offset', null);
@@ -1726,7 +1726,7 @@ class KunenaUser
      */
     public function getWebsiteLink(): string
     {
-        if (!isset($this->_website) && $this->websiteurl) {
+        if ($this->_website === null && $this->websiteurl) {
             $this->_website = '';
 
             $url = $this->getWebsiteURL();
@@ -2394,13 +2394,13 @@ class KunenaUser
             case 'read':
                 if (!$user->exists() && !$config->pubProfile) {
                     $exception = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_PROFILEPAGE_NOT_ALLOWED_FOR_GUESTS'), 403);
-                } elseif (!isset($this->registerDate)) {
+                } elseif ($this->registerDate === null) {
                     // A user who does not exist (any more) was "not available for guests", to a member too.
                     $exception = new KunenaExceptionAuthorise(Text::_('COM_KUNENA_USER_UNKNOWN'), 404);
                 }
                 break;
             case 'edit':
-                if (!isset($this->registerDate) || (!$this->isMyself() && !$user->isAdmin() && !$user->isModerator())) {
+                if ($this->registerDate === null || (!$this->isMyself() && !$user->isAdmin() && !$user->isModerator())) {
                     $exception = new KunenaExceptionAuthorise(Text::sprintf('COM_KUNENA_VIEW_USER_EDIT_AUTH_FAILED', $this->getName()), $user->exists() ? 403 : 401);
                 }
 

@@ -81,6 +81,7 @@ codecept.phar
 selenium.log
 tests/cache
 
+.php-cs-fixer.cache
 .phpunit.cache/
 src/input
 

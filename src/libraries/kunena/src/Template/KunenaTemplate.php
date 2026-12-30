@@ -977,12 +977,10 @@ HTML;
         }
 
         if (JDEBUG || $this->config->debug) {
-            $filename = "media/kunena/cache/{$this->name}/debug{$filename}";
-        } else {
-            $filename = "media/kunena/cache/{$this->name}{$filename}";
+            return "media/kunena/cache/{$this->name}/debug{$filename}";
         }
 
-        return $filename;
+        return "media/kunena/cache/{$this->name}{$filename}";
     }
 
     /**

@@ -111,12 +111,10 @@ abstract class KunenaFactory
                     break;
             }
 
-            $app = Factory::getContainer()->get($applicationClass);
-        } else {
-            $app = Factory::getApplication();
+            return Factory::getContainer()->get($applicationClass);
         }
 
-        return $app;
+        return Factory::getApplication();
     }
 
     /**

@@ -7,6 +7,7 @@ use Rector\CodeQuality\Rector\BooleanAnd\RepeatedAndNotEqualToNotInArrayRector;
 use Rector\CodeQuality\Rector\BooleanOr\RepeatedOrEqualToInArrayRector;
 use Rector\CodeQuality\Rector\Catch_\ThrowWithPreviousExceptionRector;
 use Rector\CodeQuality\Rector\ClassMethod\ExplicitReturnNullRector;
+use Rector\CodeQuality\Rector\ClassMethod\InlineArrayReturnAssignRector;
 use Rector\CodeQuality\Rector\Empty_\SimplifyEmptyCheckOnEmptyArrayRector;
 use Rector\CodeQuality\Rector\Equal\UseIdenticalOverEqualWithSameTypeRector;
 use Rector\CodeQuality\Rector\FuncCall\ChangeArrayPushToArrayAssignRector;
@@ -21,6 +22,7 @@ use Rector\CodingStyle\Rector\FuncCall\StrictInArrayRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Assign\RemoveUnusedVariableAssignRector;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
+use Rector\EarlyReturn\Rector\If_\ChangeIfElseValueAssignToEarlyReturnRector;
 use Rector\EarlyReturn\Rector\If_\RemoveAlwaysElseRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertCompareOnCountableWithMethodToAssertCountRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEmptyNullableObjectToAssertInstanceofRector;
@@ -83,11 +85,13 @@ return RectorConfig::configure()
         AssertEmptyNullableObjectToAssertInstanceofRector::class,
         AssertRegExpRector::class,
         ChangeArrayPushToArrayAssignRector::class,
+        ChangeIfElseValueAssignToEarlyReturnRector::class,
         ClosureReturnTypeRector::class,
         CombinedAssignRector::class,
         ExplicitMockExpectsCallRector::class,
         ExplicitNullableObjectInstanceRector::class,
         ExplicitReturnNullRector::class,
+        InlineArrayReturnAssignRector::class,
         OwnClassNameToSelfRector::class,
         OwnClassTypeToSelfRector::class,
         RemoveAlwaysElseRector::class,

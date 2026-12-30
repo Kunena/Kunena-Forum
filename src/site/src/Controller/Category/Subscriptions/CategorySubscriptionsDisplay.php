@@ -164,11 +164,10 @@ class CategorySubscriptionsDisplay extends KunenaControllerDisplay
      */
     public function getActions()
     {
-        $options   = [];
-        $options[] = HTMLHelper::_('select.option', 'none', Text::_('COM_KUNENA_BULK_CHOOSE_ACTION'));
-        $options[] = HTMLHelper::_('select.option', 'unsubscribe', Text::_('COM_KUNENA_UNSUBSCRIBE_SELECTED'));
-
-        return $options;
+        return [
+            HTMLHelper::_('select.option', 'none', Text::_('COM_KUNENA_BULK_CHOOSE_ACTION')),
+            HTMLHelper::_('select.option', 'unsubscribe', Text::_('COM_KUNENA_UNSUBSCRIBE_SELECTED')),
+        ];
     }
 
     /**

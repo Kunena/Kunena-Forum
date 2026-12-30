@@ -832,12 +832,10 @@ class KunenaUser
     public function getLastVisitDate(): KunenaDate
     {
         if (!$this->lastvisitDate || $this->lastvisitDate == "1000-01-01 00:00:00") {
-            $date = KunenaDate::getInstance($this->registerDate);
-        } else {
-            $date = KunenaDate::getInstance($this->lastvisitDate);
+            return KunenaDate::getInstance($this->registerDate);
         }
 
-        return $date;
+        return KunenaDate::getInstance($this->lastvisitDate);
     }
 
     /**

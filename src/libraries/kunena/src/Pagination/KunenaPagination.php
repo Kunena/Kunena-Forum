@@ -343,17 +343,7 @@ class KunenaPagination
 
         // Build the select list.
         if ($app->isClient('administrator')) {
-            $html = HTMLHelper::_(
-                'select.genericlist',
-                $limits,
-                $this->prefix . 'limit',
-                'class="inputbox input-mini form-control" size="1" data-kunena-submit',
-                'value',
-                'text',
-                $selected
-            );
-        } else {
-            $html = HTMLHelper::_(
+            return HTMLHelper::_(
                 'select.genericlist',
                 $limits,
                 $this->prefix . 'limit',
@@ -364,7 +354,15 @@ class KunenaPagination
             );
         }
 
-        return $html;
+        return HTMLHelper::_(
+            'select.genericlist',
+            $limits,
+            $this->prefix . 'limit',
+            'class="inputbox input-mini form-control" size="1" data-kunena-submit',
+            'value',
+            'text',
+            $selected
+        );
     }
 
     /**

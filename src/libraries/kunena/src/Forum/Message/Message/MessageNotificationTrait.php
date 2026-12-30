@@ -683,21 +683,20 @@ trait MessageNotificationTrait
         $mbString = \extension_loaded('mbstring');
 
         if ($mbString) {
-            $title = mb_substr($string, $start, $length);
-        } else {
-            $title2 = substr($string, $start, $length);
-            $title  = preg_replace(
-                '/[\x00-\x08\x10\x0B\x0C\x0E-\x19\x7F]' .
-                    '|[\x00-\x7F][\x80-\xBF]+' .
-                    '|([\xC0\xC1]|[\xF0-\xFF])[\x80-\xBF]*' .
-                    '|[\xC2-\xDF]((?![\x80-\xBF])|[\x80-\xBF]{2,})' .
-                    '|[\xE0-\xEF](([\x80-\xBF](?![\x80-\xBF]))|(?![\x80-\xBF]{2})|[\x80-\xBF]{3,})/S',
-                '',
-                $title2
-            );
+            return mb_substr($string, $start, $length);
         }
 
-        return $title;
+        $title2 = substr($string, $start, $length);
+
+        return preg_replace(
+            '/[\x00-\x08\x10\x0B\x0C\x0E-\x19\x7F]' .
+                '|[\x00-\x7F][\x80-\xBF]+' .
+                '|([\xC0\xC1]|[\xF0-\xFF])[\x80-\xBF]*' .
+                '|[\xC2-\xDF]((?![\x80-\xBF])|[\x80-\xBF]{2,})' .
+                '|[\xE0-\xEF](([\x80-\xBF](?![\x80-\xBF]))|(?![\x80-\xBF]{2})|[\x80-\xBF]{3,})/S',
+            '',
+            $title2
+        );
     }
 
     /**

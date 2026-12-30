@@ -648,7 +648,7 @@ final class Kunena extends Adapter implements SubscriberInterface
      * @param   integer         $limit   The list limit.
      * @param   QueryInterface  $sql     A QueryInterface object. [optional]
      *
-     * @return  array  An array of Result objects.
+     * @return  Result[]  An array of Result objects.
      *
      * @since   2.5
      * @throws  Exception on database error.

@@ -1674,6 +1674,8 @@ HTML;
      * @param   string  $path      path
      * @param   bool    $fullpath  fullpath
      *
+     * @return  string[]
+     *
      * @throws  Exception
      * @since   Kunena 6.0
      */

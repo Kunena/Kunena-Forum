@@ -254,6 +254,8 @@ trait TopicPrivatePartTrait
      * @param   array          $ids      The numbers of the files from the form.
      * @param   KunenaMessage  $message  The message.
      *
+     * @return  int[]
+     *
      * @since   Kunena 8.0
      */
     protected function ownPrivateAttachments(array $ids, KunenaMessage $message): array

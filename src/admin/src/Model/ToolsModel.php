@@ -812,6 +812,8 @@ class ToolsModel extends AdminModel
     }
 
     /**
+     * @return  string[]
+     *
      * @since   Kunena 6.0
      */
     public function getIntegrationSettings(): array

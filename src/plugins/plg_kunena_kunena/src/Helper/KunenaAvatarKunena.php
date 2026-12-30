@@ -34,7 +34,6 @@ use Kunena\Forum\Libraries\User\KunenaUser;
 class KunenaAvatarKunena extends KunenaAvatar
 {
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     public bool $css = \true;

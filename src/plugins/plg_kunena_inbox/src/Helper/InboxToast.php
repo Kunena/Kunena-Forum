@@ -35,7 +35,6 @@ abstract class InboxToast
     /**
      * The pages get the notices once.
      *
-     * @var    boolean
      * @since  Kunena 8.0
      */
     protected static bool $attached = false;

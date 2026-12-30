@@ -126,7 +126,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Is the current user an administrator of Kunena (core.admin): only he may run a tool which changes the site.
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     protected bool $canAdmin = false;
@@ -148,7 +147,6 @@ class HtmlView extends BaseHtmlView
     /**
      * Who may delete them: an administrator of Kunena (core.admin).
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     protected bool $canDeleteFiles = false;
@@ -242,7 +240,6 @@ class HtmlView extends BaseHtmlView
     /**
      * The number of rows the check found.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     protected int $itemsTotal = 0;

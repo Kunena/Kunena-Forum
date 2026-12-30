@@ -519,7 +519,6 @@ class KunenaCategory extends KunenaDatabaseObject
      * Whether save() orders the categories again: not for the save of the counts of the category (update()), whose order did not
      * change.
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     private bool $reorderOnSave = true;

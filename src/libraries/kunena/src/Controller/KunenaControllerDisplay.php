@@ -86,7 +86,6 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase
     /**
      * The answer of before() when it was run by prepare(): null when it was not run yet.
      *
-     * @var     boolean|null
      * @since   Kunena 8.0
      */
     protected ?bool $prepared = null;

@@ -158,7 +158,6 @@ class KunenaBBCode extends BBCode
     /**
      * Leave the codes of the emoticons of the forum out of the text: for the plain text of a post (KunenaParser::stripBBCode()).
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     public bool $withoutEmoticons = false;
@@ -166,7 +165,6 @@ class KunenaBBCode extends BBCode
     /**
      * The next text is BBCode already: its Markdown and HTML were converted before (KunenaParser::stripBBCode()).
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     public bool $converted = false;

@@ -41,7 +41,6 @@ class KunenaProfiler extends Profiler
     /**
      * Is the profiler on for this request: null until it is decided for the user (setEnabled()), then the option alone counts.
      *
-     * @var     boolean|null
      * @since   Kunena 8.0
      */
     protected static ?bool $enabled = null;

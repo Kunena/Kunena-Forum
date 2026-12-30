@@ -139,7 +139,6 @@ abstract class KunenaRoute
     public static mixed $current = null;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     public static bool $childlist = false;

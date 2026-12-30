@@ -396,7 +396,6 @@ class KunenaLog
     /**
      * Whether this request asked already for the write of the entries at its end.
      *
-     * @var     boolean
      * @since   Kunena 8.0
      */
     protected static bool $flushRegistered = false;

@@ -43,7 +43,6 @@ class SearchModel extends KunenaModel
     /**
      * The number of different words and phrases which one search looks for.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     public const int MAX_SEARCH_WORDS = 20;
@@ -51,7 +50,6 @@ class SearchModel extends KunenaModel
     /**
      * The number of characters of a search which are looked at.
      *
-     * @var     integer
      * @since   Kunena 8.0
      */
     public const int MAX_SEARCH_LENGTH = 500;

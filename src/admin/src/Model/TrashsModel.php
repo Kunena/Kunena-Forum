@@ -47,19 +47,16 @@ class TrashsModel extends ListModel
     protected $option = 'com_kunena';
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     protected bool $internalItems = false;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     protected bool $internalItemsOrder = false;
 
     /**
-     * @var     boolean
      * @since   Kunena 6.0
      */
     protected bool $internalObject = false;

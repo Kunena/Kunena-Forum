@@ -146,7 +146,6 @@ abstract class KunenaMediaEmbed
     /**
      * The handles asked in this request.
      *
-     * @var    integer
      * @since  Kunena 8.0
      */
     public static int $blueskyLookups = 0;

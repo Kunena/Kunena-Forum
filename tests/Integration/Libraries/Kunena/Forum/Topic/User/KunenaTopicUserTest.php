@@ -38,6 +38,9 @@ class KunenaTopicUserTest extends LibraryTestCase
         $this->insertRow('#__kunena_topics', ['id' => self::TOPIC, 'category_id' => 2, 'subject' => 'Topic', 'first_post_id' => 5]);
     }
 
+    /**
+     * @param   array<string, int>  $row
+     */
     private function message(int $id, array $row = []): KunenaMessage
     {
         $message = (new ReflectionClass(KunenaMessage::class))->newInstanceWithoutConstructor();

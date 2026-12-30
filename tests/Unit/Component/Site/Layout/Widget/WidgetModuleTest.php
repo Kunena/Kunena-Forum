@@ -60,6 +60,8 @@ class WidgetModuleTest extends UnitTestCase
 
     /**
      * The system plugin of Kunena with the content plugins on for the targets, and a content plugin which marks the text.
+     *
+     * @param   string[]  $targets
      */
     private function contentPlugins(array $targets): void
     {

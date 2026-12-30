@@ -81,6 +81,8 @@ class KunenaBBCodeSoundcloudTest extends UnitTestCase
     /**
      * The parser of the test with the given embeds of links on (autoLink off: an address which no embed takes gets the text of
      * the link, as with the embeds off).
+     *
+     * @param   array<string, int>  $embeds
      */
     private function parser(array $embeds): KunenaBBCode
     {

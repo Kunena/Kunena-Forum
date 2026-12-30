@@ -58,6 +58,9 @@ class TopicControllerRefusedQuickReplyTest extends ControllerTestCase
         $this->insertRow('#__kunena_messages_text', ['mesid' => 1, 'message' => 'Message']);
     }
 
+    /**
+     * @param   array<string, int>  $request
+     */
     private function reply(array $request): void
     {
         $this->runTask('post', self::AUTHOR, $request + ['catid' => self::CATEGORY, 'parentid' => 1, 'subject' => 'Re: Topic', 'message' => 'My long answer'], 'post', 'site');

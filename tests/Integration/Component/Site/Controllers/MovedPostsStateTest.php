@@ -73,6 +73,9 @@ class MovedPostsStateTest extends ControllerTestCase
         }
     }
 
+    /**
+     * @param   array<string, int|string>  $request
+     */
     private function click(string $task, array $request): void
     {
         $this->runTask($task, self::MODERATOR, $request, $task === 'move' ? 'post' : 'get', 'site');

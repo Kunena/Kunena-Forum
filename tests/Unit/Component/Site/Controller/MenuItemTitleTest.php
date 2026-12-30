@@ -31,6 +31,9 @@ use ReflectionProperty;
  */
 class MenuItemTitleTest extends UnitTestCase
 {
+    /**
+     * @param   array<string, string>  $menuQuery
+     */
     private function titleOfTheAnnouncement(array $menuQuery): string
     {
         $this->requireJoomla();

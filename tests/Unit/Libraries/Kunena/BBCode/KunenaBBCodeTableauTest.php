@@ -62,6 +62,8 @@ class KunenaBBCodeTableauTest extends UnitTestCase
 
     /**
      * A layout of the template with its variables (the contract of KunenaLayout: properties, and escape()).
+     *
+     * @param   array<string, int|string>  $properties
      */
     private function layout(string $file, array $properties): string
     {

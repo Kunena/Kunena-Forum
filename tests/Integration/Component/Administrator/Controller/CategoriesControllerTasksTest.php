@@ -469,6 +469,8 @@ class CategoriesControllerTasksTest extends ControllerTestCase
 
     /**
      * What "saveorderajax" answers.
+     *
+     * @param   int[]  $order
      */
     private function ajax(array $cid, array $order, string $token = 'post'): string
     {

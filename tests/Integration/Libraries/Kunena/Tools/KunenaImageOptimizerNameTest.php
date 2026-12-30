@@ -97,6 +97,8 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
 
     /**
      * An image of one colour with noise (so that it is heavy enough to be smaller as WebP).
+     *
+     * @param   int[]  $rgb
      */
     private function image(string $path, int $width, int $height, array $rgb, string $type): void
     {

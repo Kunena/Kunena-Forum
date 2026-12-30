@@ -119,6 +119,9 @@ class WriteAccessCategoryTest extends LibraryTestCase
         $this->assertStringContainsString("subLayout('Widget/Writeaccess')->set('category', \$this->category)", Files::read(self::LAYOUTS . 'category/item/default.php'));
     }
 
+    /**
+     * @param   string[]  $allowed
+     */
     private function category(array $allowed): KunenaCategory
     {
         $category = $this->createStub(KunenaCategory::class);

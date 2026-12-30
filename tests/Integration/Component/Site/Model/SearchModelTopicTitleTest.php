@@ -59,6 +59,8 @@ class SearchModelTopicTitleTest extends ControllerTestCase
     }
 
     /**
+     * @param   array<string, int>  $request
+     *
      * @return  int[]  The ids of the posts which the user finds.
      */
     private function search(int $userid, string $query, array $request = []): array

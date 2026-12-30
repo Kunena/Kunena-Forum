@@ -109,6 +109,8 @@ class KunenaMessageReactionsTest extends UnitTestCase
     /**
      * A published reply 101 of the user 7 in a published, unlocked topic, and the logged-in user 42.
      *
+     * @param   array<string, int>  $category
+     *
      * @return  array{0: KunenaTopic, 1: KunenaMessage, 2: KunenaUser}
      */
     private function message(array $topic = [], array $message = [], array $user = [], array $category = []): array

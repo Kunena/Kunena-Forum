@@ -54,6 +54,9 @@ class KunenaMessageHelperUsersByIpTest extends IntegrationTestCase implements DB
         }
     }
 
+    /**
+     * @param   string[]  $ips
+     */
     private function lookup(array $ips): array
     {
         KunenaMessageHelper::cleanup();

@@ -52,6 +52,9 @@ class TopicsControllerMovePostsTest extends ControllerTestCase
         $this->topic(2, [4, 5]);
     }
 
+    /**
+     * @param   int[]  $posts
+     */
     private function topic(int $id, array $posts): void
     {
         $this->insertRow('#__kunena_topics', [

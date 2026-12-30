@@ -44,6 +44,10 @@ class KunenaTopicAnswerTest extends UnitTestCase
         parent::tearDown();
     }
 
+    /**
+     * @param   array<string, bool|int|string>  $user
+     * @param   array<string, int>  $category
+     */
     private function topic(array $topic = [], array $message = [], array $user = [], array $category = []): array
     {
         // The classes of the topic, the message and the user need the framework of Joomla.

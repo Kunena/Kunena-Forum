@@ -50,6 +50,8 @@ class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInt
     /**
      * The state after the split of the reply of B into topic 2, before the recount: the row of B for topic 1 is the one of before
      * the split.
+     *
+     * @param   array<string, int|null>  $staleRow
      */
     private function splitReply(array $staleRow = []): void
     {

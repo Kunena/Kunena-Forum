@@ -27,6 +27,9 @@ class AttachmentsModelAuthorTest extends LibraryTestCase
 {
     protected array $settings = ['username' => 1];
 
+    /**
+     * @param   array<string, string>  $state
+     */
     private function files(array $state): array
     {
         $model = (new ReflectionClass(AttachmentsModel::class))->newInstanceWithoutConstructor();

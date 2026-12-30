@@ -63,8 +63,8 @@ return ECSConfig::configure()
         OrderedImportsFixer::class        => ['*/tests/*'],
         // These methods are called by their names: by NBBC, the diagnostics, the layouts and the tasks of the requests.
         CamelCapsMethodNameSniff::class => ['*/src/BBCode/*', '*/KunenaDiagnostics.php', '*/KunenaIcons.php', '*/KunenaTemplate.php', '*/site/src/Controllers/TopicsController.php'],
-        // Joomla and Kunena load the installer scripts and the template classes by these names; the others have a small second class.
-        ClassDeclarationSniff::class => ['*script.php', '*/template.php', '*/KunenaBBCode.php', '*/KunenaProfiler.php', '*/tests/*'],
+        // Joomla and Kunena load the installer scripts and the template classes by these names.
+        ClassDeclarationSniff::class => ['*script.php', '*/template.php'],
         // The class of a template has the name of its folder (KunenaTemplateBlue_Eagle5).
         ValidClassNameSniff::class => ['*/admin/script.php', '*/install.script.php', '*/site/template/*/template.php'],
     ]);

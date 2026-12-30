@@ -396,7 +396,7 @@ class TopicsModel extends KunenaModel
                 // The categories where the user sees the deleted topics ("Show deleted messages").
                 $allowed = KunenaAccess::getInstance()->filterSeeDeleted(KunenaCategoryHelper::getCategories(false, false, 'topic.undelete'), KunenaUserHelper::getMyself());
 
-                if (empty($allowed)) {
+                if ($allowed === []) {
                     return;
                 }
 

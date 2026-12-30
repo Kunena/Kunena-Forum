@@ -530,7 +530,7 @@ class KunenaBan
             self::storeInstance($instance);
         }
 
-        return isset(self::$_instances[$identifier]) ? self::$_instances[$identifier] : null;
+        return self::$_instances[$identifier] ?? null;
     }
 
     /**

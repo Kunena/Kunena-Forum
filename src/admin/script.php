@@ -327,7 +327,7 @@ class Com_KunenaInstallerScript extends InstallerScript
                         }
                     }
 
-                    $componentId = $processConfig ? $this->getComponentId() : 0;
+                    $componentId = $processConfig !== [] ? $this->getComponentId() : 0;
 
                     if ($componentId) {
                         $paramsString = json_encode($processConfig);
@@ -554,7 +554,7 @@ class Com_KunenaInstallerScript extends InstallerScript
      */
     private function runsUpgradeBlock(string $blockVersion): bool
     {
-        return $blockVersion == '@' . 'kunenaversion' . '@'
+        return $blockVersion === '@' . 'kunenaversion' . '@'
             || version_compare(strtolower($blockVersion), strtolower($this->installedVersion), '>')
             || $this->isOpenDevelopmentBlock($blockVersion)
             || $this->isBlockOfOpenUpdate($blockVersion);

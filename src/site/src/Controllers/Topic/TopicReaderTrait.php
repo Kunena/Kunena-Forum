@@ -799,7 +799,7 @@ trait TopicReaderTrait
 
         $mailSent = false;
 
-        if ($canMail && !empty($emailToList)) {
+        if ($canMail && $emailToList !== []) {
             // The name as text (a header, not HTML): getName() escapes it, so a reporter "Tom & Jerry" was "Tom &amp; Jerry".
             $mailnamesender = !empty($this->config->emailSenderName) ? MailHelper::cleanAddress($this->config->emailSenderName) : MailHelper::cleanAddress($this->config->boardTitle . ': ' . $this->me->getName('', false));
             $mailsubject    = "[" . $this->config->boardTitle . " " . Text::_('COM_KUNENA_FORUM') . "] " . Text::_('COM_KUNENA_REPORT_MSG') . ": ";

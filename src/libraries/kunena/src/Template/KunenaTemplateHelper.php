@@ -114,11 +114,11 @@ abstract class KunenaTemplateHelper
         $data->thumbnail    = (string) $xml->thumbnail;
         $data->kversion     = (string) $xml->attributes()->version;
 
-        if ($data->version == '@kunenaversion@') {
+        if ($data->version === '@kunenaversion@') {
             $data->version = KunenaForum::version();
         }
 
-        if ($data->creationdate == '@kunenaversiondate@') {
+        if ($data->creationdate === '@kunenaversiondate@') {
             $data->creationdate = KunenaForum::versionDate();
         }
 

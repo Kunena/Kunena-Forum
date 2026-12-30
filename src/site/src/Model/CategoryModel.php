@@ -125,7 +125,7 @@ class CategoryModel extends CategoriesModel
                 $allsubcats = KunenaCategoryHelper::getChildren(array_keys($categories [0]), 1);
             }
 
-            if (empty($allsubcats)) {
+            if ($allsubcats === []) {
                 return [];
             }
 

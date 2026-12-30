@@ -73,7 +73,7 @@ $answer  = static fn (int $code) => $code === B::NO_HOST ? Text::_('COM_KUNENA_T
     <?php endif ?>
 
     <?php foreach ([[$broken, 'COM_KUNENA_TOOLS_LINKS_BROKEN', 'kd-pill--warn'], [$unsure, 'COM_KUNENA_TOOLS_LINKS_UNSURE', '']] as $i => [$list, $title, $pill]) : ?>
-        <?php if ($list) : ?>
+        <?php if ($list !== []) : ?>
             <section class="kd-panel" aria-labelledby="kd-links-<?php echo $i ?>">
                 <h3 id="kd-links-<?php echo $i ?>" class="kd-panel__title"><?php echo Text::_($title) ?> (<?php echo \count($list) ?>)</h3>
                 <div class="kd-scroll">

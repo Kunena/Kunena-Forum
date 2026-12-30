@@ -2009,7 +2009,7 @@ class KunenaCategory extends KunenaDatabaseObject
             $userlist += $access->getModerators();
         }
 
-        if (empty($userlist)) {
+        if ($userlist === []) {
             return $userlist;
         }
 

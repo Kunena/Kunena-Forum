@@ -590,7 +590,7 @@ abstract class KunenaCategoryHelper
             return self::$_tree;
         }
 
-        return isset(self::$_tree[$parent]) ? self::$_tree[$parent] : [];
+        return self::$_tree[$parent] ?? [];
     }
 
     /**

@@ -341,7 +341,7 @@ trait MessageNotificationTrait
 
         // Nobody gets subscription e-mails about the posts of a user whom he ignores (moderators and administrators
         // still get the e-mails they get because of their task).
-        $ignoredBy = $emailToList ? KunenaUserIgnore::getIgnoredBy((int) $this->userid) : [];
+        $ignoredBy = $emailToList !== [] ? KunenaUserIgnore::getIgnoredBy((int) $this->userid) : [];
 
         if ($ignoredBy !== []) {
             foreach ($emailToList as $key => $emailTo) {

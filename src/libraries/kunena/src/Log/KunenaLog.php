@@ -432,7 +432,7 @@ class KunenaLog
      */
     public static function flush(): void
     {
-        if (!empty(static::$entries)) {
+        if (static::$entries !== []) {
             $db    = Factory::getContainer()->get('DatabaseDriver');
             $query = $db->createQuery()
                 ->insert($db->quoteName('#__kunena_logs'))
@@ -558,7 +558,7 @@ class KunenaLog
         }
 
         foreach ([[$own, 'user_id = 0, ip = ' . $db->quote('')], [$others, 'target_user = 0']] as [$ids, $set]) {
-            if ($ids) {
+            if ($ids !== []) {
                 $db->setQuery('UPDATE ' . $db->quoteName('#__kunena_logs') . ' SET ' . $set . ' WHERE id IN (' . implode(',', $ids) . ')')->execute();
             }
         }

@@ -329,7 +329,7 @@ class Inbox extends CMSPlugin implements SubscriberInterface, DatabaseAwareInter
                 $after  = max(0, $input->getInt('after', 0));
                 $latest = InboxHelper::latestId($userid);
                 $items  = $this->params->get('toast', 1) ? InboxHelper::newSince($userid, $after) : [];
-                $new    = $items ? InboxHelper::countSince($userid, $after) : 0;
+                $new    = $items !== [] ? InboxHelper::countSince($userid, $after) : 0;
 
                 // Each entry opens in the inbox: a message in its conversation, a notification on its post once the inbox has
                 // marked it as read.

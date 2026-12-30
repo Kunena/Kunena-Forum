@@ -38,7 +38,7 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                             <tr>
                                 <td colspan="4"><?php echo Text::_('COM_KUNENA_ADMIN_DELETE_SOCIALS_SELECT') ?></td>
                                 <td colspan="4">
-                                    <?php if ($socials) : ?>
+                                    <?php if ($socials !== []) : ?>
                                         <label for="kunena-delete-socials" class="visually-hidden"><?php echo Text::_('COM_KUNENA_ADMIN_DELETE_SOCIALS_SELECT'); ?></label>
                                         <p id="kunena-delete-socials-hint" class="form-text text-muted"><?php echo Text::_('COM_KUNENA_ADMIN_DELETE_SOCIALS_MULTIPLE_HINT'); ?></p>
                                         <select id="kunena-delete-socials" name="socials[]" multiple required aria-describedby="kunena-delete-socials-hint" size="<?php echo min(10, count($socials)); ?>">

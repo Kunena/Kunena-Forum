@@ -96,7 +96,7 @@ abstract class KunenaTopicUserReadHelper
         $user = KunenaUserHelper::get($user);
 
         if ($ids === false) {
-            return isset(self::$_instances[$user->userid]) ? self::$_instances[$user->userid] : [];
+            return self::$_instances[$user->userid] ?? [];
         }
 
         if (!\is_array($ids)) {

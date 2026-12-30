@@ -214,7 +214,7 @@ class KunenaDate extends Date
 
         // Today and Yesterday? The days are the days of the time zone of the user, the one of the time which is shown: getdate() gave
         // the days of the server (UTC), and around midnight a post of yesterday was "Today" (and one of today "Yesterday").
-        if (end($modearr) == 'today') {
+        if (end($modearr) === 'today') {
             $now = Factory::getDate('now');
 
             if ($offset instanceof DateTimeZone) {

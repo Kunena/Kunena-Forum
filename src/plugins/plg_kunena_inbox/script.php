@@ -21,7 +21,7 @@ use Joomla\Filesystem\Folder;
  *
  * @since Kunena 8.0
  */
-class PlgKunenaInboxInstallerScript extends InstallerScript // phpcs:ignore PSR1.Classes.ClassDeclaration.MissingNamespace
+class PlgKunenaInboxInstallerScript extends InstallerScript
 {
     /**
      * The extension name. This should be set in the installer script.

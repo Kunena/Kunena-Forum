@@ -996,7 +996,6 @@ class KunenaIcons
      * @throws  Exception
      * @since   Kunena 5.0
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public static function poll_add(): string
     {
         $ktemplate     = KunenaFactory::getTemplate();
@@ -1016,7 +1015,6 @@ class KunenaIcons
      * @throws  Exception
      * @since   Kunena 5.0
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public static function poll_rem(): string
     {
         $ktemplate     = KunenaFactory::getTemplate();

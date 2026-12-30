@@ -46,7 +46,6 @@ class ToolsReportsReasonTest extends UnitTestCase
         preg_match('/<td>.*?\$this->escape\((\(string\) \(\(.*\$edit\[\'name\'\].*)\) \?><\/td>/', Files::read('src/admin/tmpl/tools/moderatoredits.php'), $code);
         $this->assertNotEmpty($code, 'The name of the post comes after the one of the account.');
 
-        // phpcs:ignore Squiz.PHP.Eval.Discouraged
         $name = eval('return static fn (array $report, array $edit): string => ' . $code[1] . ';');
 
         $this->assertSame('ann', $name(['names' => [57 => 'ann']], ['userid' => 57, 'name' => 'Old']));

@@ -819,7 +819,6 @@ class KunenaTemplate
      *
      * @since   Kunena 6.0
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public function get_xml_icon($src, $id = 0, $style = 'src')
     {
         if (isset($src->icons)) {
@@ -845,7 +844,6 @@ class KunenaTemplate
      *
      * @since   Kunena 6.0
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public function get_xml_label($src, $id = 0, $style = 'src'): StdClass
     {
         if (isset($src->labels)) {
@@ -880,7 +878,6 @@ class KunenaTemplate
      *
      * @since      Kunena 5.0.0-Beta4
      */
-    // phpcs:ignore PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- public, called by the layouts of the templates and their overrides
     public function get_xml_systemicon($src, $id = 0, $style = 'src'): StdClass
     {
         if (isset($src->icons)) {

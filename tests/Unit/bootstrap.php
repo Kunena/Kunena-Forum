@@ -18,8 +18,6 @@
  * @link            https://www.kunena.org
  **/
 
-// phpcs:disable PSR1.Files.SideEffects
-
 \define('_JEXEC', 1);
 
 // Maximise error reporting.

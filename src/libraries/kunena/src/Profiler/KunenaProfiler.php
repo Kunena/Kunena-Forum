@@ -728,7 +728,7 @@ JS;
 /**
  * @since   Kunena 6.0
  */
-class KunenaProfilerItem // phpcs:ignore PSR1.Classes.ClassDeclaration.MultipleClasses
+class KunenaProfilerItem
 {
     /**
      * @var array|KunenaProfilerItem[]

@@ -149,7 +149,6 @@ abstract class KunenaCategoryHelper
      * @throws Exception
      * @since   Kunena 6.0
      */
-    // phpcs:ignore PSR2.Methods.MethodDeclaration.Underscore -- the public getChildren() has the plain name; a test reaches this one by its name
     protected static function _getChildren(array $parents, int $levels, array $params, bool $optimize, array &$authoriseCache = []): array
     {
         $list = [];

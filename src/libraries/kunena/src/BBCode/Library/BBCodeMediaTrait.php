@@ -15,8 +15,6 @@ namespace Kunena\Forum\Libraries\BBCode\Library;
 
 \defined('_JEXEC') or die();
 
-// phpcs:disable PSR1.Methods.CamelCapsMethodName.NotCamelCaps -- The parser of NBBC calls the methods of the tags by the names in the list of the tags (DoQuote...).
-
 use Exception;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Document\HtmlDocument;

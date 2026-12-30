@@ -354,6 +354,29 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * One dash in a column is enough in Markdown: a table with "|:-:|" or "|--|--|" stayed text.
+     */
+    public static function tableDashes(): array
+    {
+        $table = "[table][tr][th]a[/th][th]b[/th][/tr]\n[tr][td]c[/td][td]d[/td][/tr][/table]";
+
+        return [
+            'three dashes'           => ["|a|b|\n|---|---|\n|c|d|", $table],
+            'two dashes'             => ["|a|b|\n|--|--|\n|c|d|", $table],
+            'one dash'               => ["a | b\n- | -\nc | d", $table],
+            'one dash in the middle' => ["|a|b|\n|:-:|:-:|\n|c|d|", $table],
+            'a line of one dash'     => ["a | b\n-\nc | d", "a | b\n-\nc | d"],
+            'a line of two dashes'   => ["a | b\n--\nc | d", "a | b\n--\nc | d"],
+        ];
+    }
+
+    #[DataProvider('tableDashes')]
+    public function testTheDashesUnderTheHeaderOfATable(string $text, string $expected): void
+    {
+        $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, false));
+    }
+
+    /**
      * The values of a table stay in their column: with an empty first cell in the header, and with a "\|" in the text of a cell.
      */
     public function testTheCellsOfATable(): void

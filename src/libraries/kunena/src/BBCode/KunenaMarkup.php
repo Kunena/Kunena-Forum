@@ -664,8 +664,9 @@ final class KunenaMarkup
                 continue;
             }
 
-            // Table: a row with a pipe, followed by the row with the dashes.
-            if (str_contains($line, '|') && $i + 1 < $count && preg_match('/^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(\|[ \t]*:?-{3,}:?[ \t]*)*\|?[ \t]*$/', $lines[$i + 1])) {
+            // Table: a row with a pipe, followed by the row with the dashes. One dash in a column is enough ("|:-:|" and "|--|" were text), but
+            // a row without a pipe needs three: a "-" alone is no table.
+            if (str_contains($line, '|') && $i + 1 < $count && preg_match('/^(?=.*(?:\||-{3}))[ \t]*\|?[ \t]*:?-+:?[ \t]*(\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/', $lines[$i + 1])) {
                 $rows = ['[tr]' . $this->tableCells($line, 'th') . '[/tr]'];
                 $i++;
 

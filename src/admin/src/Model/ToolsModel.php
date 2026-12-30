@@ -460,7 +460,7 @@ class ToolsModel extends AdminModel
             }
         }
 
-        if (!empty($plg)) {
+        if ($plg !== []) {
             $this->plgText = '[quote][b]Plugins:[/b] ' . implode(' | ', $plg) . ' [/quote]';
         } else {
             $this->plgText = '[quote][b]Plugins:[/b] None [/quote]';

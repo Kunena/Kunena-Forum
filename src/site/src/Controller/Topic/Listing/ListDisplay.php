@@ -271,7 +271,7 @@ abstract class ListDisplay extends KunenaControllerDisplay
             $mesIds += $moderatedLastIds;
 
             // Load position information for all selected messages.
-            if ($mesIds) {
+            if ($mesIds !== []) {
                 KunenaMessageHelper::loadLocation($mesIds);
             }
         }

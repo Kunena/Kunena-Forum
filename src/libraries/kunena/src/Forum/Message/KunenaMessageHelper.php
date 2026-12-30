@@ -791,7 +791,7 @@ abstract class KunenaMessageHelper
                 }
             }
 
-            if ($few) {
+            if ($few !== []) {
                 self::loadLocationOfMessages($db, $few);
             }
         }

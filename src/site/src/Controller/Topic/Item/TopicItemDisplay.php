@@ -278,7 +278,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
 
         // The messages of the same second in the order of their ids: without it the database chose their order for each page, and
         // at the end of a page one of them was shown twice and the other on no page.
-        $direction      = $this->me->getMessageOrdering() == 'asc' ? 1 : -1;
+        $direction      = $this->me->getMessageOrdering() === 'asc' ? 1 : -1;
         $this->messages = $finder
             ->order('time', $direction)
             ->order('id', $direction)
@@ -323,9 +323,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
                         continue;
                     }
 
-                    if (!isset($shown[$post]->pm)) {
-                        $shown[$post]->pm = [];
-                    }
+                    $shown[$post]->pm ??= [];
 
                     $shown[$post]->pm[$pm->id] = $pm;
                 }

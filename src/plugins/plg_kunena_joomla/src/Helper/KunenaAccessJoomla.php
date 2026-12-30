@@ -685,6 +685,6 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             }
         }
 
-        return isset(self::$viewLevels[$viewlevel]) ? self::$viewLevels[$viewlevel] : [];
+        return self::$viewLevels[$viewlevel] ?? [];
     }
 }

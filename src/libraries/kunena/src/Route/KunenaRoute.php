@@ -644,7 +644,7 @@ abstract class KunenaRoute
                 self::$parent[$id] = $item;
             } else {
                 $parentid          = $item->parent_id;
-                $parent            = isset(self::$menu[$parentid]) ? self::$menu[$parentid] : null;
+                $parent            = self::$menu[$parentid] ?? null;
                 self::$parent[$id] = self::getHome($parent);
             }
         }

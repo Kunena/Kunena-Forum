@@ -1650,7 +1650,7 @@ class KunenaUser
             $type = 'globalmod';
         } elseif (!empty($moderatedCategories[$catid])) {
             $type = 'moderator';
-        } elseif (!$catid && !empty($moderatedCategories)) {
+        } elseif (!$catid && $moderatedCategories !== []) {
             $type = 'moderator';
         } else {
             $type = 'user';

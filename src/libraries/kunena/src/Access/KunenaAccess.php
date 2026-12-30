@@ -461,12 +461,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
             $key = KunenaMultilanguage::getCurrent() . '|' . $user->userid;
 
-            if (!isset($byLanguage[$key])) {
-                $byLanguage[$key] = array_filter(
-                    $read[$user->userid],
-                    static fn ($categoryId): bool => KunenaMultilanguage::isVisible(KunenaCategoryHelper::get((int) $categoryId)->language)
-                );
-            }
+            $byLanguage[$key] ??= array_filter(
+                $read[$user->userid],
+                static fn ($categoryId): bool => KunenaMultilanguage::isVisible(KunenaCategoryHelper::get((int) $categoryId)->language)
+            );
 
             $allowed = $byLanguage[$key];
         }

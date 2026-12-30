@@ -151,12 +151,12 @@ abstract class KunenaDiagnostics
                 $deleted = (bool) $db->setQuery($query)->execute();
                 KunenaRateHelper::recountTopics($rated);
 
-                if ($topics) {
+                if ($topics !== []) {
                     self::recountTopics($topics);
                     KunenaTopicUserHelper::recount($topics);
                 }
 
-                if ($authors) {
+                if ($authors !== []) {
                     KunenaUserHelper::recount($authors);
                 }
 

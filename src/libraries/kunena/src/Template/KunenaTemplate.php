@@ -1115,7 +1115,7 @@ HTML;
                                 $icon->type = (string) $attributes->type ?: $type;
                                 $icon->name = (string) $attributes->name;
 
-                                if ($icon->type != 'user') {
+                                if ($icon->type !== 'user') {
                                     $icon->id = $icon->type . '_' . $icon->name;
                                 }
 
@@ -1968,7 +1968,7 @@ HTML;
                                 $icon->type = (string) $attributes->type ?: $type;
                                 $icon->name = (string) $attributes->name;
 
-                                if ($icon->type != 'user') {
+                                if ($icon->type !== 'user') {
                                     $icon->id = $icon->type . '_' . $icon->name;
                                 }
 

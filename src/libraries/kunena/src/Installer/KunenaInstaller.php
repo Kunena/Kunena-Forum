@@ -43,7 +43,7 @@ class KunenaInstaller
      */
     public static function canDowngrade(string $version): bool
     {
-        if ($version == '@' . 'kunenaversion' . '@') {
+        if ($version === '@' . 'kunenaversion' . '@') {
             return true;
         }
 
@@ -151,6 +151,6 @@ class KunenaInstaller
             self::$tables[$table]['columns'] = $db->getTableColumns($table);
         }
 
-        return isset(self::$tables[$table]['columns'][$column]) ? self::$tables[$table]['columns'][$column] : null;
+        return self::$tables[$table]['columns'][$column] ?? null;
     }
 }

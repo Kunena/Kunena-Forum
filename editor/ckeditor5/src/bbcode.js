@@ -50,6 +50,8 @@ const BULLETS = new Set(['disc', 'circle', 'square']);
 const INLINE = { b: 'strong', i: 'i', u: 'u', s: 's', sub: 'sub', sup: 'sup' };
 const ALIGN = { left: 'left', center: 'center', right: 'right', justify: 'justify' };
 const KNOWN = new Set(['b', 'i', 'u', 's', 'sub', 'sup', 'color', 'size', 'left', 'center', 'right', 'justify', 'quote', 'code', 'url', 'email', 'img', 'list', '*', 'table', 'tr', 'th', 'td']);
+/** The tags which stay as they are written, and whose text the forum shows as it is ("type" BBCODE_VERBATIM of KunenaBBCodeLibrary). */
+const VERBATIM = new Set(['icode', 'terminal', 'tableau']);
 
 export function escapeHtml(text) {
 	return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -84,6 +86,15 @@ function tokenize(bbcode) {
 		const tag = match[2].toLowerCase();
 
 		if (!KNOWN.has(tag)) {
+			// The tags in inline code, a terminal or a tableau are its text: "[icode]use [b][/b][/icode]" came back without them.
+			if (VERBATIM.has(tag) && match[1] !== '/') {
+				const length = bbcode.slice(pattern.lastIndex).search(new RegExp(`\\[/${tag}\\]`, 'i'));
+
+				if (length >= 0) {
+					pattern.lastIndex += length;
+				}
+			}
+
 			continue;
 		}
 

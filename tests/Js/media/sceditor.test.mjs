@@ -212,3 +212,13 @@ test('the place of an image brings no HTML into the editor', () => {
 	assert.doesNotMatch(toHtml('[img float=\'left"><form action=//evil.test><p x="\']a.png[/img]'), /<form/);
 	assert.doesNotMatch(toHtml('[img float=\'left;position:fixed\']a.png[/img]'), /position/);
 });
+
+test('the tags in inline code, a terminal and a tableau are its text', () => {
+	for (const tag of ['icode', 'terminal', 'tableau']) {
+		assert.ok(toHtml(`a [${tag}]use [b][/b] and [url=#a]x[/url][/${tag}] [i]b[/i]`).includes(`a [${tag}]use [b][/b] and [url=#a]x[/url][/${tag}] <em>b</em>`), toHtml(`a [${tag}]use [b][/b] and [url=#a]x[/url][/${tag}] [i]b[/i]`));
+	}
+
+	assert.ok(toHtml('[terminal=#fff]x[/terminal]').includes('[terminal=#fff]x[/terminal]'));
+	assert.ok(toHtml('a [icode] b').includes('a [icode] b'));
+	assert.ok(!toHtml('a [icode] b').includes('[/icode]'));
+});

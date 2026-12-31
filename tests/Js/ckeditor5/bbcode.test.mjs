@@ -303,3 +303,13 @@ test('a list without [*] stays as it was written', () => {
 	['[list][li]a[/li][li]b[/li][/list]', '[list=1]\n[li]a[/li]\n[/list]', 'x [list]text[/list] y'].forEach((bbcode) => assert.equal(roundTrip(bbcode), bbcode));
 	assert.equal(roundTrip('[list][*]a[/list]').includes('[list]'), true);
 });
+
+test('the tags in inline code, a terminal and a tableau are its text', () => {
+	[
+		'[icode]use [b][/b] and [u][/u] for bold[/icode] and [b]bold[/b]',
+		'[icode][url=#a]x[/url][/icode]',
+		'[terminal][code]x[/code][/terminal]',
+		'[tableau][list][*]a[/tableau]',
+		'[icode] is not closed, [b]bold[/b]',
+	].forEach((bbcode) => assert.equal(roundTrip(bbcode), bbcode));
+});

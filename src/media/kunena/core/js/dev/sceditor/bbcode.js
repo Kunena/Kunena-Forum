@@ -50,6 +50,18 @@
 	};
 
 	/**
+	 * Kunena: a tag which stays as it is written, with the tags in it as its text ("[icode]use [b][/b][/icode]" came back without them).
+	 */
+	var verbatim = function () {
+		return {
+			allowedChildren: ['#', '#newline'],
+			html: function (token, attrs, content) {
+				return escapeEntities(token.val) + content + (token.closing ? escapeEntities(token.closing.val) : '');
+			}
+		};
+	};
+
+	/**
 	 * Encodes the square brackets of a URL, so they cannot end the
 	 * [url=...] tag or open another tag.
 	 *
@@ -475,6 +487,10 @@
 			}
 		},
 		// END_COMMAND
+
+		icode: verbatim(),
+		terminal: verbatim(),
+		tableau: verbatim(),
 
 		// START_COMMAND: Lists
 		ul: {

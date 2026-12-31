@@ -614,7 +614,8 @@ class KunenaBase extends KunenaLayoutBase implements Stringable
             $error .= " called from {$caller['file']} on line {$caller['line']}";
         }
 
-        Log::add($error, Log::CRITICAL, 'com_kunena');
+        // The category which Kunena writes to its log (KunenaForum::setup()): under "com_kunena" the error was in no log.
+        Log::add($error, Log::CRITICAL, 'kunena');
 
         // The message of an exception can hold a text of the request (an id, a name...): the page shows it as text.
         $html  = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');

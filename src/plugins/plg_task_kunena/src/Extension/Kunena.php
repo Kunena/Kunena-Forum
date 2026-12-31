@@ -547,6 +547,8 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 $updateQuery = $db->createQuery()
                     ->update($db->quoteName('#__kunena_notifications_mailsqueue'))
                     ->set($db->quoteName('send') . ' = ' . $db->quote('1'))
+                    // A sent one keeps no addresses: those of a post which was deleted before its e-mail stayed, also of members who are erased since.
+                    ->set($db->quoteName('emailListJson') . ' = ' . $db->quote('[]'))
                     ->where($db->quoteName('id') . ' IN (' . implode(',', $processedIds) . ')');
 
                 $db->setQuery($updateQuery);

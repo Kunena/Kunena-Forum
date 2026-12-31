@@ -124,4 +124,17 @@ class SendAloneTest extends LibraryTestCase
         $this->assertGreaterThan(0, $driver->seen);
         $this->assertSame(0, $this->sent());
     }
+
+    /**
+     * The post was deleted before its e-mail was sent: the names and addresses of all its subscribers stayed in the queue for good.
+     */
+    public function testAnEntryWhosePostIsGoneKeepsNoAddresses(): void
+    {
+        $this->queue(1);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_notifications_mailsqueue SET emailListJson = ' . $this->getDBDriver()->quote('[{"id":5,"name":"A","email":"a@example.org"}]'))->execute();
+        $this->runTask('add.mailsqueue');
+
+        $this->assertSame(1, $this->sent());
+        $this->assertSame('[]', $this->fetchAll('SELECT emailListJson FROM #__kunena_notifications_mailsqueue')[0]['emailListJson']);
+    }
 }

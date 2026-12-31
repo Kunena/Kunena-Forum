@@ -12,28 +12,99 @@
 
 namespace Kunena\Tests\Unit\Access;
 
-use Kunena\Tests\Unit\Support\Files;
+use Joomla\CMS\Factory;
+use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\UnitTestCase;
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * An access plugin gives no category which is unpublished or in an unpublished section.
+ * A category which is unpublished, or which is in an unpublished section or category, is open for nobody but its moderators: only the category
+ * itself was looked at, so the forums of an unpublished section stayed open by their addresses, in the lists and in the search.
  */
+#[RunTestsInSeparateProcesses]
+#[PreserveGlobalState(false)]
 class UnpublishedSectionTest extends UnitTestCase
 {
-    private static function method(string $file, string $name): string
+    /**
+     * Two sections with a forum and a subforum each.
+     *
+     * @param   int[]   $unpublished  The categories which are not published.
+     * @param   object  $plugin       The access plugin.
+     * @param   int     $moderator    The category which the member 5 moderates.
+     *
+     * @return  int[]
+     */
+    private function allowed(array $unpublished, object $plugin, int $moderator = 0): array
     {
-        $code = str_replace("\r\n", "\n", Files::read('src/' . $file));
+        $this->requireJoomla();
+        require_once __DIR__ . '/fixtures/section_stubs.php';
 
-        self::assertSame(1, preg_match('/function ' . $name . '\(.*?\n    \}\n/s', $code, $match), $name);
+        foreach ([1 => 0, 2 => 1, 3 => 2, 11 => 0, 12 => 11, 13 => 12] as $id => $parent) {
+            KunenaCategoryHelper::$categories[$id] = (object) ['id' => $id, 'parentid' => $parent, 'published' => \in_array($id, $unpublished) ? 0 : 1];
+        }
 
-        return $match[0];
+        // isAdmin() asks whether this is the backend.
+        Factory::$application = new class () {
+            public function isClient(string $name): bool
+            {
+                return $name === 'site';
+            }
+        };
+
+        $access = self::bare(KunenaAccess::class, [
+            'accesstypes'          => ['all' => [$plugin]],
+            'moderatorsByUserid'   => [5 => [$moderator => 1]],
+            'adminsByUserid'       => [],
+        ]);
+        $ids = array_values($access->getAllowedCategories(new KunenaUser($moderator ? 5 : 0)));
+        sort($ids);
+
+        return $ids;
     }
 
-    public function testThePluginChoosesAmongTheVisibleCategories(): void
+    /** A plugin which opens every category it is asked for, as the one of Joomla for a public category. */
+    private function asked(): object
     {
-        $code = self::method('libraries/kunena/src/Access/KunenaAccess.php', 'getAllowedCategories');
+        return new class () {
+            public function authoriseCategories($userid, array &$categories): array
+            {
+                return array_combine(array_keys($categories), array_keys($categories));
+            }
+        };
+    }
 
-        $this->assertStringContainsString('array_intersect_key($access->authoriseCategories($id, $categories), $visible)', $code);
-        $this->assertGreaterThan(strpos($code, 'unset($categories[$category->id]);'), strpos($code, '$visible = $categories;'));
+    public function testEverythingPublishedIsOpen(): void
+    {
+        $this->assertSame([1, 2, 3, 11, 12, 13], $this->allowed([], $this->asked()));
+    }
+
+    public function testAnUnpublishedSectionClosesTheForumsInIt(): void
+    {
+        $this->assertSame([11, 12, 13], $this->allowed([1], $this->asked()));
+    }
+
+    public function testAnUnpublishedForumClosesItsSubforums(): void
+    {
+        $this->assertSame([1, 11, 12, 13], $this->allowed([2], $this->asked()));
+    }
+
+    public function testAPluginWhichReadsTheDatabaseOpensNoneOfThem(): void
+    {
+        $all = new class () {
+            public function authoriseCategories($userid, array &$categories): array
+            {
+                return [1 => 1, 2 => 1, 3 => 1, 11 => 1, 12 => 1, 13 => 1];
+            }
+        };
+
+        $this->assertSame([11, 12, 13], $this->allowed([1], $all));
+    }
+
+    public function testTheModeratorOfAForumKeepsIt(): void
+    {
+        $this->assertSame([2, 11, 12, 13], $this->allowed([1], $this->asked(), 2));
     }
 }

@@ -259,14 +259,22 @@ final class Kunena extends Adapter implements SubscriberInterface
             if ($old !== $this->categoryIndexState($row)) {
                 // First all of them out of the search, then each one back: the page of a large category can end (its time, its memory)
                 // before the last message, which was found with its old access until the next full index.
-                $this->hideMessagesOfCategory((int) $row->id);
+                // The categories in it too when its state or its parent changed: they are hidden and shown with it.
+                $tree   = \array_slice($old, -2) !== \array_slice($this->categoryIndexState($row), -2);
+                $catids = $tree ? $this->getCategoryTree((int) $row->id) : [(int) $row->id];
 
-                foreach ($this->getMessageIds('catid', (int) $row->id) as $number => $id) {
-                    $this->reindex($id);
+                foreach ($catids as $catid) {
+                    $this->hideMessagesOfCategory($catid);
+                }
 
-                    // The messages are not kept: a large category used all the memory of the page.
-                    if ($number % 500 === 499) {
-                        KunenaMessageHelper::cleanup();
+                foreach ($catids as $catid) {
+                    foreach ($this->getMessageIds('catid', $catid) as $number => $id) {
+                        $this->reindex($id);
+
+                        // The messages are not kept: a large category used all the memory of the page.
+                        if ($number % 500 === 499) {
+                            KunenaMessageHelper::cleanup();
+                        }
                     }
                 }
             }
@@ -662,7 +670,7 @@ final class Kunena extends Adapter implements SubscriberInterface
         $item->published = \intval($message->hold == 0);
         // The indexer of Joomla stores only the state (not the published value of the result), and the search shows the items of state 1: a
         // message which was deleted or waits for approval was in the results.
-        $item->state     = \intval($message->hold == 0 && $message->getCategory()->published == 1);
+        $item->state     = \intval($message->hold == 0 && self::isCategoryVisible($message->getCategory()));
         $item->language  = '*';
 
         // TODO: add access control
@@ -774,7 +782,9 @@ final class Kunena extends Adapter implements SubscriberInterface
             (int) $table->pubRecurse,
             (int) $table->adminAccess,
             (int) $table->adminRecurse,
+            // The last two give the state of the categories in it too (onFinderAfterSave()).
             (int) $table->published,
+            (int) $table->parentid,
         ];
     }
 
@@ -799,6 +809,55 @@ final class Kunena extends Adapter implements SubscriberInterface
             . ' SET ' . $db->quoteName('l.state') . ' = 0, ' . $db->quoteName('l.md5sum') . ' = ' . $db->quote('')
             . ' WHERE ' . $db->quoteName('m.catid') . ' = ' . $catid
         )->execute();
+    }
+
+    /**
+     * Whether a category is published, with every section and category above it.
+     *
+     * @param   object  $category  The category.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1.5
+     */
+    private static function isCategoryVisible(object $category): bool
+    {
+        for ($depth = 0; $category->exists() && $depth < 100; $depth++) {
+            if ($category->published != 1) {
+                return false;
+            }
+
+            $category = $category->getParent();
+        }
+
+        return $depth > 0;
+    }
+
+    /**
+     * The id of a category and of all the categories in it.
+     *
+     * @param   integer  $catid  The category.
+     *
+     * @return  int[]
+     *
+     * @since   Kunena 7.1.5
+     */
+    protected function getCategoryTree(int $catid): array
+    {
+        $db      = $this->getDatabase();
+        $tree    = [$catid];
+        $parents = [$catid];
+
+        while ($parents) {
+            $query = $db->createQuery()
+                ->select($db->quoteName('id'))
+                ->from($db->quoteName('#__kunena_categories'))
+                ->whereIn($db->quoteName('parentid'), $parents);
+            $parents = array_values(array_diff(array_map('intval', (array) $db->setQuery($query)->loadColumn()), $tree));
+            $tree    = array_merge($tree, $parents);
+        }
+
+        return $tree;
     }
 
     /**

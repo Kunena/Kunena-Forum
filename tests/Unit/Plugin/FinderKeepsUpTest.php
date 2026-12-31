@@ -53,7 +53,7 @@ class FinderKeepsUpTest extends UnitTestCase
     {
         $table = (new ReflectionClass(TableKunenaCategories::class))->newInstanceWithoutConstructor();
 
-        foreach ($values + ['accesstype' => 'joomla.group', 'access' => 1, 'pubAccess' => 2, 'pubRecurse' => 1, 'adminAccess' => 0, 'adminRecurse' => 1, 'published' => 1] as $name => $value) {
+        foreach ($values + ['accesstype' => 'joomla.group', 'access' => 1, 'pubAccess' => 2, 'pubRecurse' => 1, 'adminAccess' => 0, 'adminRecurse' => 1, 'published' => 1, 'parentid' => 1] as $name => $value) {
             $table->{$name} = $value;
         }
 
@@ -64,6 +64,7 @@ class FinderKeepsUpTest extends UnitTestCase
     {
         return [
             'unpublished'                     => [['published' => 0]],
+            'another section'                 => [['parentid' => 9]],
             'the group'                       => [['pubAccess' => 8]],
             'the subgroups'                   => [['pubRecurse' => 0]],
             'the second group'                => [['adminAccess' => 6]],
@@ -83,6 +84,34 @@ class FinderKeepsUpTest extends UnitTestCase
         // The form sends text, the database gives numbers.
         $this->assertSame($before, $this->invoke($plugin, 'categoryIndexState', self::category(['published' => '1'])));
         $this->assertNotSame($before, $this->invoke($plugin, 'categoryIndexState', self::category($change)));
+    }
+
+    public function testTheForumsOfAnUnpublishedSectionAreNotFound(): void
+    {
+        $this->requireJoomla();
+        require_once Files::path(self::FINDER);
+
+        $category = static fn (int $published, ?object $parent) => new class ($published, $parent) {
+            public function __construct(public int $published, private ?object $parent)
+            {
+            }
+
+            public function exists(): bool
+            {
+                return $this->published >= 0;
+            }
+
+            public function getParent(): object
+            {
+                return $this->parent ?? new self(-1, null);
+            }
+        };
+        $visible = static fn (object $forum) => self::invoke(Kunena::class, 'isCategoryVisible', $forum);
+
+        $this->assertTrue($visible($category(1, $category(1, null))));
+        $this->assertFalse($visible($category(0, $category(1, null))));
+        $this->assertFalse($visible($category(1, $category(0, null))));
+        $this->assertFalse($visible($category(1, $category(1, $category(0, null)))));
     }
 
     public function testTheKeyAndTheStateOfAnItem(): void

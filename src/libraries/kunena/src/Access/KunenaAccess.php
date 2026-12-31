@@ -512,10 +512,20 @@ jQuery(document).ready(function ($) {
             if ($read[$id] === null) {
                 $list       = [];
                 $categories = KunenaCategoryHelper::getCategories(false, false, 'none');
+                $all        = $categories;
 
                 foreach ($categories as $category) {
-                    // Remove unpublished categories
-                    if ($category->published != 1) {
+                    // Remove unpublished categories, and the categories in an unpublished section or category: they are hidden with it (their
+                    // topics stayed open by their addresses, in the lists and in the search).
+                    $published = $category->published == 1;
+                    $parent    = $all[$category->parentid] ?? null;
+
+                    for ($depth = 0; $published && $parent && $depth < 100; $depth++) {
+                        $published = $parent->published == 1;
+                        $parent    = $all[$parent->parentid] ?? null;
+                    }
+
+                    if (!$published) {
                         unset($categories[$category->id]);
                     }
 
@@ -530,9 +540,12 @@ jQuery(document).ready(function ($) {
                 if (!empty($categories)) {
                     // @var KunenaAccess $access
 
+                    // A plugin which reads the categories from the database gave one in an unpublished section or category too.
+                    $visible = $categories;
+
                     foreach ($this->accesstypes['all'] as $access) {
                         if (method_exists($access, 'authoriseCategories')) {
-                            $list += $access->authoriseCategories($id, $categories);
+                            $list += array_intersect_key($access->authoriseCategories($id, $categories), $visible);
                         }
                     }
                 }

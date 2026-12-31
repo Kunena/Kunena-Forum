@@ -324,3 +324,17 @@ test('a colour with spaces keeps its numbers apart', () => {
 	assert.equal(htmlToBbcode(edited(bbcodeToHtml('[color=rgb(1 2 3 / 50%)]x[/color]'))), '[color=rgb(1 2 3/50%)]x[/color]');
 	assert.equal(htmlToBbcode(edited(bbcodeToHtml('[color=rgb(1, 2, 3)]x[/color]'))), '[color=rgb(1,2,3)]x[/color]');
 });
+
+test('a list, a quote and code keep the alignment around them', () => {
+	[
+		'[center][list]\n[*]a\n[/list][/center]',
+		'[center]a[quote]q[/quote]b[/center]',
+		'[right][b]a[/b][code]x[/code][/right]',
+		'[center]a[/center]\n[quote][center]b[/center][/quote]',
+	].forEach((bbcode) => {
+		const back = roundTrip(bbcode);
+
+		assert.equal(back.replace(/\n/g, ''), bbcode.replace(/\n/g, ''));
+		assert.equal(roundTrip(back), back);
+	});
+});

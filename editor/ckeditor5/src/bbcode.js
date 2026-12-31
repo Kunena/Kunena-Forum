@@ -215,12 +215,18 @@ function tableOf(node) {
 	return body.every((cells) => cells.every((cell, index) => isHead(cell) === index < columns)) ? { rows, headings } : null;
 }
 
+/** Is there a list, a quote or code in this tag, at any depth? */
+function hasUnaligned(node) {
+	return node.children.some((child) => child.text === undefined && (child.closed && ['list', 'quote', 'code'].includes(child.tag) || hasUnaligned(child)));
+}
+
 const TABLE_PARTS = { tr: 'table', th: 'tr', td: 'tr' };
 
 /**
  * The tags which were not closed are text again: their opening tag, then their children. So are the tags of a table which the editor
  * cannot show (an aligned one too: a table of the editor has no alignment), cells without a table, and a list without [*] (its items are [li]:
- * the edit of a post took [list] away).
+ * the edit of a post took [list] away), and an alignment around a list, a quote or code, which have none in the editor: they came back
+ * without it.
  */
 function unclosed(node, aligned = false) {
 	const children = [];
@@ -231,7 +237,7 @@ function unclosed(node, aligned = false) {
 		if (child.text !== undefined) {
 			children.push(child);
 		} else if (child.closed && (child.tag === 'table' ? aligned || !tableOf(child) : TABLE_PARTS[child.tag] && TABLE_PARTS[child.tag] !== node.tag
-			|| child.tag === 'list' && !child.children.some((item) => item.tag === '*'))) {
+			|| child.tag === 'list' && !child.children.some((item) => item.tag === '*') || ALIGN[child.tag] && hasUnaligned(child))) {
 			children.push({ text: child.raw }, ...unclosed({ ...child, tag: '' }, aligned).children, { text: child.closeRaw });
 		} else if (child.closed || child.tag === '*') {
 			children.push(unclosed(child, inAlign));

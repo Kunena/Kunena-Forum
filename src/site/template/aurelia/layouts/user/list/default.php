@@ -290,7 +290,8 @@ KunenaFactory::getTemplate()->addScriptOptions('com_kunena.usersearch_url', Kune
                 <?php if ($config->userlistEmail) :
                     ?>
                     <td class="col-md-1 d-none d-md-table-cell">
-                        <?php echo $user->email ? HTMLHelper::_('email.cloak', $user->email) : '' ?>
+                        <?php // The same rule as on the profile page: the address of a member who hides it is only for the moderators. ?>
+                        <?php echo $user->email && $this->me->canDisplayEmail($user) ? HTMLHelper::_('email.cloak', $user->email) : '' ?>
                     </td>
                 <?php endif; ?>
 

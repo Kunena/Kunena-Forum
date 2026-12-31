@@ -249,8 +249,12 @@ return new class () implements ServiceProviderInterface {
                     foreach (['aurelia', 'agora'] as $template) {
                         $custom = JPATH_SITE . "/components/com_kunena/template/{$template}/assets/scss/custom.scss";
 
-                        if (file_exists($custom)) {
-                            File::copy($custom, $this->temporaryFolder() . "/custom-{$template}.scss");
+                        $saved  = $this->temporaryFolder() . "/custom-{$template}.scss";
+
+                        // The empty one of the package not over a copy: an update which is run again, after it stopped halfway, lost the
+                        // styles of the site.
+                        if (file_exists($custom) && (filesize($custom) > 0 || !file_exists($saved))) {
+                            File::copy($custom, $saved);
                         }
                     }
 

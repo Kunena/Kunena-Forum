@@ -34,4 +34,17 @@ class PackageScriptTemporaryCopyRemovedTest extends UnitTestCase
         $this->assertGreaterThan($back, $delete, 'After it was put back.');
         $this->assertLessThan(600, $delete - $back, 'In the same block: only a copy which was put back.');
     }
+
+    /**
+     * An update which stopped halfway has left the empty custom.scss of the package on the site: the update which is run again put it over
+     * the copy, and the styles of the site were gone.
+     */
+    public function testAnEmptyFileIsNotPutOverTheCopy(): void
+    {
+        $this->assertMatchesRegularExpression(
+            '~if \(file_exists\(\$custom\) && \(filesize\(\$custom\) > 0 \|\| !file_exists\(\$saved\)\)\) \{\s+File::copy\(\$custom, \$saved\);~',
+            Files::read('src/script.php'),
+        );
+        $this->assertSame('', trim(Files::read('src/site/template/aurelia/assets/scss/custom.scss') . Files::read('src/site/template/agora/assets/scss/custom.scss')));
+    }
 }

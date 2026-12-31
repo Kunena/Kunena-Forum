@@ -2524,6 +2524,9 @@ class KunenaBBCodeLibrary extends BBCodeLibrary
             } else {
                 return;
             }
+        } elseif (!preg_match('/^[\w-]{1,64}$/D', $content)) {
+            // The id of the video, given with its provider ([video type=vimeo]): a path or a query took the frame to another page.
+            return;
         }
 
         $uri = Uri::getInstance();

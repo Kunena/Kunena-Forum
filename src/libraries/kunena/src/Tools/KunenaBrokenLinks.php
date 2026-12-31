@@ -310,6 +310,7 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
     public static function resetOnSite(): void
     {
         @unlink(self::file());
+        @unlink(self::folder() . '/kunena-link-check.json');
     }
 
     /**
@@ -338,13 +339,26 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
     }
 
     /**
-     * The file of the answers, in the temporary folder of Joomla.
+     * The temporary folder of Joomla.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function folder(): string
+    {
+        return rtrim((string) Factory::getApplication()->get('tmp_path', JPATH_ROOT . '/tmp'), '/\\');
+    }
+
+    /**
+     * The file of the answers. The temporary folder is in the folder of the site for most: everybody could read the links of all the posts
+     * (also those of closed categories and in a hidden text) in a file with a known name, so a part of it comes from the secret of the site.
      *
      * @since   Kunena 8.0
      */
     private static function file(): string
     {
-        return rtrim((string) Factory::getApplication()->get('tmp_path', JPATH_ROOT . '/tmp'), '/\\') . '/kunena-link-check.json';
+        $key = substr(hash_hmac('sha256', 'kunena-link-check', (string) Factory::getApplication()->get('secret')), 0, 32);
+
+        return self::folder() . '/kunena-link-check-' . $key . '.json';
     }
 
     /**
@@ -368,6 +382,8 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
      */
     private static function writeResults(array $results): void
     {
+        // The file with the known name, of a pre-release.
+        @unlink(self::folder() . '/kunena-link-check.json');
         @file_put_contents(self::file(), json_encode($results, JSON_UNESCAPED_SLASHES), LOCK_EX);
     }
 }

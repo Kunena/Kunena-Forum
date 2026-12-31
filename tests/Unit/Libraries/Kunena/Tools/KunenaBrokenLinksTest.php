@@ -12,6 +12,8 @@
 
 namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 
+use Joomla\CMS\Application\CMSApplication;
+use Joomla\CMS\Factory;
 use Kunena\Forum\Libraries\Tools\KunenaBrokenLinks as B;
 use Kunena\Tests\Unit\UnitTestCase;
 
@@ -83,5 +85,46 @@ class KunenaBrokenLinksTest extends UnitTestCase
         }
 
         $this->assertSame(['https://a.example/ü*b'], B::extract('https://a.example/ü*b'));
+    }
+
+    /**
+     * The answers are in the temporary folder, which Joomla has in the folder of the site: everybody could read the links of all the posts, the
+     * hidden ones too, in a file with a known name. The name has a part which only the site knows, and the file of before is deleted.
+     */
+    public function testNobodyCanGuessTheFileOfTheAnswers(): void
+    {
+        $this->requireJoomla();
+
+        $folder = sys_get_temp_dir() . '/kunena-links-' . bin2hex(random_bytes(4));
+        mkdir($folder);
+        $before      = Factory::$application;
+        $application = $this->createStub(CMSApplication::class);
+        $secret      = 'one';
+        $application->method('get')->willReturnCallback(static function ($name, $default = null) use (&$secret, $folder) {
+            return ['secret' => $secret, 'tmp_path' => $folder][$name] ?? $default;
+        });
+        Factory::$application = $application;
+
+        try {
+            file_put_contents($folder . '/kunena-link-check.json', '{}');
+            self::invoke(B::class, 'writeResults', ['https://a.example/' => ['code' => 200, 'checked' => 5]]);
+            $files = array_map(basename(...), glob($folder . '/*') ?: []);
+
+            $this->assertCount(1, $files);
+            $this->assertMatchesRegularExpression('/^kunena-link-check-[0-9a-f]{32}\.json$/', $files[0]);
+            $this->assertSame(['https://a.example/' => ['code' => 200, 'checked' => 5]], self::invoke(B::class, 'readResults'));
+
+            $secret = 'two';
+            $this->assertSame([], self::invoke(B::class, 'readResults'), 'Another site has another name.');
+
+            $secret = 'one';
+            file_put_contents($folder . '/kunena-link-check.json', '{}');
+            B::resetOnSite();
+            $this->assertSame([], glob($folder . '/*') ?: []);
+        } finally {
+            Factory::$application = $before;
+            array_map(unlink(...), glob($folder . '/*') ?: []);
+            rmdir($folder);
+        }
     }
 }

@@ -28,6 +28,7 @@ use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\CMS\User\User;
 use Joomla\CMS\User\UserFactoryInterface;
+use Joomla\CMS\User\UserHelper;
 use Joomla\Event\DispatcherInterface;
 use Joomla\Filesystem\File;
 use Joomla\Filesystem\Folder;
@@ -590,9 +591,16 @@ class UserController extends KunenaController
         }
 
         try {
-            $user->save(true);
+            $saved = $user->save(true);
         } catch (Exception $e) {
+            $saved = false;
             $this->app->enqueueMessage($e->getMessage(), 'error');
+        }
+
+        // A new password ends the other sessions of the user, as the profile of Joomla does: a session which another person had (a
+        // stolen cookie, a shared computer) stayed logged in.
+        if ($saved && !empty($post['password'])) {
+            UserHelper::destroyUserSessions((int) $user->id, true);
         }
 
         // Reload the user.

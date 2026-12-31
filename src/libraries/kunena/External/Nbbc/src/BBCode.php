@@ -1536,7 +1536,7 @@ REGEX;
 
     // Change made by Kunena: the tags which hide their text. Such a block ended where a tag around or in it did not fit ([*] of a list, [/td]),
     // and everyone read the rest of it: with its own end tag behind this place it stays open, and the other tag is text in it.
-    private const HIDDEN_TAGS = ['hide', 'confidential', 'private'];
+    private const HIDDEN_TAGS = ['hide', 'hidetext', 'confidential', 'private'];
 
     // For each place of the input the number of hidden blocks around it, by the name of the tag; false before the first question.
     private $hiddenBlocks = false;

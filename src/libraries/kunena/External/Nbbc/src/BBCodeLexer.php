@@ -128,7 +128,7 @@ class BBCodeLexer {
         // http://stackoverflow.com/questions/5058845/how-do-i-increase-the-stack-size-for-apache-running-under-windows-7
         // Change made by Kunena: a tag which hides its text is never a part of another token (a wiki link, a comment, a quoted value of a
         // tag): the token was shown as text, with the hidden text in it, or the text behind it was shown.
-        $hidden = "(?i: \\/?+ (?: hide | confidential | private ) (?= [\\s=\\/{$e}] ) )";
+        $hidden = "(?i: \\/?+ (?: hide | hidetext | confidential | private ) (?= [\\s=\\/{$e}] ) )";
         // End of change made by Kunena
 
         $this->pat_main = "/( "

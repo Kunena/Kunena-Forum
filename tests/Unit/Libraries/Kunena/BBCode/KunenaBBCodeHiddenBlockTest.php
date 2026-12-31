@@ -66,7 +66,7 @@ class KunenaBBCodeHiddenBlockTest extends UnitTestCase
             // The code needs the template of the site.
             if ($name === 'code') {
                 $rule = ['mode' => BBCode::BBCODE_MODE_SIMPLE] + $rule;
-            } elseif (\in_array($name, ['hide', 'confidential', 'private'], true)) {
+            } elseif (\in_array($name, ['hide', 'hidetext', 'confidential', 'private'], true)) {
                 $rule['mode']   = BBCode::BBCODE_MODE_CALLBACK;
                 $rule['method'] = [$library, $rule['method']];
             }
@@ -93,7 +93,7 @@ class KunenaBBCodeHiddenBlockTest extends UnitTestCase
         ];
         $cases = [];
 
-        foreach (['hide', 'confidential', 'private'] as $tag) {
+        foreach (['hide', 'hidetext', 'confidential', 'private'] as $tag) {
             foreach ($texts as $name => $text) {
                 $cases[$tag . ', ' . $name] = [\sprintf($text, $tag, strtoupper($tag))];
             }

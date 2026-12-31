@@ -43,6 +43,7 @@ use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use Kunena\Tests\Unit\Support\Files;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
@@ -971,5 +972,40 @@ class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTes
         $message->name = 'Author';
         $message->check();
         $this->assertNotSame('Author', $message->name);
+    }
+
+    /**
+     * Deleted for good by two requests at once (a double click on a list of posts): the second one took the post off the topic again, and a
+     * topic without a post in its count was deleted, with the posts which nobody had chosen.
+     */
+    #[TestWith([true])]
+    #[TestWith([false])]
+    public function testAPostWhichAnotherRequestDeletedIsNotTakenOffAgain(bool $forGood): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 2, 3, 7, [[10, 0, KunenaForum::PUBLISHED, 1000], [11, 10, KunenaForum::PUBLISHED, 1100]]);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => self::AUTHOR, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'posts' => 2, 'last_post_id' => 11, 'owner' => 1]);
+
+        // This request has read the post and its topic, then the other one is made.
+        $second = KunenaMessageHelper::get(11);
+        $second->getTopic()->getCategory();
+        $caches = [];
+
+        foreach ([KunenaCategoryHelper::class, KunenaTopicHelper::class, KunenaMessageHelper::class, KunenaTopicUserHelper::class] as $class) {
+            $caches[$class] = $this->replace($class, '_instances', []);
+        }
+
+        $first = KunenaMessageHelper::get(11);
+        $this->assertNotSame($second, $first);
+        $this->assertTrue($forGood ? $first->delete() : $first->publish(KunenaForum::DELETED));
+
+        foreach ($caches as $class => $instances) {
+            $this->replace($class, '_instances', $instances);
+        }
+
+        $this->assertTrue($second->delete());
+
+        $this->assertSame([['id' => 10]], array_map(static fn (array $row): array => ['id' => (int) $row['id']], $this->fetchAll('SELECT id FROM #__kunena_messages')));
+        $this->assertEquals([['hold' => 0, 'posts' => 1]], $this->counters()['topic']);
+        $this->assertEquals([['numTopics' => 3, 'numPosts' => 6]], $this->counters()['category']);
     }
 }

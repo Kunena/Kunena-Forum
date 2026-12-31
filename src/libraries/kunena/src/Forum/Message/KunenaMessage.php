@@ -732,11 +732,26 @@ class KunenaMessage extends KunenaDatabaseObject
             return true;
         }
 
-        if (!parent::delete()) {
+        // In the trash first, as publish() does: a post which another request deleted meanwhile (a double click on a list of posts) was taken off
+        // the topic again, which then had no post left for its count, and was deleted with the posts nobody had chosen.
+        $before  = KunenaMessageLock::takeHold($this->_db, '#__kunena_messages', (int) $this->id, (int) $this->_hold, KunenaForum::DELETED);
+        $deleted = false;
+
+        try {
+            $deleted = parent::delete();
+        } finally {
+            // Not deleted: the message is as it was.
+            if (!$deleted) {
+                KunenaMessageLock::takeHold($this->_db, '#__kunena_messages', (int) $this->id, KunenaForum::DELETED, $before);
+            }
+        }
+
+        if (!$deleted) {
             return false;
         }
 
-        $this->hold = 1;
+        $this->_hold = $before;
+        $this->hold  = 1;
 
         // All the files of the message, whatever the user who deletes may see (the purge task runs as a guest). The attachment removes
         // its own file from its own folder when its row is deleted: the path made here (the folder of the user) missed the files of

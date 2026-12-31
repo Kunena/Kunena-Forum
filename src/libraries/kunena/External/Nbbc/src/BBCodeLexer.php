@@ -126,22 +126,27 @@ class BBCodeLexer {
         // of your conf\extra\httpd-mpm.conf file.
         // More info, see:
         // http://stackoverflow.com/questions/5058845/how-do-i-increase-the-stack-size-for-apache-running-under-windows-7
+        // Change made by Kunena: a tag which hides its text is never a part of another token (a wiki link, a comment, a quoted value of a
+        // tag): the token was shown as text, with the hidden text in it, or the text behind it was shown.
+        $hidden = "(?i: \\/?+ (?: hide | confidential | private ) (?= [\\s=\\/{$e}] ) )";
+        // End of change made by Kunena
+
         $this->pat_main = "/( "
             // Match tags, as long as they do not start with [-- or [' or [!-- or [rem or [[.
             // Tags may contain "quoted" or 'quoted' sections that may contain [ or ] characters.
             // Tags may not contain newlines.
             . "{$b}"
             . "(?! -- | ' | !-- | {$b}{$b} )"
-            . "(?: [^\\n\\r{$b}{$e}] | \\\" [^\\\"\\n\\r]* \\\" | \\' [^\\'\\n\\r]* \\' )*+"
+            . "(?: [^\\n\\r{$b}{$e}] | \\\" (?: (?! {$b}{$hidden} ) [^\\\"\\n\\r] )* \\\" | \\' (?: (?! {$b}{$hidden} ) [^\\'\\n\\r] )* \\' )*+"
             . "{$e}"
 
             // Match wiki-links, which are of the form [[...]] or [[...|...]].  Unlike
             // tags, wiki-links treat " and ' marks as normal input characters; but they
             // still may not contain newlines.
-            . "| {$b}{$b} (?: [^{$e}\\r\\n] | {$e}[^{$e}\\r\\n] ){1,256} {$e}{$e}"
+            . "| {$b}{$b} (?! {$hidden} ) (?: (?! {$e}?+ {$b}{$hidden} ) (?: [^{$e}\\r\\n] | {$e}[^{$e}\\r\\n] ) ){1,256} {$e}{$e}"
 
             // Match single-line comments, which start with [-- or [' or [rem .
-            . "| {$b} (?: -- | ' ) (?: [^{$e}\\n\\r]* ) {$e}"
+            . "| {$b} (?: -- | ' ) (?: (?! {$b}{$hidden} ) [^{$e}\\n\\r] )*+ {$e}"
 
             // Match multi-line comments, which start with [!-- and end with --] and contain
             // no --] in between.

@@ -62,6 +62,28 @@ class JomSocialStreamTest extends TestCase
         $this->assertSame([['kunena.thread.post', 7], ['kunena.thread.reply', 7]], $this->removed('onAfterDeleteTopic', (object) ['id' => 7]));
     }
 
+    public static function accesses(): array
+    {
+        return [
+            // type, group, with its subgroups, admin group, with its subgroups, groups of the view level => access
+            'a level with Public'                 => ['joomla.level', 0, false, 0, false, [1], 0],
+            'a level with Registered'             => ['joomla.level', 0, false, 0, false, [2, 8], 20],
+            'level 1 or 2 without those groups'   => ['joomla.level', 0, false, 0, false, [6, 8], 40],
+            'everybody'                           => ['joomla.group', 1, true, 8, true, [], 0],
+            'every registered user'               => ['joomla.group', 2, true, 8, true, [], 20],
+            'Registered without its subgroups'    => ['joomla.group', 2, false, 8, true, [], 40],
+            'Public without its subgroups'        => ['joomla.group', 1, false, 8, true, [], 40],
+            'another group'                       => ['joomla.group', 6, true, 8, true, [], 40],
+            'the access of another extension'     => ['jomsocial', 1, true, 1, true, [1], 40],
+        ];
+    }
+
+    #[DataProvider('accesses')]
+    public function testTheAccessOfTheActivity(string $type, int $group, bool $subgroups, int $admin, bool $adminSubgroups, array $level, int $access): void
+    {
+        $this->assertSame($access, KunenaActivityCommunity::activityAccess($type, $group, $subgroups, $admin, $adminSubgroups, $level));
+    }
+
     public static function moves(): array
     {
         return [

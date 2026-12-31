@@ -19,6 +19,33 @@ namespace {
     }
 }
 
+namespace Joomla\CMS {
+    /** The database with the view levels: 1 has the group Public, 2 Registered, 3 Special. */
+    class Factory
+    {
+        public static function getContainer(): object
+        {
+            return new class () {
+                private int $level = 0;
+
+                public function __call($name, $arguments)
+                {
+                    if ($name === 'where') {
+                        $this->level = (int) preg_replace('/\D/', '', $arguments[0]);
+                    }
+
+                    return $name === 'quoteName' ? $arguments[0] : $this;
+                }
+
+                public function loadResult(): string
+                {
+                    return ([1 => '[1]', 2 => '[2,6,8]'])[$this->level] ?? '[6,3,8]';
+                }
+            };
+        }
+    }
+}
+
 namespace Kunena\Forum\Libraries\Integration {
     class KunenaActivity
     {
@@ -31,6 +58,14 @@ namespace Kunena\Forum\Libraries\Forum\Category {
         public string $accesstype = 'joomla.level';
 
         public int $access;
+
+        public int $pubAccess = 0;
+
+        public int $pubRecurse = 0;
+
+        public int $adminAccess = 0;
+
+        public int $adminRecurse = 0;
 
         public function __construct(int $access)
         {

@@ -1954,7 +1954,8 @@ class KunenaMessage extends KunenaDatabaseObject
     {
         $config = KunenaFactory::getConfig();
 
-        if ($user->isAdmin() || $user->isModerator()) {
+        // The administrators always; a moderator (also a global one) when the option allows it to the moderators.
+        if ($user->isAdmin()) {
             return false;
         }
 

@@ -128,7 +128,7 @@ class KunenaCategory extends KunenaDatabaseObject
         'topic.post.approve'                => ['Read', 'NotBanned', 'Moderate'],
         'topic.post.delete'                 => ['Read', 'NotBanned', 'Unlocked'],
         'topic.post.undelete'               => ['Read', 'NotBanned', 'Moderate'],
-        'topic.post.permdelete'             => ['Read', 'NotBanned', 'Admin'],
+        'topic.post.permdelete'             => ['Read', 'NotBanned', 'Moderate'],
         'topic.post.attachment.read'        => ['Read'],
         'topic.post.attachment.createimage' => ['Read', 'GuestWrite', 'NotBanned', 'Unlocked', 'Upload'],
         'topic.post.attachment.createfile'  => ['Read', 'GuestWrite', 'NotBanned', 'Unlocked', 'Upload'],

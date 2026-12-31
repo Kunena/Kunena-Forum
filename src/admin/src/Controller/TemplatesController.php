@@ -248,7 +248,8 @@ class TemplatesController extends KunenaController
                                 // The settings of the installed template go into the new one. The sourcedir is the name of the
                                 // folder of the package, without a slash: "mytemplateconfig/params.ini" does not exist, so the
                                 // update of a template with settings stopped with "File::move: Rename failed".
-                                File::move($dest . $template->directory . '/config/params.ini', $tmpKunena . $template->sourcedir . '/config/params.ini');
+                                // (Copied, as the next ones: the installed template stays whole until the new one is there.)
+                                File::copy($dest . $template->directory . '/config/params.ini', $tmpKunena . $template->sourcedir . '/config/params.ini');
                             }
 
                             if (is_dir($dest . $template->directory . '/assets/images')) {
@@ -259,27 +260,41 @@ class TemplatesController extends KunenaController
                                 // The package may have no folder for them: the move failed without a word, and the images were
                                 // deleted with the old template.
                                 Folder::create($tmpKunena . $template->sourcedir . '/assets');
-                                Folder::move($dest . $template->directory . '/assets/images', $tmpKunena . $template->sourcedir . '/assets/images');
+                                $this->copyFolder($dest . $template->directory . '/assets/images', $tmpKunena . $template->sourcedir . '/assets/images');
                             }
 
                             if (is_file($dest . $template->directory . '/assets/scss/custom.scss')) {
                                 // Without its folder in the package the move stopped the update on an error page (custom.css too).
                                 Folder::create($tmpKunena . $template->sourcedir . '/assets/scss');
-                                File::move($dest . $template->directory . '/assets/scss/custom.scss', $tmpKunena . $template->sourcedir . '/assets/scss/custom.scss');
+                                File::copy($dest . $template->directory . '/assets/scss/custom.scss', $tmpKunena . $template->sourcedir . '/assets/scss/custom.scss');
                             }
 
                             if (is_file($dest . $template->directory . '/assets/css/custom.css')) {
                                 Folder::create($tmpKunena . $template->sourcedir . '/assets/css');
-                                File::move($dest . $template->directory . '/assets/css/custom.css', $tmpKunena . $template->sourcedir . '/assets/css/custom.css');
+                                File::copy($dest . $template->directory . '/assets/css/custom.css', $tmpKunena . $template->sourcedir . '/assets/css/custom.css');
                             }
 
-                            if (is_dir($dest . $template->directory)) {
-                                Folder::delete($dest . $template->directory);
+                            // The old template is set aside, and deleted when the new one is there. It was deleted first: with the temporary files on
+                            // another disk PHP does not move a folder, and the template was gone with its settings, its images and its CSS.
+                            $target = $dest . $template->directory;
+                            $old    = $target . '-old-' . bin2hex(random_bytes(4));
+                            $aside  = is_dir($target);
+
+                            try {
+                                $success = (!$aside || Folder::move($target, $old) === true) && $this->copyFolder($tmpKunena . $template->sourcedir, $target);
+                            } catch (Exception) {
+                                $success = false;
                             }
 
-                            $success = Folder::move($tmpKunena . $template->sourcedir, $dest . $template->directory);
+                            if ($aside && is_dir($old)) {
+                                if (!$success && is_dir($target)) {
+                                    Folder::delete($target);
+                                }
 
-                            if ($success !== true) {
+                                $success ? Folder::delete($old) : Folder::move($old, $target);
+                            }
+
+                            if (!$success) {
                                 $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_INSTALL_FAILED', $template->directory), 'error');
                                 $result = false;
                             } else {
@@ -309,6 +324,27 @@ class TemplatesController extends KunenaController
         }
 
         return $result;
+    }
+
+    /**
+     * Copy a folder. Joomla leaves the folder which it read open, and Windows neither renames nor deletes an open one: PHP lets go of it when
+     * another one is opened.
+     *
+     * @param   string  $from  The folder.
+     * @param   string  $to    Its copy.
+     *
+     * @since   Kunena 8.0
+     * @throws  Exception
+     */
+    private function copyFolder(string $from, string $to): bool
+    {
+        try {
+            return Folder::copy($from, $to) === true;
+        } finally {
+            if ($handle = opendir(__DIR__)) {
+                closedir($handle);
+            }
+        }
     }
 
     /**

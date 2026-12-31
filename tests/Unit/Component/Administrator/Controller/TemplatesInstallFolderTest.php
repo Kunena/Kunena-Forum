@@ -36,7 +36,7 @@ class TemplatesInstallFolderTest extends UnitTestCase
         $check = strpos($m[1], 'if (!preg_match(\'/^[\w\-]+$/\', (string) $template->directory)) {');
 
         $this->assertNotFalse($check, 'The folder is checked.');
-        $this->assertLessThan(strpos($m[1], 'Folder::move($tmpKunena . $template->sourcedir'), $check, 'Before the template is moved in.');
+        $this->assertLessThan(strpos($m[1], 'Folder($tmpKunena . $template->sourcedir'), $check, 'Before the template is copied in.');
         $this->assertStringContainsString("Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_INSTALL_LOCKED'", $m[1]);
 
         $ini = Files::read('src/admin/language/en-GB/com_kunena.controllers.ini');

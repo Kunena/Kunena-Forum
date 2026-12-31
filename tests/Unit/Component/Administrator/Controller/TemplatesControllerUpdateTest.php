@@ -39,6 +39,16 @@ use ZipArchive;
  */
 class TemplatesControllerUpdateTest extends UnitTestCase
 {
+    /**
+     * The files of the site in the installed template.
+     */
+    private const array KEPT = [
+        'config/params.ini'       => 'setting="mine"',
+        'assets/images/logo.txt'  => 'logo',
+        'assets/scss/custom.scss' => '$mine: red;',
+        'assets/css/custom.css'   => '.mine {}',
+    ];
+
     private string $folder = '';
 
     protected function tearDown(): void
@@ -61,6 +71,50 @@ class TemplatesControllerUpdateTest extends UnitTestCase
     #[PreserveGlobalState(false)]
     public function testTheFilesOfTheSiteAreKeptWhenThePackageHasNoFolderForThem(): void
     {
+        $this->update();
+        $this->assertUpdated();
+    }
+
+    /**
+     * With the temporary files on another disk PHP moves no folder: the installed template was deleted, and the new one did not come.
+     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testATemplateIsUpdatedFromAnotherDisk(): void
+    {
+        eval('namespace Joomla\Filesystem; function rename($from, $to) { return (!is_dir($from) || str_contains(strtr($from, "\\\\", "/"), "/tmp/kinstall-") '
+            . '=== str_contains(strtr($to, "\\\\", "/"), "/tmp/kinstall-")) && \rename($from, $to); }');
+
+        $this->update();
+        $this->assertUpdated();
+    }
+
+    /**
+     * A new template which cannot be written (a full disk) leaves the installed one as it was.
+     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testTheInstalledTemplateStaysWhenTheNewOneCannotBeWritten(): void
+    {
+        eval('namespace Joomla\Filesystem; function copy($from, $to) { return basename($from) !== "new.php" && \copy($from, $to); }');
+
+        $this->update();
+
+        $installed = KPATH_SITE . '/template/mytemplate';
+        $this->assertFileDoesNotExist("$installed/new.php");
+
+        foreach (self::KEPT + ['old.php' => 'old'] as $name => $content) {
+            $this->assertStringEqualsFile("$installed/$name", $content);
+        }
+
+        $this->assertSame([$installed], glob(KPATH_SITE . '/template/*'));
+    }
+
+    /**
+     * Update an installed template, which has files of the site, with a new version.
+     */
+    private function update(): void
+    {
         if (!\defined('JVERSION') || !class_exists(ZipArchive::class)) {
             $this->markTestSkipped('The framework of Joomla and the extension zip are needed.');
         }
@@ -72,14 +126,8 @@ class TemplatesControllerUpdateTest extends UnitTestCase
 
         // The installed template, with files of the site.
         $installed = KPATH_SITE . '/template/mytemplate';
-        $kept      = [
-            'config/params.ini'      => 'setting="mine"',
-            'assets/images/logo.txt' => 'logo',
-            'assets/scss/custom.scss' => '$mine: red;',
-            'assets/css/custom.css'  => '.mine {}',
-        ];
 
-        foreach ($kept + ['old.php' => 'old'] as $name => $content) {
+        foreach (self::KEPT + ['old.php' => 'old'] as $name => $content) {
             is_dir(\dirname("$installed/$name")) || mkdir(\dirname("$installed/$name"), 0777, true);
             file_put_contents("$installed/$name", $content);
         }
@@ -120,11 +168,17 @@ class TemplatesControllerUpdateTest extends UnitTestCase
         } catch (RuntimeException $e) {
             $this->assertSame($done->getMessage(), $e->getMessage());
         }
+    }
 
+    private function assertUpdated(): void
+    {
+        $installed = KPATH_SITE . '/template/mytemplate';
+
+        $this->assertSame([$installed], glob(KPATH_SITE . '/template/*'), 'Nothing is left beside it.');
         $this->assertFileExists("$installed/new.php");
         $this->assertFileDoesNotExist("$installed/old.php");
 
-        foreach ($kept as $name => $content) {
+        foreach (self::KEPT as $name => $content) {
             $this->assertFileExists("$installed/$name");
             $this->assertStringEqualsFile("$installed/$name", $content);
         }

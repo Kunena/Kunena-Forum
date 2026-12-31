@@ -125,9 +125,15 @@ trait TopicAttachmentsTrait
 
         $instances = KunenaAttachmentHelper::getById($attach_ids_final, 'none');
 
-        // Only the owner of an attachment, or a moderator, may change it.
+        // Only the owner of an attachment, or a moderator, may change it. A file of a message which is not private is put into the text by
+        // who may edit the message, whoever uploaded it: with one file of a moderator in the post, "Insert all" of its author marked
+        // none of them, and all the files were shown in the text and once more under it.
         foreach ($instances as $instance) {
-            $this->checkpermissions($instance);
+            $message = (int) $instance->mesid && (int) $instance->protected < KunenaAttachment::PROTECTION_PRIVATE ? $instance->getMessage() : null;
+
+            if (!$message instanceof KunenaMessage || !$message->exists() || !$message->isAuthorised('edit')) {
+                $this->checkpermissions($instance);
+            }
         }
 
         $this->changeinline($instances, '1');

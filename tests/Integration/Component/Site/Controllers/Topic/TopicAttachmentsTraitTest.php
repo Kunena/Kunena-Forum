@@ -456,4 +456,30 @@ class TopicAttachmentsTraitTest extends ControllerTestCase
 
         $this->assertSame([self::PENDING => 32, self::PENDING_TOO => 0], array_map(intval(...), array_column($files, 'protected', 'id')));
     }
+
+    /**
+     * "Insert all" in a post with a file which a moderator added: all the files are marked, else they are shown in the text and once more
+     * under the post.
+     */
+    public function testTheAuthorInsertsAllTheFilesOfThePost(): void
+    {
+        // A file which is on the disk, as in testOnlyTheChosenFilesAreShownInTheText().
+        $this->update("UPDATE #__kunena_attachments SET folder = 'includes', filename = 'app.php'");
+        $this->update('UPDATE #__kunena_attachments SET userid = ' . self::MODERATOR . ' WHERE id = ' . self::IN_POST);
+
+        $this->assertIsArray($this->task('setinline', self::AUTHOR, ['files_id' => '[1,2]']));
+
+        $inline = array_map(intval(...), $this->column('#__kunena_attachments', 'inline'));
+        $this->assertSame([1, 1, 0], [$inline[self::IN_POST], $inline[self::IN_POST_TOO], $inline[self::OF_MEMBER]]);
+    }
+
+    /**
+     * A private file of another uploader stays as it is.
+     */
+    public function testAPrivateFileOfAnotherUploaderIsNotMarked(): void
+    {
+        $this->update('UPDATE #__kunena_attachments SET protected = 32, userid = ' . self::MODERATOR . ' WHERE id = ' . self::IN_POST);
+
+        $this->assertSame(403, $this->task('setinline', self::AUTHOR, ['files_id' => '[1]']));
+    }
 }

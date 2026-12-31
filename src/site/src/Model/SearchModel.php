@@ -242,7 +242,8 @@ class SearchModel extends KunenaModel
         // A guest gets no reply when the replies are hidden from the guests (the topic and the feeds hide them): its text was searched and
         // the reply counted, with the teaser in place of its text, so a guest learnt which words were in it.
         if (!$me->exists() && $this->config->teaser) {
-            $querystrings[] = '(m.parent = 0)';
+            // The first post is the one of the topic: after a merge a reply can be without a parent, after a split the first post can have one.
+            $querystrings[] = '(m.id = (SELECT tt.first_post_id FROM #__kunena_topics AS tt WHERE tt.id = m.thread))';
         }
 
         if (!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest || $this->config->pubProfile) {

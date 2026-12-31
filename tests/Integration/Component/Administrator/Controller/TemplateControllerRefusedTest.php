@@ -47,6 +47,8 @@ class TemplateControllerRefusedTest extends ControllerTestCase
      * settings of a template.
      */
     #[TestWith(['restore', ['templatename' => 'no-such-template']])]
+    #[TestWith(['save', ['templatename' => '', 'jform' => ['avatarType' => 'x']]])]
+    #[TestWith(['applychanges', ['templatename' => '', 'jform' => ['avatarType' => 'x']]])]
     #[TestWith(['saveScss', ['cid' => ['no-such-template'], 'filename' => 'no-scss.txt', 'filecontent' => '']])]
     #[TestWith(['applyCss', ['cid' => ['no-such-template'], 'filename' => 'no-css.txt', 'filecontent' => '']])]
     public function testWhoOnlyManagesTheForumDoesNotChangeTheFilesOfATemplate(string $task, array $request): void

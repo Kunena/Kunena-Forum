@@ -221,4 +221,17 @@ class KunenaAvatarTest extends UnitTestCase
             $this->link('svg', self::UPLOADED, 'kavatar', 'thumb', 90),
         );
     }
+
+    /**
+     * The class is an option of the template ("Avatar style"), whose saved value went into the page as it was.
+     */
+    public function testTheClassStaysInItsAttribute(): void
+    {
+        foreach (['', 'fa', 'svg'] as $icons) {
+            $this->assertStringNotContainsString('x" onload', $this->link($icons, self::UPLOADED, 'x" onload="alert(1)', 36, 36), $icons);
+        }
+
+        $this->assertStringNotContainsString('x" onload', $this->link('fa', self::PERSON, 'x" onload="alert(1)', 36, 36));
+        $this->assertStringContainsString(' class="img-thumbnail kavatar"', $this->link('', self::UPLOADED, 'img-thumbnail kavatar', 36, 36));
+    }
 }

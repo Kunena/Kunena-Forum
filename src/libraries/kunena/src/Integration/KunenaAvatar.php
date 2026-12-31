@@ -146,7 +146,7 @@ class KunenaAvatar
         if ($class == 'none') {
             $class = ' class="kavatar"';
         } elseif ($class) {
-            $class = ' class="' . $class . '"';
+            $class = ' class="' . htmlspecialchars((string) $class, ENT_QUOTES, 'UTF-8') . '"';
         }
 
         // The picture for the screens with more pixels for each point (most phones and laptops): the image of the size of the
@@ -226,7 +226,7 @@ class KunenaAvatar
         }
 
         $title = Text::sprintf('COM_KUNENA_LIB_AVATAR_TITLE', $user->getName());
-        $span  = '<span class="' . $classes . '"';
+        $span  = '<span class="' . htmlspecialchars($classes, ENT_QUOTES, 'UTF-8') . '"';
 
         // The box of the icon has the size of the avatar (lh-1: no taller line box). The icon has the size of the avatar too, but
         // never more than its box: a stylesheet which makes the avatar or the icon smaller still wins.

@@ -138,11 +138,11 @@ class LinkPreviewRebindingTest extends TestCase
         $body = $m[1];
 
         $this->assertStringContainsString('self::planRequest($url)', $body);
-        $this->assertMatchesRegularExpression('/file_get_contents\(\$plan\[\'url\'\]/', $body, 'The pinned address is what is read.');
-        $this->assertDoesNotMatchRegularExpression('/file_get_contents\(\s*\$url\b/', $body, 'The name must not be looked up a second time.');
+        $this->assertStringContainsString('self::read($plan, $agent, $timeout)', $body, 'The pinned address is what is read.');
+        $this->assertDoesNotMatchRegularExpression('/file_get_contents\(\s*\$/', $source, 'The name must not be looked up a second time.');
         $this->assertStringNotContainsString('gethostbyname', $body, 'Resolving belongs to planRequest().');
-        $this->assertStringContainsString("'follow_location' => 0", $body, 'No redirects.');
-        $this->assertStringContainsString("'verify_peer_name' => true", $body);
-        $this->assertStringContainsString("'peer_name' => \$plan['host']", $body, 'The certificate is checked against the name of the link.');
+        $this->assertStringContainsString("'tcp://') . \$plan['ip'] . ':'", $source, 'The connection goes to the checked address.');
+        $this->assertStringContainsString("'verify_peer_name' => true", $source);
+        $this->assertStringContainsString("'peer_name' => \$plan['host']", $source, 'The certificate is checked against the name of the link.');
     }
 }

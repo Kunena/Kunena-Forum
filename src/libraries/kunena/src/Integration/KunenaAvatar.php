@@ -120,7 +120,7 @@ class KunenaAvatar
         if ($class == 'none') {
             $class = ' class="kavatar"';
         } elseif ($class) {
-            $class = ' class="' . $class . '"';
+            $class = ' class="' . htmlspecialchars((string) $class, ENT_QUOTES, 'UTF-8') . '"';
         }
 
         $ktemplate     = KunenaFactory::getTemplate();

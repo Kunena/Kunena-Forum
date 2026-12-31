@@ -621,12 +621,14 @@
 					attribs += ' height="' + escapeEntities(height, true) + '"';
 				}
 				
-				if (style) {
+				// Kunena: the two places of the dialog only, and the text as an attribute. Both went into the page as they were: a quoted or
+				// edited post put a form of its own into the editor.
+				if (/^(left|right)$/i.test(style)) {
 					attribs += ' style="float:' + style + ';"'; 
 				}
 				
 				if (altxt) {
-					attribs += ' alt="' + altxt + '"'; 
+					attribs += ' alt="' + escapeEntities(altxt, true) + '"';
 				}  
 
 				return '<img' + attribs +

@@ -232,23 +232,18 @@ abstract class KunenaLinkPreview
 
         // Many sites refuse a request which does not say who asks. The connection goes to the address which was checked; the
         // name is only sent as Host and used to check the certificate.
-        $agent   = 'Mozilla/5.0 (compatible; KunenaLinkPreview/7.2; +' . Uri::root() . ')';
-        $options = ['http' => ['timeout' => $timeout, 'follow_location' => 0, 'ignore_errors' => true, 'header' => "Host: " . $plan['host_header'] . "\r\nUser-Agent: $agent\r\nAccept: text/html,application/xhtml+xml\r\nConnection: close\r\n"]];
+        $agent  = 'Mozilla/5.0 (compatible; KunenaLinkPreview/7.2; +' . Uri::root() . ')';
+        $answer = self::read($plan, $agent, $timeout);
 
-        if ($plan['scheme'] === 'https') {
-            $options['ssl'] = ['peer_name' => $plan['host'], 'SNI_enabled' => true, 'SNI_server_name' => $plan['host'], 'verify_peer' => true, 'verify_peer_name' => true];
-        }
-
-        $context = stream_context_create($options);
-        $body    = @file_get_contents($plan['url'], false, $context, 0, 262144);
-
-        if ($body === false || $body === '') {
+        if ($answer === null || $answer[1] === '') {
             return null;
         }
-        
+
+        [$headers, $body] = $answer;
+
         $charset = '';
         
-        foreach ($http_response_header ?? [] as $header) {
+        foreach ($headers as $header) {
             if (stripos($header, 'content-type:') === 0) {
                 $type = strtolower(trim(substr($header, 13)));
                 
@@ -278,6 +273,80 @@ abstract class KunenaLinkPreview
         return $body;
     }
     
+    /**
+     * The answer of a site, read until the time is over: the connection, the headers and the page together. The timeout of
+     * file_get_contents() is the wait for one part only: a site which sent a byte now and then held the request (and its PHP process) as
+     * long as it liked, for any visitor of a topic with a new link.
+     *
+     * @param   array    $plan     The checked address (planRequest()).
+     * @param   string   $agent    Who asks.
+     * @param   integer  $timeout  Seconds for all of it.
+     *
+     * @return  array|null  The lines of the headers and the start of the page; null for no answer.
+     *
+     * @since   Kunena 7.1.4
+     */
+    protected static function read(array $plan, string $agent, int $timeout): ?array
+    {
+        $deadline = microtime(true) + $timeout;
+        $parts    = parse_url($plan['url']);
+
+        // Some hosts turn it off.
+        if (!\is_array($parts) || !\function_exists('stream_socket_client')) {
+            return null;
+        }
+
+        $secure  = $plan['scheme'] === 'https';
+        $context = stream_context_create(['ssl' => ['peer_name' => $plan['host'], 'SNI_enabled' => true, 'verify_peer' => true, 'verify_peer_name' => true]]);
+        $stream  = @stream_socket_client(($secure ? 'ssl://' : 'tcp://') . $plan['ip'] . ':' . $parts['port'], $errno, $error, $timeout, STREAM_CLIENT_CONNECT, $context);
+
+        if ($stream === false) {
+            return null;
+        }
+
+        @fwrite($stream, 'GET ' . ($parts['path'] ?? '/') . (isset($parts['query']) ? '?' . $parts['query'] : '') . " HTTP/1.1\r\nHost: " . $plan['host_header'] . "\r\n"
+            . "User-Agent: $agent\r\nAccept: text/html,application/xhtml+xml\r\nConnection: close\r\n\r\n");
+
+        $answer = '';
+
+        while (!feof($stream) && \strlen($answer) < 262144 && ($left = $deadline - microtime(true)) > 0) {
+            stream_set_timeout($stream, (int) $left, (int) (($left - (int) $left) * 1000000));
+            $chunk = @fread($stream, 8192);
+
+            if ($chunk === false) {
+                break;
+            }
+
+            $answer .= $chunk;
+
+            if (stream_get_meta_data($stream)['timed_out']) {
+                break;
+            }
+        }
+
+        fclose($stream);
+
+        // The headers; an answer in between (103 Early Hints) is none.
+        if (!preg_match('#^(?:HTTP/\S+ 1\d\d.*?\r?\n\r?\n)*(HTTP/\S+ [2-9]\d\d.*?)\r?\n\r?\n#s', $answer, $m)) {
+            return null;
+        }
+
+        $headers = preg_split('/\r?\n/', $m[1]) ?: [];
+        $body    = substr($answer, \strlen($m[0]));
+
+        // A page which comes in pieces has their sizes in between.
+        if ($body !== '' && preg_grep('/^transfer-encoding:.*chunked/i', $headers)) {
+            $pieces = fopen('php://memory', 'w+');
+            fwrite($pieces, $body);
+            rewind($pieces);
+            stream_filter_append($pieces, 'dechunk', STREAM_FILTER_READ);
+            $body = (string) stream_get_contents($pieces);
+            fclose($pieces);
+        }
+
+        return [$headers, $body];
+    }
+
     /**
      * The card of a page.
      *

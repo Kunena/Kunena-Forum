@@ -122,4 +122,14 @@ class TopicControllerAuthorisationTest extends TestCase
         $this->assertStringContainsString("getUserState('com_kunena.guest_uploads', [])", $body);
         $this->assertStringContainsString('\in_array((int) $attachment->id, $guestUploads, true)', $body);
     }
+
+    public function testAPostIsDeletedForGoodOnlyByWhoMaySeeIt(): void
+    {
+        $body = $this->method('permdelete');
+
+        // The topic alone was asked: a moderator destroyed a post of the trash which only the administrators see.
+        $this->assertStringContainsString("\$topic->tryAuthorise('permdelete');", $body);
+        $this->assertStringContainsString("\$message->tryAuthorise('read');", $body);
+        $this->assertLessThan(strpos($body, '$target->delete()'), strpos($body, "\$message->tryAuthorise('read')"));
+    }
 }

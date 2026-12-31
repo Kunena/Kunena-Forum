@@ -23,7 +23,6 @@ use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Libraries\Attachment\KunenaFinder;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Error\KunenaError;
-use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -97,10 +96,6 @@ class TopicsController extends KunenaController
                 try {
                     $topic->tryAuthorise('permdelete');
                     $topic->delete();
-
-                    // Activity integration
-                    $activity = KunenaFactory::getActivityIntegration();
-                    $activity->onAfterDeleteTopic($topic);
                     $message = Text::_('COM_KUNENA_BULKMSG_DELETED');
                     KunenaCategoryHelper::recount($topic->getCategory()->id);
                 } catch (Exception $e) {

@@ -19,7 +19,9 @@ namespace Kunena\Forum\Plugin\Kunena\Community;
 use Joomla\CMS\Language\Text;
 use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Integration\KunenaActivity;
 use Exception;
@@ -321,10 +323,88 @@ class KunenaActivityCommunity extends KunenaActivity
      */
     public function onAfterDeleteTopic($target): void
     {
-        \CFactory::load('libraries', 'activities');
-        \CActivityStream::remove('kunena.thread.post', $target->id);
+        // The activities of the replies are kept by the id of their topic too (onAfterReply()). They were removed as kunena.thread.replied,
+        // a name which no activity has: they stayed in the stream.
+        $this->removeTopicFromStream((int) $target->id);
+    }
 
-        // TODO: Need get replied id
-        \CActivityStream::remove('kunena.thread.replied', $target->id);
+    /**
+     * A post which is deleted or waits for approval again leaves the stream. The activities are kept by the id of the topic (see
+     * onAfterPost(), onAfterReply()), so the ones of the other replies of the topic go with it: the stream kept the text of a post which a
+     * moderator had removed.
+     *
+     * @param   KunenaMessage  $message  The message.
+     *
+     * @return  void
+     *
+     * @since   Kunena 6.4
+     */
+    public function onAfterDelete($message): void
+    {
+        if (!\is_object($message) || empty($message->thread)) {
+            return;
+        }
+
+        $this->removeTopicFromStream((int) $message->thread, empty($message->parent));
+    }
+
+    /**
+     * An edited post leaves the stream, which keeps the text and the name of the time of the post: a part which was taken out, or the name
+     * of a post which was made anonymous, could still be read there.
+     *
+     * @param   KunenaMessage  $message  The edited message.
+     *
+     * @return  void
+     *
+     * @since   Kunena 6.4
+     */
+    public function onAfterEdit($message): void
+    {
+        $this->onAfterDelete($message);
+    }
+
+    /**
+     * A topic or some of its posts were moved. The stream keeps the text and the access of the time of the post, by the id of the topic:
+     * the entries go when the new category is for fewer users, and when the posts are in another topic now (a split, a merge, a move with a
+     * shadow), where a later delete would not find them.
+     *
+     * @param   KunenaTopic     $topic   The topic which was moved, or which the messages were in.
+     * @param   KunenaCategory  $from    The category which it was in.
+     * @param   KunenaTopic     $target  The topic which has the messages now.
+     *
+     * @return  void
+     *
+     * @since   Kunena 6.4
+     */
+    public function onAfterMove(KunenaTopic $topic, KunenaCategory $from, KunenaTopic $target): void
+    {
+        $access = $this->getAccess($target->getCategory());
+
+        if ((int) $topic->id === (int) $target->id && ($access === 0 || ($access === 20 && $this->getAccess($from) === 20))) {
+            return;
+        }
+
+        $this->removeTopicFromStream((int) $topic->id);
+    }
+
+    /**
+     * Remove the entries of the replies of a topic from the stream, and the one of its first post.
+     *
+     * @param   int   $topicId  The id of the topic.
+     * @param   bool  $first    Also the entry of the first post.
+     *
+     * @return  void
+     *
+     * @since   Kunena 6.4
+     */
+    protected function removeTopicFromStream(int $topicId, bool $first = true): void
+    {
+        \CFactory::load('libraries', 'activities');
+
+        if ($first) {
+            \CActivityStream::remove('kunena.thread.post', $topicId);
+        }
+
+        \CActivityStream::remove('kunena.thread.reply', $topicId);
     }
 }

@@ -3005,6 +3005,26 @@ class TopicController extends KunenaController
         $reason = $this->app->getInput()->getString('reason');
         $text   = $this->app->getInput()->getString('text');
 
+        // The flood protection of the forum is for the reports too (not for the moderators): each one is an e-mail to every moderator.
+        $flood = (int) $this->config->floodProtection;
+
+        if ($flood > 0 && ($reason || $text) && !$this->me->isModerator()) {
+            $floodCache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)->createCacheController(
+                'output',
+                ['defaultgroup' => 'kunena_report_flood', 'caching' => true, 'lifetime' => (int) ceil($flood / 60) + 1]
+            );
+            $floodKey = 'user' . (int) $this->me->userid;
+
+            if ((int) $floodCache->get($floodKey) > time() - $flood) {
+                $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_LIB_MESSAGE_ERROR_FLOOD', $flood), 'error');
+                $this->setRedirectBack();
+
+                return;
+            }
+
+            $floodCache->store((string) time(), $floodKey);
+        }
+
         $template = KunenaTemplate::getInstance();
 
         if (method_exists($template, 'reportMessage')) {

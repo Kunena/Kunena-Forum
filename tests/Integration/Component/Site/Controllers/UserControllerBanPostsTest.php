@@ -103,6 +103,25 @@ class UserControllerBanPostsTest extends ControllerTestCase
     }
 
     /**
+     * The same in the ban which he has already: the ban ended, and his posts were deleted all the same.
+     */
+    public function testABanWhichGetsAnEndInThePastStaysAndDeletesNothing(): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        $end = gmdate('Y-m-d H:i:s', time() + 864000);
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'expiration' => $end], 'post', 'site');
+        $before = $this->fetchAll('SELECT id, expiration FROM #__kunena_users_banned');
+        $this->assertCount(1, $before, json_encode($this->messages));
+        $this->messages = [];
+
+        $this->runTask('ban', self::ADMIN, ['userid' => self::SPAMMER, 'expiration' => '2020-01-01 00:00:00', 'bandelposts' => '1'], 'post', 'site');
+
+        $this->assertSame([1 => 0, 2 => 0], $this->column('#__kunena_messages', 'hold'), json_encode($this->messages));
+        $this->assertSame($before, $this->fetchAll('SELECT id, expiration FROM #__kunena_users_banned'));
+        $this->assertContains('error', array_column($this->messages, 1));
+    }
+
+    /**
      * The value of a website which was removed from the list stayed, and was shown again with the website.
      */
     public function testTheProfileIsClearedOfTheWebsitesWhichAreNotInTheListAnyMore(): void

@@ -1,0 +1,1 @@
+-- The tables have not changed since 8.0.0-RC2. The step of this version (the entries of the deleted posts in Smart Search) is in kunena.install.upgrade.xml.

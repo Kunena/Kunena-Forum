@@ -16,6 +16,7 @@ use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
 use Kunena\Tests\Unit\Support\Files;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * The entries of the posts in Smart Search which Kunena 6.4 and 7.1 made get the key of Kunena 8.0: they were found no more, so a post
@@ -32,7 +33,7 @@ class SearchEntriesOfUpgradedForumTest extends IntegrationTestCase implements DB
         parent::setUp();
 
         // The tables of Smart Search are not in the schema of the tests: they are there for this test only.
-        $this->getDBDriver()->setQuery('CREATE TABLE #__finder_links (link_id int unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY, url varchar(255) NOT NULL, published tinyint NOT NULL DEFAULT 1, type_id int NOT NULL, KEY idx_url (url(75)))')->execute();
+        $this->getDBDriver()->setQuery('CREATE TABLE #__finder_links (link_id int unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY, url varchar(255) NOT NULL, published tinyint NOT NULL DEFAULT 1, state int NOT NULL DEFAULT 1, md5sum varchar(32) DEFAULT NULL, type_id int NOT NULL, KEY idx_url (url(75)))')->execute();
         $this->getDBDriver()->setQuery('CREATE TABLE #__finder_types (id int unsigned NOT NULL PRIMARY KEY, title varchar(100) NOT NULL)')->execute();
     }
 
@@ -94,8 +95,35 @@ class SearchEntriesOfUpgradedForumTest extends IntegrationTestCase implements DB
         // The update of a pre-release runs the steps of 8.0 again.
         for ($run = 1; $run <= 2; $run++) {
             $this->upgrade();
-            $rows = $this->fetchAll('SELECT url, published FROM #__finder_links ORDER BY link_id');
+            $rows = $this->fetchAll('SELECT url, published * state AS published FROM #__finder_links ORDER BY link_id');
             $this->assertSame($expected, array_map(static fn (array $row): array => [$row['url'], (int) $row['published']], $rows), "Run $run");
         }
+    }
+
+    /**
+     * The entries of the posts which are deleted or wait for approval are hidden with the state, which the indexer of Joomla writes: they were
+     * unpublished, which it never takes back, so a post which was restored or approved after the upgrade was found no more. A forum which
+     * was upgraded to the second release candidate gets them back.
+     */
+    #[TestWith([1])]
+    #[TestWith([0])]
+    public function testAPostWhichIsRestoredCanBeFoundAgain(int $published): void
+    {
+        $db = $this->getDBDriver();
+        $db->setQuery("INSERT INTO #__finder_types (id, title) VALUES (2, 'Forum Post')")->execute();
+
+        foreach ([12 => 2, 13 => 1, 14 => 0] as $id => $hold) {
+            $this->insertRow('#__kunena_messages', ['id' => $id, 'parent' => 0, 'thread' => 5, 'catid' => 2, 'subject' => 'Post', 'time' => 1000, 'hold' => $hold]);
+            $db->setQuery("INSERT INTO #__finder_links (link_id, url, type_id, published, md5sum) VALUES ($id, " . $db->quote(self::KEY . $id) . ", 2, $published, 'sum')")->execute();
+        }
+
+        $this->upgrade();
+
+        $this->assertEquals([
+            ['link_id' => 12, 'published' => 1, 'state' => 0, 'md5sum' => ''],
+            ['link_id' => 13, 'published' => 1, 'state' => 0, 'md5sum' => ''],
+            // A post which is not deleted: when its entry is unpublished, an administrator did it.
+            ['link_id' => 14, 'published' => $published, 'state' => 1, 'md5sum' => 'sum'],
+        ], $this->fetchAll('SELECT link_id, published, state, md5sum FROM #__finder_links ORDER BY link_id'));
     }
 }

@@ -45,6 +45,6 @@ class KunenaSchemaUpdateTest extends UnitTestCase
      */
     public function testTheNewestFileOfTheCheckout(): void
     {
-        $this->assertSame('8.0.0-RC2-DEV', S::latest((array) glob(Files::path('src/admin/sql/updates/mysql') . '/*.sql')));
+        $this->assertSame('8.0.0-RC3-DEV', S::latest((array) glob(Files::path('src/admin/sql/updates/mysql') . '/*.sql')));
     }
 }

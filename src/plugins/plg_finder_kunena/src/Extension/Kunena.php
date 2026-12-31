@@ -636,7 +636,11 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         // A forum for its registered users only: not with a level which the guests have. After the setting is changed the index is
         // built again.
-        if (self::forRegisteredOnly()) {
+        // The same for a reply when the replies are hidden from the guests (the teaser): the topic, the feeds and the search of the
+        // forum hide it, Smart Search showed it with its whole text at the level of the category.
+        $reply = (int) $message->id !== (int) $message->getTopic()->first_post_id;
+
+        if (self::forRegisteredOnly() || ($reply && self::hidesReplies())) {
             $item->access = KunenaFinderAccess::withoutGuests(
                 (int) $item->access,
                 (array) $this->viewLevels,
@@ -810,7 +814,7 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         // The user groups of the site, for a category of a user group: their tree, and the groups of the administrators, who read
         // every category.
-        if (($category->accesstype === 'joomla.group' || self::forRegisteredOnly()) && $this->userGroups === \null) {
+        if (($category->accesstype === 'joomla.group' || self::forRegisteredOnly() || self::hidesReplies()) && $this->userGroups === \null) {
             $db   = $this->getDatabase();
             $rows = $db->setQuery($db->getQuery(true)->select($db->quoteName(['id', 'parent_id']))->from($db->quoteName('#__usergroups')))->loadObjectList();
 
@@ -848,5 +852,18 @@ final class Kunena extends Adapter implements SubscriberInterface
     private static function forRegisteredOnly(): bool
     {
         return (bool) KunenaFactory::getConfig()->regOnly;
+    }
+
+    /**
+     * Are the replies hidden from the guests ("Hide Replies For Guests")?
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1
+     */
+    private static function hidesReplies(): bool
+    {
+        return (bool) KunenaFactory::getConfig()->teaser;
     }
 }

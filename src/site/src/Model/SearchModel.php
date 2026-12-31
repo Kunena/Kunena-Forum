@@ -239,6 +239,12 @@ class SearchModel extends KunenaModel
             }
         }
 
+        // A guest gets no reply when the replies are hidden from the guests (the topic and the feeds hide them): its text was searched and
+        // the reply counted, with the teaser in place of its text, so a guest learnt which words were in it.
+        if (!$me->exists() && $this->config->teaser) {
+            $querystrings[] = '(m.parent = 0)';
+        }
+
         if (!$this->config->pubProfile && !Factory::getApplication()->getIdentity()->guest || $this->config->pubProfile) {
             // User searching
             $username = $this->getState('query.searchuser');

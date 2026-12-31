@@ -1273,6 +1273,16 @@ class KunenaAttachment extends KunenaDatabaseObject
             if (!$this->isImage() && !$config->showFileForGuest) {
                 return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_SHOWIMGFORGUEST_HIDEFILE'), 401);
             }
+
+            // The files of a reply, with the replies hidden from the guests (they log in to read them): the text of the reply was hidden,
+            // its files were shown under it and given.
+            if ($this->mesid && $config->teaser) {
+                $message = $this->getMessage();
+
+                if ($message->exists() && (int) $message->id !== (int) $message->getTopic()->first_post_id) {
+                    return new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), 401);
+                }
+            }
         }
 
         // A file without protection ("Protect Attachments" off, the default) is for who may read its message, and a file which

@@ -520,6 +520,11 @@ final class KunenaMarkup
         );
 
         // Bold, italic and strikethrough. An underscore inside a word is not a mark.
+        // Italic text which begins with a bold part (***bold** and more*): the bold tag was opened first and closed first, and the rest was not italic.
+        $text = self::replace('/(?<![\w*])\*{3}(?=[^\s*])([^*]++)(?<=\S)\*\*(?!\*)([^*]++)(?<=\S)\*(?![\w*])/', '[i][b]$1[/b]$2[/i]', $text);
+        // Italic text at the end of a bold part, or all of it (**bold *both***, ***both***): the first two of the three stars closed the bold text,
+        // so its tags were crossed, and the BBCode check listed the message.
+        $text = self::replace('/(?<![\w*])\*\*(?=\S)([^*]*+)(?<!\w)\*(?=[^\s*])([^*]++)(?<=\S)\*{3}(?!\*)/', '[b]$1[i]$2[/i][/b]', $text);
         $text = self::marks($text, '/\*\*(?=\S)/', '/(?<=\S)\*\*/', 2, 'b');
         // (Of every alphabet: in a Cyrillic name of a file they were marks.)
         $text = self::marks($text, '/(?<![\w])__(?=\S)/u', '/(?<=\S)__(?![\w])/u', 2, 'b');

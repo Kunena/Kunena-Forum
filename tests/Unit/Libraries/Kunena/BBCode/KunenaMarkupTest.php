@@ -301,6 +301,29 @@ class KunenaMarkupTest extends UnitTestCase
         $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, true));
     }
 
+    public static function boldAndItalic(): array
+    {
+        return [
+            'both'                          => ['***both***', '[b][i]both[/i][/b]'],
+            'two in a line'                 => ['***a*** and ***b***', '[b][i]a[/i][/b] and [b][i]b[/i][/b]'],
+            'italic at the end of the bold' => ['**bold *both***', '[b]bold [i]both[/i][/b]'],
+            'bold at the end of the italic' => ['*it **both***', '[i]it [b]both[/b][/i]'],
+            'italic at the start'           => ['***both* bold**', '[b][i]both[/i] bold[/b]'],
+            'bold at the start'             => ['***both** it*', '[i][b]both[/b] it[/i]'],
+            'two bold words'                => ['**a****b**', '[b]a[/b][b]b[/b]'],
+            'only stars'                    => ['2 ** 3 *** 4', '2 ** 3 *** 4'],
+        ];
+    }
+
+    /**
+     * The tags of bold and italic text were crossed ([b][i]both[/b][/i]).
+     */
+    #[DataProvider('boldAndItalic')]
+    public function testBoldAndItalicTagsAreNotCrossed(string $text, string $expected): void
+    {
+        $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, false));
+    }
+
     /**
      * The stars of two items in one line were the marks of italic text, and the list was gone.
      */

@@ -106,6 +106,16 @@ class KunenaBBCodeCheckTest extends UnitTestCase
     }
 
     /**
+     * Bold and italic text of Markdown was listed with an [i] which is not closed and an [/i] alone.
+     */
+    public function testBoldAndItalicTextOfMarkdownHasNoProblem(): void
+    {
+        $tags = self::tags() + C::tags(['i' => []]);
+
+        $this->assertSame([], C::check(KunenaMarkup::toBBCode('A ***very important*** word', true, false), $tags));
+    }
+
+    /**
      * As the parser: text in square brackets which starts with the name of a tag is no tag; a tag with parameters is one.
      */
     public function testBracketsWithWordsAfterATagNameAreText(): void

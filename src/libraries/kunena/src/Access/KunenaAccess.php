@@ -532,9 +532,12 @@ jQuery(document).ready(function ($) {
                 if (!empty($categories)) {
                     // @var KunenaAccess $access
 
+                    // A plugin which reads the categories from the database gave one in an unpublished section or category too.
+                    $visible = $categories;
+
                     foreach ($this->accesstypes['all'] as $access) {
                         if (method_exists($access, 'authoriseCategories')) {
-                            $list += $access->authoriseCategories($id, $categories);
+                            $list += array_intersect_key($access->authoriseCategories($id, $categories), $visible);
                         }
                     }
                 }

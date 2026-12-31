@@ -134,8 +134,9 @@ class FinderAccessLevelTest extends TestCase
     {
         $source = $this->plugin();
 
-        $this->assertStringContainsString('$this->old_catpubaccess  = $old_table->pubAccess;', $source);
-        $this->assertStringContainsString('$row->pubAccess == $this->old_catpubaccess', $source);
-        $this->assertStringContainsString("'joomla.group'", $source);
+        // The state before the save is compared with the one after it (FinderKeepsUpTest has the values).
+        $this->assertStringContainsString('$this->oldCategories[(int) $row->id] = $this->categoryIndexState($old);', $source);
+        $this->assertStringContainsString('if ($old !== $this->categoryIndexState($row)) {', $source);
+        $this->assertStringContainsString('(int) $table->pubAccess,', $source);
     }
 }

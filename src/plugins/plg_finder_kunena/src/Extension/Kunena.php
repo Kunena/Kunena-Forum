@@ -42,7 +42,6 @@ use Kunena\Forum\Libraries\Tables\TableKunenaCategories;
 use Kunena\Forum\Libraries\Tables\TableKunenaMessages;
 use Kunena\Forum\Libraries\Tables\TableKunenaTopics;
 use Kunena\Forum\Libraries\Html\KunenaParser;
-use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 
 /**
  * Finder adapter for com_kunena.
@@ -102,16 +101,20 @@ final class Kunena extends Adapter implements SubscriberInterface
     protected $state_field = 'published';
 
     /**
-     * @var    ?string
-     * @since  7.0.0
+     * What the index took from the categories which are being saved, before the save: id => categoryIndexState().
+     *
+     * @var    array
+     * @since  7.1.5
      */
-    protected $old_cataccesstype = \null;
+    protected $oldCategories = [];
 
     /**
-     * @var    ?int
-     * @since  7.1.0
+     * The topics which are being saved, before the save: id => [category, hold, moved_id].
+     *
+     * @var    array
+     * @since  7.1.5
      */
-    protected $old_catpubaccess = \null;
+    protected $oldTopics = [];
 
     /**
      * The view levels of the site: id => groups (read when the first message is indexed).
@@ -210,17 +213,25 @@ final class Kunena extends Adapter implements SubscriberInterface
      */
     public function onFinderBeforeSave(BeforeSaveEvent $event): void
     {
-        $context = $event->getContext();
-        $row     = $event->getItem();
-        $isNew   = $event->getIsNew();
+        $row = $event->getItem();
 
-        // If a category will be change, we want to see, if the accesstype and access level has changed
-        if (($row instanceof TableKunenaCategories) && !$isNew) {
-            $old_table = clone $row;
-            $old_table->load();
-            $this->old_cataccess     = $old_table->access;
-            $this->old_cataccesstype = $old_table->accesstype;
-            $this->old_catpubaccess  = $old_table->pubAccess;
+        if ($event->getIsNew() || !$row->id) {
+            return;
+        }
+
+        // What the index takes from a category, before the change.
+        if ($row instanceof TableKunenaCategories) {
+            $old = clone $row;
+            $old->load();
+            $this->oldCategories[(int) $row->id] = $this->categoryIndexState($old);
+        }
+
+        // The category and the state of a topic before the change: a topic is moved, deleted, restored or approved with its messages
+        // changed in the database directly (KunenaTopic::move(), publish()), they are not saved one by one.
+        if ($row instanceof TableKunenaTopics) {
+            $old = clone $row;
+            $old->load();
+            $this->oldTopics[(int) $row->id] = [(int) $old->category_id, (int) $old->hold, (int) $old->moved_id];
         }
     }
 
@@ -237,34 +248,53 @@ final class Kunena extends Adapter implements SubscriberInterface
      */
     public function onFinderAfterSave(AfterSaveEvent $event): void
     {
-        $context = $event->getContext();
-        $row     = $event->getItem();
-        $isNew   = $event->getIsNew();
+        $row = $event->getItem();
 
-        // If a category has been changed, we want to check if the access has been changed
-        if (($row instanceof TableKunenaCategories) && !$isNew) {
-            // The access of the messages comes from a view level (joomla.level) or from a group (joomla.group); other types of access
-            // were not shown before and are not shown now. No reindex necessary
-            $supported = ['joomla.level', 'joomla.group'];
+        // The messages of a category are indexed again when what the index takes from the category changed: its access or its state.
+        // Only a change of the access did it: the posts of a category which was unpublished stayed in the results of the search.
+        if (($row instanceof TableKunenaCategories) && isset($this->oldCategories[(int) $row->id])) {
+            $old = $this->oldCategories[(int) $row->id];
+            unset($this->oldCategories[(int) $row->id]);
 
-            if (!\in_array($row->accesstype, $supported, true) && !\in_array($this->old_cataccesstype, $supported, true)) {
-                return;
+            if ($old !== $this->categoryIndexState($row)) {
+                // First all of them out of the search, then each one back: the page of a large category can end (its time, its memory)
+                // before the last message, which was found with its old access until the next full index.
+                $this->hideMessagesOfCategory((int) $row->id);
+
+                foreach ($this->getMessageIds('catid', (int) $row->id) as $number => $id) {
+                    $this->reindex($id);
+
+                    // The messages are not kept: a large category used all the memory of the page.
+                    if ($number % 500 === 499) {
+                        KunenaMessageHelper::cleanup();
+                    }
+                }
+            }
+        }
+
+        // A topic which moved to another category or was deleted, restored or approved: its messages kept their old access and state,
+        // so the posts of a deleted topic, or of one moved into a closed category, stayed in the results of the search.
+        if (($row instanceof TableKunenaTopics) && isset($this->oldTopics[(int) $row->id])) {
+            [$oldCategory, $oldHold, $oldMoved] = $this->oldTopics[(int) $row->id];
+            unset($this->oldTopics[(int) $row->id]);
+
+            $topicIds = [];
+
+            if ($oldCategory !== (int) $row->category_id || $oldHold !== (int) $row->hold) {
+                $topicIds[] = (int) $row->id;
             }
 
-            // Access did not change. We do not need to reindex
-            if (
-                $row->accesstype == $this->old_cataccesstype
-                && $row->access == $this->old_cataccess
-                && $row->pubAccess == $this->old_catpubaccess
-            ) {
-                return;
+            // A topic which became the shadow of another one (a move with a shadow, a merge): its messages are in that topic now.
+            if ((int) $row->moved_id > 0 && $oldMoved !== (int) $row->moved_id) {
+                $topicIds[] = (int) $row->moved_id;
             }
 
-            // Well, seems like an access level change has occured. So we need to reindex all messages within this category
-            $messages = $this->getMessagesByCategory($row->id);
-
-            foreach ($messages as $message) {
-                $this->reindex($message->id);
+            foreach ($topicIds as $topicId) {
+                foreach ($this->getMessageIds('thread', $topicId) as $id) {
+                    // The message as it is in the database now (an object of this request has the category and state before).
+                    KunenaMessageHelper::get($id, true);
+                    $this->reindex($id);
+                }
             }
         }
 
@@ -290,21 +320,19 @@ final class Kunena extends Adapter implements SubscriberInterface
      */
     public function onFinderBeforeDelete(KunenaBeforeDeleteEvent $event): void
     {
-        $context = $event->getContext();
-        $table   = $event->getItem();
+        $table = $event->getItem();
 
+        // All the messages, not only those which the user who deletes them may read.
         if ($table instanceof TableKunenaCategories) {
-            $messages = $this->getMessagesByCategory($table->id);
-
-            foreach ($messages as $message) {
-                $this->remove($message->id);
-            }
+            $ids = $this->getMessageIds('catid', (int) $table->id);
         } elseif ($table instanceof TableKunenaTopics) {
-            $messages = $this->getMessagesByTopic($table->id);
+            $ids = $this->getMessageIds('thread', (int) $table->id);
+        } else {
+            return;
+        }
 
-            foreach ($messages as $message) {
-                $this->remove($message->id);
-            }
+        foreach ($ids as $id) {
+            $this->remove($id);
         }
     }
 
@@ -320,12 +348,11 @@ final class Kunena extends Adapter implements SubscriberInterface
      */
     public function onFinderAfterDelete(AfterDeleteEvent $event): void
     {
-        $context = $event->getContext();
-        $table   = $event->getItem();
+        $table = $event->getItem();
 
-        if ($context == 'com_finder.index') {
-            $this->remove($table->link_id);
-        } elseif ($table instanceof TableKunenaMessages) {
+        // Not for an entry which is deleted in the list of Smart Search: it is gone already, and its id is no id of a message (the
+        // message with the same number would leave the search).
+        if ($table instanceof TableKunenaMessages) {
             $this->remove($table->id);
         }
     }
@@ -617,9 +644,14 @@ final class Kunena extends Adapter implements SubscriberInterface
         $item->title = htmlspecialchars((string) $subject, ENT_QUOTES, 'UTF-8');
 
         // Build the necessary url, route, path and alias information.
+        // The url is the key of the item in the index: the one of the adapter, which remove() looks for. It was the address of the page of
+        // the message, so a deleted message was never found and stayed in the search with its text.
         $itemid      = KunenaRoute::fixMissingItemID();
-        $item->url   = $message->getUrl($message->catid, 'last', $itemid);
-        $item->route = $item->url;
+        $item->url   = $this->getUrl($message->id, $this->extension, $this->layout);
+        // Not routed here: made from the console (the indexer of the scheduler) an address starts with the placeholder of the console for the
+        // root of the site. The results of the search route it. With its layout: else the one of the menu item (the index) is taken, a 404.
+        $item->route = 'index.php?option=com_kunena&view=topic&catid=' . (int) $message->catid . '&id=' . (int) $message->thread
+            . '&mesid=' . (int) $message->id . '&layout=default' . ($itemid ? '&Itemid=' . (int) $itemid : '');
         $item->alias = KunenaRoute::stringURLSafe($subject);
 
         // Set body context.
@@ -628,7 +660,9 @@ final class Kunena extends Adapter implements SubscriberInterface
 
         // Set other information.
         $item->published = \intval($message->hold == 0);
-        $item->state     = \intval($message->getCategory()->published == 1);
+        // The indexer of Joomla stores only the state (not the published value of the result), and the search shows the items of state 1: a
+        // message which was deleted or waits for approval was in the results.
+        $item->state     = \intval($message->hold == 0 && $message->getCategory()->published == 1);
         $item->language  = '*';
 
         // TODO: add access control
@@ -723,66 +757,70 @@ final class Kunena extends Adapter implements SubscriberInterface
     }
 
     /**
-     * Method to retrieve the messages under the category given
+     * What the index takes from a category: its messages are indexed again when one of these changes.
      *
-     * @param   int $cat_id The id of the category
+     * @param   TableKunenaCategories  $table  The category.
      *
-     * @return  mixed
-     * @since   Kunena
-     * @throws  null
-     * @throws  \Exception
+     * @return  array
+     *
+     * @since   Kunena 7.1.5
      */
-    protected function getMessagesByCategory($cat_id)
+    protected function categoryIndexState(TableKunenaCategories $table): array
     {
-        static $messages = [];
-
-        if (!$messages[$cat_id]) {
-            $db    = $this->getDatabase();
-            $query = $db->createQuery();
-            $query->select('m.id');
-            $query->from('#__kunena_messages as m');
-            $query->join('INNER', '#__kunena_categories as c on m.catid = c.id');
-            $query->where('c.id = ' . $db->quote($cat_id));
-            $db->setQuery($query);
-            $ids               = $db->loadColumn();
-            $messages[$cat_id] = KunenaMessageHelper::getMessages($ids);
-        }
-
-        return $messages[$cat_id];
+        return [
+            (string) $table->accesstype,
+            (int) $table->access,
+            (int) $table->pubAccess,
+            (int) $table->pubRecurse,
+            (int) $table->adminAccess,
+            (int) $table->adminRecurse,
+            (int) $table->published,
+        ];
     }
 
     /**
-     * Method to retrieve the messages under the topic given
+     * Take the messages of a category out of the results of the search, in one query. The empty checksum lets the indexer store each of
+     * them again.
      *
-     * @param   int $topic_id The id of the topic
+     * @param   integer  $catid  The category.
      *
-     * @return  mixed
-     * @since   Kunena
-     * @throws  \Exception
+     * @return  void
+     *
+     * @since   Kunena 7.1.5
      */
-    protected function getMessagesByTopic($topic_id)
+    protected function hideMessagesOfCategory(int $catid): void
     {
-        static $messages = [];
+        $db  = $this->getDatabase();
+        $key = $db->quote($this->getUrl('', $this->extension, $this->layout));
 
-        if (!$messages[$topic_id]) {
-            $db    = $this->getDatabase();
-            $query = $db->createQuery();
-            $query->select('m.*, t.message');
-            $query->from('#__kunena_messages AS m');
-            $query->join('INNER', '#__kunena_messages_text as t ON m.id = t.mesid');
-            $query->where('m.thread = ' . $db->quote($topic_id));
-            $db->setQuery($query);
-            $results = $db->loadAssocList();
-            $list    = [];
+        $db->setQuery(
+            'UPDATE ' . $db->quoteName('#__finder_links', 'l')
+            . ' INNER JOIN ' . $db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('l.url') . ' = CONCAT(' . $key . ', ' . $db->quoteName('m.id') . ')'
+            . ' SET ' . $db->quoteName('l.state') . ' = 0, ' . $db->quoteName('l.md5sum') . ' = ' . $db->quote('')
+            . ' WHERE ' . $db->quoteName('m.catid') . ' = ' . $catid
+        )->execute();
+    }
 
-            foreach ($results as $result) {
-                $list[] = new KunenaMessage($result);
-            }
+    /**
+     * The ids of all the messages of a category or a topic, whatever their state.
+     *
+     * @param   string   $column  catid or thread.
+     * @param   integer  $id      The category or the topic.
+     *
+     * @return  int[]
+     *
+     * @since   Kunena 7.1.5
+     */
+    protected function getMessageIds(string $column, int $id): array
+    {
+        $db    = $this->getDatabase();
+        $query = $db->createQuery()
+            ->select($db->quoteName('id'))
+            ->from($db->quoteName('#__kunena_messages'))
+            ->where($db->quoteName($column) . ' = ' . $id)
+            ->order($db->quoteName('id'));
 
-            $messages[$topic_id] = $list;
-        }
-
-        return $messages[$topic_id];
+        return array_map('intval', (array) $db->setQuery($query)->loadColumn());
     }
 
     /**

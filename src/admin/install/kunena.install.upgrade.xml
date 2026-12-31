@@ -691,6 +691,13 @@
                 DEFAULT CHARSET = utf8mb4
                 DEFAULT COLLATE = utf8mb4_unicode_ci</query>
             <query mode="silenterror">INSERT IGNORE INTO `#__kunena_thankyou_rewards` (`message_id`, `user_id`) SELECT `postid`, `userid` FROM `#__kunena_thankyou`</query>
+            <!-- The posts in Smart Search: the key of an entry was the address of the page with the post (.../12-topic#345), by which a deleted post
+                 was never found: it stayed in the search, with its text. The entries get the key of the indexer (the id of the post); of two
+                 for one post the older one gets a key of no post. Those, and the posts which are gone, deleted or not approved, are hidden
+                 with the state (with an empty checksum: a post which is restored is stored again) -->
+            <query mode="silenterror">UPDATE `#__finder_links` AS l INNER JOIN `#__finder_types` AS t ON t.`id` = l.`type_id` AND t.`title` = 'Forum Post' SET l.`state` = IF(l.`url` REGEXP '#[0-9]+$', l.`state`, 0), l.`url` = CONCAT('index.php?option=com_kunena&amp;view=topic&amp;id=', IF(l.`url` REGEXP '#[0-9]+$', SUBSTRING_INDEX(l.`url`, '#', -1), CONCAT('old', l.`link_id`))) WHERE l.`url` NOT LIKE 'index.php?option=com_kunena&amp;view=topic&amp;id=%'</query>
+            <query mode="silenterror">UPDATE `#__finder_links` AS l INNER JOIN `#__finder_types` AS t ON t.`id` = l.`type_id` AND t.`title` = 'Forum Post' INNER JOIN `#__finder_links` AS n ON n.`url` = l.`url` AND n.`type_id` = l.`type_id` AND n.`link_id` &gt; l.`link_id` SET l.`state` = 0, l.`url` = CONCAT('index.php?option=com_kunena&amp;view=topic&amp;id=old', l.`link_id`)</query>
+            <query mode="silenterror">UPDATE `#__finder_links` AS l INNER JOIN `#__finder_types` AS t ON t.`id` = l.`type_id` AND t.`title` = 'Forum Post' LEFT JOIN `#__kunena_messages` AS m ON m.`id` = IF(l.`url` REGEXP 'id=[0-9]+$', CAST(SUBSTRING_INDEX(l.`url`, 'id=', -1) AS UNSIGNED), 0) SET l.`state` = 0, l.`md5sum` = '' WHERE m.`id` IS NULL OR m.`hold` &lt;&gt; 0</query>
         </version>
         <version version="@kunenaversion@"
                  versiondate="@kunenaversiondate@"

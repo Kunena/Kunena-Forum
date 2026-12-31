@@ -5,7 +5,7 @@
  * @license        GNU General Public License version 2 or later; see LICENSE.txt
  */
 
-namespace Kunena\Forum\Plugin\Kunena\Finder;
+namespace Kunena\Forum\Plugin\Kunena\Finder\Extension;
 
 \defined('_JEXEC') or die;
 

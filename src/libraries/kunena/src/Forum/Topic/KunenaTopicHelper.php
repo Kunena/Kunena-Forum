@@ -17,14 +17,18 @@ namespace Kunena\Forum\Libraries\Forum\Topic;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
+use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Error\KunenaError;
+use Kunena\Forum\Libraries\Event\KunenaBeforeDeleteEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
+use Kunena\Forum\Libraries\Tables\TableKunenaTopics;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
@@ -476,7 +480,9 @@ abstract class KunenaTopicHelper
         } else {
             $idlist = (int) $ids;
         }
-        
+
+        self::unindexTopics((string) $idlist);
+
         $queries = [];
 
         $topicIds = self::withoutShadows($db, $db->quoteName('id') . ' IN (' . $idlist . ')');
@@ -608,6 +614,33 @@ abstract class KunenaTopicHelper
     }
 
     /**
+     * The messages of the topics leave the search of the site, as before the delete of one topic (onKunenaBeforeDelete, for the plugin
+     * Kunena - Finder). The prune deletes and trashes topics with SQL: their posts stayed in the results. A trashed topic which is
+     * restored is indexed again by its save.
+     *
+     * @param   string  $idlist  The ids of the topics, separated by commas.
+     *
+     * @return  void
+     *
+     * @since   Kunena 7.1.5
+     */
+    protected static function unindexTopics(string $idlist): void
+    {
+        $db         = Factory::getContainer()->get('DatabaseDriver');
+        $dispatcher = Factory::getContainer()->get(DispatcherInterface::class);
+
+        PluginHelper::importPlugin('kunena');
+
+        foreach (array_filter(array_map('intval', explode(',', $idlist))) as $id) {
+            $table = new TableKunenaTopics($db);
+
+            if ($table->load($id)) {
+                $dispatcher->dispatch('onKunenaBeforeDelete', new KunenaBeforeDeleteEvent('onKunenaBeforeDelete', ['com_kunena.topic', $table]));
+            }
+        }
+    }
+
+    /**
      * Method to trash topics. They will be marked as deleted, but still exist in database.
      *
      * @param   array|int  $ids  ids
@@ -631,7 +664,9 @@ abstract class KunenaTopicHelper
         }
 
         $db        = Factory::getContainer()->get('DatabaseDriver');
-        
+
+        self::unindexTopics((string) $idlist);
+
         // Create prepared query for messages
         $query1 = $db->createQuery();
         $query1->update($db->quoteName('#__kunena_messages'))

@@ -221,7 +221,8 @@ class TopicItemDisplay extends KunenaControllerDisplay
         }
 
         // Load messages from the current page and set the pagination.
-        $hold   = KunenaAccess::getInstance()->getAllowedHold($this->me, $this->category->id, false);
+        // The rights in the category of the topic: the one of the address can be a category of which it is a channel.
+        $hold   = KunenaAccess::getInstance()->getAllowedHold($this->me, $this->topic->category_id, false);
         $finder = new KunenaMessageFinder();
         $finder
             ->where('thread', '=', $this->topic->id)
@@ -243,7 +244,7 @@ class TopicItemDisplay extends KunenaControllerDisplay
             $pmFinder = new KunenaPrivateMessageFinder();
             $pmFinder->filterByMessageIds(array_keys($this->messages))->order('id');
 
-            if (!$this->me->isModerator($this->category)) {
+            if (!$this->me->isModerator($this->topic->getCategory())) {
                 $pmFinder->filterByUser($this->me);
             }
 

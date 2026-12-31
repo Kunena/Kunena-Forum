@@ -194,7 +194,7 @@ class KunenaUserBans extends KunenaTable
      * @param   mixed  $data    data
      * @param   array  $ignore  ignore
      *
-     * @return  void
+     * @return  boolean
      *
      * @since   Kunena 6.0
      */
@@ -208,12 +208,12 @@ class KunenaUserBans extends KunenaTable
             $data['params'] = !\is_string($data['params']) ? json_encode($data['params']) : $data['params'];
         }
 
-        parent::bind($data, $ignore);
+        return parent::bind($data, $ignore);
     }
 
     /**
-     * @param   integer  $ip    ip
-     * @param   int      $mode  mode
+     * @param   string  $ip    ip
+     * @param   int     $mode  mode
      *
      * @return  boolean
      *
@@ -221,15 +221,14 @@ class KunenaUserBans extends KunenaTable
      *
      * @throws Exception
      */
-    public function loadByIP(int $ip, $mode = self::ACTIVE): bool
+    public function loadByIP(string $ip, $mode = self::ACTIVE): bool
     {
         // Reset the table.
         $k        = $this->_tbl_key;
         $this->$k = 0;
         $this->reset();
 
-        // Check for a valid id to load.
-        if ($ip === null || !\is_string($ip)) {
+        if ($ip === '') {
             return false;
         }
 

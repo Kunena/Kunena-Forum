@@ -601,7 +601,8 @@ class TopicItemDisplay extends KunenaControllerDisplay
             if ($attach) {
                 if (is_file(JPATH_SITE . '/' . $attach->folder . '/' . $attach->filename)) {
                     if ($attach->image) {
-                        if ($this->config->attachmentProtection) {
+                        // The file of an anonymous message goes through the forum with the protection off too.
+                        if (!preg_match('#^https?://#i', $attach->path)) {
                             $url      = $attach->path;
                             $protocol = empty($_SERVER['HTTPS']) ? 'http://' : 'https://';
                             $image    = $protocol . $_SERVER['SERVER_NAME'] . $url;

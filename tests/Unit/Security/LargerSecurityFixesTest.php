@@ -109,7 +109,7 @@ class LargerSecurityFixesTest extends TestCase
 
         $url = $this->method('libraries/kunena/src/Attachment/KunenaAttachment.php', 'getUrl');
 
-        $this->assertStringContainsString('if (!$protect && !((int) $this->protected & self::PROTECTION_PRIVATE))', $url);
+        $this->assertStringContainsString('if (!$protect && !((int) $this->protected & self::PROTECTION_PRIVATE)', $url);
     }
 
     public function testTheSubscribersOfAnUnpublishedCategoryGetNoNotification(): void

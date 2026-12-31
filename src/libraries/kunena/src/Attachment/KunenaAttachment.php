@@ -525,7 +525,7 @@ class KunenaAttachment extends KunenaDatabaseObject
      */
     public function getExtension($escape = true): string
     {
-        $filename  = $this->protected ? $this->filename_real : $this->filename;
+        $filename  = $this->shownName();
         $extension = pathinfo($filename, PATHINFO_EXTENSION);
 
         return $escape ? htmlspecialchars($extension, ENT_COMPAT, 'UTF-8') : $extension;
@@ -565,9 +565,26 @@ class KunenaAttachment extends KunenaDatabaseObject
      */
     public function getFilename($escape = true): string
     {
-        $filename = $this->protected ? $this->filename_real : $this->filename;
+        $filename = $this->shownName();
 
         return $escape ? htmlspecialchars($filename, ENT_COMPAT, 'UTF-8') : $filename;
+    }
+
+    /**
+     * The name of the file for the users: the name of the upload for a protected file, and for a file with a random name on the
+     * disk (the file of an anonymous message, see save()).
+     *
+     * @return  string
+     *
+     * @since   Kunena 6.4.22
+     */
+    protected function shownName(): string
+    {
+        if ($this->protected || ($this->filename_real && preg_match('/^[0-9a-f]{32}$/', (string) $this->filename))) {
+            return (string) $this->filename_real;
+        }
+
+        return (string) $this->filename;
     }
 
     /**
@@ -588,8 +605,8 @@ class KunenaAttachment extends KunenaDatabaseObject
         $protect = (bool) KunenaConfig::getInstance()->attachmentProtection;
 
         // Use direct URLs to the KunenaAttachments if protection is turned off and file wasn't protected (a private file always
-        // goes through the forum, which checks who may read it).
-        if (!$protect && !((int) $this->protected & self::PROTECTION_PRIVATE)) {
+        // goes through the forum, which checks who may read it; the file of an anonymous message too: its folder names the user).
+        if (!$protect && !((int) $this->protected & self::PROTECTION_PRIVATE) && !$this->isOfAnonymousMessage()) {
             $file      = $this->folder . '/' . $this->filename;
             $fileThumb = $this->folder . '/thumb/' . $this->filename;
 
@@ -616,7 +633,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             $url = preg_replace('/.html/', '', $url);
         }
 
-        if ($protect && $inline && $this->isPdf()) {
+        if ($protect && $inline && $this->isPdf() && !$this->isOfAnonymousMessage()) {
             $url = Uri::base() . $this->folder . '/' . $this->filename;
 
             return $escape ? htmlspecialchars($url, ENT_COMPAT, 'UTF-8') : $url;
@@ -1000,6 +1017,26 @@ class KunenaAttachment extends KunenaDatabaseObject
     }
 
     /**
+     * Is the attachment a file of an anonymous message: the message has no user, the file keeps the user who uploaded it. Its
+     * folder (media/kunena/attachments/<user>) and the name of the upload would tell who wrote the message.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 6.4.22
+     */
+    public function isOfAnonymousMessage(): bool
+    {
+        if (!(int) $this->userid || !(int) $this->mesid) {
+            return false;
+        }
+
+        $message = $this->getMessage();
+
+        return $message->exists() && !(int) $message->userid;
+    }
+
+    /**
      * Save the attachment. The file of a private attachment gets a name which nobody can guess: without the protection of the
      * attachments the site serves their folder, and the name of the upload gave the private file to anybody who tried it.
      *
@@ -1013,12 +1050,14 @@ class KunenaAttachment extends KunenaDatabaseObject
         $old    = null;
         $folder = JPATH_ROOT . '/' . $this->folder;
 
-        if (((int) $this->protected & self::PROTECTION_PRIVATE) && $this->filename && !preg_match('/^[0-9a-f]{32}$/', (string) $this->filename) && is_file($folder . '/' . $this->filename)) {
+        if ((((int) $this->protected & self::PROTECTION_PRIVATE) || $this->isOfAnonymousMessage()) && $this->filename && !preg_match('/^[0-9a-f]{32}$/', (string) $this->filename) && is_file($folder . '/' . $this->filename)) {
             $new = KunenaAttachmentHelper::getAvailableFilename((string) $this->folder, '', '', true);
 
             if (rename($folder . '/' . $this->filename, $folder . '/' . $new)) {
-                if (is_file($folder . '/thumb/' . $this->filename)) {
-                    rename($folder . '/thumb/' . $this->filename, $folder . '/thumb/' . $new);
+                foreach (['thumb', 'raw'] as $copy) {
+                    if (is_file($folder . '/' . $copy . '/' . $this->filename)) {
+                        rename($folder . '/' . $copy . '/' . $this->filename, $folder . '/' . $copy . '/' . $new);
+                    }
                 }
 
                 $old = (string) $this->filename;
@@ -1044,8 +1083,10 @@ class KunenaAttachment extends KunenaDatabaseObject
         if (!$saved && $old !== null) {
             rename($folder . '/' . $this->filename, $folder . '/' . $old);
 
-            if (is_file($folder . '/thumb/' . $this->filename)) {
-                rename($folder . '/thumb/' . $this->filename, $folder . '/thumb/' . $old);
+            foreach (['thumb', 'raw'] as $copy) {
+                if (is_file($folder . '/' . $copy . '/' . $this->filename)) {
+                    rename($folder . '/' . $copy . '/' . $this->filename, $folder . '/' . $copy . '/' . $old);
+                }
             }
 
             $this->filename = $old;

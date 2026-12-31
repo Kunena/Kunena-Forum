@@ -447,7 +447,9 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             // Check against Joomla user group
             elseif ($category->accesstype == 'joomla.group') {
                 $pubAccess   = \in_array($category->pubAccess, $category->pubRecurse ? $groups_r : $groups);
-                $adminAccess = \in_array($category->adminAccess, $category->adminRecurse ? $groups_r : $groups);
+                // No secondary group when it is none or the primary one, as everywhere else in this class.
+                $adminAccess = $category->adminAccess > 0 && $category->adminAccess != $category->pubAccess
+                    && \in_array($category->adminAccess, $category->adminRecurse ? $groups_r : $groups);
 
                 if ($pubAccess || $adminAccess) {
                     $catlist[$category->id] = $category->id;

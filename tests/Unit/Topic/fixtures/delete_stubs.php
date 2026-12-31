@@ -103,6 +103,13 @@ namespace Kunena\Forum\Libraries\User {
 namespace Kunena\Forum\Libraries\Forum\Message\Thankyou {
     class KunenaMessageThankyouHelper
     {
+        public static array $forgotten = [];
+
+        public static function forgetRewards(string $column, array $ids): void
+        {
+            self::$forgotten[] = [$column, $ids];
+        }
+
         public static int $recounts = 0;
 
         public static function recount(): void

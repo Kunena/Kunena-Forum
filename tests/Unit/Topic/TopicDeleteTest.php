@@ -25,6 +25,7 @@ class TopicDeleteTest extends TestCase
         self::assertSame([201], $db->query('SELECT mesid FROM `#__kunena_messages_text`')->fetchAll(\PDO::FETCH_COLUMN));
         self::assertSame([201], $db->query('SELECT id FROM `#__kunena_messages`')->fetchAll(\PDO::FETCH_COLUMN));
         self::assertSame([201], $db->query('SELECT postid FROM `#__kunena_thankyou`')->fetchAll(\PDO::FETCH_COLUMN));
+        self::assertSame([['thread', [1]]], KunenaMessageThankyouHelper::$forgotten);
         self::assertSame([[10, 1, 1], [20, 1, 1]], $db->query('SELECT * FROM categories ORDER BY id')->fetchAll(\PDO::FETCH_NUM));
         self::assertSame([10], KunenaCategoryHelper::$recounts);
         self::assertSame(1, KunenaUserHelper::$recounts);

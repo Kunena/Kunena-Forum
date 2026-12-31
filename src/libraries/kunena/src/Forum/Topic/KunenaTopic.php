@@ -1021,6 +1021,8 @@ class KunenaTopic extends KunenaDatabaseObject
             $query->bind(':thread', $this->id, ParameterType::INTEGER);
             $queries[] = $query;
 
+            KunenaMessageThankyouHelper::forgetRewards('thread', [$this->id]);
+
             // Delete all messages text
             $query = $db->createQuery();
             $query->delete($db->quoteName('#__kunena_messages_text'))

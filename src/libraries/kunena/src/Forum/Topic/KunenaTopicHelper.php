@@ -22,6 +22,7 @@ use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -499,6 +500,8 @@ abstract class KunenaTopicHelper
               ->join('INNER', '#__kunena_messages AS m ON m.id=t.postid')
               ->where('m.thread IN (' . $idlist . ')');
         $queries [] = $query;
+
+        KunenaMessageThankyouHelper::forgetRewards('thread', (array) $ids);
 
         // Delete poll users (if not shadow)
         $query = $db->createQuery();

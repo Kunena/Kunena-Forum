@@ -37,6 +37,14 @@ abstract class KunenaMessageThankyouHelper
     protected static $_instances = [];
 
     /**
+     * The answers of claimReward() in this request, by user and message.
+     *
+     * @var     array
+     * @since   Kunena 7.1
+     */
+    protected static $rewards = [];
+
+    /**
      * Cleanup
      *
      * @return  void
@@ -46,6 +54,7 @@ abstract class KunenaMessageThankyouHelper
     public static function cleanup(): void
     {
         self::$_instances = [];
+        self::$rewards    = [];
     }
 
     /**
@@ -373,6 +382,81 @@ abstract class KunenaMessageThankyouHelper
         }
 
         return $db->getAffectedRows();
+    }
+
+    /**
+     * May an integration reward this thank you (points, a notification)? Once per user and message: the record stays when the thank you is
+     * taken back, so giving it again is not rewarded a second time. Every integration of the request gets the same answer.
+     *
+     * @param   int  $userid     The user who thanks.
+     * @param   int  $messageId  The message.
+     *
+     * @return  boolean  True in the request of the first thank you only.
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1
+     */
+    public static function claimReward(int $userid, int $messageId): bool
+    {
+        if ($userid <= 0 || $messageId <= 0) {
+            return false;
+        }
+
+        $key = $userid . '.' . $messageId;
+
+        if (isset(self::$rewards[$key])) {
+            return self::$rewards[$key];
+        }
+
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        // One statement: of two requests at once, the key lets only one add the row.
+        $query = 'INSERT IGNORE INTO ' . $db->quoteName('#__kunena_thankyou_rewards')
+            . ' (' . $db->quoteName('message_id') . ', ' . $db->quoteName('user_id') . ') VALUES (' . $messageId . ', ' . $userid . ')';
+
+        try {
+            $db->setQuery($query)->execute();
+        } catch (\RuntimeException $e) {
+            // Not recorded: no reward, as it could be given without end. The thank you itself is saved.
+            return false;
+        }
+
+        return self::$rewards[$key] = $db->getAffectedRows() > 0;
+    }
+
+    /**
+     * Remove the record of the rewarded thank yous of messages that are deleted, before the messages themselves go.
+     *
+     * The table is new: right after an update it can still be missing. That must not stop the deletion.
+     *
+     * @param   string  $column  Column of the messages: id, thread or catid
+     * @param   array   $ids     Values of the column
+     *
+     * @return  void
+     *
+     * @since   Kunena 7.1.5
+     */
+    public static function forgetRewards(string $column, array $ids): void
+    {
+        $ids = array_filter(array_map('intval', $ids));
+
+        if (!$ids || !\in_array($column, ['id', 'thread', 'catid'], true)) {
+            return;
+        }
+
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $list  = implode(',', $ids);
+        $table = $db->quoteName('#__kunena_thankyou_rewards');
+
+        $where = $column === 'id' ? 'IN (' . $list . ')'
+            : 'IN (SELECT ' . $db->quoteName('id') . ' FROM ' . $db->quoteName('#__kunena_messages')
+            . ' WHERE ' . $db->quoteName($column) . ' IN (' . $list . '))';
+
+        try {
+            $db->setQuery('DELETE FROM ' . $table . ' WHERE ' . $db->quoteName('message_id') . ' ' . $where)->execute();
+        } catch (\RuntimeException $e) {
+            // Rows that stay behind do no harm: the ids of messages are never used again.
+        }
     }
 
     /**

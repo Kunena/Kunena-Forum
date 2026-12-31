@@ -1686,6 +1686,7 @@ class KunenaCategory extends KunenaDatabaseObject
 
         // Delete thank yous
         $queries[] = "DELETE t FROM #__kunena_thankyou AS t INNER JOIN #__kunena_messages AS m ON m.id=t.postid WHERE m.catid={$db->quote($this->id)}";
+        KunenaMessageThankyouHelper::forgetRewards('catid', [$this->id]);
 
         // Delete poll users
         $queries[] = "DELETE p FROM #__kunena_polls_users AS p INNER JOIN #__kunena_topics AS tt ON tt.poll_id=p.pollid WHERE tt.category_id={$db->quote($this->id)} AND tt.moved_id=0";

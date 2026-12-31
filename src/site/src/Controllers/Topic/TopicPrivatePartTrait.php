@@ -333,26 +333,32 @@ trait TopicPrivatePartTrait
             $private->body      = '';
         }
 
-        if (!empty($attachIds)) {
-            $private->attachments()->setMapped($attachIds);
-        }
-
         // The files as they are after this edit: "attachments" is the number of the last save, so a private part whose text was
         // removed and which got its first file was deleted, and the new file with it.
-        if ((string) $private->body === '' && !$private->attachments()->getMapped()) {
-            try {
-                $private->delete();
-            } catch (Exception $e) {
-                KunenaError::displayDatabaseError($e);
+        // (Read by a copy: the text is saved below without its files.)
+        if ((string) $private->body === '' && !$attachIds && !(clone $private)->attachments()->getMapped()) {
+            if (!$private->delete()) {
+                throw new Exception(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED'));
             }
 
             return;
         }
 
-        try {
-            $private->save();
-        } catch (Exception $e) {
-            KunenaError::displayDatabaseError($e);
+        // The page said that the message was edited, and the new private text was nowhere: the form comes back with it. (Without a text there are
+        // only the files, and the save wants them.)
+        if (((string) $private->body !== '' || !$attachIds) && !KunenaTransaction::run($this->db, static fn (): bool => $private->save())) {
+            throw new Exception(Text::_('COM_KUNENA_LIB_MESSAGE_ERROR_NOT_SAVED'));
+        }
+
+        // Then the files, as in postPrivate().
+        if ($attachIds) {
+            $private->attachments()->setMapped($attachIds);
+
+            try {
+                $private->save();
+            } catch (Exception $e) {
+                KunenaError::displayDatabaseError($e);
+            }
         }
     }
 }

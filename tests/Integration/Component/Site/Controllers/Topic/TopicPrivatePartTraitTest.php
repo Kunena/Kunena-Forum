@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
 
+use Exception;
 use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
@@ -129,5 +130,27 @@ class TopicPrivatePartTraitTest extends LibraryTestCase
 
         $this->edit('0', '');
         $this->assertSame(['0'], array_column($this->fetchAll('SELECT body FROM #__kunena_private'), 'body'));
+    }
+
+    /**
+     * A private text which the database refuses is told: the page said that the message was edited.
+     */
+    public function testAPrivateTextWhichIsNotSavedIsTold(): void
+    {
+        $db    = $this->getDBDriver();
+        $error = null;
+        $db->getConnection()->query($db->replacePrefix("CREATE TRIGGER #__kunena_refuse BEFORE UPDATE ON #__kunena_private FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Refused'"));
+
+        try {
+            $this->edit('New secret', '');
+        } catch (Exception $e) {
+            $error = $e;
+        } finally {
+            $db->getConnection()->query($db->replacePrefix('DROP TRIGGER #__kunena_refuse'));
+        }
+
+        $this->assertStringContainsString('Refused', (string) $error?->getMessage());
+
+        $this->assertSame(['Secret'], array_column($this->fetchAll('SELECT body FROM #__kunena_private'), 'body'));
     }
 }

@@ -163,6 +163,9 @@ class CategoryController extends KunenaController
             if (!$me->isAdmin($parent) || ($category->exists() && !$me->isAdmin($category->getParent()))) {
                 $ignore            = array_merge($ignore, ['parentid', 'ordering']);
                 $post['parentid'] = $category->parentid;
+
+                // The move is refused: the access below is not taken from the refused parent.
+                $parent = $category->getParent();
             }
 
             // Only global admin can change access control and class_sfx (others are inherited from parent)

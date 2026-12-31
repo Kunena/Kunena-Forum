@@ -65,4 +65,23 @@ class KunenaBanWithoutEndTest extends UnitTestCase
 
         $this->assertTrue($ban->isEnabled());
     }
+
+    /**
+     * "Unban" and "Unblock" of the backend end the ban now. The clock can be later than the time of the first ban of the request: the ban
+     * was still active when it was saved, so the account stayed blocked.
+     */
+    public function testABanWhichEndsNowIsNotEnabled(): void
+    {
+        $ban = self::bare(KunenaBan::class, ['id' => 1, 'expiration' => '9999-12-31 23:59:59']);
+        $ban->setExpiration(new Date());
+
+        $this->assertFalse($ban->isEnabled());
+
+        // An end in the future stays the end.
+        $end = (new Date('+1 day'))->toSql();
+        $ban = self::bare(KunenaBan::class, ['id' => 1, 'expiration' => '9999-12-31 23:59:59']);
+        $ban->setExpiration($end);
+
+        $this->assertSame($end, $ban->expiration);
+    }
 }

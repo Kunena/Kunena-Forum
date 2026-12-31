@@ -1139,7 +1139,10 @@ class KunenaBan
             $this->expiration = '9999-12-31 23:59:59';
         } else {
             $date             = new Date($expiration);
-            $this->expiration = $date->toUnix() > self::$_now->toUnix() ? $date->toSql() : self::$_now->toSql();
+            // An end which is not later than the clock ends the ban at the time of this class, which is the one of the first ban of the
+            // request: when the clock went on a second since then, an unban by the backend ended "later", so the ban was still active
+            // while it was saved and the account of the user stayed blocked, with the message that it was not.
+            $this->expiration = $date->toUnix() > max(self::$_now->toUnix(), time()) ? $date->toSql() : self::$_now->toSql();
         }
 
         if ($this->_exists) {

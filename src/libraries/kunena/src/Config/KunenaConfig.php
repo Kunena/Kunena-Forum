@@ -259,6 +259,14 @@ class KunenaConfig
     private const COMPONENT = 'com_kunena';
 
     /**
+     * The options whose empty value is "Nobody", not a missing value.
+     *
+     * @var string[]
+     * @since 7.1
+     */
+    private const EMPTY_IS_NOBODY = ['imageUpload', 'fileUpload'];
+
+    /**
      * @var KunenaConfig|null
      */
     private static ?KunenaConfig $instance = \null;
@@ -405,6 +413,11 @@ class KunenaConfig
 
         foreach ($defaults as $name => $default) {
             $config[$name] = $params->get($name, $default);
+
+            // "Nobody" is the empty value, for which get() gives the default (the registered users).
+            if (\in_array($name, self::EMPTY_IS_NOBODY, true) && $params->exists($name) && (string) $params->get($name) === '') {
+                $config[$name] = '';
+            }
         }
 
         return $config;

@@ -475,3 +475,15 @@ test('mentions: a list which could not be loaded is asked again', async () => {
 	await page.write('@an');
 	assert.deepEqual(page.names(), ['Anna', 'Hans <b>']);
 });
+
+test('a video keeps its size, and gets no line breaks as text', () => {
+	const page = open();
+	const back = (tag, content) => {
+		const html = page.tags.video.html({ val: tag, closing: { val: '[/video]' } }, { defaultattr: 'youtube' }, content);
+
+		return page.tags.video.format(element(page, html));
+	};
+
+	assert.equal(back('[video=youtube width=300 height=200]', 'https://youtu.be/abcdefghijk'), '[video=youtube width=300 height=200]https://youtu.be/abcdefghijk[/video]');
+	assert.equal(back('[video=youtube]', '<br />https://youtu.be/abcdefghijk<br />'), '[video=youtube]https://youtu.be/abcdefghijk[/video]');
+});

@@ -486,10 +486,14 @@
 				var provider = Object.keys(kunenaCmd.video).find(key => key.toLowerCase() === attrs.defaultattr);
 				var params = provider ? kunenaCmd.video[provider] : undefined;
 				var url;
+				// The parameter with the size which was written after it ([video=youtube width=300 height=200]): an edit took it away.
+				var type = /^\[video=(.+)\]$/i.exec(token.val)?.[1] ?? attrs.defaultattr;
+				// The line breaks around the address are <br /> here, and came back as text.
+				var address = content.replace(/<br\s*\/?>/gi, '').trim();
 
 				// Build the embed url from the id which the provider pattern finds in the given address.
 				if (params) {
-					var found = params.match ? content.match(params.match) : null;
+					var found = params.match ? address.match(params.match) : null;
 
 					if (found) {
 						// The id is the last capture group which holds a value (some patterns end with an optional separator group).
@@ -508,8 +512,8 @@
 						.replace('{url}', () => sceditor.escapeEntities(url, true))
 						// The content is escaped by the parser already (its text): escaped again, an & of the address was saved as
 						// &amp; at every edit of the message.
-						.replace('{src}', () => content)
-						.replace('{type}', () => sceditor.escapeEntities(attrs.defaultattr, true));
+						.replace('{src}', () => address)
+						.replace('{type}', () => sceditor.escapeEntities(type, true));
 				}
 				// The tags are text, the content is escaped already (an & was &amp; at every edit).
 				return sceditor.escapeEntities(token.val, true) + content + sceditor.escapeEntities(token.closing ? token.closing.val : '', true);

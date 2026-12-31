@@ -26,7 +26,9 @@ class SceditorVideoEscapeTest extends UnitTestCase
     {
         $script = Files::read('src/site/template/aurelia/assets/js/sceditor.js');
 
-        $this->assertStringContainsString(".replace('{src}', () => content)", $script);
+        // Without the line breaks around it.
+        $this->assertStringContainsString("var address = content.replace(/<br\\s*\\/?>/gi, '').trim();", $script);
+        $this->assertStringContainsString(".replace('{src}', () => address)", $script);
         $this->assertStringContainsString("return sceditor.escapeEntities(token.val, true) + content + sceditor.escapeEntities(token.closing ? token.closing.val : '', true);", $script);
         $this->assertStringContainsString('html           = escapeEntities(isCode ? token.val :', Files::read('src/media/kunena/core/js/dev/sceditor/bbcode.js'));
     }

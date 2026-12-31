@@ -1331,7 +1331,9 @@ class KunenaAttachment extends KunenaDatabaseObject
         $tags = $user->exists() ? [] : ['hide'];
 
         if (!$user->exists() || (int) $message->userid !== (int) $user->userid && !$user->isModerator($message->getCategory())) {
+            // [private] as [confidential]: the page shows that part to nobody, and its file was given to every reader of the message.
             $tags[] = 'confidential';
+            $tags[] = 'private';
         }
 
         return $tags && !preg_match($tag, KunenaParser::removeBlocks($text, $tags));

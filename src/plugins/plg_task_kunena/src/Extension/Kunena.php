@@ -234,13 +234,35 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 // old ban which the task had not handled yet (a forum upgraded from a version without the task, or the task
                 // switched off for a while) lifted the block of a user who was banned again since.
                 $query = $db->createQuery()
-                    ->select('COUNT(*)')
+                    ->select($db->quoteName(['id', 'params']))
                     ->from($db->quoteName('#__kunena_users_banned'))
                     ->where($db->quoteName('userid') . ' = ' . (int) $ban->userid)
                     ->where($db->quoteName('id') . ' != ' . (int) $ban->id)
                     ->where($db->quoteName('blocked') . ' = 1')
                     ->where($db->quoteName('expiration') . ' > ' . $db->quote($now->toSql()));
-                $bannedAgain = (int) $ban->userid > 0 && (int) $db->setQuery($query)->loadResult() > 0;
+                $newer       = (int) $ban->userid > 0 ? $db->setQuery($query)->loadObjectList() : [];
+                $bannedAgain = $newer !== [];
+
+                // The newer ban blocks the account from now on, and unblocks it at its end: a ban of a version before 8.0 found it blocked
+                // by this one and noted that somebody else did it, so the account stayed blocked for good.
+                foreach ($newer as $other) {
+                    if (!KunenaBan::forumBlocked($ban->params ?? null) || KunenaBan::forumBlocked($other->params ?? null)) {
+                        continue;
+                    }
+
+                    $params  = json_decode((string) $other->params, true);
+                    $params  = json_encode(['blockedByForum' => 1] + (\is_array($params) ? $params : []));
+                    $otherId = (int) $other->id;
+
+                    $db->setQuery(
+                        $db->createQuery()
+                            ->update($db->quoteName('#__kunena_users_banned'))
+                            ->set($db->quoteName('params') . ' = :params')
+                            ->where($db->quoteName('id') . ' = :id')
+                            ->bind(':params', $params)
+                            ->bind(':id', $otherId, ParameterType::INTEGER),
+                    )->execute();
+                }
 
                 // An old ban of an address has no user: it is only marked as handled. The user of no id was loaded (a TypeError,
                 // which is no Exception), so every run stopped at it and no expired ban after it was lifted any more.

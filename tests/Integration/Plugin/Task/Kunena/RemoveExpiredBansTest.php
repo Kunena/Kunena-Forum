@@ -291,6 +291,39 @@ class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterfa
     }
 
     /**
+     * A ban of an older version (7.1.4, 6.4.22) which found the account blocked by the ban before it noted that somebody else blocked it. The
+     * account stayed blocked for good after the end of that ban: the ban which goes on takes the block over.
+     */
+    public function testTheBanWhichGoesOnTakesTheBlockOver(): void
+    {
+        $this->ban(1, '2021-01-01 00:00:00');
+        $this->ban(2, '2099-01-01 00:00:00');
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_users_banned SET params = '{\"blockedByForum\":0,\"other\":5}' WHERE id = 2")->execute();
+
+        $this->run42();
+
+        $this->assertSame([], $this->unblocked);
+        $this->assertEquals(
+            ['blockedByForum' => 1, 'other' => 5],
+            json_decode((string) $this->fetchAll('SELECT params FROM #__kunena_users_banned WHERE id = 2')[0]['params'], true),
+        );
+    }
+
+    /**
+     * An administrator had blocked the account before the first ban: the next one does not become the owner of that block.
+     */
+    public function testABlockOfAnAdministratorIsNotTakenOver(): void
+    {
+        $this->ban(1, '2021-01-01 00:00:00');
+        $this->ban(2, '2099-01-01 00:00:00');
+        $this->getDBDriver()->setQuery("UPDATE #__kunena_users_banned SET params = '{\"blockedByForum\":0}'")->execute();
+
+        $this->run42();
+
+        $this->assertSame('{"blockedByForum":0}', $this->fetchAll('SELECT params FROM #__kunena_users_banned WHERE id = 2')[0]['params']);
+    }
+
+    /**
      * An old ban of an address (no user) is marked as handled and the next ones are done: the user of no id was loaded (a TypeError,
      * which the task did not catch), so every run stopped at it and no expired ban after it was lifted any more.
      */

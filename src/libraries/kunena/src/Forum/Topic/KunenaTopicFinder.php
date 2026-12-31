@@ -196,7 +196,7 @@ class KunenaTopicFinder extends KunenaFinder
                 $this->query->where($this->db->quoteName('ut.owner') . ' != 1');
                 break;
             case 'posted':
-                $this->query->where($this->db->quoteName('ut.posts') . ' => 0');
+                $this->query->where($this->db->quoteName('ut.posts') . ' > 0');
                 break;
             case '!posted':
                 $this->query->where($this->db->quoteName('ut.posts') . ' = 0');

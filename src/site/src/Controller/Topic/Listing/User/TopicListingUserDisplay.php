@@ -156,6 +156,12 @@ class TopicListingUserDisplay extends ListDisplay
                 break;
 
             default:
+                // What a user follows or keeps as favorite is his own: another user gets the topics with his posts.
+                if ((int) $this->user->userid !== (int) $this->me->userid) {
+                    $finder->filterByUser($this->user, 'posted');
+                    break;
+                }
+
                 $finder
                     ->filterByUser($this->user, 'involved')
                     ->order('favorite', -1, 'ut');

@@ -3,6 +3,7 @@
 namespace Kunena\Tests\Unit\Topic;
 
 use Joomla\CMS\Factory;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
@@ -30,6 +31,7 @@ class TopicDeleteTest extends TestCase
         self::assertSame(1, KunenaMessageThankyouHelper::$recounts);
 
         self::assertTrue($this->topic(2, 10)->delete());
+        self::assertEquals([1, 2], KunenaFactory::$deleted, 'The integrations are told, wherever the topic is deleted.');
         self::assertSame([], $db->query('SELECT mesid FROM `#__kunena_messages_text`')->fetchAll(\PDO::FETCH_COLUMN));
         self::assertSame([[10, 0, 0], [20, 1, 1]], $db->query('SELECT * FROM categories ORDER BY id')->fetchAll(\PDO::FETCH_NUM));
     }
@@ -47,6 +49,7 @@ class TopicDeleteTest extends TestCase
         $shadow = $this->topic(2, 10);
         $shadow->moved_id = 3;
         self::assertTrue($shadow->delete());
+        self::assertEquals([1], KunenaFactory::$deleted, 'A shadow of a moved topic is no deleted topic.');
         self::assertSame([], KunenaCategoryHelper::$recounts);
         self::assertSame([201], $db->query('SELECT mesid FROM `#__kunena_messages_text`')->fetchAll(\PDO::FETCH_COLUMN));
     }

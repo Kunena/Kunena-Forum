@@ -1064,6 +1064,10 @@ class KunenaTopic extends KunenaDatabaseObject
                 KunenaUserHelper::recount();
                 KunenaMessageThankyouHelper::recount();
             }
+
+            // The entries of the topic in the activity streams, wherever it is deleted for good: only the list of the topics on the site told
+            // the integrations, not the page of the topic nor the trash of the backend.
+            KunenaFactory::getActivityIntegration()->onAfterDeleteTopic($this);
         }
 
         return true;
@@ -2042,6 +2046,10 @@ class KunenaTopic extends KunenaDatabaseObject
             $this->recount();
             $target->recount();
         }
+
+        // The activity streams keep a copy of the posts with the access of the category at that time: after a move into a closed category,
+        // everybody could still read them there.
+        KunenaFactory::getActivityIntegration()->onAfterMove($this, $categoryFrom, $target);
 
         return $target;
     }

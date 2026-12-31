@@ -1672,6 +1672,7 @@ class KunenaCategory extends KunenaDatabaseObject
         $access->clearCache();
 
         $db        = Factory::getContainer()->get('DatabaseDriver');
+        $topicIds  = KunenaTopicHelper::withoutShadows($db, $db->quoteName('category_id') . ' = ' . (int) $this->id);
         $queries[] = "DELETE FROM #__kunena_aliases WHERE type='catid' AND item={$db->quote($this->id)}";
 
         // Delete user topics
@@ -1712,6 +1713,7 @@ class KunenaCategory extends KunenaDatabaseObject
             }
         }
 
+        KunenaTopicHelper::tellDeleted($topicIds);
         KunenaUserHelper::recount();
         KunenaMessageThankyouHelper::recount();
 

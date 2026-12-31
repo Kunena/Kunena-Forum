@@ -48,6 +48,24 @@ namespace Kunena\Forum\Libraries\Database {
     }
 }
 
+namespace Kunena\Forum\Libraries\Factory {
+    class KunenaFactory
+    {
+        /** The topics which the integrations were told to be deleted. */
+        public static array $deleted = [];
+
+        public static function getActivityIntegration()
+        {
+            return new class () {
+                public function onAfterDeleteTopic($topic): void
+                {
+                    KunenaFactory::$deleted[] = $topic->id;
+                }
+            };
+        }
+    }
+}
+
 namespace Kunena\Forum\Libraries\Forum\Category {
     class KunenaCategoryHelper
     {

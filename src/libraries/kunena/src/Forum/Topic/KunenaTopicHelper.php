@@ -17,6 +17,7 @@ namespace Kunena\Forum\Libraries\Forum\Topic;
 
 use Exception;
 use Joomla\CMS\Factory;
+use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
@@ -477,6 +478,8 @@ abstract class KunenaTopicHelper
         
         $queries = [];
 
+        $topicIds = self::withoutShadows($db, $db->quoteName('id') . ' IN (' . $idlist . ')');
+
         // Delete user topics
         $query = $db->createQuery();
         $query->delete('#__kunena_user_topics')
@@ -551,7 +554,54 @@ abstract class KunenaTopicHelper
               }
         }
 
-        return $db->getAffectedRows();
+        $count = $db->getAffectedRows();
+
+        self::tellDeleted($topicIds);
+
+        return $count;
+    }
+
+    /**
+     * The ids of topics, without the shadows of moved ones.
+     *
+     * @param   DatabaseInterface  $db     The database.
+     * @param   string             $where  Which topics.
+     *
+     * @return  integer[]
+     *
+     * @since   Kunena 7.1
+     */
+    public static function withoutShadows(DatabaseInterface $db, string $where): array
+    {
+        $query = $db->createQuery()
+            ->select($db->quoteName('id'))
+            ->from($db->quoteName('#__kunena_topics'))
+            ->where($where)
+            ->where($db->quoteName('moved_id') . ' = 0');
+
+        return array_map('intval', $db->setQuery($query)->loadColumn());
+    }
+
+    /**
+     * Tells the integrations that topics were deleted for good by a query, as KunenaTopic::delete() does for one topic: their entries stayed
+     * in the activity streams.
+     *
+     * @param   integer[]  $ids  The ids of the topics.
+     *
+     * @return  void
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1
+     */
+    public static function tellDeleted(array $ids): void
+    {
+        foreach ($ids as $id) {
+            // The topic is gone: the integrations need its id only.
+            $topic     = new KunenaTopic();
+            $topic->id = $id;
+
+            KunenaFactory::getActivityIntegration()->onAfterDeleteTopic($topic);
+        }
     }
 
     /**

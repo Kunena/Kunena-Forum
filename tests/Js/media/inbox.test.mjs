@@ -236,3 +236,19 @@ test('an old conversation has no field for an answer when the private messages a
 	assert.match(code, /canSend = root\.dataset\.messages === '1'/);
 	assert.match(code, /\(otherId > 0 && canSend \? '<div class="kinbox-replybox">'/);
 });
+
+test('the name to block stays in its field when the answer refuses it', async () => {
+	const block = async (answer) => {
+		const field = { value: 'Jon' };
+		const action = code.match(/case 'blockname':([\s\S]*?)break;/)[1];
+		const names = ['call', 'renderBlocked', 'notice', 'fail', 'document'];
+
+		new Function(...names, `${source('blockCall')}\n${action}`)(answer, () => {}, () => {}, () => {}, { getElementById: () => field });
+		await new Promise((done) => { setTimeout(done, 5); });
+
+		return field.value;
+	};
+
+	assert.equal(await block(() => Promise.reject(new Error('No such user'))), 'Jon');
+	assert.equal(await block(() => Promise.resolve({ blocked: [] })), '');
+});

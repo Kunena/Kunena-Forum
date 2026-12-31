@@ -400,10 +400,15 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
         }).join('') : '<div class="text-body-secondary">' + esc(S.none) + '</div>';
     }
 
-    function blockCall(task, data) {
+    // done: what follows a block which was made. A refused one leaves the name in its field.
+    function blockCall(task, data, done) {
         return call(task, data, true).then(function (result) {
             renderBlocked(result.blocked);
             notice('');
+
+            if (done) {
+                done();
+            }
         }).catch(fail);
     }
 
@@ -705,10 +710,10 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
                     sendReply(target);
                     break;
                 case 'blockuser':
-                    blockCall('block', {id: target.dataset.uid}).then(function () { el('blockbox').open = true; });
+                    blockCall('block', {id: target.dataset.uid}, function () { el('blockbox').open = true; });
                     break;
                 case 'blockname':
-                    blockCall('block', {to: document.getElementById('kinbox-block-name').value}).then(function () { document.getElementById('kinbox-block-name').value = ''; });
+                    blockCall('block', {to: document.getElementById('kinbox-block-name').value}, function () { document.getElementById('kinbox-block-name').value = ''; });
                     break;
                 case 'more':
                     load(true);

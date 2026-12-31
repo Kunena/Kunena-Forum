@@ -173,8 +173,8 @@ class Dispatcher extends ComponentDispatcher
         // Remove custom error handlers.
         KunenaError::cleanup();
 
-        // Display profiler information.
-        if (KUNENA_PROFILER) {
+        // Display profiler information, to the staff only (KunenaForum::isDebugViewer()).
+        if (KunenaForum::showsProfiler()) {
             $kunena_profiler->stop('Total Time');
 
             echo '<div class="kprofiler">';

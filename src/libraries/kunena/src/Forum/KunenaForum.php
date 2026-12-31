@@ -25,6 +25,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\View\Common\HtmlView;
 use stdClass;
+use Throwable;
 
 /**
  * class KunenaForum
@@ -194,6 +195,48 @@ abstract class KunenaForum
     public static function installed(): bool
     {
         return !is_file(JPATH_ADMINISTRATOR . '/components/com_kunena/install/install.php') || self::isDev();
+    }
+
+    /**
+     * May the current user see what the debug mode and the profiler of Kunena show: the administrators and the global moderators. Every
+     * visitor saw the paths of the files of the site and the errors of PHP.
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1.5
+     */
+    public static function isDebugViewer(): bool
+    {
+        try {
+            // Without a category: an administrator or a moderator of the whole forum, not of one category.
+            return KunenaUserHelper::getMyself()->isModerator();
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+
+    /**
+     * Is the debug mode of Kunena, or the one of Joomla, on for the current user (see isDebugViewer()).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1.5
+     */
+    public static function showsDebug(): bool
+    {
+        return (JDEBUG || KunenaFactory::getConfig()->debug) && self::isDebugViewer();
+    }
+
+    /**
+     * Is the profiler of Kunena on for the current user (see isDebugViewer()).
+     *
+     * @return  boolean
+     *
+     * @since   Kunena 7.1.5
+     */
+    public static function showsProfiler(): bool
+    {
+        return \defined('KUNENA_PROFILER') && KUNENA_PROFILER && self::isDebugViewer();
     }
 
     /**

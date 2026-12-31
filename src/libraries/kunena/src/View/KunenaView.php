@@ -26,6 +26,7 @@ use Kunena\Forum\Libraries\Access\KunenaForumAvailability;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Html\KunenaParser;
@@ -705,7 +706,8 @@ class KunenaView extends HtmlView
             $output = ob_get_contents();
             ob_end_clean();
 
-            if (JDEBUG || $this->config->debug) {
+            // The paths of the files: for the staff only (KunenaForum::isDebugViewer()).
+            if (KunenaForum::showsDebug()) {
                 $output = trim($output);
                 $output = "\n<!-- START {$templateFile} -->\n{$output}\n<!-- END {$templateFile} -->\n";
             }

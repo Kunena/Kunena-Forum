@@ -19,6 +19,7 @@ use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Icons\KunenaIcons;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -266,8 +267,8 @@ if ($this->templateParams->get('displayModule')) {
     echo $this->subLayout('Widget/Module')->set('position', 'kunena_index_bottom');
 }
 
-// Display profiler information.
-if (KUNENA_PROFILER) {
+// Display profiler information, to the staff only (KunenaForum::isDebugViewer()).
+if (KunenaForum::showsProfiler()) {
     $kunena_profiler->stop('Total Time');
 
     echo '<div class="kprofiler">';

@@ -28,7 +28,6 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\Tables\TableKunenaPolls;
-use StdClass;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 
 /**
@@ -408,95 +407,63 @@ class KunenaPoll
         }
         
         $lastVoteId = $this->getLastVoteId($user);
-        $myvotes    = $this->getMyVotes($user);
-        
+        $myvotes    = (int) $this->getMyVotes($user);
+        $userid     = (int) $user->userid;
+        $now        = $this->_db->quote(KunenaUserHelper::getMyself()->getTime());
+
+        // The stored number of votes of the user changes below.
+        unset($this->myvotes[$userid], $this->mytime[$userid]);
+
+        // The row of the voter is written first, and the votes of the options change only when that row changed. The row of a second vote
+        // was never written (an INSERT with a WHERE), so each one took a vote from the first option again; and requests at the same
+        // time all counted.
         if (!$myvotes) {
-            // First vote
-            $votes         = new StdClass();
-            $votes->new    = true;
-            $votes->pollid = $this->id;
-            $votes->votes  = 1;
-        } elseif ($change && isset($lastVoteId)) {
-            $votes           = new StdClass();
-            $votes->new      = false;
-            $votes->lasttime = null;
-            $votes->lastvote = null;
-            $votes->votes    = 1;
-            
-            // Change vote: decrease votes in the last option
-            if (!$this->changeOptionVotes($lastVoteId, -1)) {
-                // Saving option failed, add a vote to the user
-                $votes->votes++;
-            }
+            // First vote: the key of the table (pollid, userid) keeps one row of the user.
+            $error = 'COM_KUNENA_LIB_POLL_VOTE_ERROR_USER_INSERT_FAIL';
+            $query = $this->_db->createQuery()
+                ->insert($this->_db->quoteName('#__kunena_polls_users'))
+                ->columns($this->_db->quoteName(['pollid', 'userid', 'votes', 'lastvote', 'lasttime']))
+                ->values(implode(',', [(int) $this->id, $userid, 1, $option, $now]));
         } else {
-            $votes      = new StdClass();
-            $votes->new = false;
-            
-            // Change vote: decrease votes in the last option
-            if (!$this->changeOptionVotes($lastVoteId, -1)) {
-                // Add a vote to the user
-                $votes->votes++;
+            if ((int) $lastVoteId === $option) {
+                // The same option again: nothing changes.
+                return true;
             }
+
+            // Change the vote: only when the last vote is still the one which was read.
+            $error = 'COM_KUNENA_LIB_POLL_VOTE_ERROR_USER_UPDATE_FAIL';
+            $query = $this->_db->createQuery()
+                ->update($this->_db->quoteName('#__kunena_polls_users'))
+                ->set($this->_db->quoteName('lastvote') . ' = ' . $option)
+                ->set($this->_db->quoteName('lasttime') . ' = ' . $now)
+                ->where($this->_db->quoteName('pollid') . ' = ' . (int) $this->id)
+                ->where($this->_db->quoteName('userid') . ' = ' . $userid)
+                ->where('COALESCE(' . $this->_db->quoteName('lastvote') . ', 0) = ' . (int) $lastVoteId);
         }
-        
-        $votes->lasttime = KunenaUserHelper::getMyself()->getTime();
-        $votes->lastvote = $option;
-        $votes->userid   = (int) $user->userid;
-        
-        // Increase vote count from current option
-        $this->changeOptionVotes($votes->lastvote, 1);
-        
-        if ($votes->new) {
-            // No votes
-            $query = $this->_db->createQuery();
-            
-            // Insert columns.
-            $columns = ['pollid', 'userid', 'votes', 'lastvote', 'lasttime'];
-            
-            // Insert values.
-            $values = [$this->_db->quote($this->id), $this->_db->quote($votes->userid), $this->_db->quote($votes->votes), $this->_db->quote($votes->lastvote), $this->_db->quote($votes->lasttime)];
-            
-            // Prepare the insert query.
-            $query
-            ->insert($this->_db->quoteName('#__kunena_polls_users'))
-            ->columns($this->_db->quoteName($columns))
-            ->values(implode(',', $values));
-            $this->_db->setQuery($query);
-            
-            try {
-                $this->_db->execute();
-            } catch (ExecutionFailureException $e) {
+
+        $this->_db->setQuery($query);
+
+        try {
+            $this->_db->execute();
+        } catch (ExecutionFailureException $e) {
+            // Duplicate: the user voted in another request meanwhile.
+            if (stripos($e->getMessage(), 'Duplicate') === false) {
                 KunenaError::displayDatabaseError($e);
-                
-                throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_USER_INSERT_FAIL'));
             }
-        } else {
-            // Already voted
-            $query = $this->_db->createQuery();
-            
-            // Insert columns.
-            $columns = ['votes', 'lastvote', 'lasttime'];
-            
-            // Insert values.
-            $values = [$this->_db->quote($votes->votes), $this->_db->quote($votes->lastvote), $this->_db->quote($votes->lasttime)];
-            
-            // Prepare the insert query.
-            $query
-            ->insert($this->_db->quoteName('#__kunena_polls_users'))
-            ->columns($this->_db->quoteName($columns))
-            ->values(implode(',', $values))
-            ->where('pollid=' . $this->_db->quote($this->id) . ' AND userid=' . $this->_db->quote($votes->userid));
-            $this->_db->setQuery($query);
-            
-            try {
-                $this->_db->execute();
-            } catch (ExecutionFailureException $e) {
-                KunenaError::displayDatabaseError($e);
-                
-                throw new Exception(Text::_('COM_KUNENA_LIB_POLL_VOTE_ERROR_USER_UPDATE_FAIL'));
-            }
+
+            throw new Exception(Text::_($error));
         }
-        
+
+        if ($this->_db->getAffectedRows() < 1) {
+            throw new Exception(Text::_($error));
+        }
+
+        if ($myvotes) {
+            $this->changeOptionVotes((int) $lastVoteId, -1);
+        }
+
+        $this->changeOptionVotes($option, 1);
+
         return true;
     }
 

@@ -1734,6 +1734,12 @@ class KunenaMessage extends KunenaDatabaseObject
             $this->modified_reason = null;
         }
 
+        // The name too (check() gives the post the anonymous name): it was only replaced when it was exactly the name of an account, not
+        // when it was cut, had a character which is escaped, or was a former name.
+        if ($this->userid) {
+            $this->name = '';
+        }
+
         // Remove userid, email and ip address
         $this->userid = 0;
         $this->ip     = '';

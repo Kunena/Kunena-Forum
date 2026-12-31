@@ -180,6 +180,19 @@ class TemplateInstallPrivilegeTest extends TestCase
         }
     }
 
+    /**
+     * The default template is a setting: who may not change the settings of the forum changed it here.
+     */
+    public function testTheDefaultTemplateNeedsTheRightToTheSettings(): void
+    {
+        $body  = $this->body('TemplateController.php', 'publish');
+        $check = strpos($body, "!\$user->authorise('core.admin', 'com_kunena') && !\$user->authorise('core.options', 'com_kunena')");
+
+        $this->assertIsInt($check);
+        $this->assertStringContainsString('JERROR_ALERTNOAUTHOR', $body);
+        $this->assertLessThan(strpos($body, '$this->config->template = $id;'), $check);
+    }
+
     public function testInstallDoesNotUseTheNameOfTheClientAsAPath(): void
     {
         $body = $this->body('TemplatesController.php', 'install');

@@ -990,6 +990,16 @@ class TemplateController extends FormController
             return;
         }
 
+        // The default template is a setting: the right of the page with the settings.
+        $user = $this->app->getIdentity();
+
+        if (!$user->authorise('core.admin', 'com_kunena') && !$user->authorise('core.options', 'com_kunena')) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         if ($id) {
             $this->config->template = $id;
             $this->config->save();

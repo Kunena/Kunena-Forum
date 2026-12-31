@@ -278,6 +278,14 @@ function emoticonSource(src, smileyPath) {
 }
 
 /**
+ * A colour for the editor, which takes every space out of it: rgb(1 2 3) became rgb(123), which the forum refuses. An empty comment of CSS
+ * keeps the numbers apart; spanBbcode() makes it a space again.
+ */
+function colorCss(color) {
+	return color.includes('(') ? color.replace(/([^\s,(/])\s+(?=[^\s,)/])/g, '$1/**/') : color;
+}
+
+/**
  * The HTML of the inline content of a node (text, inline tags, links, images). A line break is a <br>.
  */
 function inlineHtml(nodes, options) {
@@ -295,7 +303,7 @@ function inlineHtml(nodes, options) {
 		if (INLINE[node.tag]) {
 			html += `<${INLINE[node.tag]}>${inner()}</${INLINE[node.tag]}>`;
 		} else if (node.tag === 'color') {
-			html += `<span style="color:${escapeHtml(mainParam(node.param))}">${inner()}</span>`;
+			html += `<span style="color:${escapeHtml(colorCss(mainParam(node.param)))}">${inner()}</span>`;
 		} else if (node.tag === 'size') {
 			const size = mainParam(node.param);
 			html += `<span style="font-size:${escapeHtml(SIZES[knownSize(size)] ?? size)}" data-kunena-size="${escapeHtml(knownSize(size))}">${inner()}</span>`;
@@ -608,7 +616,7 @@ function inlineBbcode(nodes) {
 function spanBbcode(node) {
 	let out = inlineBbcode(node.children);
 	const size = node.attrs['data-kunena-size'] ?? sizeOf(styleOf(node, 'font-size'));
-	const color = styleOf(node, 'color');
+	const color = styleOf(node, 'color')?.replaceAll('/**/', ' ');
 
 	if (size) {
 		out = `[size=${size}]${out}[/size]`;

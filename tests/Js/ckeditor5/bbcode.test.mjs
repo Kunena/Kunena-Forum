@@ -313,3 +313,14 @@ test('the tags in inline code, a terminal and a tableau are its text', () => {
 		'[icode] is not closed, [b]bold[/b]',
 	].forEach((bbcode) => assert.equal(roundTrip(bbcode), bbcode));
 });
+
+test('a colour with spaces keeps its numbers apart', () => {
+	// As the editor reads it: without any space.
+	const edited = (html) => html.replace(/color:[^"]*/g, (style) => style.replace(/\s/g, ''));
+
+	['rgb(1 2 3)', 'hsl(0 75% 60%)', 'oklch(0.6 0.2 29)'].forEach((color) => {
+		assert.equal(htmlToBbcode(edited(bbcodeToHtml(`[color=${color}]x[/color]`))), `[color=${color}]x[/color]`);
+	});
+	assert.equal(htmlToBbcode(edited(bbcodeToHtml('[color=rgb(1 2 3 / 50%)]x[/color]'))), '[color=rgb(1 2 3/50%)]x[/color]');
+	assert.equal(htmlToBbcode(edited(bbcodeToHtml('[color=rgb(1, 2, 3)]x[/color]'))), '[color=rgb(1,2,3)]x[/color]');
+});

@@ -139,18 +139,44 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
             $countExpiredbans = \count($expiredBans ?? []);
 
             foreach ($expiredBans as $ban) {
-                // Unblock user in Joomla
-                $user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($ban->userid);
-                // Not an account which was blocked by an administrator before the ban.
-                if ($user && $user->block && KunenaBan::forumBlocked($ban->params ?? null)) {
-                    $user->block = 0;
-                    $user->save();
+                // Another ban of the user which has not ended stays: an old ban which the task had not handled yet lifted the newer one.
+                $query = $db->createQuery()
+                    ->select($db->quoteName(['id', 'blocked', 'params']))
+                    ->from($db->quoteName('#__kunena_users_banned'))
+                    ->where($db->quoteName('userid') . ' = ' . (int) $ban->userid)
+                    ->where($db->quoteName('id') . ' != ' . (int) $ban->id)
+                    ->where($db->quoteName('expiration') . ' > ' . $db->quote($now->toSql()));
+                $active   = $db->setQuery($query)->loadObjectList() ?: [];
+                $blocking = array_filter($active, static fn ($other): bool => (int) $other->blocked === 1);
+
+                // The other ban found the account blocked by this one: from now on it is the one which blocks it (and unblocks it at its end).
+                foreach (KunenaBan::forumBlocked($ban->params ?? null) ? $blocking : [] as $other) {
+                    $params = json_decode((string) $other->params, true);
+                    $params = json_encode(['blockedByForum' => 1] + (\is_array($params) ? $params : []));
+                    $db->setQuery(
+                        $db->createQuery()
+                            ->update($db->quoteName('#__kunena_users_banned'))
+                            ->set($db->quoteName('params') . ' = ' . $db->quote($params))
+                            ->where($db->quoteName('id') . ' = ' . (int) $other->id)
+                    )->execute();
                 }
 
-                // Update Kunena user profile
-                $profile = KunenaFactory::getUser($ban->userid);
-                $profile->banned = \null;
-                $profile->save(\true);
+                if (!$blocking) {
+                    // Unblock user in Joomla
+                    $user = Factory::getContainer()->get(UserFactoryInterface::class)->loadUserById($ban->userid);
+                    // Not an account which was blocked by an administrator before the ban.
+                    if ($user && $user->block && KunenaBan::forumBlocked($ban->params ?? null)) {
+                        $user->block = 0;
+                        $user->save();
+                    }
+                }
+
+                if (!$active) {
+                    // Update Kunena user profile
+                    $profile = KunenaFactory::getUser($ban->userid);
+                    $profile->banned = \null;
+                    $profile->save(\true);
+                }
 
                 // Mark the expired ban as handled without requiring moderator permissions.
                 $banId     = (int) $ban->id;

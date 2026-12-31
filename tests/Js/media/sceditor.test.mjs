@@ -222,3 +222,11 @@ test('the tags in inline code, a terminal and a tableau are its text', () => {
 	assert.ok(toHtml('a [icode] b').includes('a [icode] b'));
 	assert.ok(!toHtml('a [icode] b').includes('[/icode]'));
 });
+
+test('a list of [ol] keeps its kind', () => {
+	assert.match(toHtml('[ol=A][li]a[/li][/ol]'), /<ol data-kunena-list="A" style="list-style-type:upper-alpha">/);
+	assert.match(toHtml('[ul=circle][li]a[/li][/ul]'), /<ul data-kunena-list="circle"/);
+	assert.match(toHtml('[ol][li]a[/li][/ol]'), /<ol>/);
+	assert.match(toHtml('[ul][li]a[/li][/ul]'), /<ul>/);
+	assert.match(toHtml('[list][li]a[/li][/list]'), /<ul>/);
+});

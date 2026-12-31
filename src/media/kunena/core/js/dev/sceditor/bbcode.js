@@ -50,6 +50,19 @@
 	};
 
 	/**
+	 * Kunena: the HTML of a list, with its kind when it has one ([list=A], and [ol=A], whose letters became numbers).
+	 */
+	var listHtml = function (plain) {
+		return function (token, attrs, content) {
+			var type = LIST_STYLES[attrs.defaultattr] ? attrs.defaultattr : '';
+			var tag = !type ? plain : LIST_BULLETS.test(type) ? 'ul' : 'ol';
+
+			return '<' + tag + (type && type !== '1' ? ' data-kunena-list="' + type +
+				'" style="list-style-type:' + LIST_STYLES[type] + '"' : '') + '>' + content + '</' + tag + '>';
+		};
+	};
+
+	/**
 	 * Kunena: a tag which stays as it is written, with the tags in it as its text ("[icode]use [b][/b][/icode]" came back without them).
 	 */
 	var verbatim = function () {
@@ -501,20 +514,14 @@
 			isInline: false,
 			skipLastLineBreak: true,
 			format: formatList,
-			html: '<ul>{0}</ul>'
+			html: listHtml('ul')
 		},
 		// Kunena: the kind of the list ([list=1], [list=A], [list=circle]) stays; every one became a list of bullets.
 		list: {
 			breakStart: true,
 			isInline: false,
 			skipLastLineBreak: true,
-			html: function (token, attrs, content) {
-				var type = LIST_STYLES[attrs.defaultattr] ? attrs.defaultattr : '';
-				var tag = !type || LIST_BULLETS.test(type) ? 'ul' : 'ol';
-
-				return '<' + tag + (type && type !== '1' ? ' data-kunena-list="' + type +
-					'" style="list-style-type:' + LIST_STYLES[type] + '"' : '') + '>' + content + '</' + tag + '>';
-			}
+			html: listHtml('ul')
 		},
 		ol: {
 			tags: {
@@ -524,7 +531,7 @@
 			isInline: false,
 			skipLastLineBreak: true,
 			format: formatList,
-			html: '<ol>{0}</ol>'
+			html: listHtml('ol')
 		},
 		li: {
 			tags: {

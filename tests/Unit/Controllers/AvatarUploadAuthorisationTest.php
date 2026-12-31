@@ -55,7 +55,16 @@ class AvatarUploadAuthorisationTest extends TestCase
         $controller->upload();
     }
 
-    private function controller(int $id, bool $guest, bool $exists): UserController
+    public function testTheOptionIsCheckedByTheServer(): void
+    {
+        $controller = $this->controller(123, false, true, 0);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionCode(403);
+        $controller->upload();
+    }
+
+    private function controller(int $id, bool $guest, bool $exists, int $allowed = 1): UserController
     {
         Factory::$application = new class ($id, $guest) {
             public function __construct(private int $id, private bool $guest) {}
@@ -68,6 +77,7 @@ class AvatarUploadAuthorisationTest extends TestCase
         };
 
         $controller = new UserController();
+        $controller->config = (object) ['allowAvatarUpload' => $allowed];
         $controller->input = new class () {
             public function getWord($name, $default) { return 'json'; }
             public function getString($name) { throw new \Error('upload processing reached'); }

@@ -1275,6 +1275,11 @@ class UserController extends KunenaController
             throw new RuntimeException(Text::_('Forbidden'), 403);
         }
 
+        // The option "Allow Avatar Upload": only the form left out the upload, a request stored the avatar all the same.
+        if (!$this->config->allowAvatarUpload) {
+            throw new RuntimeException(Text::_('Forbidden'), 403);
+        }
+
         $identity = Factory::getApplication()->getIdentity();
 
         if ($identity->guest || !$identity->id) {

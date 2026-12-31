@@ -893,6 +893,7 @@ class TopicController extends KunenaController
         // A text which is too long is refused here (the save refuses it too), before it is parsed: that takes many times its size.
         try {
             KunenaMessage::checkLength($fields['message']);
+            KunenaMessage::checkLength($this->privatePart($fields['private']));
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -1072,10 +1073,17 @@ class TopicController extends KunenaController
             }
         }
 
+        $private = $this->privatePart($fields['private']);
+
         if (!$this->me->checkUserAllowedLinksImages()) {
             $message->message = $this->removeLinksInMessage($message->message);
 
-            if (!$message->message) {
+            // Also in the private part, which the rules of the text did not look at.
+            if (trim($private) !== '') {
+                $private = (string) $this->removeLinksInMessage($private);
+            }
+
+            if (!$message->message && trim($private) === '') {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_MESSAGE_EMPTY_LINKS_IMAGES_REMOVED_NOT_ALLOWED'), 'error');
                 $this->setRedirectBack();
 
@@ -1092,7 +1100,7 @@ class TopicController extends KunenaController
         }
 
         if (!$text) {
-            if (trim($fields['private'])) {
+            if (trim($private) !== '') {
                 // Allow empty message if private message part has been filled up by setting a timestapm to avoid the identical message error.
                 $date = new Date();
                 $message->message = trim($message->message) ? $message->message : "[PRIVATE={$message->userid}{$date->getTimestamp()}]";
@@ -1105,8 +1113,8 @@ class TopicController extends KunenaController
         }
 
         // In the HTML: the plain text leaves out the address of a link with formatted text ([url=...][b]...[/b][/url]), and any number
-        // of such links passed.
-        $maxlinks = $this->checkMaxLinks($html, $topic);
+        // of such links passed. With the links of the private part: any number of them was sent to its receiver.
+        $maxlinks = $this->checkMaxLinks($html . ' ' . KunenaParser::parseBBCode($private), $topic);
 
         if (!$maxlinks) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_SPAM_LINK_PROTECTION'), 'error');
@@ -1197,7 +1205,7 @@ class TopicController extends KunenaController
 
         // Post Private message
         try {
-            $this->postPrivate($message);
+            $this->postPrivate($message, $private);
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();
@@ -1540,22 +1548,59 @@ class TopicController extends KunenaController
     }
 
     /**
+     * The private part which is saved with a post: none for a visitor.
+     *
+     * @param   string  $text  The text of the form.
+     *
+     * @return  string
+     *
+     * @since   Kunena 7.1.5
+     */
+    protected function privatePart(string $text): string
+    {
+        return $this->me->userid ? $text : '';
+    }
+
+    /**
+     * The private part which the author of a message saved with it.
+     *
+     * @param   KunenaMessage  $message  The message.
+     *
+     * @return  KunenaPrivateMessage  An empty one when there is none.
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1.5
+     */
+    protected function savedPrivatePart(KunenaMessage $message): KunenaPrivateMessage
+    {
+        $finder = new KunenaPrivateMessageFinder();
+        $finder
+            ->filterByMessage($message)
+            ->where('parent_id', '=', 0)
+            ->where('author_id', '=', $message->userid)
+            ->order('id')
+            ->limit(1);
+
+        return $finder->firstOrNew();
+    }
+
+    /**
      * Save private data from message
      *
      * @param   KunenaMessage  $message  message
+     * @param   string         $body     The text of the private part, checked as the text of the message is.
      *
      * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function postPrivate(KunenaMessage $message)
+    protected function postPrivate(KunenaMessage $message, string $body)
     {
         if (!$this->me->userid) {
             return;
         }
 
-        $body      = (string) $this->input->getRaw('message_private');
         $attachIds = $this->input->get('attachment_private', [], 'array');
 
         if (!trim($body) && !$attachIds) {
@@ -1640,7 +1685,7 @@ class TopicController extends KunenaController
             'poll_options'      => $this->app->getInput()->get('polloptionsID', [], 'array'),
             'poll_time_to_live' => $this->app->getInput()->getString('poll_time_to_live', 0),
             'subscribe'         => $this->app->getInput()->getInt('subscribeMe', 0),
-            'private'           => (string) $this->input->getRaw('private_message'),
+            'private'           => (string) $this->input->getRaw('message_private'),
             'params'            => '',
         ];
 
@@ -1658,6 +1703,10 @@ class TopicController extends KunenaController
 
             // As in post(): before the text is parsed.
             KunenaMessage::checkLength($fields['message'], \strlen((string) $message->message));
+
+            if ($this->privatePart($fields['private']) !== '') {
+                KunenaMessage::checkLength($fields['private'], \strlen((string) $this->savedPrivatePart($message)->body));
+            }
         } catch (Exception $e) {
             $this->app->setUserState('com_kunena.postfields', $fields);
             $this->app->enqueueMessage($e->getMessage(), 'error');
@@ -1742,10 +1791,17 @@ class TopicController extends KunenaController
             $topic->subject = $fields['subject'];
         }
 
+        $private = $this->privatePart($fields['private']);
+
         if (!$this->me->checkUserAllowedLinksImages()) {
             $message->message = $this->removeLinksInMessage($message->message);
 
-            if (!$message->message) {
+            // Also in the private part, which the rules of the text did not look at.
+            if (trim($private) !== '') {
+                $private = (string) $this->removeLinksInMessage($private);
+            }
+
+            if (!$message->message && trim($private) === '') {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_MESSAGE_EMPTY_LINKS_IMAGES_REMOVED_NOT_ALLOWED'), 'error');
                 $this->setRedirectBack();
 
@@ -1766,7 +1822,7 @@ class TopicController extends KunenaController
 
             return;
         } elseif (!$text) {
-            if (trim($fields['private'])) {
+            if (trim($private) !== '') {
                 // Allow empty message if private message part has been filled up.
                 $message->message = trim($message->message) ? $message->message : "[PRIVATE={$message->userid}]";
             } else {
@@ -1790,8 +1846,8 @@ class TopicController extends KunenaController
         }
 
         // In the HTML: the plain text leaves out the address of a link with formatted text ([url=...][b]...[/b][/url]), and any number
-        // of such links passed.
-        $maxlinks = $this->checkMaxLinks($html, $topic);
+        // of such links passed. With the links of the private part: any number of them was sent to its receiver.
+        $maxlinks = $this->checkMaxLinks($html . ' ' . KunenaParser::parseBBCode($private), $topic);
 
         if (!$maxlinks) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_TOPIC_SPAM_LINK_PROTECTION'), 'error');
@@ -1899,7 +1955,7 @@ class TopicController extends KunenaController
         $this->removeOrphanedAttachments();
 
         // Edit Private message.
-        $this->editPrivate($message);
+        $this->editPrivate($message, $private);
 
         $activity->onAfterEdit($message);
 
@@ -1926,19 +1982,19 @@ class TopicController extends KunenaController
      * Load private data information when edit message
      *
      * @param   KunenaMessage  $message  message
+     * @param   string         $body     The text of the private part, checked as the text of the message is.
      *
      * @return  void
      *
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    protected function editPrivate(KunenaMessage $message)
+    protected function editPrivate(KunenaMessage $message, string $body)
     {
         if (!$this->me->userid) {
             return;
         }
 
-        $body      = (string) $this->input->getRaw('message_private');
         $attachIds = $this->input->get('attachment_private', [], 'array');
 
         if (!$message->message && !trim($body) && !$attachIds) {
@@ -1949,17 +2005,10 @@ class TopicController extends KunenaController
             $attachIds = explode(',', $attachIds[0]);
         }
 
-        $finder    = new KunenaPrivateMessageFinder();
-        $finder
-            ->filterByMessage($message)
-            ->where('parent_id', '=', 0)
-            ->where('author_id', '=', $message->userid)
-            ->order('id')
-            ->limit(1);
-        $private = $finder->firstOrNew();
+        $private = $this->savedPrivatePart($message);
 
         if (!$private->exists()) {
-            $this->postPrivate($message);
+            $this->postPrivate($message, $body);
 
             return;
         }

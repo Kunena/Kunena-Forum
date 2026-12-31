@@ -172,7 +172,7 @@ class ForumRulesTest extends TestCase
     {
         $source = $this->source('site/src/Controllers/TopicController.php');
 
-        $this->assertSame(2, substr_count($source, '$this->checkMaxLinks($html, $topic)'));
+        $this->assertSame(2, substr_count($source, '$this->checkMaxLinks($html . \' \' . KunenaParser::parseBBCode($private), $topic)'));
         $this->assertSame(2, substr_count($source, '$html = KunenaParser::parseBBCode($message->message);'));
         $this->assertStringNotContainsString('checkMaxLinks($text, $topic);', $source);
     }

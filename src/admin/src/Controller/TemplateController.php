@@ -104,6 +104,14 @@ class TemplateController extends FormController
             return;
         }
 
+        // As restore() and the edit of the files: the settings go into a file of the template and from there into its pages and its CSS.
+        if (!KunenaTemplateHelper::mayChangeTemplates($this->app->getIdentity())) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
         if (!$template) {
             $this->app->enqueueMessage(
             	Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': ' .
@@ -488,6 +496,14 @@ class TemplateController extends FormController
 
         if (!Session::checkToken()) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_ERROR_TOKEN'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        // As restore() and the edit of the files: the settings go into a file of the template and from there into its pages and its CSS.
+        if (!KunenaTemplateHelper::mayChangeTemplates($this->app->getIdentity())) {
+            $this->app->enqueueMessage(Text::_('JERROR_ALERTNOAUTHOR'), 'error');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
             return;

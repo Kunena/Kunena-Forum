@@ -156,6 +156,8 @@ class TemplateInstallPrivilegeTest extends TestCase
             'restore'          => ['TemplateController.php', 'restore'],
             'save scss'        => ['TemplateController.php', 'internalSaveScss'],
             'save css'         => ['TemplateController.php', 'internalSaveCss'],
+            'save settings'    => ['TemplateController.php', 'save'],
+            'apply settings'   => ['TemplateController.php', 'applychanges'],
         ];
     }
 
@@ -169,7 +171,7 @@ class TemplateInstallPrivilegeTest extends TestCase
 
         $check = strpos($body, 'mayChangeTemplates');
 
-        foreach (['File::write', 'File::delete', 'File::upload', 'Folder::delete', 'Archive', 'parseXmlFile', 'isInstalled('] as $action) {
+        foreach (['File::write', 'File::delete', 'File::upload', 'Folder::delete', 'Archive', 'parseXmlFile', 'isInstalled(', 'internalSaveParamFile('] as $action) {
             $at = strpos($body, $action);
 
             if ($at !== false) {

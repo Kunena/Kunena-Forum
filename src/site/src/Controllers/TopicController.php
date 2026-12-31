@@ -2532,6 +2532,12 @@ class TopicController extends KunenaController
 
         try {
             $topic->tryAuthorise('permdelete');
+
+            // The message itself too: with the deleted posts for the administrators only, a moderator who may delete for good destroyed a
+            // post of the trash which he may not see. Not its own 'permdelete', which is for the administrators only.
+            if (isset($message)) {
+                $message->tryAuthorise('read');
+            }
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();

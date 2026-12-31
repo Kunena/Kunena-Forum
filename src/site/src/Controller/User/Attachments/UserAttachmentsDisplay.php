@@ -93,8 +93,10 @@ class UserAttachmentsDisplay extends KunenaControllerDisplay
         $this->profile  = KunenaUserHelper::get($userid);
         $this->moreUri  = null;
 
-        // Before anything is read, and thrown: a returned exception does not stop the page.
-        if (!$this->config->showImgFilesManageProfile || !$this->me->exists() && !$this->config->pubProfile) {
+        // The files of a member for himself and the moderators, as the tab of his profile (UserItem::getTabs()): the address of the
+        // page gave the list to everybody, with the files of his anonymous messages. Before anything is read, and thrown: a
+        // returned exception does not stop the page.
+        if (!$this->config->showImgFilesManageProfile || !$this->me->exists() || (!$this->profile->isMyself() && !$this->me->isModerator())) {
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), $this->me->exists() ? 403 : 401);
         }
 

@@ -761,4 +761,43 @@ abstract class KunenaAttachmentHelper
     {
         return stripos($mime, 'image/') !== false;
     }
+
+    /**
+     * Give the files of the anonymous messages which still have the name of their upload a name which nobody can guess (the save
+     * of the attachment renames the file): the name of the upload in the folder of a user told who wrote the message.
+     *
+     * @return  integer  The number of the renamed files.
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1.4
+     */
+    public static function hideAnonymousFiles(): int
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->getQuery(true)
+            ->select($db->quoteName('a.id'))
+            ->from($db->quoteName('#__kunena_attachments', 'a'))
+            ->innerJoin($db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('a.mesid'))
+            ->where($db->quoteName('a.userid') . ' > 0')
+            ->where($db->quoteName('m.userid') . ' = 0')
+            ->where('NOT ' . $db->quoteName('a.filename') . ' REGEXP ' . $db->quote('^[0-9a-f]{32}$'));
+        $db->setQuery($query);
+
+        $renamed = 0;
+
+        foreach (self::getById(array_map('intval', (array) $db->loadColumn()), 'none') as $attachment) {
+            $before = (string) $attachment->filename;
+
+            // A row which cannot be saved (its file is gone) does not stop the upgrade for the others.
+            try {
+                if ($attachment->save() && $attachment->filename !== $before) {
+                    $renamed++;
+                }
+            } catch (Exception $e) {
+                continue;
+            }
+        }
+
+        return $renamed;
+    }
 }

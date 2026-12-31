@@ -38,6 +38,7 @@ class KunenaMessageSaveFailureTest extends TestCase
         $message = new class ($topic) extends KunenaMessage {
             public function __construct(private KunenaTopic $topic)
             {
+                $this->_config = (object) ['floodProtection' => 0];
             }
 
             public function getTopic(): ?KunenaTopic

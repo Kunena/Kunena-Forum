@@ -1179,7 +1179,14 @@ class KunenaMessage extends KunenaDatabaseObject
 
         // Create message
         try {
-            $saved = parent::save();
+            // One new message of the poster at a time, else messages which are sent together all pass the checks. The one who posts, not the
+            // user of the message: an anonymous message has none.
+            $saved = $isNew ? KunenaMessageLock::run(
+                $this->_db,
+                (string) ((int) $user->userid ?: KunenaUserHelper::getUserIp()),
+                fn () => parent::save(),
+                Text::sprintf('COM_KUNENA_LIB_MESSAGE_ERROR_FLOOD', max(KunenaMessageLock::WAIT, (int) $this->_config->floodProtection))
+            ) : parent::save();
         } catch (Exception $e) {
             // Do not delete a topic whose message was already stored (e.g. an after-save error).
             if ($newTopic && !$this->exists()) {

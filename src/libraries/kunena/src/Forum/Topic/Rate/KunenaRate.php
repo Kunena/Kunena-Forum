@@ -23,6 +23,7 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageLock;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\Response\KunenaResponseJson;
@@ -200,7 +201,33 @@ class KunenaRate
      */
     public function save(KunenaUser $user)
     {
-        $user  = KunenaFactory::getUser($user);
+        $user = KunenaFactory::getUser($user);
+
+        // One rating of the user for the topic at a time: of two which were sent together both found no rating yet, and both were counted.
+        try {
+            return KunenaMessageLock::run(
+                $this->_db,
+                'rate.' . (int) $this->topic_id . '.' . (int) $user->userid,
+                fn () => $this->saveOnce($user),
+                'COM_KUNENA_RATE_ALLREADY'
+            );
+        } catch (Exception $e) {
+            return new KunenaResponseJson($e);
+        }
+    }
+
+    /**
+     * The check and the insert of save(), for one request of the user at a time.
+     *
+     * @param   KunenaUser  $user  user
+     *
+     * @return  KunenaResponseJson
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1.5
+     */
+    private function saveOnce(KunenaUser $user)
+    {
         $topic = KunenaTopicHelper::get($this->topic_id);
 
         $this->getUsers();

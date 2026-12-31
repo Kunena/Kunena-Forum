@@ -76,3 +76,16 @@ namespace Kunena\Forum\Libraries\Forum\Topic {
         }
     }
 }
+
+namespace Kunena\Forum\Libraries\Forum\Message {
+    // The lock needs a database: the save runs at once.
+    class KunenaMessageLock
+    {
+        public const WAIT = 10;
+
+        public static function run($db, string $key, callable $save, string $busy): mixed
+        {
+            return $save();
+        }
+    }
+}

@@ -33,8 +33,11 @@ jobs:
         user: auto
         config: crowdin.yml
         upload_sources: true
-        upload_translations: false
-        download_translations: true
+        upload_translations: true
+        upload_language: nl
+        auto_approve_imported: true
+        import_eq_suggestions: true
+        download_translations: true        
         push_translations: false
         create_pull_request: false
         dryrun_action: false

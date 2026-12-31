@@ -81,6 +81,7 @@ class Kunena extends PrivacyPlugin
      * - #__kunena_private
      * - #__kunena_rate
      * - #__kunena_thankyou
+     * - #__kunena_thankyou_rewards
      * - #__kunena_topics
      * - #__kunena_users
      * - #__kunena_user_banned
@@ -157,6 +158,13 @@ class Kunena extends PrivacyPlugin
         KunenaHelper::deleteUserData('#__kunena_rate', 'userid', $user->id);
         KunenaHelper::deleteUserData('#__kunena_thankyou', 'userid', $user->id);
         KunenaHelper::deleteUserData('#__kunena_thankyou', 'targetuserid', $user->id);
+
+        try {
+            KunenaHelper::deleteUserData('#__kunena_thankyou_rewards', 'user_id', $user->id);
+        } catch (\RuntimeException $e) {
+            // The table is new: right after an update it can still be missing. The rest of the data must go.
+        }
+
         KunenaHelper::deleteUserData('#__kunena_users_banned', 'userid', $user->id);
     }
 

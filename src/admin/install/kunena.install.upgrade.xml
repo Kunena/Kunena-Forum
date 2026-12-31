@@ -549,6 +549,21 @@
                  versionname="Internal">
             <phpfile name="6.4.22-2026-12-30_hide_anonymous_attachments"/>
         </version>
+        <version version="6.4.23-DEV"
+                 versiondate="2026-12-31"
+                 versionname="Internal">
+            <!-- The thank yous which an integration rewarded (points, a notification): once per user and message -->
+            <query mode="silenterror">CREATE TABLE IF NOT EXISTS `#__kunena_thankyou_rewards` (
+                `message_id` int(11) NOT NULL,
+                `user_id`    int(11) NOT NULL,
+                PRIMARY KEY (`message_id`, `user_id`),
+                KEY `user_id` (`user_id`)
+                )
+                ENGINE = InnoDB
+                DEFAULT CHARSET = utf8mb4
+                DEFAULT COLLATE = utf8mb4_unicode_ci</query>
+            <query mode="silenterror">INSERT IGNORE INTO `#__kunena_thankyou_rewards` (`message_id`, `user_id`) SELECT `postid`, `userid` FROM `#__kunena_thankyou`</query>
+        </version>
         <version version="@kunenaversion@"
                  versiondate="@kunenaversiondate@"
                  versionname="@kunenaversionname@">

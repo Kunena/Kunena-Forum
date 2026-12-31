@@ -1039,6 +1039,7 @@ class KunenaMessage extends KunenaDatabaseObject
 
         // Delete thank yous
         $queries[] = "DELETE FROM #__kunena_thankyou WHERE postid={$db->quote($this->id)}";
+        KunenaMessageThankyouHelper::forgetRewards('id', [$this->id]);
 
         // Delete message
         $queries[] = "DELETE FROM #__kunena_messages_text WHERE mesid={$db->quote($this->id)}";

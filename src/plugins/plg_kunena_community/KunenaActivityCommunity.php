@@ -21,6 +21,7 @@ use Joomla\String\StringHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Integration\KunenaActivity;
@@ -249,6 +250,12 @@ class KunenaActivityCommunity extends KunenaActivity
      */
     public function onAfterThankyou(int $actor, int $target, KunenaMessage $message): void
     {
+        // Once per user and message: a thank you which was taken back and given again gave the points, a notification and an entry of the
+        // stream each time.
+        if ($actor <= 0 || $target <= 0 || $actor === $target || !KunenaMessageThankyouHelper::claimReward($actor, (int) $message->id)) {
+            return;
+        }
+
         \CFactory::load('libraries', 'userpoints');
         \CUserPoints::assignPoint('com_kunena.thread.thankyou', $target);
 

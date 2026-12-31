@@ -987,6 +987,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             // Delete thank yous
             $queries[] = "DELETE t FROM #__kunena_thankyou AS t INNER JOIN #__kunena_messages AS m ON m.id=t.postid WHERE m.thread={$db->quote($this->id)}";
+            KunenaMessageThankyouHelper::forgetRewards('thread', [$this->id]);
 
             // Delete all messages
             $queries[] = "DELETE m, t FROM #__kunena_messages AS m INNER JOIN #__kunena_messages_text AS t ON m.id=t.mesid WHERE m.thread={$db->quote($this->id)}";

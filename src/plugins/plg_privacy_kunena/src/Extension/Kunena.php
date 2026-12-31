@@ -509,7 +509,7 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
     {
         $domain   = $this->createDomain('kunena_user_banned', 'kunena_user_banned_data');
         $redacted = [];
-        $excluded = ['created_by', 'reason_private', 'modified_by', 'modified_time', 'params'];
+        $excluded = ['created_by', 'reason_private', 'comments', 'modified_by', 'modified_time', 'params'];
         $items    = KunenaHelper::getUserItems('#__kunena_users_banned', 'userid', $userid);
 
         foreach ($items as $item) {

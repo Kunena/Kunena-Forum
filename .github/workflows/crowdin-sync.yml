@@ -48,6 +48,10 @@ jobs:
         branch: i18n/crowdin-translations
         commit-message: 'chore(i18n): update Crowdin translations'
         title: 'chore(i18n): update Crowdin translations'
+        # The labeler (pull_request_target) does not start for a pull request which an action opens.
+        labels: |
+          Language
+          7.1
         body: |
           This pull request was generated automatically by the weekly Crowdin synchronization.
         add-paths: |

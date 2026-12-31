@@ -680,7 +680,9 @@
 					attribs += ' height="' + escapeEntities(height, true) + '"';
 				}
 				
-				if (style) {
+				// Kunena: the two places of the dialog only. The text of the tag went into the page as it was: a quoted or edited post
+				// put a form of its own into the editor.
+				if (/^(left|right)$/i.test(style)) {
 					attribs += ' style="float:' + style + ';"'; 
 				}
 				

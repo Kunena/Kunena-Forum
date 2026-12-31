@@ -190,3 +190,25 @@ test('the space between two formatted words stays with them', () => {
 
 	assert.deepEqual(wrapped, ['two', ' ', 'three']);
 });
+
+/** The parser of the script, with as much of the editor as it needs. */
+const toHtml = (text) => {
+	const editor = {
+		escapeEntities: (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'), escapeUriScheme: (url) => url,
+		dom: { css() {}, attr() {}, is() {} }, command: { get: () => ({}), set() {} }, formats: {},
+		utils: {
+			extend: (...objects) => Object.assign(...objects.filter((object) => typeof object !== 'boolean')),
+			each: (object, use) => Object.entries(object).forEach(([key, value]) => use(key, value)),
+			isEmptyObject: (object) => !Object.keys(object).length,
+		},
+	};
+	new Function('sceditor', code)(editor);
+
+	return new editor.BBCodeParser({}).toHTML(text);
+};
+
+test('the place of an image brings no HTML into the editor', () => {
+	assert.match(toHtml('[img float=right]a.png[/img]'), /style="float:right;"/);
+	assert.doesNotMatch(toHtml('[img float=\'left"><form action=//evil.test><p x="\']a.png[/img]'), /<form/);
+	assert.doesNotMatch(toHtml('[img float=\'left;position:fixed\']a.png[/img]'), /position/);
+});

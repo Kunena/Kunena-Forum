@@ -327,19 +327,11 @@ abstract class KunenaBrokenLinks extends KunenaLinkPreview
      */
     private static function request(string $target, string $hostHeader, string $host, string $method, int $timeout): int
     {
-        $agent   = 'Mozilla/5.0 (compatible; KunenaLinkCheck/8.0; +' . Uri::root() . ')';
-        $context = stream_context_create([
-            'http' => ['method' => $method, 'timeout' => $timeout, 'follow_location' => 0, 'ignore_errors' => true,
-                'header'        => "Host: $hostHeader\r\nUser-Agent: $agent\r\nAccept: */*\r\n"],
-            'ssl' => ['peer_name' => $host, 'SNI_enabled' => true, 'verify_peer' => true, 'verify_peer_name' => true],
-        ]);
-        // The address of the DNS was checked as public before, and only it is read (as KunenaLinkPreview::fetchPage()).
-        @file_get_contents($target, false, $context, 0, 1);
+        // Only the headers, with one limit for all of them: a site which sent them slowly held the check (KunenaLinkPreview::ask()).
+        $answer = self::ask($method, $target, $hostHeader, $host, 'KunenaLinkCheck/8.0', '*/*', $timeout, false);
 
-        foreach (http_get_last_response_headers() ?? [] as $header) {
-            if (preg_match('#^HTTP/\S+\s+(\d{3})#', $header, $m)) {
-                return (int) $m[1];
-            }
+        if ($answer !== null && preg_match('#^HTTP/\S+\s+(\d{3})#', $answer[0][0], $m)) {
+            return (int) $m[1];
         }
 
         return 0;

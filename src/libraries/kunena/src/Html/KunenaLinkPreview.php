@@ -166,49 +166,14 @@ abstract class KunenaLinkPreview
         [$target, $hostHeader] = static::pinned($parts, $ips[0]);
 
         // Many sites refuse a request which does not say who asks.
-        $agent   = 'Mozilla/5.0 (compatible; KunenaLinkPreview/8.0; +' . Uri::root() . ')';
-        $context = stream_context_create([
-            'http' => ['timeout' => $timeout, 'follow_location' => 0, 'ignore_errors' => true, 'header' => "Host: $hostHeader\r\nUser-Agent: $agent\r\nAccept: text/html,application/xhtml+xml\r\n"],
-            'ssl'  => ['peer_name' => $host, 'SNI_enabled' => true, 'verify_peer' => true, 'verify_peer_name' => true],
-        ]);
-        // The address of the DNS was checked as public above, and only it is read (psalm.xml, TaintedSSRF and TaintedFile).
-        $stream = @fopen($target, 'r', false, $context);
-
-        if ($stream === false) {
-            return null;
-        }
-
-        // The page is read until the time is over, not only while each part comes in time: the timeout of the context is the wait
-        // for one part, and a server which sent a byte now and then held the request (and its PHP process) for minutes, for any
-        // visitor of a topic with a new link.
-        $headers  = (array) (stream_get_meta_data($stream)['wrapper_data'] ?? []);
+        $answer = self::ask('GET', $target, $hostHeader, $host, 'KunenaLinkPreview/8.0', 'text/html,application/xhtml+xml', $timeout);
 
         // A redirect or an error is no page: its title ("301 Moved Permanently", "Just a moment...") became the one of the card.
-        if (!preg_match('#^HTTP/\S+\s+2\d\d\b#i', (string) ($headers[0] ?? ''))) {
-            fclose($stream);
-
+        if ($answer === null || !preg_match('#^HTTP/\S+\s+2\d\d\b#i', $answer[0][0])) {
             return null;
         }
 
-        $deadline = microtime(true) + $timeout;
-        $body     = '';
-
-        while (!feof($stream) && \strlen($body) < 262144 && ($left = $deadline - microtime(true)) > 0) {
-            stream_set_timeout($stream, (int) $left, (int) (($left - (int) $left) * 1000000));
-            $chunk = fread($stream, 262144 - \strlen($body));
-
-            if ($chunk === false) {
-                break;
-            }
-
-            $body .= $chunk;
-
-            if (stream_get_meta_data($stream)['timed_out']) {
-                break;
-            }
-        }
-
-        fclose($stream);
+        [$headers, $body] = $answer;
 
         if ($body === '') {
             return null;
@@ -249,6 +214,102 @@ abstract class KunenaLinkPreview
         }
 
         return $body;
+    }
+
+    /**
+     * The answer of a site to one request, read until the time is over: the connection, the headers and the page together. The timeout of
+     * PHP's own reader is the wait for one part, and it returns after the last header: a server which sent a header now and then held
+     * the request (and its PHP process) as long as it liked, for any visitor of a topic with a new link.
+     *
+     * @param   string  $method      GET or HEAD.
+     * @param   string  $target      The address with the checked IP address (pinned()).
+     * @param   string  $hostHeader  The Host header.
+     * @param   string  $host        The name of the site, for its certificate.
+     * @param   string  $agent       Who asks.
+     * @param   string  $accept      The types which are asked for.
+     * @param   int     $timeout     Seconds for all of it.
+     * @param   bool    $page        False for the headers only.
+     *
+     * @return  array|null  The lines of the headers (the status first) and the page; null for no answer.
+     *
+     * @since   Kunena 8.0
+     */
+    protected static function ask(string $method, string $target, string $hostHeader, string $host, string $agent, string $accept, int $timeout, bool $page = true): ?array
+    {
+        $deadline = microtime(true) + $timeout;
+        $parts    = parse_url($target);
+
+        // Some hosts turn it off.
+        if (!\is_array($parts) || !\function_exists('stream_socket_client')) {
+            return null;
+        }
+
+        $secure  = ($parts['scheme'] ?? '') === 'https';
+        $context = stream_context_create(['ssl' => ['peer_name' => $host, 'SNI_enabled' => true, 'verify_peer' => true, 'verify_peer_name' => true]]);
+        // The address of the DNS was checked as public before, and only it is read (psalm.xml, TaintedSSRF and TaintedFile).
+        $stream = @stream_socket_client(
+            ($secure ? 'ssl://' : 'tcp://') . $parts['host'] . ':' . ($parts['port'] ?? ($secure ? 443 : 80)),
+            $errno,
+            $error,
+            $timeout,
+            STREAM_CLIENT_CONNECT,
+            $context,
+        );
+
+        if ($stream === false) {
+            return null;
+        }
+
+        @fwrite($stream, $method . ' ' . ($parts['path'] ?? '/') . (isset($parts['query']) ? '?' . $parts['query'] : '') . " HTTP/1.1\r\nHost: $hostHeader\r\n"
+            . "User-Agent: Mozilla/5.0 (compatible; $agent; +" . Uri::root() . ")\r\nAccept: $accept\r\nConnection: close\r\n\r\n");
+
+        $answer = '';
+        $start  = null;
+
+        while (!feof($stream) && \strlen($answer) < 262144 && ($left = $deadline - microtime(true)) > 0) {
+            stream_set_timeout($stream, (int) $left, (int) (($left - (int) $left) * 1000000));
+            $chunk = @fread($stream, 8192);
+
+            if ($chunk === false) {
+                break;
+            }
+
+            $answer .= $chunk;
+
+            // The end of the headers; an answer in between (103 Early Hints) is none.
+            if ($start === null && preg_match('#^(?:HTTP/\S+ 1\d\d.*?\r?\n\r?\n)*(HTTP/\S+ [2-9]\d\d.*?)\r?\n\r?\n#s', $answer, $m)) {
+                $start = \strlen($m[0]);
+
+                if (!$page) {
+                    break;
+                }
+            }
+
+            if (stream_get_meta_data($stream)['timed_out']) {
+                break;
+            }
+        }
+
+        fclose($stream);
+
+        if ($start === null) {
+            return null;
+        }
+
+        $headers = preg_split('/\r?\n/', $m[1]) ?: [];
+        $body    = substr($answer, $start);
+
+        // A page which comes in pieces has their sizes in between.
+        if ($body !== '' && preg_grep('/^transfer-encoding:.*chunked/i', $headers)) {
+            $pieces = fopen('php://memory', 'w+');
+            fwrite($pieces, $body);
+            rewind($pieces);
+            stream_filter_append($pieces, 'dechunk', STREAM_FILTER_READ);
+            $body = (string) stream_get_contents($pieces);
+            fclose($pieces);
+        }
+
+        return [$headers, $body];
     }
 
     /**

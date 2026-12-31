@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Html;
 
 use Joomla\CMS\Uri\Uri;
+use Kunena\Forum\Libraries\Tools\KunenaBrokenLinks;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionProperty;
@@ -136,5 +137,56 @@ class KunenaLinkPreviewDeadlineTest extends UnitTestCase
 
         $this->assertLessThan(3, microtime(true) - $start, 'The fetch ends with its time.');
         $this->assertStringStartsWith('x', (string) $html, 'What came in time is read.');
+    }
+
+    /**
+     * A page which comes in pieces is read without the sizes of the pieces.
+     */
+    public function testAPageInPiecesIsReadWhole(): void
+    {
+        file_put_contents($this->folder . '/pieces.php', '<?php header("Transfer-Encoding: chunked"); echo "7\r\n<title>\r\n", "d\r\nTitle</title>\r\n", "0\r\n\r\n";');
+
+        $this->assertSame('<title>Title</title>', LocalLinkPreview::fetchPage('http://127.0.0.1:8080/pieces.php', 2));
+    }
+
+    /**
+     * A server which sends a header now and then held the request of the visitor: the time counted after the last header only.
+     */
+    public function testSlowHeadersAreReadForAtMostTheTimeOfTheFetch(): void
+    {
+        proc_terminate($this->server);
+        proc_close($this->server);
+
+        // One header every 0.3 seconds, 20 times (6 seconds in all), to each who asks.
+        file_put_contents($this->folder . '/slow.php', '<?php $s = stream_socket_server("tcp://127.0.0.1:8080"); touch(__DIR__ . "/ready"); '
+            . 'while ($c = stream_socket_accept($s, 20)) { fwrite($c, "HTTP/1.1 200 OK\r\n"); '
+            . 'for ($i = 0; $i < 20 && @fwrite($c, "X-$i: a\r\n"); $i++) { usleep(300000); } @fwrite($c, "\r\nx"); fclose($c); }');
+        $this->server = proc_open([PHP_BINARY, $this->folder . '/slow.php'], [['pipe', 'r'], ['file', $this->folder . '/log', 'w'], ['file', $this->folder . '/log2', 'w']], $pipes);
+
+        for ($n = 0; $n < 50 && !is_file($this->folder . '/ready'); $n++) {
+            usleep(100000);
+        }
+
+        $start = microtime(true);
+
+        $this->assertNull(LocalLinkPreview::fetchPage('http://127.0.0.1:8080/', 1));
+        $this->assertLessThan(3, microtime(true) - $start, 'The fetch ends with its time.');
+    }
+
+    /**
+     * The tool "Broken links in posts" reads only the status, also of a page which is moved or gone.
+     */
+    public function testTheCheckOfTheLinksReadsTheStatus(): void
+    {
+        $links = new class () extends KunenaBrokenLinks {
+            protected static function isPublicAddress(string $ip): bool
+            {
+                return true;
+            }
+        };
+
+        foreach (array_column(self::statuses(), 0) as $status) {
+            $this->assertSame($status, $links::status('http://127.0.0.1:8080/status.php?code=' . $status, 2));
+        }
     }
 }

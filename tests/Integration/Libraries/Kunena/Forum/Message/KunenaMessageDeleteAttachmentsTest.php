@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message;
 
+use Exception;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Factory;
@@ -325,5 +326,39 @@ class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements 
         $this->assertTrue(KunenaMessageHelper::get(11)->delete());
 
         $this->assertSame(self::ONLY_THE_SECOND, $this->privateLeft());
+    }
+
+    /**
+     * An edit which removes a file that the user may not delete is refused as a whole. The text and the state of the post were stored
+     * before the file was refused, and the save stopped there: the user read an error, the post waited for approval, and the topic,
+     * the category and its author still counted it (its approval counted it once more).
+     */
+    public function testAnEditWhichMayNotRemoveAFileStoresNothing(): void
+    {
+        $this->seed(KunenaForum::PUBLISHED, 2, 1, 2, [[10, 0, KunenaForum::PUBLISHED, 1000], [11, 10, KunenaForum::PUBLISHED, 1100]]);
+        $this->insertRow('#__kunena_attachments', [
+            'id' => 7, 'mesid' => 11, 'userid' => 43, 'folder' => 'media/kunena/attachments/43', 'filename' => 'other.txt', 'filename_real' => 'other.txt',
+        ]);
+
+        $message = KunenaMessageHelper::get(11);
+        $message->removeAttachments([7]);
+        $message->message = 'Edited';
+        $message->hold    = KunenaForum::UNAPPROVED;
+        $refused          = false;
+
+        try {
+            $message->save();
+        } catch (Exception) {
+            $refused = true;
+        }
+
+        $this->assertTrue($refused);
+        $this->assertSame('Message 11', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 11')[0]['message']);
+        $this->assertSame(KunenaForum::PUBLISHED, (int) $this->fetchAll('SELECT hold FROM #__kunena_messages WHERE id = 11')[0]['hold']);
+        $this->assertCount(1, $this->fetchAll('SELECT id FROM #__kunena_attachments WHERE id = 7'));
+
+        // The file is off the list: the next save of the same message goes on.
+        $this->assertTrue($message->save());
+        $this->assertSame('Edited', $this->fetchAll('SELECT message FROM #__kunena_messages_text WHERE mesid = 11')[0]['message']);
     }
 }

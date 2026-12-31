@@ -1396,6 +1396,8 @@ class KunenaMessage extends KunenaDatabaseObject
             throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_POST_ERROR_ANONYMOUS_FORBITTEN'), 401);
         }
 
+        $this->checkRemovedAttachments();
+
         $isNew = !$this->_exists;
 
         $topic    = $this->getTopic();

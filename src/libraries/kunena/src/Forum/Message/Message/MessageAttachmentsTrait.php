@@ -372,12 +372,6 @@ trait MessageAttachmentsTrait
                 continue;
             }
 
-            $exception = $attachment->tryAuthorise('delete', null, false);
-
-            if ($exception) {
-                throw new Exception($exception->getMessage());
-            }
-
             // Only a file of this message is in the count of the topic: an upload which waited for its message (mesid 0) is not.
             $counted = (int) $attachment->mesid === (int) $this->id && $this->id;
 
@@ -402,6 +396,32 @@ trait MessageAttachmentsTrait
 
         // Return true if we changed the message contents
         return $this->message != $message;
+    }
+
+    /**
+     * May the user delete the files which are chosen to go? Asked before the message is stored: a refusal in the middle of the save
+     * left the new text in the database, without the counts of the topic, the category and the user and without the edit history.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    protected function checkRemovedAttachments(): void
+    {
+        foreach ($this->_attachments_del as $id => $attachment) {
+            // The file of another message is skipped in updateAttachments().
+            if ($attachment->mesid && $attachment->mesid != $this->id) {
+                continue;
+            }
+
+            $exception = $attachment->tryAuthorise('delete', null, false);
+
+            if ($exception) {
+                // Off the list: the message is one object for the request, and its next save would stop at this file again.
+                unset($this->_attachments_del[$id]);
+
+                throw new Exception($exception->getMessage());
+            }
+        }
     }
 
     /**

@@ -492,6 +492,12 @@ class PlgFinderKunena extends Adapter
         // TODO: add access control
         $item->access = $this->getAccessLevel($item->catid);
 
+        // A reply when the replies are hidden from the guests (the teaser): the topic, the feeds and the search of the forum hide it, Smart
+        // Search showed it with its whole text. After the setting is changed the index is built again.
+        if (KunenaFactory::getConfig()->teaser && (int) $message->id !== (int) $message->getTopic()->first_post_id) {
+            $item->access = 0;
+        }
+
         // Set the item type.
         $item->type_id = $this->type_id;
 

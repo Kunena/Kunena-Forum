@@ -147,6 +147,24 @@ class KunenaImageOptimizer
     }
 
     /**
+     * The texts which can have the address of an image: table and column.
+     *
+     * @var     array<int, array{string, string}>
+     * @since   Kunena 8.0
+     */
+    private const array TEXTS = [
+        ['#__kunena_messages_text', 'message'],
+        ['#__kunena_messages_history', 'message'],
+        ['#__kunena_private', 'body'],
+        ['#__kunena_drafts', 'message'],
+        ['#__kunena_users', 'signature'],
+        ['#__kunena_announcement', 'sdescription'],
+        ['#__kunena_announcement', 'description'],
+        ['#__kunena_categories', 'description'],
+        ['#__kunena_categories', 'headerdesc'],
+    ];
+
+    /**
      * The images of this site which can be optimized, the heaviest first; those which were tried before come last.
      *
      * @param   int[]  $tried  The images which an earlier run left as they are ("tried" of optimizeOnSite()).
@@ -342,8 +360,9 @@ class KunenaImageOptimizer
     }
 
     /**
-     * Does its message show the image by its name or its address (old posts: [attachment]photo.jpg[/attachment], a pasted link)? As WebP
-     * it gets another name: the message showed the name instead of the image.
+     * Does its message show the image by its name (old posts: [attachment]photo.jpg[/attachment]), or does a text of the forum have its
+     * address (a pasted link, also one of its thumbnail)? As WebP it gets another name: the message showed the name instead of the
+     * image, and an image which was copied into another post, a signature or an announcement was gone for good.
      *
      * @param   array<string, mixed>  $row  The row of the attachment.
      *
@@ -366,7 +385,27 @@ class KunenaImageOptimizer
             }
         }
 
-        return str_contains($text, $row['folder'] . '/' . $row['filename']);
+        // The address in any text, not in its own message only.
+        $places = [];
+
+        foreach (['', 'thumb/', 'raw/'] as $copy) {
+            foreach (array_unique([(string) $row['filename'], rawurlencode((string) $row['filename'])]) as $name) {
+                $places[] = $db->quote('%' . $db->escape(trim((string) $row['folder'], '/') . '/' . $copy . $name, true) . '%', false);
+            }
+        }
+
+        foreach (self::TEXTS as [$table, $column]) {
+            $query = $db->createQuery()
+                ->select('1')
+                ->from($db->quoteName($table))
+                ->where($db->quoteName($column) . ' LIKE ' . implode(' OR ' . $db->quoteName($column) . ' LIKE ', $places));
+
+            if ($db->setQuery($query, 0, 1)->loadResult()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

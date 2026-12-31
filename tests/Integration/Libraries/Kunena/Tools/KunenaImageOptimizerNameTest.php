@@ -394,4 +394,32 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([1], true)['done']);
         $this->assertFileExists(JPATH_ROOT . '/' . $this->folder . '/holiday.png');
     }
+
+    /**
+     * An image whose address is in another text of the forum keeps its name: as WebP its old file was deleted, and the other post, the
+     * signature or the announcement showed a broken image for good. It is made smaller all the same.
+     */
+    public function testAnImageWhichAnotherTextShowsKeepsItsName(): void
+    {
+        $path   = JPATH_ROOT . '/' . $this->folder . '/holiday.png';
+        $size   = filesize($path);
+        $places = [
+            ['#__kunena_messages_text', ['mesid' => 99, 'message' => 'Look: [img]https://forum.test/' . $this->folder . '/holiday.png[/img]']],
+            ['#__kunena_messages_text', ['mesid' => 98, 'message' => 'Small: [img]https://forum.test/' . $this->folder . '/thumb/holiday.png[/img]']],
+            ['#__kunena_users', ['userid' => 77, 'signature' => '[img]/' . $this->folder . '/holiday.png[/img]']],
+        ];
+
+        foreach ($places as [$table, $row]) {
+            $this->getDBDriver()->setQuery('DELETE FROM #__kunena_messages_text')->execute();
+            $this->image($path, 400, 300, [200, 30, 30], 'png');
+            clearstatcache();
+            $this->insertRow($table, $row);
+
+            $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([1], true)['done'], $table);
+            clearstatcache();
+            $this->assertSame('holiday.png', $this->fetchAll('SELECT filename FROM #__kunena_attachments WHERE id = 1')[0]['filename'], $table);
+            $this->assertFileExists($path);
+            $this->assertLessThan($size, filesize($path));
+        }
+    }
 }

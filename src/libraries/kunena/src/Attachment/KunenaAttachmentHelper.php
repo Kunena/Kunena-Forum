@@ -569,6 +569,40 @@ abstract class KunenaAttachmentHelper
     }
 
     /**
+     * The number of files of a user which wait for a message, without the old ones which the clean-up may remove (a forum on which the
+     * task does not run would stop the uploads of the user for ever).
+     *
+     * @param   integer  $userid  The user, 0 for the guests.
+     * @param   integer  $limit   No more than this number is counted.
+     *
+     * @return  integer
+     *
+     * @since   Kunena 7.1
+     */
+    public static function countPending(int $userid, int $limit): int
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->select($db->quoteName(['folder', 'filename']))
+            ->from($db->quoteName('#__kunena_attachments'))
+            ->where($db->quoteName('userid') . ' = ' . $userid)
+            ->where($db->quoteName('mesid') . ' = 0')
+            ->order($db->quoteName('id') . ' DESC')
+            ->setLimit($limit);
+        $count = 0;
+
+        foreach ((array) $db->setQuery($query)->loadObjectList() as $file) {
+            $path = JPATH_ROOT . "/{$file->folder}/{$file->filename}";
+
+            if (!KunenaPendingAttachment::mayRemove(is_file($path) ? (int) filemtime($path) : null, time())) {
+                $count++;
+            }
+        }
+
+        return $count;
+    }
+
+    /**
      * @return bool
      *
      * @since   Kunena 6.0

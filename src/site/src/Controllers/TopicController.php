@@ -34,6 +34,7 @@ use Joomla\Utilities\ArrayHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachment;
 use Kunena\Forum\Libraries\Attachment\KunenaAttachmentHelper;
+use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Controller\KunenaController;
 use Kunena\Forum\Libraries\Email\KunenaEmail;
 use Kunena\Forum\Libraries\Error\KunenaError;
@@ -711,6 +712,15 @@ class TopicController extends KunenaController
                     $category->tryAuthorise('topic.post.attachment.createimage');
                 } else {
                     $category->tryAuthorise('topic.post.attachment.createfile');
+                }
+            }
+
+            // Not in the middle of the parts of a file.
+            if ($this->input->getInt('chunkStart', 0) === 0) {
+                $limit = KunenaPendingAttachment::limit((int) $this->config->attachmentLimit, $this->me->exists());
+
+                if (KunenaAttachmentHelper::countPending((int) $this->me->userid, $limit) >= $limit) {
+                    throw new RuntimeException(Text::sprintf('COM_KUNENA_UPLOAD_ERROR_UNFINISHED', $limit), 429);
                 }
             }
 

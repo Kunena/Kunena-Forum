@@ -32,6 +32,22 @@ abstract class KunenaPendingAttachment
     public const GRACE = 86400;
 
     /**
+     * How many files a user may have waiting for a message: twice the files of a message, 50 when those have no limit (a user who
+     * uploaded file after file without posting filled the disk). The guests share one user id, so their limit is ten times as high.
+     *
+     * @param   integer  $perMessage  The option "Limit Attachments" (0 for no limit).
+     * @param   boolean  $isMember    The user is logged in.
+     *
+     * @return  integer
+     *
+     * @since   Kunena 7.1
+     */
+    public static function limit(int $perMessage, bool $isMember): int
+    {
+        return ($perMessage > 0 ? 2 * $perMessage : 50) * ($isMember ? 1 : 10);
+    }
+
+    /**
      * @param   integer|null  $fileTime  The time the file was last changed, or null when there is no file.
      * @param   integer       $now       The current time.
      * @param   integer       $grace     Seconds to leave the upload alone.

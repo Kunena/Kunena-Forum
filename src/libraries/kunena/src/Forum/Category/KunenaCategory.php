@@ -2063,7 +2063,7 @@ class KunenaCategory extends KunenaDatabaseObject
      * @return  KunenaExceptionAuthorise|null
      *
      * @throws  Exception
-     * @since   Kunena 7.1
+     * @since   Kunena 6.4.23
      */
     protected function authoriseNotIpBanned(KunenaUser $user)
     {

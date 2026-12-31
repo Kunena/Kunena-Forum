@@ -64,6 +64,7 @@ class AvatarUploadAuthorisationTest extends TestCase
         KunenaFactory::$user = new class ($exists) {
             public function __construct(private bool $exists) {}
             public function exists() { return $this->exists; }
+            public function tryAuthorise($action) { return null; }
         };
 
         $controller = new UserController();

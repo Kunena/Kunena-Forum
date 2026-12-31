@@ -1170,8 +1170,13 @@ class UserController extends KunenaController
             return;
         }
 
-        $status     = $this->app->getInput()->getInt('status', 0);
-        $me         = KunenaUserHelper::getMyself();
+        $status = $this->app->getInput()->getInt('status', 0);
+        $me     = KunenaUserHelper::getMyself();
+
+        if (!$this->mayEditStatus($me)) {
+            return;
+        }
+
         $me->status = $status;
 
         try {
@@ -1185,6 +1190,30 @@ class UserController extends KunenaController
         }
 
         $this->setRedirectBack();
+    }
+
+    /**
+     * The status follows the rule of the profile: a guest or a banned member may not change it (the text is shown with his posts).
+     *
+     * @param   KunenaUser  $me  The current user.
+     *
+     * @return  boolean
+     *
+     * @throws  Exception
+     * @since   Kunena 7.1
+     */
+    private function mayEditStatus(KunenaUser $me): bool
+    {
+        $refused = $me->tryAuthorise('edit', null, false);
+
+        if (!$refused) {
+            return true;
+        }
+
+        $this->app->enqueueMessage($refused->getMessage(), 'error');
+        $this->setRedirectBack();
+
+        return false;
     }
 
     /**
@@ -1205,8 +1234,13 @@ class UserController extends KunenaController
             return;
         }
 
-        $status_text     = $this->app->getInput()->post->getString('status_text', '');
-        $me              = KunenaUserHelper::getMyself();
+        $status_text = $this->app->getInput()->post->getString('status_text', '');
+        $me          = KunenaUserHelper::getMyself();
+
+        if (!$this->mayEditStatus($me)) {
+            return;
+        }
+
         $me->status_text = $status_text;
 
         try {
@@ -1257,6 +1291,9 @@ class UserController extends KunenaController
 
         // We are converting all exceptions into JSON.
         try {
+            // The rule of the profile: a banned member may not change it.
+            $user->tryAuthorise('edit');
+
             $caption = $this->input->getString('caption');
             $options = [
                 'filename'   => $this->input->getString('filename'),

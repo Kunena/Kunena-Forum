@@ -269,7 +269,10 @@ trait ToolsFilesTrait
             return;
         }
 
-        $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_OVERRIDES_N_REMOVED', KunenaLanguageOverrides::removeOnSite($files)), 'success');
+        // None when the file could not be written.
+        $removed = KunenaLanguageOverrides::removeOnSite($files);
+
+        $this->app->enqueueMessage(Text::plural('COM_KUNENA_TOOLS_OVERRIDES_N_REMOVED', $removed), $removed > 0 ? 'success' : 'warning');
     }
 
     /**

@@ -484,7 +484,9 @@ class KunenaLayout extends KunenaBase
         }
 
         if ($title === null) {
-            $title = KunenaParser::stripBBCode($lastTopic->last_post_message, 200, false);
+            // "Hide Replies For Guests": the first post, as in getTopicLink().
+            $hidden = !KunenaUserHelper::getMyself()->userid && KunenaConfig::getInstance()->teaser;
+            $title  = KunenaParser::stripBBCode((string) ($hidden ? $lastTopic->first_post_message : $lastTopic->last_post_message), 200, false);
 
             if (strpos($class, 'hasTooltip') !== false) {
                 // Tooltips will decode HTML and we don't want the HTML to be parsed

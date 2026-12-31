@@ -567,7 +567,10 @@ class KunenaMessage extends KunenaDatabaseObject
             $message->hold = $category->review ? (int) !$category->isAuthorised('moderate', $user) : 0;
         }
 
-        if ($fields['quote'] === true) {
+        // "Hide Replies For Guests": the quote gave a guest the text which the topic hides.
+        $hidden = !KunenaUserHelper::getMyself()->exists() && KunenaConfig::getInstance()->teaser && $this->id != $topic->first_post_id;
+
+        if ($fields['quote'] === true && !$hidden) {
             $userfromparent     = KunenaUserHelper::get($useridfromparent);
             $userfromparentname = $userfromparent->getName();
 

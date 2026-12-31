@@ -51,11 +51,15 @@ use Kunena\Forum\Libraries\Icons\KunenaIcons;
                 </small>
                 <div class="badger-left badger-info khistory"
                      data-badger="<?php echo $this->message->displayField('subject'); ?>">
+                    <?php
+                    // "Hide Replies For Guests": the teaser text and no files, as in the topic.
+                    $teaser = !KunenaFactory::getUser()->userid && $this->config->teaser && $this->message->id != $this->topic->first_post_id;
+                    ?>
                     <div class="kmessage">
-                        <p class="kmsg"><?php echo KunenaParser::parseBBCode($this->message->message, $this) ?></p>
+                        <p class="kmsg"><?php echo $teaser ? Text::_('COM_KUNENA_TEASER_TEXT') : KunenaParser::parseBBCode($this->message->message, $this) ?></p>
                     </div>
                     <?php
-                    $attachments = $this->message->getAttachments();
+                    $attachments = $teaser ? [] : $this->message->getAttachments();
                     $hasVisibleAttachments = false;
                     
                     // Filter out private attachments

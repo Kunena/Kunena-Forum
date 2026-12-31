@@ -125,7 +125,8 @@ $tile = function (array $item): void {
                     <span class="fa-solid fa-circle-arrow-up" aria-hidden="true"></span>
                     <?php echo $newVersion !== null ? Text::sprintf('COM_KUNENA_CPANEL_UPDATE_AVAILABLE', $this->escape($newVersion)) : Text::sprintf('COM_KUNENA_CPANEL_UPDATE_ADDONS_AVAILABLE', $newAddons); ?>
                 </a>
-            <?php else : ?>
+            <?php // Not without an answer: who may not see the updates of Joomla was told that the forum is up to date while an update waited. ?>
+            <?php elseif ($updateInfo) : ?>
                 <span class="kd-pill kd-pill--ok">
                     <span class="fa-solid fa-circle-check" aria-hidden="true"></span>
                     <?php echo Text::_('COM_KUNENA_CPANEL_UP_TO_DATE'); ?>

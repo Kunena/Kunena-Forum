@@ -21,6 +21,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\PluginHelper;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
+use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
@@ -580,6 +581,14 @@ class TopicsModel extends KunenaModel
             $userid = KunenaFactory::getUser($userid)->userid;
         } else {
             $userid = 0;
+        }
+
+        // The posts and the topics of a member, and who thanked whom, are the tabs of the profile: a guest who may not see the profiles got
+        // them with the id in the address. Not the user of the menu item, whom the site shows to everybody.
+        $menuUser = (int) ($this->app->getMenu()->getActive()->query['userid'] ?? 0);
+
+        if ($userid > 0 && !$this->embedded && !$this->me->exists() && !$this->config->pubProfile && $menuUser !== (int) $userid) {
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_PROFILEPAGE_NOT_ALLOWED_FOR_GUESTS'), 403);
         }
 
         $this->setState('user', $userid);

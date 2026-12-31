@@ -14,6 +14,7 @@ namespace Kunena\Tests\Integration\Component\Site\Controllers\Topic;
 
 use Joomla\CMS\Factory;
 use Joomla\Event\DispatcherInterface;
+use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
@@ -353,6 +354,27 @@ class TopicModerationTraitTest extends ControllerTestCase
         }
 
         $this->assertSame([], $this->logged());
+    }
+
+    /**
+     * With the deleted posts for the administrators only, a moderator who may delete for good does not destroy one of them.
+     */
+    public function testAModeratorDeletesNoPostForGoodWhichHeMayNotSee(): void
+    {
+        KunenaFactory::getConfig()->moderatorPermDelete = 1;
+        KunenaFactory::getConfig()->modSeeDeleted       = 0;
+        $this->task('delete', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::REPLY]);
+        $before = $this->state();
+
+        $this->task('permdelete', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::REPLY]);
+
+        $this->assertOnlyMessage('COM_KUNENA_NO_ACCESS', 'error');
+        $this->assertSame($before, $this->state());
+
+        // One which he may see goes, as the option says.
+        $this->task('permdelete', self::MODERATOR, ['id' => self::TOPIC, 'mesid' => self::LAST]);
+
+        $this->assertOnlyMessage('COM_KUNENA_POST_SUCCESS_DELETE', 'success');
     }
 
     public function testOnlyTheChosenMessageAndThenTheChosenTopicAreDeletedForGood(): void

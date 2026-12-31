@@ -809,7 +809,9 @@ trait TopicModerationTrait
         $category = $topic->getCategory();
 
         try {
-            $topic->tryAuthorise('permdelete');
+            // The message itself, not only its topic: with the deleted posts for the administrators only, a moderator who may delete for good
+            // destroyed a post of the trash which he may not see.
+            $target->tryAuthorise('permdelete');
         } catch (Exception $e) {
             $this->app->enqueueMessage($e->getMessage(), 'error');
             $this->setRedirectBack();

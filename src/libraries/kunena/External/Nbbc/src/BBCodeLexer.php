@@ -138,7 +138,10 @@ class BBCodeLexer {
             ."{$b}"
             ."(?! -- | ' | !-- | {$b}{$b} )"
             // Change made by Kunena: possessive, so an unclosed [ followed by many quotes does not backtrack until PCRE fails
-            ."(?: [^\\n\\r{$b}{$e}] | \\\" (?: (?! {$b}{$hidden} ) [^\\\"\\n\\r] )* \\\" | \\' (?: (?! {$b}{$hidden} ) [^\\'\\n\\r] )* \\' )*+"
+            // and the brackets in a quoted value ([spoiler="Chapter [3]"]) only of a tag with a value: the first part took the quotes too, so
+            // such a tag was text, and the text of the spoiler open to everybody. Not a sentence in brackets with a tag in its quotes.
+            ."(?: [^\\n\\r{$b}{$e}]*+ (?= {$e} )"
+            ." | (?= \\w++ (?: \\x20 \\w++ )?+ = ) (?: [^\\n\\r{$b}{$e}\\\"] | \\\" (?: (?! {$b} (?: \\/ | {$hidden} ) ) [^\\\"\\n\\r] )*+ \\\" )*+ )"
             // End of change made by Kunena
             ."{$e}"
 

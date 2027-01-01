@@ -117,6 +117,41 @@ class NbbcLexerTest extends UnitTestCase
      * Empty brackets, and a control character next to a bracket (it is taken out, nothing is left of it), gave ord() an empty text,
      * which is deprecated in PHP 8.5.
      */
+    /**
+     * The first token of a text which is a tag, with its value.
+     */
+    private static function tag(string $text): array
+    {
+        $lexer = new BBCodeLexer($text);
+
+        return $lexer->nextToken() === BBCode::BBCODE_TAG ? [$lexer->text, $lexer->tag['_default']] : [];
+    }
+
+    /**
+     * Brackets in a quoted value: the tag was text, and the text of a spoiler with such a title was open to everybody.
+     */
+    public function testAQuotedValueMayHaveBrackets(): void
+    {
+        $this->assertSame(['[spoiler="Chapter [3]"]', 'Chapter [3]'], self::tag('[spoiler="Chapter [3]"]He dies[/spoiler]'));
+        $this->assertSame(['[quote="Tom [x]" post=12]', 'Tom [x]'], self::tag('[quote="Tom [x]" post=12]a[/quote]'));
+        $this->assertSame(['[quote="Tom"]', 'Tom'], self::tag('[quote="Tom"]a [b="x"]'));
+    }
+
+    /**
+     * ... but a sentence in brackets is none, and a tag which hides its text is never a part of a value.
+     */
+    public function testATagInQuotesInBracketsStaysATag(): void
+    {
+        $this->assertSame('[He said &quot;<i>hello</i>&quot; to me]', self::html('[He said "[i]hello[/i]" to me]'));
+        $this->assertSame('[a=&quot;<i>hello</i>&quot; to me]', self::html('[a="[i]hello[/i]" to me]'));
+        $this->assertSame([], self::tag('[spoiler="a [hide]b"]'));
+
+        $text  = str_repeat('[a="[" "', 20000);
+        $start = microtime(true);
+        new BBCodeLexer($text);
+        $this->assertLessThan(2, microtime(true) - $start);
+    }
+
     public function testAnEmptyTokenGivesNoNoticeOfPhp(): void
     {
         $notices = [];

@@ -46,6 +46,17 @@ class CategoryControllerEmptyTitleTest extends ControllerTestCase
         $this->assertStringContainsString('layout=edit&catid=' . self::CATEGORY, (string) $this->redirect);
     }
 
+    /**
+     * "Save as Copy" went to the list of the categories, and everything which was typed was lost.
+     */
+    public function testSaveAsCopyComesBackToTheFormOfTheCategory(): void
+    {
+        $this->runTask('save2copycategory', self::ADMIN, ['catid' => self::CATEGORY, 'name' => '', 'alias' => 'typed', 'task' => 'category.save2copycategory'], 'post', 'administrator');
+
+        $this->assertOnlyMessage('COM_KUNENA_CATEGORY_MANAGER_PLEASE_SET_A_TITLE', 'error');
+        $this->assertStringContainsString('layout=edit&catid=' . self::CATEGORY, (string) $this->redirect);
+    }
+
     public function testTheCategoryIsNotLockedForTheOthers(): void
     {
         $this->runTask('save', self::ADMIN, ['catid' => self::CATEGORY, 'name' => '', 'task' => 'category.save'], 'post', 'administrator');

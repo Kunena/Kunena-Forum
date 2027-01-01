@@ -575,6 +575,17 @@ class CategoryController extends KunenaController
             $original->checkIn();
         }
 
+        // Back to the form of the category with what was typed, as the other saves, with the name and the alias of before: the next "Save" gave
+        // the category those of the copy. It went to the list, and everything was lost.
+        if ($this->refused !== null) {
+            $this->refused['name']  = $this->input->post->getString('name', '');
+            $this->refused['alias'] = $this->input->post->getString('alias', '');
+        }
+
+        if ($this->backToRefused()) {
+            return;
+        }
+
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
     }
 

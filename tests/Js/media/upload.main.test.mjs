@@ -12,12 +12,12 @@ import { lateAnswer, openPage, settle } from '../support/page.mjs';
 const tag = (id, name) => `[attachment=${id}]${name}[/attachment]`;
 
 /** The form of a message with the script started: the page, the text of the editor, the requests and the callbacks of the uploader. */
-async function form({ options = {}, text = '', messageId = '', files = {}, server = () => ({}), input = '<input id="fileupload">' } = {}) {
+async function form({ options = {}, text = '', messageId = '', files = {}, server = () => ({}), input = '<input id="fileupload">', submit = '' } = {}) {
 	const asks = [];
 	const page = openPage(`
 		<div id="kattachments-message-container"></div><div id="files"></div><div id="kattach-list"></div><div id="progress" hidden></div>
 		<div id="progress-bar"></div><button id="remove-all" hidden></button><button id="insert-all" hidden></button><button id="set-secure-all" hidden></button>
-		<button id="form_submit_button"></button><button id="form_draft_button"></button>${input}<textarea id="message"></textarea>
+		<button id="form_submit_button"${submit}></button><button id="form_draft_button"></button>${input}<textarea id="message"></textarea>
 		<input id="kmessageid" value="${messageId}"><input id="kunena_upload" value="3"><input id="postcatid"><input id="kunena_upload_files_url">`, {
 		options: {
 			'com_kunena.ckeditor_config': {},
@@ -328,10 +328,12 @@ test('an edited message opens with its files: a protected one by its hash, a pri
 });
 
 test('the uploads of a post which was refused are back, the private ones named again', async () => {
-	const page = await form({ options: { 'com_kunena.pending_files': [{ id: 7, name: 'a.png' }, { id: 8, name: 'b.png', protected: 32 }] } });
+	const page = await form({ submit: ' disabled', options: { 'com_kunena.pending_files': [{ id: 7, name: 'a.png' }, { id: 8, name: 'b.png', protected: 32 }] } });
 
 	assert.deepEqual(page.names(), ['attachments[7]', 'attachment[7]', 'attachments[8]', 'attachment[8]', 'attachment_private']);
 	assert.equal(page.byId('attachment_private').value, '8');
+	// The private one is a message too: the button stayed off until a text was typed.
+	assert.equal(page.byId('form_submit_button').disabled, false);
 });
 
 test('a file of the message which was marked private in a refused edit is still marked', async () => {

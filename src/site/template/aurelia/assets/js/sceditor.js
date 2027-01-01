@@ -34,9 +34,16 @@
 	var kunenaSubmit = function (enabled) {
 		var button = document.getElementById('form_submit_button');
 
+		// A private file is a message too (TopicController::post()): the form could not be sent without a text. Only while it is in the list of
+		// the files: an edit without anything deletes the message.
+		var privateFiles = (document.getElementById('attachment_private') || { value: '' }).value.split(',');
+		var privateFile = privateFiles.some(function (id) {
+			return id !== '' && document.getElementById('kattach-' + id);
+		});
+
 		if (button) {
 			// Not while a file is on its way (upload.main.js enables it then).
-			button.disabled = !enabled || button.dataset.kunenaUploading === '1';
+			button.disabled = (!enabled && !privateFile) || button.dataset.kunenaUploading === '1';
 		}
 	};
 

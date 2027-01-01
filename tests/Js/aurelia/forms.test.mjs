@@ -62,6 +62,18 @@ test('edit: the form can be sent when one of its editors has a text', async () =
 	assert.equal(submit.disabled, true);
 });
 
+test('edit: a private file can be sent without a text, as long as it is in the list', async () => {
+	const page = await edit({ html: EDIT + '<div id="kattach-list"><input id="kattach-7"><input id="attachment_private" value="6,7"></div>' });
+	const submit = page.byId('form_submit_button');
+
+	page.editors.message.setData('x');
+	page.editors.message.setData('');
+	assert.equal(submit.disabled, false);
+	page.byId('kattach-7').remove();
+	page.editors.message.setData('');
+	assert.equal(submit.disabled, true);
+});
+
 test('edit: a text which is typed while a file is on its way does not enable the form', async () => {
 	const page = await edit({ text: 'Old' });
 	const submit = page.byId('form_submit_button');

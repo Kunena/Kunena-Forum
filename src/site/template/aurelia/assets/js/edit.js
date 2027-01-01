@@ -355,9 +355,13 @@
 				return total + (instance ? instance.getData().length : 0);
 			}, 0);
 
+			// A private file is a message too (TopicController::post()): the form could not be sent without a text. Only while it is in the list
+			// of the files: an edit without anything deletes the message.
+			const privateFile = (byId('attachment_private')?.value ?? '').split(',').some((id) => id !== '' && byId('kattach-' + id));
+
 			if (submitButton) {
 				// Not while a file is on its way (upload.main.js enables it then).
-				submitButton.disabled = length === 0 || submitButton.dataset.kunenaUploading === '1';
+				submitButton.disabled = (length === 0 && !privateFile) || submitButton.dataset.kunenaUploading === '1';
 			}
 		};
 

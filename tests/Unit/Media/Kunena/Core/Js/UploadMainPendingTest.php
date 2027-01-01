@@ -36,6 +36,6 @@ class UploadMainPendingTest extends UnitTestCase
         // file is on its way (the post was sent without it).
         $this->assertSame(0, substr_count($script, 'setSubmit(true);'));
         $this->assertStringNotContainsString('submit.disabled = false;', $script);
-        $this->assertSame(2, substr_count($script, 'setSubmit(pending === 0);'));
+        $this->assertSame(3, substr_count($script, 'setSubmit(pending === 0);'), 'The removal, the refusal, and the private files of a refused post.');
     }
 }

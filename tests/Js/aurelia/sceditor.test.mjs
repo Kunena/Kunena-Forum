@@ -158,6 +158,17 @@ test('the form can be sent when one of the two editors has a text', () => {
 	assert.equal(open({ text: 'Old text' }).byId('form_submit_button').disabled, false);
 });
 
+test('a private file can be sent without a text, as long as it is in the list', () => {
+	const page = open({ html: '<div id="kattach-list"><input id="kattach-7"><input id="attachment_private" value="6,7"></div>' });
+	const submit = page.byId('form_submit_button');
+
+	page.editors.get('message').write('');
+	assert.equal(submit.disabled, false);
+	page.byId('kattach-7').remove();
+	page.editors.get('message').write('');
+	assert.equal(submit.disabled, true);
+});
+
 test('the text of the quick reply goes into a new message only', () => {
 	const stored = { copyKunenaeditor: 'Copied' };
 	const page = open({ stored });

@@ -734,6 +734,8 @@
 
 		if (waitingPrivate.length > 0) {
 			addPrivateIds(waitingPrivate);
+			// A private file can be sent without a text: the editors, which are ready before this answer, left the button off.
+			setSubmit(pending === 0);
 		}
 
 		show(byId('remove-all'));

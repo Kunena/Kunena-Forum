@@ -19,6 +19,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Throwable;
 
 /**
@@ -313,6 +314,13 @@ class KunenaCategoryPermissions
         foreach ($preview as $id => $change) {
             try {
                 $category = KunenaCategoryHelper::get($id);
+
+                // Another administrator has it open: the save of his form would put the old access back.
+                if ($category->isCheckedOut((int) KunenaUserHelper::getMyself()->userid)) {
+                    $result['failed']++;
+
+                    continue;
+                }
 
                 foreach ($change['fields'] as $field => $values) {
                     if (str_starts_with($field, 'params.')) {

@@ -520,7 +520,22 @@ final class KunenaMarkup
             $text,
         );
 
-        // Bold, italic and strikethrough. An underscore inside a word is not a mark.
+        // The cells of a BBCode table are texts of their own: the star in one cell was the end of the italic text of another one.
+        $parts = preg_split('~(\[/?(?:table|tr|td|th)\b[^\]]*\])~i', $text, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$text];
+
+        return implode('', array_map(static fn (string $part): string => self::emphasis($part), $parts));
+    }
+
+    /**
+     * Bold, italic and strikethrough in a text without cells, code and links.
+     *
+     * @param   string  $text  The text.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function emphasis(string $text): string
+    {
+        // An underscore inside a word is not a mark.
         // Italic text which begins with a bold part (***bold** and more*): the bold tag was opened first and closed first, and the rest was not italic.
         $text = self::replace('/(?<![\w*])\*{3}(?=[^\s*])([^*]++)(?<=\S)\*\*(?!\*)([^*]++)(?<=\S)\*(?![\w*])/', '[i][b]$1[/b]$2[/i]', $text);
         // Italic text at the end of a bold part, or all of it (**bold *both***, ***both***): the first two of the three stars closed the bold text,

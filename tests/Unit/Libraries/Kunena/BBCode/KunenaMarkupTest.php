@@ -441,6 +441,15 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * The stars of two cells of a BBCode table were the marks of italic text: both cells were empty.
+     */
+    public function testAMarkEndsInItsCell(): void
+    {
+        $this->assertSame('[table][tr][td]*[/td][td]*[/td][/tr][/table]', KunenaMarkup::toBBCode('[table][tr][td]*[/td][td]*[/td][/tr][/table]', true, false));
+        $this->assertSame('[td]*new[/td][td][b]x[/b] Price*[/td]', KunenaMarkup::toBBCode('[td]*new[/td][td]**x** Price*[/td]', true, false));
+    }
+
+    /**
      * The values of a table stay in their column: with an empty first cell in the header, and with a "\|" in the text of a cell.
      */
     public function testTheCellsOfATable(): void

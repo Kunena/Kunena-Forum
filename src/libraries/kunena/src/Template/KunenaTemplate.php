@@ -374,12 +374,13 @@ class KunenaTemplate
                 // The selector as a JavaScript text (JSON, with the quotes and the tags as codes): it stood between single
                 // quotes with only the double quote encoded, so a single quote in the setting ended the text and the rest ran
                 // as script on every page of the forum.
+                // A class name too, as the description of the setting asks for: "item-101" was looked for as a tag, and no item was active.
                 $id = json_encode((string) $this->config->activeMenuItem, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
                 $this->addScriptDeclaration(
                     "
 					document.addEventListener('DOMContentLoaded', () => {
 						let activeMenuItem = null;
-						try { activeMenuItem = document.querySelector(" . $id . "); } catch (e) { activeMenuItem = null; }
+						try { activeMenuItem = document.querySelector(" . $id . ") || document.getElementsByClassName(" . $id . ")[0]; } catch (e) { activeMenuItem = null; }
 						if (activeMenuItem) {
 							activeMenuItem.classList.add('active');
 						}

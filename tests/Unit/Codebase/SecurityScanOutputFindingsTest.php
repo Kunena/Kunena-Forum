@@ -141,6 +141,9 @@ class SecurityScanOutputFindingsTest extends UnitTestCase
         $this->assertStringContainsString('$id = json_encode((string) $this->config->activeMenuItem, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);', $source);
         $this->assertStringNotContainsString('htmlspecialchars($this->config->activeMenuItem, ENT_COMPAT', $source);
 
+        // The setting is a class name ("Active menu class name"): a selector only found nothing.
+        $this->assertStringContainsString('document.querySelector(" . $id . ") || document.getElementsByClassName(" . $id . ")[0]', $source);
+
         $encoded = json_encode(".x');alert(document.domain);//</script>", JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE);
         $this->assertStringNotContainsString("'", $encoded);
         $this->assertStringNotContainsString('<', $encoded);

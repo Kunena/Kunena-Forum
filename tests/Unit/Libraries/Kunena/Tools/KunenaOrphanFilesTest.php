@@ -13,6 +13,7 @@
 namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 
 use FilesystemIterator;
+use Generator;
 use Kunena\Forum\Libraries\Tools\KunenaOrphanFiles as O;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
@@ -110,7 +111,7 @@ class KunenaOrphanFilesTest extends UnitTestCase
     {
         $this->assertSame(
             O::find($this->root, O::ATTACHMENTS, self::used(), self::NOW),
-            O::find($this->root, O::ATTACHMENTS, (static fn (): \Generator => yield from self::used())(), self::NOW),
+            O::find($this->root, O::ATTACHMENTS, (static fn (): Generator => yield from self::used())(), self::NOW),
         );
 
         $source = Files::read('src/libraries/kunena/src/Tools/KunenaOrphanFiles.php');

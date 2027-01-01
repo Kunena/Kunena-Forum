@@ -606,8 +606,9 @@ class CategoryController extends KunenaController
         // The alias of the copy must be free, not only different from the alias of the category which is copied: a second copy got
         // the alias of the first copy (general-2), which the save of the copy refuses.
         while (KunenaCategoryHelper::getAlias($categoryId, $alias) || ($alias !== '' && KunenaRoute::resolveAlias($alias))) {
-            $name  = StringHelper::increment($name);
-            $alias = StringHelper::increment($alias, 'dash');
+            $name = StringHelper::increment($name);
+            // With room for the number: the save cuts an alias at 175 characters, which took the number off again, and no copy could be made.
+            $alias = StringHelper::increment(mb_strlen($alias) > 170 ? rtrim(mb_substr($alias, 0, 170), '-') : $alias, 'dash');
         }
 
         return [$name, $alias];

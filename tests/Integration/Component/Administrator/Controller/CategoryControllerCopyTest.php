@@ -121,6 +121,17 @@ class CategoryControllerCopyTest extends IntegrationTestCase implements DBTestIn
         $this->assertSame(['News', 'news'], $this->copy(2, 'news', 'News'));
     }
 
+    /**
+     * The save cuts an alias at 175 characters: the number of the copy was cut off, and the alias was the one of the category.
+     */
+    public function testALongAliasKeepsItsNumber(): void
+    {
+        $long = str_repeat('a', 175);
+        $this->insertRow('#__kunena_aliases', ['alias' => $long, 'type' => 'catid', 'item' => '2', 'state' => 1]);
+
+        $this->assertSame(str_repeat('a', 170) . '-2', $this->copy(2, $long, 'Long')[1]);
+    }
+
     public function testAnAliasOfAViewIsNotGivenToTheCopy(): void
     {
         $this->assertSame(['Recent (2)', 'recent-2'], $this->copy(2, 'recent', 'Recent'));

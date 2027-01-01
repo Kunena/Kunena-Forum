@@ -48,6 +48,14 @@ class UserAvatarUploadImageTest extends UnitTestCase
         $this->assertStringContainsString("\nCOM_KUNENA_UPLOAD_ERROR_AVATAR_NOT_IMAGE = \"", Files::read('src/site/language/en-GB/com_kunena.ini'));
     }
 
+    /**
+     * A type of the option which Kunena does not know as an avatar (jfif): its file was stored, and never deleted again.
+     */
+    public function testOnlyTheTypesOfAnAvatarAreAccepted(): void
+    {
+        $this->assertStringContainsString('$upload->addExtensions(array_intersect($avatarTypes, KunenaAvatarPath::EXTENSIONS));', Files::read('src/site/src/Controllers/UserController.php'));
+    }
+
     public function testTheTemporaryFileIsRemoved(): void
     {
         $branch = self::picture();

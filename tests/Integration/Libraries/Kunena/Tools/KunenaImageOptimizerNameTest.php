@@ -122,6 +122,20 @@ class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTest
         return $old;
     }
 
+    /**
+     * Only the 500 heaviest images were looked at: when none of them could be made smaller, those behind them were never reached.
+     */
+    public function testAnImageBehindTheHeaviestOnesIsReached(): void
+    {
+        $this->insertRows('#__kunena_attachments', array_map(fn (int $id): array => [
+            'id' => $id, 'mesid' => 12, 'userid' => 42, 'folder' => $this->folder, 'filetype' => 'image/png', 'filename' => "gone$id.png", 'filename_real' => '', 'size' => 99000000, 'hash' => '',
+        ], range(1001, 1500)));
+
+        $this->assertSame([1], array_map(intval(...), array_column(KunenaImageOptimizer::findOnSite()['items'], 'id')));
+        $this->assertSame([1], array_map(intval(...), array_column(KunenaImageOptimizer::findOnSite(range(1001, 1500))['items'], 'id')));
+        $this->assertSame(1, KunenaImageOptimizer::optimizeOnSite([1], false)['done']);
+    }
+
     public function testTheWebpOfAnImageDoesNotReplaceTheFileOfAnotherAttachment(): void
     {
         $other = md5_file(JPATH_ROOT . '/' . $this->folder . '/holiday.webp');

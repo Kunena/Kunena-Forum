@@ -176,12 +176,38 @@ class KunenaImageOptimizer
     public static function findOnSite(array $tried = []): array
     {
         $config    = KunenaConfig::getInstance();
-        // 0 is no limit, as in the upload: it was 100 here, and every image of the forum was overwritten by one of 100 pixels.
-        $maxWidth  = (int) $config->imageWidth > 0 ? max(100, (int) $config->imageWidth) : 0;
-        $maxHeight = (int) $config->imageHeight > 0 ? max(100, (int) $config->imageHeight) : 0;
-        $items     = [];
+        $maxWidth  = self::limit((int) $config->imageWidth);
+        $maxHeight = self::limit((int) $config->imageHeight);
+        $start     = 0;
 
-        foreach (self::rows() as $row) {
+        // The next part when none of this one can be optimized (animated, without their file): "no image to optimize" was said of the rest too.
+        do {
+            $rows   = self::rows($tried, $start);
+            $items  = self::candidates($rows, $maxWidth, $maxHeight, $tried);
+            $start += self::SCAN_LIMIT;
+        } while (!$items && \count($rows) === self::SCAN_LIMIT && $start < 10 * self::SCAN_LIMIT);
+
+        // Twenty heavy images which do not get smaller were the first ones of every run, and the images behind them were never reached.
+        usort($items, static fn (array $a, array $b): int => $a['tried'] <=> $b['tried']);
+
+        return ['maxWidth' => $maxWidth, 'maxHeight' => $maxHeight, 'items' => $items];
+    }
+
+    /**
+     * The images of these attachments which can be optimized.
+     *
+     * @param   array  $rows       The attachments (rows()).
+     * @param   int    $maxWidth   The largest width, 0 for no limit.
+     * @param   int    $maxHeight  The largest height, 0 for no limit.
+     * @param   int[]  $tried      The images which an earlier run left as they are.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function candidates(array $rows, int $maxWidth, int $maxHeight, array $tried = []): array
+    {
+        $items = [];
+
+        foreach ($rows as $row) {
             $path = JPATH_ROOT . '/' . trim((string) $row['folder'], '/') . '/' . $row['filename'];
             $info = is_file($path) ? @getimagesize($path) : false;
 
@@ -199,10 +225,7 @@ class KunenaImageOptimizer
             }
         }
 
-        // Twenty heavy images which do not get smaller were the first ones of every run, and the images behind them were never reached.
-        usort($items, static fn (array $a, array $b): int => $a['tried'] <=> $b['tried']);
-
-        return ['maxWidth' => $maxWidth, 'maxHeight' => $maxHeight, 'items' => $items];
+        return $items;
     }
 
     /**
@@ -217,13 +240,15 @@ class KunenaImageOptimizer
      */
     public static function optimizeOnSite(array $ids, bool $webp): array
     {
-        $found  = self::findOnSite();
-        $byId   = array_column($found['items'], null, 'id');
+        $ids    = \array_slice(array_values(array_unique(array_map(intval(...), $ids))), 0, self::BATCH);
+        $config = KunenaConfig::getInstance();
+        $found  = ['maxWidth' => self::limit((int) $config->imageWidth), 'maxHeight' => self::limit((int) $config->imageHeight)];
+        $byId   = $ids !== [] ? array_column(self::candidates(self::rows(ids: $ids), $found['maxWidth'], $found['maxHeight']), null, 'id') : [];
         $result = ['done' => 0, 'kept' => 0, 'failed' => 0, 'saved' => 0, 'tried' => []];
         $webp   = $webp && self::canWebp();
         $db     = Factory::getContainer()->get('DatabaseDriver');
 
-        foreach (\array_slice(array_values(array_unique(array_map(intval(...), $ids))), 0, self::BATCH) as $id) {
+        foreach ($ids as $id) {
             $row = $byId[$id] ?? null;
 
             if ($row === null) {
@@ -409,20 +434,47 @@ class KunenaImageOptimizer
     }
 
     /**
-     * The attachments which are images of a type which is optimized, the heaviest first.
+     * The largest size of an image: 0 is no limit, as in the upload. It was 100 here, and every image of the forum was overwritten by one of 100
+     * pixels.
+     *
+     * @param   int  $size  The size of the configuration.
      *
      * @since   Kunena 8.0
      */
-    private static function rows(): array
+    private static function limit(int $size): int
+    {
+        return $size > 0 ? max(100, $size) : 0;
+    }
+
+    /**
+     * The attachments which are images of a type which is optimized, the heaviest first. Those which were tried come last: with 500 of them
+     * the images behind them were never looked at.
+     *
+     * @param   int[]  $tried  The images which an earlier run left as they are.
+     * @param   int    $start  The number of images to leave out.
+     * @param   int[]  $ids    Only these attachments.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function rows(array $tried = [], int $start = 0, array $ids = []): array
     {
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery()
             ->select($db->quoteName(['a.id', 'a.mesid', 'a.userid', 'a.folder', 'a.filename', 'a.filename_real', 'a.filetype', 'a.size', 'm.thread', 'm.catid']))
             ->from($db->quoteName('#__kunena_attachments', 'a'))
             ->leftJoin($db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('a.mesid'))
-            ->whereIn('LOWER(' . $db->quoteName('a.filetype') . ')', array_keys(self::TYPES), ParameterType::STRING)
-            ->order($db->quoteName('a.size') . ' DESC');
+            ->whereIn('LOWER(' . $db->quoteName('a.filetype') . ')', array_keys(self::TYPES), ParameterType::STRING);
 
-        return (array) $db->setQuery($query, 0, self::SCAN_LIMIT)->loadAssocList();
+        if ($ids !== []) {
+            $query->whereIn($db->quoteName('a.id'), $ids);
+        }
+
+        if ($tried !== []) {
+            $query->order($db->quoteName('a.id') . ' IN (' . implode(',', array_map(intval(...), $tried)) . ') ASC');
+        }
+
+        $query->order([$db->quoteName('a.size') . ' DESC', $db->quoteName('a.id') . ' ASC']);
+
+        return (array) $db->setQuery($query, $start, self::SCAN_LIMIT)->loadAssocList();
     }
 }

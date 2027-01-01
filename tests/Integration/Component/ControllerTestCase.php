@@ -85,6 +85,13 @@ abstract class ControllerTestCase extends LibraryTestCase
     protected array $rights = [];
 
     /**
+     * The roles of the access plugin: rows with user_id, category_id and role.
+     *
+     * @var object[]
+     */
+    protected array $pluginRoles = [];
+
+    /**
      * The ids of the Super Users.
      *
      * @var int[]
@@ -250,7 +257,19 @@ abstract class ControllerTestCase extends LibraryTestCase
     private function access(): KunenaAccess
     {
         $access = new KunenaAccess();
-        $plugin = new class () {
+        $plugin = new class ($this->pluginRoles) {
+            public function __construct(private readonly array $roles)
+            {
+            }
+
+            /**
+             * The roles which the access plugin gives: the members of the moderator groups of a category.
+             */
+            public function loadCategoryRoles(): array
+            {
+                return $this->roles;
+            }
+
             /**
              * @param   KunenaCategory[]  $categories
              */

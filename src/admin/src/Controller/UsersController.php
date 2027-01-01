@@ -625,7 +625,8 @@ class UsersController extends KunenaController
             $success  = $access->setModerator($category, $user, false) && $success;
         }
 
-        if ($success) {
+        // The rights which a moderator group of a category gives him stay: they were "removed" too, and he still moderated.
+        if ($success && $access->getModeratorStatus($user) === []) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_USER_UNMODERATE_DONE'), 'success');
         } else {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_USER_MODERATE_FAILED'), 'error');

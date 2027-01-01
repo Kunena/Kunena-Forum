@@ -401,6 +401,20 @@ class UsersControllerTasksTest extends ControllerTestCase
     }
 
     /**
+     * The rights of a moderator group of a category are not the user's own: they stay, and "removed" was said.
+     */
+    public function testTheRightsOfAModeratorGroupAreNotRemoved(): void
+    {
+        $this->insertRow('#__kunena_user_categories', ['user_id' => self::SPAMMER, 'category_id' => self::OTHER_CATEGORY, 'role' => 1, 'params' => '']);
+        $this->pluginRoles = [(object) ['user_id' => self::SPAMMER, 'category_id' => self::CATEGORY, 'role' => 1]];
+
+        $this->task('unmoderate', ['cid' => [self::SPAMMER]]);
+
+        $this->assertOnlyMessage('COM_KUNENA_USER_MODERATE_FAILED', 'error');
+        $this->assertSame([], $this->categories('role'), 'His own right is gone.');
+    }
+
+    /**
      * Only an administrator of the forum gives and takes the role of a global moderator: not the administrator of one category, who
      * gives the rights of that category only.
      */

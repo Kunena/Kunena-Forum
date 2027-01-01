@@ -33,6 +33,15 @@ class ListPageLinksTest extends UnitTestCase
     }
 
     /**
+     * Page 2 of a search in one topic searched the whole forum, and page 2 of the posts in German had the posts of the page's own language.
+     */
+    public function testTheNextPageHasTheTopicAndTheLanguage(): void
+    {
+        $this->assertStringContainsString("->setAdditionalUrlParam('topic_id', ", Files::read('src/site/src/Controller/Search/Results/SearchResultsDisplay.php'));
+        $this->assertStringContainsString("->setAdditionalUrlParam('flang', \$language)", Files::read('src/site/src/Controller/Message/Listing/Recent/MessageListingRecentDisplay.php'));
+    }
+
+    /**
      * The name in the filter of the moderation log (ci-admin, j.doe) was not in the links to the other pages.
      */
     public function testTheLogKeepsTheNameOfItsFilter(): void

@@ -131,6 +131,11 @@ class SearchResultsDisplay extends KunenaControllerDisplay
             $this->pagination->setAdditionalUrlParam('searchatdate', (string) $this->state->get('query.searchatdate'));
         }
 
+        // The topic in which is searched: its name has a character which the current address does not keep, and page 2 searched the whole forum.
+        if ((int) $this->state->get('query.topic_id') > 0) {
+            $this->pagination->setAdditionalUrlParam('topic_id', (string) (int) $this->state->get('query.topic_id'));
+        }
+
         $this->ktemplate    = KunenaFactory::getTemplate();
     }
 

@@ -210,6 +210,13 @@ class MessageListingRecentDisplay extends ListDisplay
 
         $this->pagination = new KunenaPagination($finder->count(), $start, $limit);
 
+        // The language which was chosen (en-GB has a character which the current address does not keep), as the lists of topics.
+        $language = $this->input->getString('flang', '');
+
+        if (\is_string($language) && $language !== '') {
+            $this->pagination->setAdditionalUrlParam('flang', $language);
+        }
+
         // The posts of a member who is gone can still be there; without any there is no such list (a page "Recent Posts from ").
         // A member who never visited the forum has no row of the forum, but a date of registration.
         if ($user instanceof KunenaUser && !$user->exists() && !$user->registerDate && !$this->pagination->total && !$this->embedded) {

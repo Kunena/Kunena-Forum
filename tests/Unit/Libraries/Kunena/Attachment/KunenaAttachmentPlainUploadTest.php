@@ -68,7 +68,7 @@ class KunenaAttachmentPlainUploadTest extends UnitTestCase
     public function testAPictureMadeSmallerIsTurnedFirst(): void
     {
         $this->assertMatchesRegularExpression(
-            '/\$image = new KunenaImage\(\$uploadBasePath \. \$fileNameWithExt\);\s*(\/\/[^\n]*\s*)*\$image->correctImageOrientation\(\);\s*\$image = \$image->resize\(/',
+            '/\$image = new KunenaImage\(\$uploadBasePath \. \$fileNameWithExt\);\s*(\/\/[^\n]*\s*)*\$image->correctImageOrientation\(\);\s*\$image->shrink\(\(int\) \$config->imageWidth, \(int\) \$config->imageHeight\);/',
             $this->upload(),
         );
     }

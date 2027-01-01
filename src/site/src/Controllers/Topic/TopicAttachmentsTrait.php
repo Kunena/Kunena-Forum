@@ -601,7 +601,7 @@ trait TopicAttachmentsTrait
 
                         $image = new KunenaImage($uploadFile);
                         $image->correctImageOrientation();
-                        $image->resize($maxWidth, $maxHeight, false);
+                        $image->shrink((int) $this->config->imageWidth, (int) $this->config->imageHeight);
 
                         $options = ['quality' => $quality];
                         $image->toFile($uploadFile, $imageInfo->type, $options);

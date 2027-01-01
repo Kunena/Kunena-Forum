@@ -1564,7 +1564,7 @@ class KunenaAttachment extends KunenaDatabaseObject
                         // Turned as the camera held it, as the upload of the editor does: the picture made smaller loses the
                         // orientation of the camera, and a photo taken upright was stored lying on its side.
                         $image->correctImageOrientation();
-                        $image = $image->resize($maxWidth, $maxHeight, false);
+                        $image->shrink((int) $config->imageWidth, (int) $config->imageHeight);
                         $image->toFile($uploadBasePath . $fileNameWithExt, $imageInfo->type, $options);
                         unset($image);
                     } catch (Exception) {

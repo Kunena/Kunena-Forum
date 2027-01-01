@@ -272,6 +272,28 @@ class KunenaImage extends Image
     }
 
     /**
+     * Make the image smaller when it is larger than the limits, as it is now: a photo which was turned has other sizes than its file, and
+     * resize() enlarges what is smaller (a small picture with many bytes, a turned photo which fits).
+     *
+     * @param   int  $maxWidth   The largest width, 0 for no limit.
+     * @param   int  $maxHeight  The largest height, 0 for no limit.
+     *
+     * @since   Kunena 8.0
+     */
+    public function shrink(int $maxWidth, int $maxHeight): void
+    {
+        $width  = $this->getWidth();
+        $height = $this->getHeight();
+
+        $maxWidth  = $maxWidth > 0 ? $maxWidth : $width;
+        $maxHeight = $maxHeight > 0 ? $maxHeight : $height;
+
+        if ($width > $maxWidth || $height > $maxHeight) {
+            $this->resize($maxWidth, $maxHeight, false);
+        }
+    }
+
+    /**
      * Method to resize the current image. This is needed to handle GIF and PNG with transparent background because the method resize() in Joomla\CMS\Image doesn't work with that.
      *
      * @param   mixed    $width        The width of the resized image in pixels or a percentage.

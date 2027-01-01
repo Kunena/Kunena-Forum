@@ -178,6 +178,40 @@ abstract class KunenaTopicUserReadHelper
     }
 
     /**
+     * The read marks of a topic whose messages were split into a new topic: what a user has read stays read. The new topic had no marks, so its
+     * messages were new again to everybody.
+     *
+     * @param   KunenaTopic  $old  The topic which was split.
+     * @param   KunenaTopic  $new  The new topic with some of its messages.
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    public static function copy(KunenaTopic $old, KunenaTopic $new): bool
+    {
+        $db = Factory::getContainer()->get('DatabaseDriver');
+
+        try {
+            $db->setQuery(
+                'INSERT IGNORE INTO ' . $db->quoteName('#__kunena_user_read')
+                . ' (' . implode(', ', $db->quoteName(['user_id', 'topic_id', 'category_id', 'message_id', 'time'])) . ')'
+                . ' SELECT ' . $db->quoteName('user_id') . ', ' . (int) $new->id . ', ' . (int) $new->category_id . ', '
+                . $db->quoteName('message_id') . ', ' . $db->quoteName('time')
+                . ' FROM ' . $db->quoteName('#__kunena_user_read') . ' WHERE ' . $db->quoteName('topic_id') . ' = ' . (int) $old->id,
+            )->execute();
+        } catch (ExecutionFailureException $e) {
+            KunenaError::displayDatabaseError($e);
+
+            return false;
+        }
+
+        self::reloadTopic($new->id);
+
+        return true;
+    }
+
+    /**
      * The read marks of a topic which is merged into another one.
      *
      * A user who read only one of the two topics has not read the messages of the other one: his mark is put before the oldest of

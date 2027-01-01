@@ -2509,6 +2509,10 @@ class KunenaTopic extends KunenaDatabaseObject
             $this->recount();
             $target->recount();
 
+            if ($newTarget) {
+                KunenaTopicUserReadHelper::copy($this, $target);
+            }
+
             // The accepted answer goes with its question, as in a merge.
             if ($answer && $movesFirstPost && (int) KunenaMessageHelper::get($answer, true)->thread === (int) $target->id) {
                 $target->answer_id = $answer;

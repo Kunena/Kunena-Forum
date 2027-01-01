@@ -298,6 +298,19 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     }
 
     /**
+     * A reply which is split into a new topic stays read: the new topic had no marks, and it was new to everybody.
+     */
+    public function testAReplyInANewTopicStaysRead(): void
+    {
+        $this->insertRow('#__kunena_user_read', ['user_id' => 42, 'topic_id' => self::TARGET, 'category_id' => self::CATEGORY, 'message_id' => 2, 'time' => 1100]);
+
+        $new = (int) KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), '2')->id;
+
+        $this->assertNotSame(self::TARGET, $new);
+        $this->assertSame([[42, self::TARGET, self::CATEGORY, 2, 1100], [42, $new, self::OTHER_CATEGORY, 2, 1100]], $this->readMarks(true));
+    }
+
+    /**
      * A topic "moved" into its own category with "leave a shadow" (the moderate page, to change only its icon or subject) leaves no
      * shadow: a copy of the topic got its messages, and the topic became a shadow of it in the same category, listed twice.
      */

@@ -63,7 +63,7 @@ test('a reply is sent once, however often the keys are pressed', async () => {
 	const fields = { replybody: { value: 'Hello' }, replyfiles: null };
 	const names = ['call', 'notice', 'fail', 'el', 'state', 'openItem', 'load', 'panes'];
 	const sendReply = new Function(...names, `${source('send')}\n${source('sendReply')}\nreturn sendReply;`)(
-		() => new Promise((done) => { answers.push(done); }), () => {}, () => {}, (name) => fields[name], { reply: 1, drafts: {} }, () => {}, () => {}, { dataset: {} },
+		() => new Promise((done) => { answers.push(done); }), () => {}, () => {}, (name) => fields[name], { reply: 1, drafts: {}, sending: {} }, () => {}, () => {}, { dataset: {} },
 	);
 	const button = { disabled: false };
 
@@ -141,7 +141,7 @@ test('the messages of an opened conversation are all read in the list', async ()
 
 /** The inbox with two conversations (their number is the one of their only message); the answers come when the test gives them. */
 const conversations = () => {
-	const state = { reply: 0, open: 0, opening: 0, thread: 0, drafts: {} };
+	const state = { reply: 0, open: 0, opening: 0, thread: 0, drafts: {}, sending: {} };
 	const fields = {};
 	const waiting = [];
 	const panes = { dataset: {} };
@@ -199,6 +199,59 @@ test('the answer which is typed stays with its conversation, also while the one 
 	inbox.openItem(1, 'message', '');
 	inbox.answer(1);
 	assert.equal(inbox.fields.replybody.value, '');
+});
+
+test('the conversation which is opened again while its answer is on its way does not send it again', () => {
+	const inbox = conversations();
+	const sent = () => inbox.waiting.filter(([id]) => id === 'sent').length;
+
+	inbox.openItem(1, 'message', '');
+	inbox.answer(1);
+	inbox.fields.replybody.value = 'Hello';
+	inbox.sendReply(null);
+	inbox.openItem(1, 'message', '');
+	inbox.answer(1);
+	assert.equal(inbox.fields.replybody.value, 'Hello');
+	inbox.sendReply(null);
+	assert.equal(sent(), 1);
+	inbox.answer('sent');
+	assert.equal(inbox.fields.replybody.value, '');
+	inbox.fields.replybody.value = 'Again';
+	inbox.sendReply(null);
+	assert.equal(sent(), 1);
+});
+
+test('what is typed while an answer or a new message is on its way stays', () => {
+	const inbox = conversations();
+
+	inbox.openItem(1, 'message', '');
+	inbox.answer(1);
+	inbox.fields.replybody.value = 'Hello';
+	inbox.sendReply(null);
+	inbox.fields.replybody.value = 'Hello, one more thing';
+	inbox.answer('sent');
+	assert.equal(inbox.fields.replybody.value, 'Hello, one more thing');
+
+	const fields = { 'kinbox-to': { value: 'a' }, 'kinbox-subject': { value: 'b' }, 'kinbox-body': { value: 'c' } };
+	const names = ['document', 'send', 'recipientId', 'show', 'setFilter', 'load'];
+	let arrive;
+
+	new Function(...names, `${source('sendNew')}\nreturn sendNew;`)(
+		{ getElementById: (id) => fields[id] ?? null }, () => ({ then: (done) => { arrive = done; } }), () => 0, () => {}, () => {}, () => {},
+	)(null);
+	fields['kinbox-body'].value = 'The next one';
+	arrive(true);
+	assert.deepEqual([fields['kinbox-subject'].value, fields['kinbox-body'].value], ['', 'The next one']);
+});
+
+test('the choice for e-mails goes back when it is not saved', async () => {
+	const change = code.match(/target\.id === 'kinbox-email'\) \{([\s\S]*?)\n {8}\}/)[1];
+	const target = { checked: false };
+	const errors = [];
+
+	new Function('call', 'fail', 'target', change)(() => Promise.reject(new Error('Expired')), (error) => errors.push(error.message), target);
+	await new Promise((done) => { setTimeout(done, 5); });
+	assert.deepEqual([target.checked, errors], [true, ['Expired']]);
 });
 
 test('on a phone the newest message and the field for the answer come into view', () => {

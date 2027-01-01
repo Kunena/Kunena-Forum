@@ -186,7 +186,7 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
     var el = function (role) { return root.querySelector('[data-role="' + role + '"]'); };
     var panes = el('panes');
     var lang = document.documentElement.lang || undefined;
-    var state = {filter: 'all', start: 0, selected: {}, reply: 0, open: 0, opening: 0, thread: 0, drafts: {}};
+    var state = {filter: 'all', start: 0, selected: {}, reply: 0, open: 0, opening: 0, thread: 0, drafts: {}, sending: {}};
 
     // The text is also put in attributes (the link of a message, data-url): the quotes are escaped too, or a quote in the text ends the
     // attribute and what follows is an attribute of the attacker.
@@ -632,14 +632,18 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
     }
 
     function sendNew(button) {
+        // What is typed while the message is on its way is the next one: it was emptied with the sent one.
+        var ids = ['kinbox-subject', 'kinbox-body', 'kinbox-files'];
+        var sent = ids.map(function (id) { return (document.getElementById(id) || {}).value; });
+
         send({to: document.getElementById('kinbox-to').value, toid: recipientId(), subject: document.getElementById('kinbox-subject').value, body: document.getElementById('kinbox-body').value}, document.getElementById('kinbox-files'), button).then(function (ok) {
             if (ok) {
                 // Only here: an answer emptied the new message which was not sent yet.
-                ['kinbox-subject', 'kinbox-body', 'kinbox-files'].forEach(function (id) {
+                ids.forEach(function (id, index) {
                     var input = document.getElementById(id);
 
                     // No field for files when the attachments of the inbox are off.
-                    if (input) {
+                    if (input && input.value === sent[index]) {
                         input.value = '';
                     }
                 });
@@ -652,16 +656,31 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
 
     function sendReply(button) {
         var thread = state.thread;
+        var text = el('replybody').value;
 
-        send({reply: state.reply, body: el('replybody').value, subject: ''}, el('replyfiles'), button).then(function (ok) {
+        // The conversation which is opened again while its answer is on its way has a new button, and the text: it was sent twice.
+        if (state.sending[thread]) {
+            return;
+        }
+
+        state.sending[thread] = true;
+        send({reply: state.reply, body: text, subject: ''}, el('replyfiles'), button).then(function (ok) {
+            delete state.sending[thread];
+
             if (ok) {
                 notice('');
-                delete state.drafts[thread];
+
+                // What was typed after it while it was on its way stays.
+                if (state.drafts[thread] === text) {
+                    delete state.drafts[thread];
+                }
 
                 // The text is sent: it stayed, to be sent again, until the conversation was loaded. Not the one of another conversation, which
                 // was opened while it was sent.
                 if (state.thread === thread) {
-                    el('replybody').value = '';
+                    if (el('replybody').value === text) {
+                        el('replybody').value = '';
+                    }
 
                     if (panes.dataset.view === 'thread') {
                         openItem(state.reply, 'message', '');
@@ -757,7 +776,11 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
         } else if (target.dataset.role === 'replyfiles') {
             el('picked').textContent = Array.prototype.map.call(target.files, function (file) { return file.name; }).join(', ');
         } else if (target.id === 'kinbox-email') {
-            call('setmail', {value: target.checked ? 1 : 0}, true).catch(fail);
+            call('setmail', {value: target.checked ? 1 : 0}, true).catch(function (error) {
+                // Not saved: the box showed a choice which the server does not have.
+                target.checked = !target.checked;
+                fail(error);
+            });
         }
     });
 

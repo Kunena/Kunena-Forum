@@ -181,4 +181,43 @@ class KunenaTopicHelperTrashTest extends IntegrationTestCase implements DBTestIn
             array_map(static fn (array $row): array => ['id' => (int) $row['id'], 'hold' => (int) $row['hold']], $this->fetchAll('SELECT id, hold FROM #__kunena_messages WHERE thread = ' . self::TARGET . ' ORDER BY id')),
         );
     }
+
+    /**
+     * The state of a topic or of a link.
+     */
+    private function hold(int $id): int
+    {
+        return (int) $this->fetchAll('SELECT hold FROM #__kunena_topics WHERE id = ' . $id)[0]['hold'];
+    }
+
+    private function deleteAndRestoreTheTarget(): void
+    {
+        foreach ([KunenaForum::TOPIC_DELETED, KunenaForum::PUBLISHED] as $state) {
+            $this->replace(KunenaTopicHelper::class, '_instances', []);
+            $this->assertTrue(KunenaTopicHelper::get(self::TARGET)->publish($state));
+        }
+    }
+
+    /**
+     * The prune put the link of a moved topic in the trash, and the topic stayed: the link came back when its topic was deleted and restored.
+     */
+    public function testALinkWhichWasTrashedOnItsOwnStaysInTheTrash(): void
+    {
+        $this->topic(10, 0, self::TARGET, 0, self::OTHER_CATEGORY);
+        KunenaTopicHelper::trash([10]);
+        $this->deleteAndRestoreTheTarget();
+
+        $this->assertSame([0, KunenaForum::DELETED], [$this->hold(self::TARGET), $this->hold(10)]);
+        $this->assertSame('{"deletedLink":1}', $this->fetchAll('SELECT params FROM #__kunena_topics WHERE id = 10')[0]['params']);
+    }
+
+    public function testALinkWhichWasTrashedWithItsTopicComesBackWithIt(): void
+    {
+        $this->topic(10, 0, self::TARGET, 0, self::OTHER_CATEGORY);
+        KunenaTopicHelper::trash([self::TARGET, 10]);
+        $this->replace(KunenaTopicHelper::class, '_instances', []);
+        $this->assertTrue(KunenaTopicHelper::get(self::TARGET)->publish(KunenaForum::PUBLISHED));
+
+        $this->assertSame([0, 0], [$this->hold(self::TARGET), $this->hold(10)]);
+    }
 }

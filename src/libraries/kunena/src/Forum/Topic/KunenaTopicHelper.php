@@ -1246,9 +1246,13 @@ abstract class KunenaTopicHelper
         $queries[] = $query1;
 
         // Create prepared query for topics
+        // A link of a moved topic which goes without its topic is deleted on its own, as KunenaTopic::publish() does it: it came back in the
+        // category when its topic was deleted and restored later. The values of the row are read before the state is set.
+        $alone  = $db->quoteName('moved_id') . ' > 0 AND ' . $db->quoteName('moved_id') . ' NOT IN (' . $idlist . ')';
         $query2 = $db->createQuery();
         $query2->update($db->quoteName('#__kunena_topics'))
-               ->set($db->quoteName('hold') . ' = ' . KunenaForum::TOPIC_DELETED)
+               ->set($db->quoteName('params') . ' = IF(' . $alone . ', ' . $db->quote('{"deletedLink":1}') . ', ' . $db->quoteName('params') . ')')
+               ->set($db->quoteName('hold') . ' = IF(' . $alone . ', ' . KunenaForum::DELETED . ', ' . KunenaForum::TOPIC_DELETED . ')')
                ->where($db->quoteName('id') . ' IN (' . $idlist . ')');
         $queries[] = $query2;
 

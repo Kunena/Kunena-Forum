@@ -158,7 +158,8 @@ class BBCodeLexer {
             // End of change made by Kunena
 
             // Match five or more hyphens as a special token, which gets returned as a [rule] tag.
-            ."| -----+"
+            // Changed by Kunena: not inside a word, an address with such hyphens was cut in two.
+            ."| (?<![^\\s\\]]) -----+ | -----+ (?![^\\s\\[])"
 
             // Match newlines, in all four possible forms.
             ."| \\x0D\\x0A | \\x0A\\x0D | \\x0D | \\x0A"

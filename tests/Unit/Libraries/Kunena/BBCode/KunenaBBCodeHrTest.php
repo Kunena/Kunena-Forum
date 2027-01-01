@@ -56,6 +56,22 @@ class KunenaBBCodeHrTest extends UnitTestCase
         $this->assertStringNotContainsString('[hr]', $html);
     }
 
+    /**
+     * Five hyphens are a line too, but not inside a word: an address with them was cut in two.
+     */
+    public function testHyphensInAnAddressAreNoLine(): void
+    {
+        $parser = new BBCode(self::bare(KunenaBBCodeLibrary::class));
+
+        foreach (['red-----blue', 'red--------blue'] as $word) {
+            $this->assertSame($word, trim($parser->Parse($word)));
+        }
+
+        foreach (["a\n-----\nb", 'a ------ b', 'Title-----', '[b]a[/b]-----[b]b[/b]', '-----'] as $text) {
+            $this->assertSame(1, substr_count($parser->Parse($text), '<hr'), $text);
+        }
+    }
+
     public function testThePlainTextHasALine(): void
     {
         $parser = new BBCode(self::bare(KunenaBBCodeLibrary::class));

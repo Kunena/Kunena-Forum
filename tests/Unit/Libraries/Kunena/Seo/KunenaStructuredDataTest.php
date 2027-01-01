@@ -448,6 +448,11 @@ class KunenaStructuredDataTest extends UnitTestCase
 
     public function testAnEmptyRegisterDateIsNoDateCreated(): void
     {
+        // The page gives both choices of the forum: the number of posts stayed in the page without "Show User Statistics".
+        $page = Files::read('src/site/src/Controller/User/Item/UserItemDisplay.php');
+        $this->assertStringContainsString("'joinDate' => (bool) \$this->config->userlistJoinDate,", $page);
+        $this->assertStringContainsString("'posts'    => (bool) \$this->config->showUserStats,", $page);
+
         $data = KunenaStructuredData::profilePage($this->profile(['registerDate' => '0000-00-00 00:00:00']), ['joinDate' => true]);
 
         $this->assertArrayNotHasKey('dateCreated', $data);

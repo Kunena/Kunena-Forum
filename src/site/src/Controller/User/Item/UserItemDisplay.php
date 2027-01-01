@@ -252,12 +252,13 @@ class UserItemDisplay extends KunenaControllerDisplay
         }
 
         // The structured data is for the search engines, which read the forum as a guest: nothing of a profile which a guest may
-        // not see, and the date of the registration where the profile shows it to everybody.
+        // not see, and the date of the registration and the number of posts where the profile shows them to everybody.
         if ($this->isVisibleToGuests()) {
             $this->setStructuredData(KunenaStructuredData::profilePage($this->profile, [
                 'url'      => (string) $this->profile->getURL(false),
                 'image'    => $this->uploadedAvatar(),
                 'joinDate' => (bool) $this->config->userlistJoinDate,
+                'posts'    => (bool) $this->config->showUserStats,
             ]));
         }
 

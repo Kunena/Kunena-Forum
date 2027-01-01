@@ -164,6 +164,10 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         // A name of its own: "kunena_user_topics" is the domain of the topics he started, an export had it twice.
         $domains[] = $this->createKunenaTableDomain('topic_subscriptions', '#__kunena_user_topics', 'user_id', $user->id);
 
+        // And which topics he read, and his visits: deleted by the removal, and not in the export.
+        $domains[] = $this->createKunenaTableDomain('read', '#__kunena_user_read', 'user_id', $user->id);
+        $domains[] = $this->createKunenaTableDomain('sessions', '#__kunena_sessions', 'userid', $user->id);
+
         // The messages which he reported (plugin Kunena - Reports), without the other reporters.
         $reports = $this->createDomain('kunena_user_reports', 'kunena_user_reports_data');
 

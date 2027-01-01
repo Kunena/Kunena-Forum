@@ -255,6 +255,22 @@ class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * Which topics he read, and his visits: the removal deletes both, the export had neither.
+     */
+    public function testTheExportHasWhatHeReadAndHisVisits(): void
+    {
+        foreach ([self::USER => 11, self::OTHER => 12] as $user => $topic) {
+            $this->insertRow('#__kunena_user_read', ['user_id' => $user, 'topic_id' => $topic, 'category_id' => 2, 'message_id' => 5, 'time' => 1000]);
+            $this->insertRow('#__kunena_sessions', ['userid' => $user, 'lasttime' => $topic, 'currvisit' => 2000]);
+        }
+
+        $items = $this->export()['items'];
+
+        $this->assertSame([11], array_map(intval(...), array_column($items['kunena_user_read'] ?? [], 'topic_id')));
+        $this->assertSame([11], array_map(intval(...), array_column($items['kunena_user_sessions'] ?? [], 'lasttime')));
+    }
+
+    /**
      * Every domain once: the topics which he started and the rows of his topics (subscriptions, favourites) had the same name.
      */
     public function testEveryDomainHasANameOfItsOwn(): void

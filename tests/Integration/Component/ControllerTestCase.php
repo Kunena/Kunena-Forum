@@ -421,7 +421,9 @@ abstract class ControllerTestCase extends LibraryTestCase
         try {
             $controller->{$task}();
         } finally {
-            $this->redirect = (new ReflectionProperty($controller, 'redirect'))->getValue($controller);
+            $redirect = (new ReflectionProperty($controller, 'redirect'))->getValue($controller);
+            // Some tasks redirect to false, which is no address.
+            $this->redirect = $redirect === null ? null : (string) $redirect;
         }
     }
 

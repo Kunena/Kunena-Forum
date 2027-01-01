@@ -306,6 +306,19 @@ class CategoryController extends KunenaController
             }
         }
 
+        // The category of the form was deleted meanwhile (in another tab, or by another administrator): the save made an empty category with its id, and
+        // said that it was saved. What was typed goes into the form of a new one.
+        if (!$category->exists() && (int) ($post['catid'] ?? 0) > 0) {
+            $this->refused = ['id' => 0, 'translations' => $translations] + array_diff_key($post, array_flip(self::NOT_BY_FORM));
+            $this->app->enqueueMessage(
+                Text::sprintf('COM_KUNENA_A_CATEGORY_SAVE_FAILED', (int) $post['catid'], Text::sprintf('COM_KUNENA_A_CATEGORY_DELETED', $this->escape((string) $post['name']))),
+                'error',
+            );
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return false;
+        }
+
         if ($category->exists() && !$category->isAuthorised('admin')) {
             // Category exists and user is not admin in category
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_CATEGORY_NO_ADMIN', $this->escape($category->name)), 'error');

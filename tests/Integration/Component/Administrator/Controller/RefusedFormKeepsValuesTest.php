@@ -141,6 +141,27 @@ class RefusedFormKeepsValuesTest extends ControllerTestCase
         $this->assertSame([], $this->fetchAll("SELECT id FROM #__kunena_categories WHERE description = 'A long text'"));
     }
     /**
+     * The category was deleted in another tab: it came back empty, with its old id, and "saved".
+     */
+    #[TestWith(['save'])]
+    #[TestWith(['apply'])]
+    public function testADeletedCategoryDoesNotComeBack(string $task): void
+    {
+        $this->class      = CategoryController::class;
+        $this->superUsers = [10];
+        $this->user(10);
+        $this->insertRow('#__kunena_user_categories', ['user_id' => 10, 'category_id' => 0, 'role' => 2, 'params' => '']);
+        // All the texts of the form: the table has no default for them.
+        $this->runTask($task, 10, ['task' => "category.$task", 'catid' => 77, 'parentid' => self::SECTION, 'name' => 'Typed', 'alias' => 'typed', 'description' => 'A long text', 'accesstype' => 'joomla.level',
+            'icon' => '', 'headerdesc' => '', 'class_sfx' => '', 'topictemplate' => ''], 'post', 'administrator');
+
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_categories WHERE id = 77'));
+        $this->assertSame([['COM_KUNENA_A_CATEGORY_SAVE_FAILED', 'error']], $this->messages);
+        $this->assertStringContainsString('view=category&layout=create', (string) $this->redirect);
+        $category = $this->categoryForm(0)->getAdminCategory();
+        $this->assertSame([0, 'Typed', 'A long text'], [(int) $category->id, $category->name, $category->description]);
+    }
+    /**
      * Another administrator has the category open: the form says nothing about it, and the save lost the text.
      */
     public function testACategoryWhichAnotherAdministratorHasOpenKeepsWhatWasTyped(): void

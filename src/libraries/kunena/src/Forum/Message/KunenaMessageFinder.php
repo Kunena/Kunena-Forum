@@ -26,6 +26,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicListPreload;
+use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\User\KunenaUser;
 
 /**
@@ -319,6 +320,26 @@ class KunenaMessageFinder extends KunenaFinder
 
         if ($userids !== []) {
             $this->query->where($this->db->quoteName('a.userid') . ' NOT IN (' . implode(',', $userids) . ')');
+        }
+
+        return $this;
+    }
+
+    /**
+     * Leave out the messages of the topics which the lists of the page leave out on a multilingual site: those of another language.
+     *
+     * @return  $this
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function filterByLanguage(): self
+    {
+        $language = KunenaMultilanguage::getListed();
+
+        if ($language !== 'all') {
+            $this->query->where($this->db->quoteName('a.thread') . ' NOT IN (SELECT ' . $this->db->quoteName('id') . ' FROM ' . $this->db->quoteName('#__kunena_topics')
+                . ' WHERE ' . $this->db->quoteName('language') . ' NOT IN (' . $this->db->quote(KunenaMultilanguage::ALL) . ', ' . $this->db->quote($language) . '))');
         }
 
         return $this;

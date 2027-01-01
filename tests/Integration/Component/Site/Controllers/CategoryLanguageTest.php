@@ -18,11 +18,14 @@ use Joomla\CMS\Language\Language;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Administrator\Controller\CategoryController;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageFinder;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\Tools\KunenaCategoryTransfer;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use Kunena\Tests\Unit\Support\Files;
 
 /**
  * The language of the categories and of their topics, on a site with three languages.
@@ -125,6 +128,29 @@ class CategoryLanguageTest extends ControllerTestCase
         }
 
         $this->assertSame(1, array_sum($seen), json_encode($seen));
+    }
+    /**
+     * The recent posts: those of the French topics were in the list of an English page, not in its feed.
+     */
+    public function testTheRecentPostsAreOfTheLanguageOfThePage(): void
+    {
+        $this->topic(1, self::CATEGORY, 'en-GB');
+        $this->topic(2, self::CATEGORY, '*');
+        $this->topic(3, self::CATEGORY, 'fr-FR');
+        $seen = [];
+
+        foreach (['en-GB', 'fr-FR'] as $tag) {
+            $this->on($tag, 11, static function () use (&$seen, $tag): void {
+                $finder     = (new KunenaMessageFinder())->filterByHold([0])->filterByLanguage()->filterByUserAccess(KunenaUserHelper::getMyself());
+                $seen[$tag] = array_map(static fn ($message): int => (int) $message->thread, array_values($finder->order('id', 1)->find()));
+                sort($seen[$tag]);
+            });
+        }
+
+        $this->assertSame(['en-GB' => [1, 2], 'fr-FR' => [2, 3]], $seen);
+        // The list needs a whole site: its code is read.
+        $source = Files::read('src/site/src/Controller/Message/Listing/Recent/MessageListingRecentDisplay.php');
+        $this->assertMatchesRegularExpression('/filterOutAuthors\([^\n]+\n[^\n]*\n\s*\$finder->filterByLanguage\(\);/', $source);
     }
     /**
      * The "moved" link left by a move into a category of one language.

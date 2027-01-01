@@ -184,6 +184,8 @@ class MessageListingRecentDisplay extends ListDisplay
                 // this user are hidden for you", as the topic lists leave them out). The posts of one user stay when he is chosen.
                 if (!$user instanceof KunenaUser) {
                     $finder->filterOutAuthors(KunenaUserIgnore::getIgnored((int) KunenaUserHelper::getMyself()->userid));
+                    // Nor those of the topics in another language, as the feed of this list, the lists of topics and the search.
+                    $finder->filterByLanguage();
                 }
 
                 // The option "Deleted Topics" of the menu item, which nothing read.

@@ -298,6 +298,22 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
     }
 
     /**
+     * The waiting messages of the merged topic (2000) are not shown: what the readers of the target have read (3000) stays read.
+     */
+    public function testAWaitingTopicMakesNothingNewInTheTarget(): void
+    {
+        $this->insertRows('#__kunena_user_read', [
+            ['user_id' => 42, 'topic_id' => self::TARGET, 'category_id' => self::CATEGORY, 'message_id' => 2, 'time' => 3000],
+            ['user_id' => 43, 'topic_id' => self::TARGET, 'category_id' => self::CATEGORY, 'message_id' => 2, 'time' => 3000],
+            ['user_id' => 43, 'topic_id' => self::UNAPPROVED, 'category_id' => self::CATEGORY, 'message_id' => 10, 'time' => 2000],
+        ]);
+
+        KunenaTopicHelper::get(self::UNAPPROVED)->move(KunenaTopicHelper::get(self::TARGET));
+
+        $this->assertSame([[42, self::TARGET, self::CATEGORY, 2, 3000], [43, self::TARGET, self::CATEGORY, 2, 3000]], $this->readMarks(true));
+    }
+
+    /**
      * A reply which is split into a new topic stays read: the new topic had no marks, and it was new to everybody.
      */
     public function testAReplyInANewTopicStaysRead(): void

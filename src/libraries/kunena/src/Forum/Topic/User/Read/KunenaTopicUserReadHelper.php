@@ -221,18 +221,20 @@ abstract class KunenaTopicUserReadHelper
      * @param   KunenaTopic  $new           The topic which it is merged into.
      * @param   int          $newFirstTime  The time of the first message of $new before the merge (its first post can be one of
      *                                      $old after it); 0 when it is not known.
+     * @param   bool         $shown         The messages of $old are shown in $new. Those of a topic which waits for approval or is deleted are not:
+     *                                      they are not new to the readers of $new, whose marks stay.
      *
      * @since   Kunena 6.0
      *
      * @throws Exception
      */
-    public static function merge(KunenaTopic $old, KunenaTopic $new, int $newFirstTime = 0): bool
+    public static function merge(KunenaTopic $old, KunenaTopic $new, int $newFirstTime = 0, bool $shown = true): bool
     {
         $db       = Factory::getContainer()->get('DatabaseDriver');
         $oldFirst = (int) $old->first_post_time;
 
         // The users who read only the topic into which the other one is merged: the messages of the other one are new to them.
-        if ($oldFirst > 0) {
+        if ($shown && $oldFirst > 0) {
             $query0 = $db->createQuery();
             $query0->update($db->quoteName('#__kunena_user_read', 'ur'))
                 ->leftJoin($db->quoteName('#__kunena_user_read', 'o') . ' ON ' . $db->quoteName('o.user_id') . ' = ' . $db->quoteName('ur.user_id') . ' AND ' . $db->quoteName('o.topic_id') . ' = ' . $db->quote($old->id))
@@ -265,7 +267,10 @@ abstract class KunenaTopicUserReadHelper
             ->set($db->quoteName('ur.time') . ' = LEAST(o.time, ur.time)')
             ->where($db->quoteName('ur.topic_id') . ' = ' . $db->quote($new->id))
             ->where($db->quoteName('o.topic_id') . ' = ' . $db->quote($old->id));
-        $queries[] = $query2;
+
+        if ($shown) {
+            $queries[] = $query2;
+        }
 
         // Delete all user topics from the shadow topic
         $query3 = $db->createQuery();

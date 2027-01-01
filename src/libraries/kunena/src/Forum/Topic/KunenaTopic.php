@@ -2496,7 +2496,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
             // And the read marks: they stayed on the shadow of the merged topic. A user who read both keeps the earlier of his two
             // marks, so that what he has not read is still new to him.
-            KunenaTopicUserReadHelper::merge($this, $target, $targetFirstTime);
+            KunenaTopicUserReadHelper::merge($this, $target, $targetFirstTime, $published || $sameState);
 
             // Remove topic and posts from the old category
             $this->getCategory()->update($this, $published ? -1 : 0, $published ? -$this->posts : 0);

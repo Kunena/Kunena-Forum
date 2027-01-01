@@ -31,6 +31,7 @@ use Kunena\Forum\Libraries\Integration\KunenaActivity;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\MockObject\Stub;
 use ReflectionClass;
 use ReflectionProperty;
@@ -324,6 +325,41 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
 
         $this->assertNotSame(self::TARGET, $new);
         $this->assertSame([[42, self::TARGET, self::CATEGORY, 2, 1100], [42, $new, self::OTHER_CATEGORY, 2, 1100]], $this->readMarks(true));
+    }
+
+    /**
+     * The last two posts have the same second: the move gives the last one the next second, and its topic (and category) kept the old one, so
+     * the post was later than the mark of everybody who read the topic: new again at every visit.
+     */
+    #[TestWith([false])]
+    #[TestWith([true])]
+    public function testTheTimeOfTheLastPostIsThatOfItsMessage(bool $shadow): void
+    {
+        $this->insertRow('#__kunena_messages', ['id' => 3, 'parent' => 1, 'thread' => self::TARGET, 'catid' => self::CATEGORY, 'subject' => 'Target', 'time' => 1100, 'hold' => 0]);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET posts = 3, last_post_id = 3 WHERE id = ' . self::TARGET)->execute();
+
+        $id = (int) KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), false, $shadow)->id;
+
+        $this->assertSame(1101, (int) $this->fetchAll('SELECT time FROM #__kunena_messages WHERE id = 3')[0]['time']);
+        $this->assertSame(1101, (int) $this->fetchAll("SELECT last_post_time FROM #__kunena_topics WHERE id = $id")[0]['last_post_time']);
+        $this->assertSame(1101, (int) $this->fetchAll('SELECT last_post_time FROM #__kunena_categories WHERE id = ' . self::OTHER_CATEGORY)[0]['last_post_time']);
+    }
+
+    /**
+     * The same after a merge, when the last posts of both topics have the same second.
+     */
+    public function testTheTimeOfTheLastPostOfAMergeIsThatOfItsMessage(): void
+    {
+        $this->secondTopic();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET time = 3100 WHERE id = 2')->execute();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET last_post_time = 3100 WHERE id = ' . self::TARGET)->execute();
+
+        KunenaTopicHelper::get(8)->move(KunenaTopicHelper::get(self::TARGET));
+
+        $this->assertSame(
+            [21, 3101],
+            array_map(intval(...), array_values($this->fetchAll('SELECT last_post_id, last_post_time FROM #__kunena_topics WHERE id = ' . self::TARGET)[0])),
+        );
     }
 
     /**

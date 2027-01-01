@@ -2318,6 +2318,16 @@ class KunenaTopic extends KunenaDatabaseObject
             . ' ORDER BY ' . $this->_db->quoteName('time') . ' ASC, ' . $this->_db->quoteName('id') . ' ASC';
         $this->_db->setQuery($query)->execute();
 
+        // A whole topic is not counted again below: it takes the new times of its first and last post from the update above. With the old one a
+        // last post of the same second as the one before it was later than its topic, and stayed new to everybody at every visit.
+        if (!$ids) {
+            $this->takePostTimes($target);
+
+            if ($target !== $this && $target->takePostTimes($target) && !empty($categoryTarget)) {
+                $target->save(false);
+            }
+        }
+
         // Keep the poll with the old topic: for a split into a new topic only (the copy has the poll of the old topic). It emptied the
         // poll of the target in any move: a topic moved alone lost its poll, a merge the poll of the target topic.
         if ($keep_poll && $newTarget && $ids) {
@@ -2533,6 +2543,37 @@ class KunenaTopic extends KunenaDatabaseObject
         KunenaTransaction::after(fn () => KunenaFactory::getActivityIntegration()->onAfterMove($this, $categoryFrom, $target));
 
         return $target;
+    }
+
+    /**
+     * Take the times of the first and the last post from the messages.
+     *
+     * @param   KunenaTopic  $topic  The topic which has the messages now.
+     *
+     * @return  boolean  Was a time another one?
+     *
+     * @since   Kunena 8.0
+     */
+    private function takePostTimes(self $topic): bool
+    {
+        $times = $this->_db->setQuery(
+            $this->_db->createQuery()
+                ->select($this->_db->quoteName(['id', 'time']))
+                ->from($this->_db->quoteName('#__kunena_messages'))
+                ->where($this->_db->quoteName('thread') . ' = ' . (int) $topic->id)
+                ->whereIn($this->_db->quoteName('id'), [(int) $this->first_post_id, (int) $this->last_post_id]),
+        )->loadAssocList('id', 'time');
+        $first = (int) ($times[$this->first_post_id] ?? $this->first_post_time);
+        $last  = (int) ($times[$this->last_post_id] ?? $this->last_post_time);
+
+        if ($first === (int) $this->first_post_time && $last === (int) $this->last_post_time) {
+            return false;
+        }
+
+        $this->first_post_time = $first;
+        $this->last_post_time  = $last;
+
+        return true;
     }
 
     /**

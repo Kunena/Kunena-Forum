@@ -54,7 +54,7 @@ class KunenaPagination
     public mixed $total = null;
 
     /**
-     * @var    integer  Prefix used for request variables.
+     * @var    string   Prefix used for request variables.
      * @since  1.6
      */
     public mixed $prefix = null;
@@ -72,13 +72,13 @@ class KunenaPagination
     public mixed $pagesStop = null;
 
     /**
-     * @var    integer  Current page
+     * @var    float|integer  Current page
      * @since  3.0
      */
     public mixed $pagesCurrent = null;
 
     /**
-     * @var    integer  Total number of pages
+     * @var    float|integer  Total number of pages
      * @since  3.0
      */
     public mixed $pagesTotal = null;

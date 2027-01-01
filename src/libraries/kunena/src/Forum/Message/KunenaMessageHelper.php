@@ -44,7 +44,7 @@ use stdClass;
 abstract class KunenaMessageHelper
 {
     /**
-     * @var     KunenaMessage[]
+     * @var     array<KunenaMessage|null>
      * @since   Kunena 6.0
      */
     protected static mixed $_instances = [];

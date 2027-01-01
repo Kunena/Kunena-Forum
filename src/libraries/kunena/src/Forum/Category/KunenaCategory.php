@@ -217,7 +217,7 @@ class KunenaCategory extends KunenaDatabaseObject
     public mixed $alias = null;
 
     /**
-     * @var     string
+     * @var     array|string
      * @since   Kunena 6.0
      */
     public mixed $accessname = null;

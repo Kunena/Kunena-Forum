@@ -61,7 +61,7 @@ class Display extends KunenaControllerDisplay
     public mixed $page = null;
 
     /**
-     * @var     KunenaLayout
+     * @var     KunenaLayout|string
      * @since   Kunena 6.0
      */
     public mixed $content = null;

@@ -52,6 +52,14 @@ class KunenaView extends HtmlView
     public $document;
 
     /**
+     * The files of the layout, by name (Joomla has one file here).
+     *
+     * @var     array|string|null
+     * @since   Kunena 8.0
+     */
+    protected $_template;
+
+    /**
      * @var     CMSApplication|null
      * @since   Kunena 6.0
      */

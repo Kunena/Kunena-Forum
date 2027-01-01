@@ -16,7 +16,6 @@ namespace Kunena\Forum\Libraries\Controller;
 \defined('_JEXEC') or die();
 
 use Exception;
-use Joomla\Application\AbstractApplication;
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Factory;
 use Joomla\Input\Input;
@@ -35,7 +34,7 @@ abstract class KunenaControllerBase implements Serializable
     /**
      * The application object.
      *
-     * @var     AbstractApplication
+     * @var     CMSApplicationInterface
      * @since   Kunena 6.0
      */
     protected mixed $app = null;
@@ -116,7 +115,7 @@ abstract class KunenaControllerBase implements Serializable
     /**
      * Get the application object.
      *
-     * @return  AbstractApplication  The application object.
+     * @return  CMSApplicationInterface  The application object.
      *
      * @since   Kunena 6.0
      */

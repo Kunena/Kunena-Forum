@@ -29,6 +29,7 @@ use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
 use Joomla\String\StringHelper;
+use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
@@ -81,7 +82,7 @@ abstract class KunenaRoute
     public static array $parsevars = ['do' => 1, 'task' => 1, 'mode' => 1, 'catid' => 1, 'id' => 1, 'mesid' => 1, 'userid' => 1, 'page' => 1, 'sel' => 1];
 
     /**
-     * @var     integer
+     * @var     float|integer
      * @since   Kunena 6.0
      */
     public static mixed $time = 0;
@@ -93,7 +94,7 @@ abstract class KunenaRoute
     public static mixed $adminApp = false;
 
     /**
-     * @var     boolean
+     * @var     KunenaConfig|false
      * @since   Kunena 6.0
      */
     public static mixed $config = false;
@@ -111,7 +112,7 @@ abstract class KunenaRoute
     public static mixed $menu = false;
 
     /**
-     * @var     boolean
+     * @var     MenuItem|false|null
      * @since   Kunena 6.0
      */
     public static mixed $default = false;

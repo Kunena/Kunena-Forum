@@ -45,7 +45,7 @@ class UserEditAvatarDisplay extends UserEditDisplay
     public mixed $galleries = null;
 
     /**
-     * @var     object
+     * @var     array
      * @since   Kunena 6.0
      */
     public mixed $galleryOptions = null;

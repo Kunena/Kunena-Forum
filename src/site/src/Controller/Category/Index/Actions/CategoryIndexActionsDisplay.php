@@ -24,7 +24,6 @@ use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Event\KunenaGetButtonsEvent;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
-use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Layout\KunenaLayout;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
@@ -42,13 +41,13 @@ class CategoryIndexActionsDisplay extends KunenaControllerDisplay
     public mixed $template = null;
 
     /**
-     * @var     KunenaTopic
+     * @var     KunenaCategory
      * @since   Kunena 6.0
      */
     public mixed $category = null;
 
     /**
-     * @var     array
+     * @var     Registry
      * @since   Kunena 6.0
      */
     public mixed $categoryButtons = null;

@@ -36,7 +36,7 @@ class WidgetMenuDisplay extends KunenaControllerDisplay
     public mixed $basemenu = null;
 
     /**
-     * @var     object
+     * @var     array
      * @since   Kunena 6.0
      */
     public mixed $list = null;

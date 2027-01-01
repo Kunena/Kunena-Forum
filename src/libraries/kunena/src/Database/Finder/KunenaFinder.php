@@ -65,7 +65,7 @@ abstract class KunenaFinder
     protected mixed $start = 0;
 
     /**
-     * @var     integer
+     * @var     integer|string|null
      * @since   Kunena 6.0
      */
     protected mixed $limit = 20;

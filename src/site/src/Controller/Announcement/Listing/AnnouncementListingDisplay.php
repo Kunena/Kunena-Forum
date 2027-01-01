@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site\Controller\Announcement\Listing;
 use Exception;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
+use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncement;
 use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncementHelper;
 use Kunena\Forum\Libraries\Pagination\KunenaPagination;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
@@ -30,13 +31,13 @@ use RuntimeException;
 class AnnouncementListingDisplay extends KunenaControllerDisplay
 {
     /**
-     * @var     string
+     * @var     KunenaAnnouncement[]
      * @since   Kunena 6.0
      */
     public mixed $announcements = null;
 
     /**
-     * @var     boolean
+     * @var     KunenaPagination
      * @since   Kunena 6.0
      */
     public mixed $pagination = null;

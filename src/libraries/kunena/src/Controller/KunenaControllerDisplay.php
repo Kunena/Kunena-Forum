@@ -49,7 +49,7 @@ abstract class KunenaControllerDisplay extends KunenaControllerBase implements S
     public mixed $output = null;
 
     /**
-     * @var     string
+     * @var     integer|string
      * @since   Kunena 6.0
      */
     public mixed $layout = 'default';

@@ -46,7 +46,7 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
     public mixed $topic = null;
 
     /**
-     * @var     array
+     * @var     Registry
      * @since   Kunena 6.0
      */
     public mixed $topicButtons = null;

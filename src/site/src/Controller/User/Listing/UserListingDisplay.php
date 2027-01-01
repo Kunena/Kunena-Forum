@@ -53,13 +53,13 @@ class UserListingDisplay extends KunenaControllerDisplay
     public mixed $total = null;
 
     /**
-     * @var     object
+     * @var     array
      * @since   Kunena 6.0
      */
     public mixed $users = null;
 
     /**
-     * @var     integer
+     * @var     KunenaPagination
      * @since   Kunena 6.0
      */
     public mixed $pagination = null;

@@ -36,7 +36,7 @@ use RuntimeException;
 abstract class KunenaAttachmentHelper
 {
     /**
-     * @var     KunenaAttachment[]
+     * @var     array<KunenaAttachment|null>
      * @since   Kunena 6.0
      */
     protected static mixed $_instances = [];

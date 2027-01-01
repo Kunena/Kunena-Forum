@@ -24,6 +24,7 @@ use Joomla\Database\DatabaseInterface;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Html\KunenaIpLocation;
@@ -46,7 +47,7 @@ class TopicItemMessageDisplay extends KunenaControllerDisplay
     public mixed $me = null;
 
     /**
-     * @var     string
+     * @var     KunenaMessage
      * @since   Kunena 6.0
      */
     public $message;

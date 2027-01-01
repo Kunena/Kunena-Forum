@@ -70,7 +70,7 @@ class KunenaTemplate
     public mixed $name = null;
 
     /**
-     * @var     object
+     * @var     array|Registry
      * @since   Kunena 6.0
      */
     public mixed $params = [];

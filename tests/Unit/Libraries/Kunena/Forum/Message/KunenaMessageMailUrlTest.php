@@ -23,11 +23,14 @@ use Joomla\Database\DatabaseInterface;
 use Joomla\Database\DatabaseQuery;
 use Joomla\DI\Container;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Libraries\Api\KunenaApi;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\Tools\KunenaModerationQueue;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
@@ -132,6 +135,29 @@ class KunenaMessageMailUrlTest extends UnitTestCase
     public function testTheLinkOfTheSchedulerHasTheLanguageOfTheCategory(): void
     {
         $this->assertSame(self::LINK . '&lang=fr', $this->message(SiteApplication::class, true, 'fr-FR')->getMailUrl());
+    }
+
+    /**
+     * The addresses of the API: the router gave the page of the forum in any language.
+     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    #[TestWith(['fr-FR', '&lang=fr'])]
+    #[TestWith(['*', ''])]
+    public function testTheAddressOfTheApiHasTheLanguageOfTheCategory(string $language, string $expected): void
+    {
+        $category = $this->message(AdministratorApplication::class, true, $language)->getCategory();
+        $topic    = $this->getStubBuilder(KunenaTopic::class)->disableOriginalConstructor()->onlyMethods(['getCategory', 'getAuthor'])->getStub();
+        $topic->method('getCategory')->willReturn($category);
+        $author = $this->createStub(KunenaUser::class);
+        $author->method('exists')->willReturn(true);
+        $author->method('getName')->willReturn('Anna');
+        $topic->method('getAuthor')->willReturn($author);
+        $topic->id                = 1;
+        $topic->category_id       = 2;
+        $topic->first_post_userid = 4;
+
+        $this->assertSame('https://example.org/forum/index.php?option=com_kunena&view=topic&catid=2&id=1' . $expected, KunenaApi::topic($topic)->url);
     }
 
     /**

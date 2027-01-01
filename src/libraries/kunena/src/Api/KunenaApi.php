@@ -128,7 +128,7 @@ abstract class KunenaApi
             'posts'          => (int) $category->numPosts,
             'last_post_id'   => $shown ? (int) $category->last_post_id : 0,
             'last_post_time' => self::date($shown ? $category->last_post_time : 0),
-            'url'            => self::siteUrl('index.php?option=com_kunena&view=category&catid=' . (int) $category->id),
+            'url'            => self::siteUrl('index.php?option=com_kunena&view=category&catid=' . (int) $category->id, $category->getLanguageQuery()),
         ];
     }
 
@@ -157,7 +157,7 @@ abstract class KunenaApi
             'answer_id'       => (int) ($answer->id ?? 0),
             'last_post_id'    => (int) $topic->last_post_id,
             'last_post_time'  => self::date($topic->last_post_time),
-            'url'             => self::siteUrl('index.php?option=com_kunena&view=topic&catid=' . (int) $topic->category_id . '&id=' . (int) $topic->id),
+            'url'             => self::siteUrl('index.php?option=com_kunena&view=topic&catid=' . (int) $topic->category_id . '&id=' . (int) $topic->id, $topic->getCategory()->getLanguageQuery()),
         ];
     }
 
@@ -194,6 +194,7 @@ abstract class KunenaApi
             'text'          => $text !== '' ? trim(preg_replace('/\s+/', ' ', (string) KunenaParser::stripBBCode($text, 0, false))) : '',
             'url'           => self::siteUrl(
                 'index.php?option=com_kunena&view=topic&catid=' . (int) $message->catid . '&id=' . (int) $message->thread . '&mesid=' . (int) $message->id,
+                $message->getLanguageQuery(),
             ),
         ];
     }
@@ -226,14 +227,18 @@ abstract class KunenaApi
     /**
      * The address of a page of the forum on the site (the API is another application).
      *
-     * @param   string  $query  The address of Joomla (index.php?option=com_kunena&...).
+     * A page of a category of one language has the address of Joomla with that language: the router takes the menu item of the forum in any language,
+     * and the address in another language is an error page.
+     *
+     * @param   string  $query     The address of Joomla (index.php?option=com_kunena&...).
+     * @param   string  $language  The language of the category (KunenaCategory::getLanguageQuery()).
      *
      * @since   Kunena 8.0
      */
-    public static function siteUrl(string $query): string
+    public static function siteUrl(string $query, string $language = ''): string
     {
         try {
-            $url = Route::link('site', $query, false, Route::TLS_IGNORE, true);
+            $url = $language !== '' ? rtrim(Uri::root(), '/') . '/' . $query . $language : Route::link('site', $query, false, Route::TLS_IGNORE, true);
         } catch (Exception) {
             $url = rtrim(Uri::root(), '/') . '/' . $query;
         }

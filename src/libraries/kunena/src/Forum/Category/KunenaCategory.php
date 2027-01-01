@@ -19,6 +19,8 @@ use Exception;
 use InvalidArgumentException;
 use Joomla\CMS\Application\SiteApplication;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\LanguageHelper;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\Uri\Uri;
@@ -2393,6 +2395,29 @@ class KunenaCategory extends KunenaDatabaseObject
         }
 
         return !$this->tryAuthorise($action, $user, false);
+    }
+
+    /**
+     * The language for the address of a page of a category of one language, on a multilingual site, when the address is made outside of the pages
+     * of that language.
+     *
+     * @return  string  Like "&lang=fr". Empty: the category opens in every language.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function getLanguageQuery(): string
+    {
+        $language = (string) $this->language;
+
+        if (\in_array($language, ['', KunenaMultilanguage::ALL], true) || !Multilanguage::isEnabled()) {
+            return '';
+        }
+
+        // The short code ("fr"): the language filter knows the languages of an address by it.
+        $sef = (string) (LanguageHelper::getLanguages('lang_code')[$language]->sef ?? '');
+
+        return $sef !== '' ? '&lang=' . rawurlencode($sef) : '';
     }
 
     /**

@@ -18,8 +18,6 @@ namespace Kunena\Forum\Libraries\Forum\Message;
 use Exception;
 use InvalidArgumentException;
 use Joomla\CMS\Factory;
-use Joomla\CMS\Language\LanguageHelper;
-use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Mail\MailHelper;
@@ -53,7 +51,6 @@ use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\Read\KunenaTopicUserReadHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
-use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaGuestName;
@@ -1042,16 +1039,7 @@ class KunenaMessage extends KunenaDatabaseObject
      */
     public function getLanguageQuery(): string
     {
-        $language = (string) $this->getCategory()->language;
-
-        if (\in_array($language, ['', KunenaMultilanguage::ALL], true) || !Multilanguage::isEnabled()) {
-            return '';
-        }
-
-        // The short code ("fr"): the language filter knows the languages of an address by it.
-        $sef = (string) (LanguageHelper::getLanguages('lang_code')[$language]->sef ?? '');
-
-        return $sef !== '' ? '&lang=' . rawurlencode($sef) : '';
+        return $this->getCategory()->getLanguageQuery();
     }
 
     /**

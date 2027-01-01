@@ -28,6 +28,9 @@ class UserAttachmentsOwnerTest extends UnitTestCase
         $tab  = Files::read('src/site/src/Layout/User/UserItem.php');
 
         $this->assertStringContainsString('$showAttachments    = $this->config->showImgFilesManageProfile && ($moderator || $myProfile);', $tab);
+        // Without a user it is the own page, not the files of the guests (user 0), and a guest has none.
+        $this->assertLessThan(strpos($page, "where('userid', '=', \$userid)"), (int) strpos($page, '$userid = $userid ?: (int) $this->profile->userid;'));
+        $this->assertStringContainsString('if ($userid < 1) {', $page);
         $this->assertStringContainsString('if (!$this->config->showImgFilesManageProfile || (!$this->profile->isMyself() && !$this->me->isModerator())) {', $page);
     }
 }

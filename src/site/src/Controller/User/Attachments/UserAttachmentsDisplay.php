@@ -99,6 +99,14 @@ class UserAttachmentsDisplay extends KunenaControllerDisplay
         $this->profile  = KunenaUserHelper::get($userid);
         $this->moreUri  = null;
 
+        // Without a user (the breadcrumb of this page) it is the page of the visitor himself: it had the files of the guests (user 0), and a
+        // guest had that list too.
+        $userid = $userid ?: (int) $this->profile->userid;
+
+        if ($userid < 1) {
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_ATTACHMENT_NO_ACCESS'), 403);
+        }
+
         $embedded = $this->getOptions()->get('embedded', false);
 
         if ($embedded) {

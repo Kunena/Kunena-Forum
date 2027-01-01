@@ -99,7 +99,7 @@ if (!empty($this->spacing)) : ?>
                 <span <?php echo KunenaTemplate::getInstance()->tooltips(true); ?> data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_ATTACH'); ?>"><?php echo KunenaIcons::attach(); ?></span>
             <?php endif; ?>
 
-            <?php if ($this->topic->poll_id && $category->allowPolls) : ?>
+            <?php if ($this->topic->poll_id && $config->pollEnabled && $category->allowPolls) : ?>
                 <span <?php echo KunenaTemplate::getInstance()->tooltips(true); ?> data-bs-toggle="tooltip" title="<?php echo Text::_('COM_KUNENA_ADMIN_POLLS'); ?>"><?php echo KunenaIcons::poll(); ?></span>
             <?php endif; ?>
         </div>

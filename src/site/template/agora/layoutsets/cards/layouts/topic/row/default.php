@@ -105,7 +105,7 @@ if (!empty($this->spacing)) : ?>
                     <?php if ($topic->attachments) : ?>
                         <span title="<?php echo Text::_('COM_KUNENA_ATTACH'); ?>"><?php echo KunenaIcons::attach(); ?></span>
                     <?php endif; ?>
-                    <?php if ($topic->poll_id && $category->allowPolls) : ?>
+                    <?php if ($topic->poll_id && $config->pollEnabled && $category->allowPolls) : ?>
                         <span title="<?php echo Text::_('COM_KUNENA_ADMIN_POLLS'); ?>"><?php echo KunenaIcons::poll(); ?></span>
                     <?php endif; ?>
                 </span>

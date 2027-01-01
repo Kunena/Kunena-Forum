@@ -528,6 +528,27 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * The search for plain addresses went on inside the address of a link, and found "www." or a second https:// there: the link was text.
+     */
+    public function testALinkToAnAddressWithAnotherOneInIt(): void
+    {
+        $cases = [
+            '[J](https://www.e.example)'                          => '[url=https://www.e.example]J[/url]',
+            '- [J](https://www.e.example/a_b_c) and _x_'          => "[ul][li][url=https://www.e.example/a_b_c]J[/url] and [i]x[/i]\n[/li][/ul]",
+            '[J](https://www.e.example "t")'                      => '[url=https://www.e.example]J[/url]',
+            '[J](https://a.example/web/https://b.example/_c_)'    => '[url=https://a.example/web/https://b.example/_c_]J[/url]',
+            '<https://www.e.example/x>'                           => '[url]https://www.e.example/x[/url]',
+            '(www.e.example/__x__) **https://www.e.example**'     => '(www.e.example/__x__) [b]https://www.e.example[/b]',
+        ];
+
+        foreach ($cases as $text => $bbcode) {
+            $this->assertSame($bbcode, KunenaMarkup::toBBCode($text, true, false));
+        }
+
+        $this->assertStringContainsString('https://www.e.example/p.png[/img]', KunenaMarkup::toBBCode('![x](https://www.e.example/p.png)', true, false));
+    }
+
+    /**
      * In code a backslash is text: a regular expression and a path of Windows lost theirs.
      */
     public function testCodeInALineKeepsItsBackslashes(): void

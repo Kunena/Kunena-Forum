@@ -253,9 +253,10 @@ final class KunenaMarkup
         $text = self::replace('~\[quote[=\s][^\]\n]*+(*SKIP)\](?!\()~i', fn (array $m): string => $this->stash($m[0]), $text);
 
         // The marks behind an address close the bold or struck text around it (**https://...**): they are no part of the address, nor the
-        // end of the code or of the cell in which it stands. The address of a Markdown link is read with its link.
+        // end of the code or of the cell in which it stands. The address of a Markdown link is read with its link, and left out as a
+        // whole: the search went on inside it, and every link to an address with "www." was text.
         $text = self::replace(
-            '~(?<!\]\(|<)\b(?:https?://|www\d{0,3}\.)[^\s<>\[\]"`|]+~i',
+            '~(?:\]\([ \t]*+<?|<)(?:https?://|www\d{0,3}\.)[^\s<>\[\]"`|]++(*SKIP)(*FAIL)|\b(?:https?://|www\d{0,3}\.)[^\s<>\[\]"`|]+~i',
             function (array $m): string {
                 $marks = $this->closingMarks($m[0]);
 

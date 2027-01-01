@@ -63,6 +63,13 @@ class KunenaOrphanFiles
     public const MIN_AGE = 86400;
 
     /**
+     * The attachments are read in parts of this many rows.
+     *
+     * @since   Kunena 8.0
+     */
+    private const int READ_LIMIT = 5000;
+
+    /**
      * The files of a folder which are no upload: they protect it.
      *
      * @since   Kunena 8.0
@@ -76,7 +83,7 @@ class KunenaOrphanFiles
      *
      * @param   string    $root    The root of Joomla.
      * @param   string    $folder  The folder, from the root (ATTACHMENTS or AVATARS).
-     * @param   string[]  $used    The paths, from the root, which the database names.
+     * @param   iterable<string>  $used  The paths, from the root, which the database names.
      * @param   int       $now     The current time.
      * @param   int       $minAge  The age (seconds) which a file needs to be an orphan.
      *
@@ -84,15 +91,19 @@ class KunenaOrphanFiles
      *
      * @since   Kunena 8.0
      */
-    public static function find(string $root, string $folder, array $used, int $now, int $minAge = self::MIN_AGE): array
+    public static function find(string $root, string $folder, iterable $used, int $now, int $minAge = self::MIN_AGE): array
     {
         $root  = rtrim(str_replace('\\', '/', $root), '/');
         $base  = $root . '/' . trim($folder, '/');
-        $used  = array_flip(array_map(strtolower(...), $used));
+        $named = [];
         $found = [];
 
         if (!is_dir($base)) {
             return [];
+        }
+
+        foreach ($used as $path) {
+            $named[strtolower($path)] = true;
         }
 
         $files = new RecursiveIteratorIterator(
@@ -106,7 +117,7 @@ class KunenaOrphanFiles
 
             $path = trim($folder, '/') . '/' . ltrim(substr(str_replace('\\', '/', $file->getPathname()), \strlen($base)), '/');
 
-            if (isset($used[strtolower($path)]) || self::isBelowLink($root, $path) || $now - (int) $file->getMTime() < $minAge) {
+            if (isset($named[strtolower($path)]) || self::isBelowLink($root, $path) || $now - (int) $file->getMTime() < $minAge) {
                 continue;
             }
 
@@ -182,14 +193,14 @@ class KunenaOrphanFiles
      *
      * @param   string    $root    The root of Joomla.
      * @param   string    $folder  The folder, from the root.
-     * @param   string[]  $used    The paths which the database names.
+     * @param   iterable<string>  $used  The paths which the database names.
      * @param   int       $now     The current time.
      *
      * @return  array{deleted: int, failed: int, bytes: int}
      *
      * @since   Kunena 8.0
      */
-    public static function delete(string $root, string $folder, array $used, int $now): array
+    public static function delete(string $root, string $folder, iterable $used, int $now): array
     {
         $root   = rtrim(str_replace('\\', '/', $root), '/');
         $result = ['deleted' => 0, 'failed' => 0, 'bytes' => 0];
@@ -210,13 +221,13 @@ class KunenaOrphanFiles
      * The attachments whose file is missing: by id.
      *
      * @param   string  $root  The root of Joomla.
-     * @param   array   $rows  The rows of #__kunena_attachments (id, mesid, folder, filename, filename_real).
+     * @param   iterable<array>  $rows  The rows of #__kunena_attachments (id, mesid, folder, filename, filename_real).
      *
      * @return  array<int, array>
      *
      * @since   Kunena 8.0
      */
-    public static function findMissing(string $root, array $rows): array
+    public static function findMissing(string $root, iterable $rows): array
     {
         $root    = rtrim(str_replace('\\', '/', $root), '/');
         $missing = [];
@@ -310,11 +321,11 @@ class KunenaOrphanFiles
      *
      * @param   string  $folder  The folder.
      *
-     * @return  string[]
+     * @return  iterable<string>
      *
      * @since   Kunena 8.0
      */
-    private static function usedOnSite(string $folder): array
+    private static function usedOnSite(string $folder): iterable
     {
         if ($folder === self::AVATARS) {
             $db    = Factory::getContainer()->get('DatabaseDriver');
@@ -323,25 +334,43 @@ class KunenaOrphanFiles
                 ->from($db->quoteName('#__kunena_users'))
                 ->where($db->quoteName('avatar') . ' LIKE ' . $db->quote('users/%'));
 
-            return self::avatarPaths((array) $db->setQuery($query)->loadColumn());
+            yield from self::avatarPaths((array) $db->setQuery($query)->loadColumn());
+
+            return;
         }
 
-        return self::attachmentPaths(self::attachmentRows());
+        foreach (self::attachmentRows() as $row) {
+            yield from self::attachmentPaths([$row]);
+        }
     }
 
     /**
-     * The rows of the attachments.
+     * The rows of the attachments, read in parts: all the rows of a forum with very many attachments do not fit in the memory of PHP, and the
+     * page did not open.
+     *
+     * @return  iterable<array>
      *
      * @since   Kunena 8.0
      */
-    private static function attachmentRows(): array
+    private static function attachmentRows(): iterable
     {
-        $db    = Factory::getContainer()->get('DatabaseDriver');
-        $query = $db->createQuery()
-            ->select($db->quoteName(['id', 'mesid', 'userid', 'folder', 'filename', 'filename_real', 'size']))
-            ->from($db->quoteName('#__kunena_attachments'));
+        $db   = Factory::getContainer()->get('DatabaseDriver');
+        $last = 0;
 
-        return (array) $db->setQuery($query)->loadAssocList();
+        do {
+            $query = $db->createQuery()
+                ->select($db->quoteName(['id', 'mesid', 'userid', 'folder', 'filename', 'filename_real', 'size']))
+                ->from($db->quoteName('#__kunena_attachments'))
+                ->where($db->quoteName('id') . ' > ' . $last)
+                ->order($db->quoteName('id') . ' ASC');
+            $rows  = (array) $db->setQuery($query, 0, self::READ_LIMIT)->loadAssocList();
+
+            foreach ($rows as $row) {
+                $last = (int) $row['id'];
+
+                yield $row;
+            }
+        } while (\count($rows) === self::READ_LIMIT);
     }
 
     /**

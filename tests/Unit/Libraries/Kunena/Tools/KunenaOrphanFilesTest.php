@@ -14,6 +14,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Tools;
 
 use FilesystemIterator;
 use Kunena\Forum\Libraries\Tools\KunenaOrphanFiles as O;
+use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
@@ -102,6 +103,22 @@ class KunenaOrphanFilesTest extends UnitTestCase
      * The files of the old attachments ([file] and [img] of Kunena 1.x, in attachments/legacy) are shown by the BBCode from the disk
      * when no row names them: they were listed as orphans and deleted, and the old posts showed "attachment deleted".
      */
+    /**
+     * The attachments of a big forum do not fit in the memory of PHP: their rows are read in parts, and the lists take them one by one.
+     */
+    public function testTheRowsAreTakenOneByOne(): void
+    {
+        $this->assertSame(
+            O::find($this->root, O::ATTACHMENTS, self::used(), self::NOW),
+            O::find($this->root, O::ATTACHMENTS, (static fn (): \Generator => yield from self::used())(), self::NOW),
+        );
+
+        $source = Files::read('src/libraries/kunena/src/Tools/KunenaOrphanFiles.php');
+
+        $this->assertStringContainsString('$db->setQuery($query, 0, self::READ_LIMIT)->loadAssocList()', $source);
+        $this->assertStringContainsString('->where($db->quoteName(\'id\') . \' > \' . $last)', $source);
+    }
+
     public function testTheLegacyFilesAreNoOrphans(): void
     {
         foreach (['media/kunena/attachments/legacy/files/manual.pdf', 'media/kunena/attachments/legacy/images/photo.jpg'] as $file) {

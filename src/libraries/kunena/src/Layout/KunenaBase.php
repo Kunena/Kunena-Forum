@@ -255,7 +255,7 @@ class KunenaBase extends KunenaLayoutBase implements Stringable
      * @param   string  $content  content
      * @param   string  $type     type
      *
-     * @return  Document|boolean
+     * @return  Document|bool
      *
      * @since   Kunena 6.0
      *
@@ -273,7 +273,7 @@ class KunenaBase extends KunenaLayoutBase implements Stringable
      * @param   boolean  $options  options
      * @param   boolean  $merge    merge
      *
-     * @return  Document|boolean
+     * @return  Document|bool
      *
      * @since   Kunena 6.0
      *

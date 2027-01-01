@@ -73,7 +73,7 @@ class KunenaPoll
     protected mixed $newOptions = false;
 
     /**
-     * @var     integer|false
+     * @var     int|false
      * @since   Kunena 6.0
      */
     protected mixed $usercount = false;

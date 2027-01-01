@@ -66,13 +66,13 @@ class CategoryModel extends CategoriesModel
     protected mixed $actionMove = false;
 
     /**
-     * @var     integer|false|null
+     * @var     int|false|null
      * @since   Kunena 6.0
      */
     protected mixed $total = null;
 
     /**
-     * @return  array|boolean
+     * @return  array|bool
      *
      * @since   Kunena 6.0
      *
@@ -243,7 +243,7 @@ class CategoryModel extends CategoriesModel
     }
 
     /**
-     * @return  integer|false|null
+     * @return  int|false|null
      *
      * @since   Kunena 6.0
      *
@@ -259,7 +259,7 @@ class CategoryModel extends CategoriesModel
     }
 
     /**
-     * @return  array|boolean
+     * @return  array|bool
      *
      * @since   Kunena 6.0
      *

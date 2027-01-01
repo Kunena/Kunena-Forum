@@ -70,7 +70,7 @@ class KunenaPrivateInbox extends KunenaPrivate
     }
 
     /**
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @since   Kunena 8.0
      */

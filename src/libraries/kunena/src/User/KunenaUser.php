@@ -1127,7 +1127,7 @@ class KunenaUser
      * @param   string     $type     Possible values: 'title' | 'image' | false (for object).
      * @param   bool|null  $special  True if special only, false if post count, otherwise combined.
      *
-     * @return  stdClass|integer|string|void
+     * @return  stdClass|int|string|void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1666,7 +1666,7 @@ class KunenaUser
      * @param   bool         $xhtml  xhtml
      * @param   string|null  $task   task
      *
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @throws  Exception
      * @since   Kunena 6.0

@@ -531,7 +531,7 @@ class HtmlView extends KunenaView
      * @param   string       $params  Add extras params to the URL
      * @param   bool|string  $xhtml   Replace & by & for XML compilance.
      *
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      *

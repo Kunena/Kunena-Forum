@@ -470,13 +470,13 @@ class KunenaCategory extends KunenaDatabaseObject
     protected mixed $_channels = false;
 
     /**
-     * @var     integer|false
+     * @var     int|false
      * @since   Kunena 6.0
      */
     protected mixed $_topics = false;
 
     /**
-     * @var     integer|false
+     * @var     int|false
      * @since   Kunena 6.0
      */
     protected mixed $_posts = false;
@@ -1717,7 +1717,7 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   int  $number     Number to be formated
      * @param   int  $precision  Significant digits for output
      *
-     * @return  float|integer|string
+     * @return  float|int|string
      *
      * @since   Kunena 6.0
      */
@@ -2083,7 +2083,7 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   bool  $xhtml  xhtml
      *
-     * @return  boolean|string|null
+     * @return  bool|string|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -2175,7 +2175,7 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   bool|string  $xhtml  xhtml
      *
-     * @return  boolean|string|void
+     * @return  bool|string|void
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -2334,7 +2334,7 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   mixed  $category  Fake category (or null).
      * @param   bool   $xhtml     True if URL needs to be escaped for XHTML.
      *
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      * @throws  Exception

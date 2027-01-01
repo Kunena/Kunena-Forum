@@ -517,7 +517,7 @@ abstract class KunenaRoute
     /**
      * @param   bool  $object  object
      *
-     * @return  boolean|Uri|array|null|string
+     * @return  bool|Uri|array|null|string
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -615,7 +615,7 @@ abstract class KunenaRoute
      * @param   KunenaCategory  $category  category
      * @param   bool            $xhtml     xhtml
      *
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -701,7 +701,7 @@ abstract class KunenaRoute
      * @param   ?KunenaTopic         $topic     topic
      * @param   ?KunenaCategory      $category  category
      *
-     * @return  boolean|string   The address of the message (the page of the topic with its anchor).
+     * @return  bool|string   The address of the message (the page of the topic with its anchor).
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -816,7 +816,7 @@ abstract class KunenaRoute
      * @param   ?KunenaCategory       $category  category
      * @param   int                   $Itemid    itemid
      *
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -834,7 +834,7 @@ abstract class KunenaRoute
      * @param   KunenaUser  $user   user
      * @param   bool        $xhtml  xhtml
      *
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -1048,7 +1048,7 @@ abstract class KunenaRoute
      * @param   Uri   $uri     uri
      * @param   bool  $object  object
      *
-     * @return  Uri|boolean|string|null
+     * @return  Uri|bool|string|null
      *
      * @since   Kunena 6.0
      * @throws  Exception

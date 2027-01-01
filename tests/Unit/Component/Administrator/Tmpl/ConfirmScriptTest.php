@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * data-kd-confirm is asked by kunena-tools.js, which only the pages of the tools and of the topics load. The page of a Git install had it
  * without the script: "Update" changed the database at the first click, without the question about a backup.
  */
-class ConfirmScriptTest extends UnitTestCase
+final class ConfirmScriptTest extends UnitTestCase
 {
     public function testOnlyThePagesWithTheScriptUseIt(): void
     {

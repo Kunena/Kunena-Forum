@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tab of the IP addresses of a user in the backend lists the other users of an address once escaped: each name was escaped, and
  * the joined list was escaped again (an imported username with "&" was "&amp;amp;").
  */
-class UserEditIpUsersTest extends UnitTestCase
+final class UserEditIpUsersTest extends UnitTestCase
 {
     public function testTheListIsEscapedOnce(): void
     {

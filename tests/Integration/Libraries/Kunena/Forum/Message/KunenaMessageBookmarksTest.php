@@ -29,7 +29,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The bookmarks on the real table: a bookmark is saved and removed by the same toggle, the bookmarks of a page are loaded at once,
  * the bookmarks of one user are not the ones of another, and the diagnostics find the bookmarks of messages which are gone.
  */
-class KunenaMessageBookmarksTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageBookmarksTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

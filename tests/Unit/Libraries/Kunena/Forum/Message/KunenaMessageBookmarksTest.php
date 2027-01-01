@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The bookmarks of the messages: who may bookmark, the list My bookmarks which only shows the bookmarks of the user who is logged in,
  * the table in every way a site gets its tables, and the clean-ups.
  */
-class KunenaMessageBookmarksTest extends UnitTestCase
+final class KunenaMessageBookmarksTest extends UnitTestCase
 {
     /**
      * @param   array<string, bool|int>  $properties

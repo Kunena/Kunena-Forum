@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * message, as the editor does: the rule of the file alone (its uploader) let the author take it out of a post which he may edit no
  * more (after the edit time, in a locked topic, in read only mode). (The task needs a whole site: its code is read.)
  */
-class UserDeleteFileEditRightTest extends UnitTestCase
+final class UserDeleteFileEditRightTest extends UnitTestCase
 {
     public function testAFileOfAMessageIsRemovedOnlyByWhoMayEditTheMessage(): void
     {

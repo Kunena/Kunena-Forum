@@ -22,7 +22,7 @@ use ReflectionProperty;
  * of the camera, so the avatar of a photo taken upright was lying on its side in every size (the original, shown by the browser
  * with its orientation, was upright).
  */
-class KunenaImageHelperOrientationTest extends UnitTestCase
+final class KunenaImageHelperOrientationTest extends UnitTestCase
 {
     private string $folder = '';
 

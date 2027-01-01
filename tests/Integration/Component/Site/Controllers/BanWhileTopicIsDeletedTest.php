@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * A moderator bans a spammer and deletes the posts, while another one deletes a topic of the spammer: the category was counted down twice, and
  * the posts of that topic did not come back with it.
  */
-class BanWhileTopicIsDeletedTest extends ControllerTestCase
+final class BanWhileTopicIsDeletedTest extends ControllerTestCase
 {
     private const int MODERATOR = 10;
 

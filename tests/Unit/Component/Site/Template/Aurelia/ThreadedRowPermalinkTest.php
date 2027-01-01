@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * link of the topic had only #id, so the page showed the first message of its page, not the one which was clicked (Agora uses the
  * row of Aurelia). (The layout needs a whole site: its code is read.)
  */
-class ThreadedRowPermalinkTest extends UnitTestCase
+final class ThreadedRowPermalinkTest extends UnitTestCase
 {
     public function testTheRowLinksToThePermalinkOfTheMessage(): void
     {

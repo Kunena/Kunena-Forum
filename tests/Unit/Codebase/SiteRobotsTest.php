@@ -29,7 +29,7 @@ use ReflectionMethod;
  * The option "Robots" of the site is in the global configuration, which the application gives. The component com_config has no such
  * parameter: a site with "noindex" had "index, follow" on the statistics, the recent posts and the misc pages.
  */
-class SiteRobotsTest extends UnitTestCase
+final class SiteRobotsTest extends UnitTestCase
 {
     public function testTheRobotsAreNotReadFromTheParametersOfAComponent(): void
     {

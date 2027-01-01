@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * log in) when the forum shows the real names, and "filter_order=email" by the e-mail addresses which the members hide: the
  * order gave them away. (The state of the model needs a whole site: its code is read.)
  */
-class UserModelOrderingTest extends UnitTestCase
+final class UserModelOrderingTest extends UnitTestCase
 {
     public function testOnlyTheShownNameAndForAModeratorTheEmailOrderTheList(): void
     {

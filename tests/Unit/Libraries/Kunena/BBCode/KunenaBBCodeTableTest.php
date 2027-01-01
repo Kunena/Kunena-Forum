@@ -21,7 +21,7 @@ use Nbbc\BBCode;
  * The [table] which CKEditor writes for a pasted table (tableBbcode() of editor/ckeditor5/src/bbcode.js) is shown as a table: with
  * its headings, empty cells, lines and a list in a cell, and a table in a cell.
  */
-class KunenaBBCodeTableTest extends UnitTestCase
+final class KunenaBBCodeTableTest extends UnitTestCase
 {
     protected function setUp(): void
     {

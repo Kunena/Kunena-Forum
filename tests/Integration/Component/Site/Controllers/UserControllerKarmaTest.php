@@ -20,7 +20,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * The karma which a member gives to another one.
  */
-class UserControllerKarmaTest extends ControllerTestCase
+final class UserControllerKarmaTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * or of the categories turned off, the old subscriptions still gave popups. (The query is tested with the database: here the reading
  * of the settings.)
  */
-class KunenaPopupNotificationSettingsTest extends UnitTestCase
+final class KunenaPopupNotificationSettingsTest extends UnitTestCase
 {
     public function testThePopupsReadTheSettingsOfTheSubscriptions(): void
     {

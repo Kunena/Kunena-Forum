@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * every reply which quoted a post with the name of a member gave him "X mentioned you", also in a topic he does not follow. Such a
  * message is shown for another reason only (his topic, a topic or a category he follows), or not at all.
  */
-class KunenaPopupNotificationQuotedMentionTest extends UnitTestCase
+final class KunenaPopupNotificationQuotedMentionTest extends UnitTestCase
 {
     public function testAMentionInAQuoteIsNotTheMentionOfTheReply(): void
     {

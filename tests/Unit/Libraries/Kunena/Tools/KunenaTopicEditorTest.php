@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The edit of a topic in the administration saves only the messages which the form changes, of this topic, with a subject
  * and a text.
  */
-class KunenaTopicEditorTest extends UnitTestCase
+final class KunenaTopicEditorTest extends UnitTestCase
 {
     private const array SAVED = [
         10 => ['subject' => 'Welcome', 'message' => "Hello\nworld"],

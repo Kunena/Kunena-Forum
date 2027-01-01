@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The name of the sender of the report mail is text (a header of the mail, not HTML): getName() escapes it by default, so a reporter
  * named "Tom & Jerry" was "Board: Tom &amp; Jerry" in the From of the mail. (The report sends mails: its code is read.)
  */
-class TopicReportSenderNameTest extends UnitTestCase
+final class TopicReportSenderNameTest extends UnitTestCase
 {
     public function testTheNameOfTheSenderIsNotEscaped(): void
     {

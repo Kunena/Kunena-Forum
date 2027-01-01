@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Translations which said something else than the English text: a date without a date ("year month day" in Persian), "3 hours days ago" in
  * Norwegian, "Lock" on the button which unlocks, two choices of a list with the same text.
  */
-class TranslationsSayTheSameTest extends UnitTestCase
+final class TranslationsSayTheSameTest extends UnitTestCase
 {
     /**
      * @return  array<string, array<string, string>>  The texts of a file, for each language.

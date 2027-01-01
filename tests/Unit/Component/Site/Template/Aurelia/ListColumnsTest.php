@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The cells of a list stand under their heading. (The layouts need a whole site: their code is read.)
  */
-class ListColumnsTest extends UnitTestCase
+final class ListColumnsTest extends UnitTestCase
 {
     /**
      * A phone hides the cells with the date and the id of an announcement, but it kept the headings: the titles stood under "Date".

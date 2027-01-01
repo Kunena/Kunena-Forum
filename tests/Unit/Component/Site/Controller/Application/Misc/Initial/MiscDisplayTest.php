@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The custom content page gets the Open Graph and Twitter Card tags of the recent topics page, with a title and a description
  * which fall back to the board title (issue #7598).
  */
-class MiscDisplayTest extends UnitTestCase
+final class MiscDisplayTest extends UnitTestCase
 {
     private const string URL = 'https://example.com/help';
 

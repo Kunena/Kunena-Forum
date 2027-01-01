@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * were made from the text of the page, which has the name escaped for HTML, so "Tom & Jerry" was "Tom &amp; Jerry" in the title of
  * the browser. (The page needs the menu and the document of a site: its code is read.)
  */
-class UserBanHistoryTitleTest extends UnitTestCase
+final class UserBanHistoryTitleTest extends UnitTestCase
 {
     public function testTheTitleHasTheNameAsText(): void
     {

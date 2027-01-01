@@ -36,7 +36,7 @@ use ReflectionProperty;
  * came out as name="og:title" whenever such a part was not in the cache yet (after a change of the forum, every minute): the sites
  * which read them found none (the spec of the profile page failed now and then).
  */
-class KunenaLayoutCacheHeadTest extends UnitTestCase
+final class KunenaLayoutCacheHeadTest extends UnitTestCase
 {
     private array $saved = [];
 

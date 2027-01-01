@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * one (imagecopyresized), so the sizes of the avatars and the resized photos were jagged. The pictures with a transparent colour
  * of a palette keep the copy without resampling (KunenaImageResizePaletteTest).
  */
-class KunenaImageResizeSmoothTest extends UnitTestCase
+final class KunenaImageResizeSmoothTest extends UnitTestCase
 {
     private array $files = [];
 

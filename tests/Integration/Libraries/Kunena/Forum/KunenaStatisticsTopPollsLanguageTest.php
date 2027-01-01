@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * The top polls on a multilingual site are those of the language of the page and of all languages, as the top topics beside them: the
  * polls of the other languages were in the list.
  */
-class KunenaStatisticsTopPollsLanguageTest extends ControllerTestCase
+final class KunenaStatisticsTopPollsLanguageTest extends ControllerTestCase
 {
     protected function controller(): string
     {

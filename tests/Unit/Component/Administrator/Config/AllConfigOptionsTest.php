@@ -27,7 +27,7 @@ use SimpleXMLElement;
  * no text, a start value which the field does not offer, a rule which shows it with a switch that is not there, or no property
  * in the configuration class, fails here.
  */
-class AllConfigOptionsTest extends UnitTestCase
+final class AllConfigOptionsTest extends UnitTestCase
 {
     /**
      * Types of fields which the configuration may use: the standard ones of Joomla and the fields of Kunena.

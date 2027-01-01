@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A text which is too long is refused before it is parsed: the parser needs many times its size of the memory. (The tasks need a
  * whole site: their code is read.)
  */
-class MessageTooLongTest extends UnitTestCase
+final class MessageTooLongTest extends UnitTestCase
 {
     public static function tasks(): array
     {

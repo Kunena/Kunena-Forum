@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * fallback layouts of every template; a locked template was left out without a word. (The task needs an upload: its code is
  * read.)
  */
-class TemplatesInstallFolderTest extends UnitTestCase
+final class TemplatesInstallFolderTest extends UnitTestCase
 {
     public function testTheFolderIsATemplateNameBeforeItIsInstalled(): void
     {

@@ -47,7 +47,7 @@ use ReflectionProperty;
  * deleted, with their Kunena profile (by the delete of Joomla, whose clean-up removes the profile), for who may delete accounts. The profiles of all the members banned for life were deleted, also of those whose account
  * stays (a ban of the forum does not block the account): the ban is the column "banned" of the profile, so they were unbanned.
  */
-class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTestInterface
+final class ToolsControllerSyncUsersTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

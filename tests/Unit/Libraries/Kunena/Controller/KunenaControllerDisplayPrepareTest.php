@@ -21,7 +21,7 @@ use Throwable;
  * A page with several lists (the tabs of a profile) prepares all of them before it makes them: before() runs once, when the
  * page prepares the list, and its answer (or its error) is used when the view is made.
  */
-class KunenaControllerDisplayPrepareTest extends UnitTestCase
+final class KunenaControllerDisplayPrepareTest extends UnitTestCase
 {
     /**
      * A controller which counts its before() and makes the view "view".

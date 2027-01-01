@@ -24,7 +24,7 @@ use ReflectionProperty;
  * The forum itself and the sites of the block list of the configuration get no card. A host may end with a dot (the root of
  * DNS: "blocked.com." is the same site as "blocked.com"): such a link was not blocked, and the page was read all the same.
  */
-class KunenaLinkPreviewBlockTest extends UnitTestCase
+final class KunenaLinkPreviewBlockTest extends UnitTestCase
 {
     private array $saved = [];
 

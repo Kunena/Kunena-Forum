@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * of the files of a message (task loadattachments) does not give, so their name was "undefined" ("Insert all" wrote
  * [attachment=N]undefined[/attachment]). The name is the fallback. (The script runs in a browser: its code is read.)
  */
-class UploadMainProtectedNameTest extends UnitTestCase
+final class UploadMainProtectedNameTest extends UnitTestCase
 {
     public function testAProtectedFileWithoutAHashHasItsName(): void
     {

@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * "Moderator: No" in the backend takes the right in a section too, which the list of the page does not have.
  */
-class UserSectionModeratorTest extends ControllerTestCase
+final class UserSectionModeratorTest extends ControllerTestCase
 {
     protected function controller(): string
     {

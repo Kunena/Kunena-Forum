@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * every visitor. Both services serve https, which works in an http page too. (They need a whole site and a request to X: the code
  * is read.)
  */
-class KunenaBBCodeEmbedsHttpsTest extends UnitTestCase
+final class KunenaBBCodeEmbedsHttpsTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

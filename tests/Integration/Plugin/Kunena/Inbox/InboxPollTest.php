@@ -39,7 +39,7 @@ use ReflectionProperty;
  * The live notices of the inbox (task poll): a page asks for the unread entries after the newest one which it knows. It gets only
  * its own entries which are new, unread and not deleted, the oldest first; the newest id of the inbox starts the next question.
  */
-class InboxPollTest extends IntegrationTestCase implements DBTestInterface
+final class InboxPollTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

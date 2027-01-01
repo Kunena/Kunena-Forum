@@ -25,7 +25,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The new replies of a topic on the real table of the messages: only the published replies of the topic after the given message,
  * not the ones of the user who reads, with the first one.
  */
-class KunenaTopicNewRepliesTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicNewRepliesTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

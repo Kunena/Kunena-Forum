@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A thin page (an empty list, a profile without a post) is kept out of the index: its links are still followed, unless the robots
  * of the site or of the menu item say "nofollow".
  */
-class KunenaControllerDisplayRobotsTest extends UnitTestCase
+final class KunenaControllerDisplayRobotsTest extends UnitTestCase
 {
     public static function robots(): array
     {

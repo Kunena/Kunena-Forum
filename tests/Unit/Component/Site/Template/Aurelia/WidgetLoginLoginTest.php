@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The login form of the forum (on the page for registered users only and on a protected category) has the Bootstrap 5 markup
  * of Aurelia, which Agora inherits, and its heading can be left out where the page already shows the message (issue #9675).
  */
-class WidgetLoginLoginTest extends UnitTestCase
+final class WidgetLoginLoginTest extends UnitTestCase
 {
     private const string AURELIA = 'src/site/template/aurelia/layouts/widget/login/login/login.php';
 

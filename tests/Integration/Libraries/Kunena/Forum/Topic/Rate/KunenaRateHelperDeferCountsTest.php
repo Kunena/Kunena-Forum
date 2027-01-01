@@ -26,7 +26,7 @@ use ReflectionProperty;
  * The numbers of ratings of the topics of several lists of a page (the tabs of a profile) are loaded with one query, when the
  * first number is shown: each list of topics only notes its topics.
  */
-class KunenaRateHelperDeferCountsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaRateHelperDeferCountsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

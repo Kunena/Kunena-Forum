@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Topic icons and labels" reads the icon sets and the labels and counts their use.
  */
-class KunenaTopicIconsTest extends UnitTestCase
+final class KunenaTopicIconsTest extends UnitTestCase
 {
     public function testTheNameOfAnIconSet(): void
     {

@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * The tool "Merge categories" with "Delete it": a topic which was moved out of the category earlier has its old address in a link there. The link was deleted
  * with the category, and the bookmarks and the search results of a topic which had nothing to do with the merge were not found.
  */
-class CategoryMergeOldAddressesTest extends ControllerTestCase
+final class CategoryMergeOldAddressesTest extends ControllerTestCase
 {
     protected array $superUsers = [10];
 

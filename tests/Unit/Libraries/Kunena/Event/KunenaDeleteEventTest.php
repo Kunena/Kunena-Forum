@@ -25,7 +25,7 @@ use stdClass;
  * content event), so with that plugin on every delete of a message, topic, category, file or announcement ended in a TypeError,
  * which the catch of the dispatch (Exception) does not catch.
  */
-class KunenaDeleteEventTest extends UnitTestCase
+final class KunenaDeleteEventTest extends UnitTestCase
 {
     public function testTheBeforeDeleteEventReachesAListenerOfTheModelEvent(): void
     {

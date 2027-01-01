@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * "Show User Statistics" is about "statistics like number of user posts": with the option off the number of posts (and the karma beside a
  * message) was still shown.
  */
-class PostsAreAStatisticTest extends UnitTestCase
+final class PostsAreAStatisticTest extends UnitTestCase
 {
     public function testTheNumberOfPostsFollowsTheOption(): void
     {

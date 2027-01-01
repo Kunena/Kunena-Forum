@@ -24,7 +24,7 @@ use ReflectionMethod;
  * the mode, so a request with a token was done (a subscription, a lock, a move, a profile...). Each list names real tasks of its
  * controller; the opt-outs (unsubscribe, unfavorite) stay. (readonly-post.cy.js sends a reply and a subscription.)
  */
-class KunenaControllerReadOnlyTest extends UnitTestCase
+final class KunenaControllerReadOnlyTest extends UnitTestCase
 {
     public static function controllers(): array
     {

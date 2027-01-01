@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * One failed read of the first or last post of a topic is read again: neither the topic goes, nor does an action stop halfway.
  */
-class FailedReadOfEdgePostTest extends ControllerTestCase
+final class FailedReadOfEdgePostTest extends ControllerTestCase
 {
     private const string EDGE = '/SELECT \*.*kunena_messages_text.*m`\.`time` = \(/s';
 

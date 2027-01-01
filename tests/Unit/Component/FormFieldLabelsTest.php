@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * or around them was an empty <label>, so the field was read as "edit text" or "combo box" without its name (the category, its
  * translations, a rank, a smiley, a social network, a style sheet).
  */
-class FormFieldLabelsTest extends UnitTestCase
+final class FormFieldLabelsTest extends UnitTestCase
 {
     /**
      * The names of the fields which a user fills in: a name ends with its quote, or is the start of an array (translations[...]).

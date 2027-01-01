@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The title of a page of a view: a "<" in it is text, and with the name of the site after the title (the option of Joomla) and a board
  * which has the name of the site, the text of Joomla for the two got one value: an error of PHP.
  */
-class KunenaViewTitleTest extends UnitTestCase
+final class KunenaViewTitleTest extends UnitTestCase
 {
     private ?Language $saved = null;
 

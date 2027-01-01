@@ -26,7 +26,7 @@ use RuntimeException;
  * The rules of a reply posted through the REST API: its fields, the flood protection, the identical messages, the links and the
  * moderation of the new users.
  */
-class KunenaApiReplyTest extends UnitTestCase
+final class KunenaApiReplyTest extends UnitTestCase
 {
     /**
      * The tags of the forum are in the parser, which loads its library from this folder.

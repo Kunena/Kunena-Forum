@@ -26,7 +26,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The router also reads the parent categories before the category (forum/main-forum/welcome-mat/subcategory2).
  */
-class RouterTest extends UnitTestCase
+final class RouterTest extends UnitTestCase
 {
     use LoadsRoute;
 

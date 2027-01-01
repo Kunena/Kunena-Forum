@@ -41,7 +41,7 @@ use ReflectionProperty;
  * topic. It still named the old topic, so the diagnostics found a topic whose poll belongs to another one (and their delete removed
  * the new topic).
  */
-class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicSplitPollTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

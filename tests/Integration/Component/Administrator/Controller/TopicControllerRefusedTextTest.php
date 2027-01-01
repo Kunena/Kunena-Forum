@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\Support\Files;
  * The topic editor of the backend: a message which is not saved (without a subject, or changed by somebody else meanwhile) keeps what was
  * typed. "Save & Close" went to the list and "Save" opened the form with the text of the database.
  */
-class TopicControllerRefusedTextTest extends ControllerTestCase
+final class TopicControllerRefusedTextTest extends ControllerTestCase
 {
     protected array $rights = ['core.admin:com_kunena'];
 

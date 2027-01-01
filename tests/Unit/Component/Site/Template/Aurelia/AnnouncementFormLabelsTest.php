@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The labels of the form of an announcement: each names its field. In Aurelia five of them named the box around the field, so a click
  * on the label did nothing and a screen reader did not name the field (and two boxes had the same id).
  */
-class AnnouncementFormLabelsTest extends UnitTestCase
+final class AnnouncementFormLabelsTest extends UnitTestCase
 {
     #[DataProvider('templates')]
     public function testEveryLabelNamesAField(string $template): void

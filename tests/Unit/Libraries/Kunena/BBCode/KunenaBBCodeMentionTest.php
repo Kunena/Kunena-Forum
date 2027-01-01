@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * a tag inside the mention ([url]) is real markup with quotes: the quote closed the title, and the rest of the address became
  * attributes of the link (onmouseover...): stored XSS for every reader of the topic.
  */
-class KunenaBBCodeMentionTest extends UnitTestCase
+final class KunenaBBCodeMentionTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

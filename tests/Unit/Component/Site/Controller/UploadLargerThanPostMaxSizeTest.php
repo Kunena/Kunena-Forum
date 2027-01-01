@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * PHP drops the file and all the fields of a request which is larger than post_max_size: the upload of a post said "Forbidden" (it has no
  * category), the one of an avatar that no file was sent. The tasks close all the output buffers, so this test reads their code.
  */
-class UploadLargerThanPostMaxSizeTest extends UnitTestCase
+final class UploadLargerThanPostMaxSizeTest extends UnitTestCase
 {
     public function testTheUploadsSayThatTheFileIsTooLarge(): void
     {

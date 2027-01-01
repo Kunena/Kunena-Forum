@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The topic template of a category (json) was given for any category, also a private one.
  */
-class TopicTemplateJsonTest extends UnitTestCase
+final class TopicTemplateJsonTest extends UnitTestCase
 {
     private function before(string $file): string
     {

@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * The form of a smiley which another administrator deleted meanwhile: it was told as saved, and nothing was there.
  */
-class SmiliesControllerDeletedTest extends ControllerTestCase
+final class SmiliesControllerDeletedTest extends ControllerTestCase
 {
     protected array $rights = ['core.manage:com_kunena'];
 

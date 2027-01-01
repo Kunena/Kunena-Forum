@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * backend edit of a user (listed and ended) and in the edit form of a post (its box was empty, and the save of the edit ended the
  * subscription). (These need a whole site: their code is read.)
  */
-class KunenaTopicSubscribedStateTwoTest extends UnitTestCase
+final class KunenaTopicSubscribedStateTwoTest extends UnitTestCase
 {
     public static function places(): array
     {

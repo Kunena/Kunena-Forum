@@ -22,7 +22,7 @@ use Nbbc\BBCode;
  * wiki: such a text became a link to "/?page=..." (the root of the domain, wrong for a site in a folder) and its brackets and commas
  * were mangled.
  */
-class KunenaBBCodeDoubleBracketsTest extends UnitTestCase
+final class KunenaBBCodeDoubleBracketsTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

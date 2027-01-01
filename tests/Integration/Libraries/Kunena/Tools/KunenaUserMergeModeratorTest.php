@@ -26,7 +26,7 @@ use ReflectionProperty;
  * "Merge users" gives the role of a moderator to the other account, but its profile still said that it is no moderator: the next save of
  * that user in the backend took the role away.
  */
-class KunenaUserMergeModeratorTest extends LibraryTestCase
+final class KunenaUserMergeModeratorTest extends LibraryTestCase
 {
     private const int FROM = 101;
 

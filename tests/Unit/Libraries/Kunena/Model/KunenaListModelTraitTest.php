@@ -21,7 +21,7 @@ use RuntimeException;
  * A list model of Kunena throws the errors of the database: ListModel of Joomla caught them and kept them with setError(), which
  * the views read with getErrors() (deprecated). The items and the total are read once.
  */
-class KunenaListModelTraitTest extends UnitTestCase
+final class KunenaListModelTraitTest extends UnitTestCase
 {
     private function model(?RuntimeException $error = null): ListModel
     {

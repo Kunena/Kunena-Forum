@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The "X" which folds the history of the topic under the reply form was no button: it could not be reached with the keyboard.
  */
-class TopicHistoryButtonTest extends UnitTestCase
+final class TopicHistoryButtonTest extends UnitTestCase
 {
     public function testTheHistoryIsFoldedByAButton(): void
     {

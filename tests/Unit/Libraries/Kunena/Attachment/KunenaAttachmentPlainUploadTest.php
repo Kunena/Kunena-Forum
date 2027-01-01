@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * - a picture which was made smaller kept the size of the upload in its record.
  * (The upload needs a posted file and the folders of a site: its code is read.)
  */
-class KunenaAttachmentPlainUploadTest extends UnitTestCase
+final class KunenaAttachmentPlainUploadTest extends UnitTestCase
 {
     private function upload(): string
     {

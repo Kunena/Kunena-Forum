@@ -26,7 +26,7 @@ use ReflectionProperty;
 /**
  * The files of the attachments on the disk, in a folder of the test, after the tasks of the forum.
  */
-class AttachmentFilesTest extends ControllerTestCase
+final class AttachmentFilesTest extends ControllerTestCase
 {
     protected array $superUsers = [10];
 

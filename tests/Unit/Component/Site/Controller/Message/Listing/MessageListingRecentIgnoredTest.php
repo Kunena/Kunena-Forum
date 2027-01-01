@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * and the topics of the user are hidden, the topic lists leave them out, and the recent posts showed them in full. (The list needs a
  * whole site: its code is read; KunenaMessageFinderThankeeTest runs the filter of the finder.)
  */
-class MessageListingRecentIgnoredTest extends UnitTestCase
+final class MessageListingRecentIgnoredTest extends UnitTestCase
 {
     public function testThePostsOfIgnoredUsersAreLeftOut(): void
     {

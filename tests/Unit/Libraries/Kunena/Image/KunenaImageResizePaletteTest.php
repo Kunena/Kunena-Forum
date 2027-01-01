@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * transparent rectangle of the size of the new picture was drawn on the original before the copy, so the top-left part of the
  * picture was erased in a resized attachment and in the sizes of an avatar.
  */
-class KunenaImageResizePaletteTest extends UnitTestCase
+final class KunenaImageResizePaletteTest extends UnitTestCase
 {
     private array $files = [];
 

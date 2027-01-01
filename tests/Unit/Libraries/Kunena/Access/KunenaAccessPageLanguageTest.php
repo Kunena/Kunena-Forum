@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * scheduler of Joomla), and a subscriber "could not read" the categories of the other languages, so their e-mails were dropped as
  * sent. (The language of a page needs a whole site: the code is read.)
  */
-class KunenaAccessPageLanguageTest extends UnitTestCase
+final class KunenaAccessPageLanguageTest extends UnitTestCase
 {
     public function testTheAllowedCategoriesOfAnotherUserHaveEveryLanguage(): void
     {

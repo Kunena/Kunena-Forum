@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A reply which waits for its date (scheduled by its author, not held for review) has no button of the approval: the approval
  * refuses it, and it published the reply before the date which its author chose.
  */
-class ApproveButtonScheduledReplyTest extends UnitTestCase
+final class ApproveButtonScheduledReplyTest extends UnitTestCase
 {
     public function testAReplyWhichWaitsForItsDateHasNoApproveButton(): void
     {

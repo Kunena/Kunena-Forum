@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The page which asks a guest to log in had no "Remember me", which the login of the menu bar has.
  */
-class LoginPageRememberMeTest extends UnitTestCase
+final class LoginPageRememberMeTest extends UnitTestCase
 {
     public function testTheLoginPageHasTheBox(): void
     {

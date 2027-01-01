@@ -21,7 +21,7 @@ use ReflectionProperty;
  * The option "Open Graph and X card tags" of the configuration: off, the page gets none of these tags (og:, twitter:, article:,
  * profile:), from setSocialMetaData() or from setMetaData(), and keeps its other meta tags.
  */
-class KunenaControllerDisplaySocialTagsTest extends UnitTestCase
+final class KunenaControllerDisplaySocialTagsTest extends UnitTestCase
 {
     private ?KunenaConfig $saved = null;
 

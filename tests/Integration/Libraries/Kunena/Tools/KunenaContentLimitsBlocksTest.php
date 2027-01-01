@@ -20,7 +20,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * The attachments over the limits on a forum with many of them: all the rows were loaded at once, and with 100,000 attachments or more
  * PHP ran out of memory (also on the page "Health", which counts them).
  */
-class KunenaContentLimitsBlocksTest extends LibraryTestCase
+final class KunenaContentLimitsBlocksTest extends LibraryTestCase
 {
     protected array $settings = ['imageTypes' => 'jpg', 'fileTypes' => 'zip', 'imageSize' => 100, 'fileSize' => 100, 'maxSig' => 0];
 

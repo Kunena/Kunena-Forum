@@ -27,7 +27,7 @@ use stdClass;
  * Joomla (port of K7.1 #10511): they were delete events, so a listener typed for a save event (the finder plugin of Kunena) got
  * a TypeError on every save, and the third argument (isNew) was dropped.
  */
-class KunenaSaveEventTest extends UnitTestCase
+final class KunenaSaveEventTest extends UnitTestCase
 {
     public static function events(): array
     {

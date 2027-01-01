@@ -58,7 +58,7 @@ use RuntimeException;
  * not handled yet (a forum upgraded from a version without the task, the task switched off for a while) unblocked a user who was
  * banned again since.
  */
-class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterface
+final class RemoveExpiredBansTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

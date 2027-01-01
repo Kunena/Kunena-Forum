@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Database tables" puts only the names of the tables of Kunena in its SQL.
  */
-class KunenaDatabaseTablesTest extends UnitTestCase
+final class KunenaDatabaseTablesTest extends UnitTestCase
 {
     public function testOnlyTheKnownTablesReachTheSql(): void
     {

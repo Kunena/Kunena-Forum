@@ -28,7 +28,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The breadcrumb below the menu item of a category: the page of a subcategory did not have its own name, and a topic had the category
  * of the menu item twice.
  */
-class KunenaPageBreadcrumbTest extends UnitTestCase
+final class KunenaPageBreadcrumbTest extends UnitTestCase
 {
     use LoadsRoute;
 

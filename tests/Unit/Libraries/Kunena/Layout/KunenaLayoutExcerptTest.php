@@ -21,7 +21,7 @@ use ReflectionProperty;
  * The excerpt of a post for the tooltip of a link (Kunena 8.0): a topic list made it about four times a row, and of the first post
  * also for a link to the last post. It is made once in a request for each text.
  */
-class KunenaLayoutExcerptTest extends UnitTestCase
+final class KunenaLayoutExcerptTest extends UnitTestCase
 {
     private ReflectionProperty $cache;
 

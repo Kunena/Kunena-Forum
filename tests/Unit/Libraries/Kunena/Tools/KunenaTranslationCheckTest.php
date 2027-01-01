@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Translation check" finds the texts which are missing in a language, and those whose placeholders differ from
  * English or are glued to a word.
  */
-class KunenaTranslationCheckTest extends UnitTestCase
+final class KunenaTranslationCheckTest extends UnitTestCase
 {
     public function testThePlaceholdersOfAText(): void
     {

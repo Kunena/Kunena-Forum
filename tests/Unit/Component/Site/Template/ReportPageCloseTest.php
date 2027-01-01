@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The button Close of the page of a report leads back to the post: it closed a dialog, which this page does not have. (The layout needs a
  * whole site: its code is read.)
  */
-class ReportPageCloseTest extends UnitTestCase
+final class ReportPageCloseTest extends UnitTestCase
 {
     public function testThePageHasALinkAndTheDialogItsButton(): void
     {

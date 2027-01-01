@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * read of the topics), so with the most voted polls in such a category a guest got an empty list while he reads other polls.
  * (The list needs the categories, the access and the topics of a site: its code is read.)
  */
-class KunenaStatisticsTopPollsOwnTopicsTest extends UnitTestCase
+final class KunenaStatisticsTopPollsOwnTopicsTest extends UnitTestCase
 {
     public function testTheTopicsOfOthersAreLeftOutBeforeTheLimit(): void
     {

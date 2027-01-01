@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
  * The report of a post quotes it, and is a post itself: with the quote of a long post it is longer than a post may be. The quote is
  * cut, else a long post could not be reported in the category of the reports, nor be held by its reports.
  */
-class ReportsLongPostTest extends UnitTestCase
+final class ReportsLongPostTest extends UnitTestCase
 {
     /**
      * In a process of its own: the class of this checkout, not the one of the plugin which is installed in Joomla.

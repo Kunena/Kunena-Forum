@@ -28,7 +28,7 @@ use ReflectionProperty;
  * The validation of a form as FormModel::validate() makes it, with an exception for refused data (FormModel keeps its reasons with
  * setError(), which the controllers read with the deprecated getError() and getErrors()).
  */
-class KunenaFormValidatorTest extends UnitTestCase
+final class KunenaFormValidatorTest extends UnitTestCase
 {
     private array $saved = [];
 

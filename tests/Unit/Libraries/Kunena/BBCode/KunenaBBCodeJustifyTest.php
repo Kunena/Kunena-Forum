@@ -21,7 +21,7 @@ use Nbbc\BBCode;
  * The tags of the four buttons for the alignment of a text, which both editors write, are known to the forum: [justify] was not, and the
  * post showed it as text.
  */
-class KunenaBBCodeJustifyTest extends UnitTestCase
+final class KunenaBBCodeJustifyTest extends UnitTestCase
 {
     protected function setUp(): void
     {

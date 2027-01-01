@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A user without an id is a guest for a category (issue #10610). The question to the access plugins, which takes a number, stopped
  * with a TypeError. The actions with the rule Read are not here: that rule asks KunenaAccess for the categories of the user.
  */
-class KunenaCategoryAuthoriseWithoutIdTest extends UnitTestCase
+final class KunenaCategoryAuthoriseWithoutIdTest extends UnitTestCase
 {
     use AuthoriseWithoutIdTrait;
 

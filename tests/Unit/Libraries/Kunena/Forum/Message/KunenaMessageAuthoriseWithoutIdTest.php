@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * A user without an id is a guest for a message (issue #10610).
  */
-class KunenaMessageAuthoriseWithoutIdTest extends UnitTestCase
+final class KunenaMessageAuthoriseWithoutIdTest extends UnitTestCase
 {
     use AuthoriseWithoutIdTrait;
 

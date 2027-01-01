@@ -22,7 +22,7 @@ use ReflectionClass;
  * A refused button of the template manager goes back to the list, where its message is shown: the page stayed empty ("Edit" without a
  * chosen template or of a folder which is gone, the SCSS files of a template without them).
  */
-class TemplateControllerRefusedTest extends ControllerTestCase
+final class TemplateControllerRefusedTest extends ControllerTestCase
 {
     protected array $rights = ['core.manage:com_kunena'];
 

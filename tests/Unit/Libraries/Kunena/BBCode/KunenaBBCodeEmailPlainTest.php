@@ -24,7 +24,7 @@ use Nbbc\BBCode;
  * the tag: the text was put in the attribute as it was, so a quote in it closed the attribute and the rest became attributes of the
  * link (an edit reason "[email]x" onmouseover=alert(1) a=" ran a script in the backend of the administrator).
  */
-class KunenaBBCodeEmailPlainTest extends UnitTestCase
+final class KunenaBBCodeEmailPlainTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

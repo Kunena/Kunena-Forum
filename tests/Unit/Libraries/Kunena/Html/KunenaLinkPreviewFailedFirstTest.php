@@ -31,7 +31,7 @@ use ReflectionProperty;
  * was stored only after it. Each visitor of the topic waited for the same site again; with the failed card stored first, the
  * others get no card at once.
  */
-class KunenaLinkPreviewFailedFirstTest extends UnitTestCase
+final class KunenaLinkPreviewFailedFirstTest extends UnitTestCase
 {
     private array $saved = [];
 

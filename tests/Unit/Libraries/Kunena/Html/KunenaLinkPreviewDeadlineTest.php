@@ -23,7 +23,7 @@ use ReflectionProperty;
  * the context is the wait for one part, and a server which sent a byte now and then held the request (and its PHP process) for
  * minutes, for any visitor of a topic with a new link.
  */
-class KunenaLinkPreviewDeadlineTest extends UnitTestCase
+final class KunenaLinkPreviewDeadlineTest extends UnitTestCase
 {
     /**
      * The server of the test (the built-in server of PHP) and its folder.

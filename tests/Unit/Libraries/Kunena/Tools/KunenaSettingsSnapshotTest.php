@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Settings snapshot" shows the settings which differ from the defaults and moves them to another site; the keys,
  * passwords and the e-mail address of the forum never leave their site.
  */
-class KunenaSettingsSnapshotTest extends UnitTestCase
+final class KunenaSettingsSnapshotTest extends UnitTestCase
 {
     public function testTheSettingsWhichDifferFromTheDefaults(): void
     {

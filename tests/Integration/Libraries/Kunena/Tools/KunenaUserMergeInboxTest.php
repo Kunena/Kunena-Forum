@@ -37,7 +37,7 @@ use ReflectionProperty;
  * The tool "Merge users" and the plugin Inbox: the private messages, the notifications, the files and the blocks of the merged account
  * go to the other one. They stayed with the merged account, which is blocked: nobody could read them any more.
  */
-class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

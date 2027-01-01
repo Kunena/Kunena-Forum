@@ -26,7 +26,7 @@ use ReflectionMethod;
  * is hidden), which the comparison left out: the search kept the old access (the users of the child groups of a category closed to
  * them still found its messages) or the old state (a category moved into an unpublished section stayed in the results).
  */
-class KunenaFinderCategoryStateTest extends UnitTestCase
+final class KunenaFinderCategoryStateTest extends UnitTestCase
 {
     protected function setUp(): void
     {

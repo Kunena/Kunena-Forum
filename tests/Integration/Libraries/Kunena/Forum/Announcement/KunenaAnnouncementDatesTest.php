@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * An announcement which is not published, starts later or has ended is for the moderators only: in the list and by its id.
  */
-class KunenaAnnouncementDatesTest extends LibraryTestCase
+final class KunenaAnnouncementDatesTest extends LibraryTestCase
 {
     private const string NONE = '1000-01-01 00:00:00';
 

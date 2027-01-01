@@ -55,7 +55,7 @@ use ReflectionProperty;
  * the order of the ids, with the search of the session which runs the task): the other messages of the trash were left, and a
  * message trashed lately on that page kept the older ones after it in the trash.
  */
-class PurgeTrashTest extends IntegrationTestCase implements DBTestInterface
+final class PurgeTrashTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

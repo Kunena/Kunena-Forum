@@ -53,7 +53,7 @@ use ReflectionProperty;
  * A user who is deleted in Joomla loses the karma he gave and the karma he got. The karma which other users gave him stayed, as
  * rows of a user who is gone (Diagnostics lists them).
  */
-class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
+final class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

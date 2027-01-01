@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the labels of the personal text, so a click on "Facebook" went into the personal text and a screen reader gave the fields of the
  * social sites no name.
  */
-class ProfileEditSocialLabelTest extends UnitTestCase
+final class ProfileEditSocialLabelTest extends UnitTestCase
 {
     public function testEachSocialFieldHasItsLabel(): void
     {

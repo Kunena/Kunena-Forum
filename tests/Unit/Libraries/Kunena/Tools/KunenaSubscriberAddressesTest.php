@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Subscriber address check" finds the addresses which cannot get the e-mails, without asking the DNS here.
  */
-class KunenaSubscriberAddressesTest extends UnitTestCase
+final class KunenaSubscriberAddressesTest extends UnitTestCase
 {
     private static function mail(string $domain): ?bool
     {

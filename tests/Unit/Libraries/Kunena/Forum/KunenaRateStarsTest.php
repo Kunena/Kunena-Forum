@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The stars of the rating of a topic. The rating is the average of the stored values and the value of the request was stored as
  * it came, so one member decided the rating of a topic alone with a million (or a negative number).
  */
-class KunenaRateStarsTest extends UnitTestCase
+final class KunenaRateStarsTest extends UnitTestCase
 {
     public static function stars(): array
     {

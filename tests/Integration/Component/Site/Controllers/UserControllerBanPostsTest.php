@@ -38,7 +38,7 @@ use RuntimeException;
  * The box "delete the posts" of a ban on the site: a post which cannot be saved (an imported one without a subject) is named, and the
  * other ones are deleted. The ban stopped at it with an error page, and the rest of the posts of the spammer stayed in the forum.
  */
-class UserControllerBanPostsTest extends ControllerTestCase
+final class UserControllerBanPostsTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

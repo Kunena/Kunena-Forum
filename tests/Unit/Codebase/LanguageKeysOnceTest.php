@@ -21,7 +21,7 @@ use RecursiveIteratorIterator;
  * A key of a language file of en-GB is defined once: the last one wins, so a key defined twice showed the other text than the one
  * which was edited (COM_KUNENA_LOG_USER_WARNING was "User Warned" and "User Warning", COM_KUNENA_THANKYOU_LOGIN had two texts).
  */
-class LanguageKeysOnceTest extends UnitTestCase
+final class LanguageKeysOnceTest extends UnitTestCase
 {
     public function testEveryKeyIsDefinedOnce(): void
     {

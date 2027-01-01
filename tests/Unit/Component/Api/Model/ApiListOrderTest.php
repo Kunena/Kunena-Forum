@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * with each query (imports, merges, fast replies), so walking the pages gave an item twice and skipped another. (The lists need the
  * database: their code is read.)
  */
-class ApiListOrderTest extends UnitTestCase
+final class ApiListOrderTest extends UnitTestCase
 {
     public function testTheOrderIsStable(): void
     {

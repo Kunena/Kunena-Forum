@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * address: the topics 21-25 were on no page, 41-45 on two, and the links of the page did not follow its topics. The lists of the
  * finder (recent, user, unread) read from the start of the pagination already. (The page needs a whole site: its code is read.)
  */
-class CategoryTopicsPageStartTest extends UnitTestCase
+final class CategoryTopicsPageStartTest extends UnitTestCase
 {
     public function testTheTopicsAreReadFromTheStartOfThePagination(): void
     {

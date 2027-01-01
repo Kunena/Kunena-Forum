@@ -30,7 +30,7 @@ use ReflectionProperty;
  * step of the upgrade of 8.0 now. A forum of a pre-release of 8.0 (the block of 8.0 runs again on its updates) and a forum with a
  * template in its settings are left as they are.
  */
-class KeepTemplateOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
+final class KeepTemplateOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The old aliases of a category in its form in the backend: a ticked alias is kept, an unticked one is removed. The ticked ones
  * were read with getArray(['aliases' => []]), which gives an empty list, so no alias was ever removed.
  */
-class CategoryControllerAliasesTest extends UnitTestCase
+final class CategoryControllerAliasesTest extends UnitTestCase
 {
     private function removed(string $all, mixed $ticked): array
     {

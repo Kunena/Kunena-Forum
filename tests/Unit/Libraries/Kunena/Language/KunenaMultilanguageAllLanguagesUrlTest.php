@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A list of topics on a multilingual site has only the topics of the language of the page. An empty one said "There are no topics to
  * display", without a word on the topics of the other languages.
  */
-class KunenaMultilanguageAllLanguagesUrlTest extends UnitTestCase
+final class KunenaMultilanguageAllLanguagesUrlTest extends UnitTestCase
 {
     protected function setUp(): void
     {

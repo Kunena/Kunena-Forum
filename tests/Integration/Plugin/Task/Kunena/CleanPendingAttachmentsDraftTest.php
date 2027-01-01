@@ -27,7 +27,7 @@ use ReflectionProperty;
 /**
  * The scheduled task "Clean pending attachments" leaves the uploads of a draft: a draft which was continued after a day had lost its files.
  */
-class CleanPendingAttachmentsDraftTest extends ControllerTestCase
+final class CleanPendingAttachmentsDraftTest extends ControllerTestCase
 {
     protected function controller(): string
     {

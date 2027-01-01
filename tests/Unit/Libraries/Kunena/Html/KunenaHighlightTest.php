@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The words of a search are marked in the text of the HTML only, with the case of the text.
  */
-class KunenaHighlightTest extends UnitTestCase
+final class KunenaHighlightTest extends UnitTestCase
 {
     private const string MARK = '<mark class="kunena-searchword">';
 

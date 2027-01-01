@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * is the start of its page: the lists showed items 26 to 45 while the next page began at 41, and the number of the current page was
  * not the one of its link.
  */
-class KunenaPaginationStartTest extends UnitTestCase
+final class KunenaPaginationStartTest extends UnitTestCase
 {
     public static function starts(): array
     {

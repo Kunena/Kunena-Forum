@@ -22,7 +22,7 @@ use ReflectionMethod;
  * "Maximum Number of Votes Per User" limits the votes of a user when "Single Vote Only" is off (a changed vote counts too). It was
  * checked only with "Single Vote Only" on, where a second vote is refused before, so the setting did nothing.
  */
-class KunenaPollVoteLimitTest extends UnitTestCase
+final class KunenaPollVoteLimitTest extends UnitTestCase
 {
     public static function limits(): array
     {

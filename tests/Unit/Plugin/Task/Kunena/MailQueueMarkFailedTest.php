@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * batches of the run, as the failed ones: they stayed "not sent", and the task read the same rows again and again until the run
  * was stopped. (The task sends mails: its code is read.)
  */
-class MailQueueMarkFailedTest extends UnitTestCase
+final class MailQueueMarkFailedTest extends UnitTestCase
 {
     public function testTheRowsWhichCouldNotBeMarkedAreLeftOut(): void
     {

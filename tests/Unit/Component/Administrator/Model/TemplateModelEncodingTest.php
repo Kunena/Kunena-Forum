@@ -23,7 +23,7 @@ use ReflectionClass;
  * A style file which is not saved as UTF-8 opens with its text in the editor of the backend: the field was empty, and saving it emptied
  * the file.
  */
-class TemplateModelEncodingTest extends UnitTestCase
+final class TemplateModelEncodingTest extends UnitTestCase
 {
     public function testAFileWhichIsNotUtf8HasItsText(): void
     {

@@ -34,7 +34,7 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Tools {
     /**
      * How the tool "Broken links in posts" looks up the name of a site. (The answers are private addresses: no page is read.)
      */
-    class KunenaBrokenLinksLookupTest extends UnitTestCase
+    final class KunenaBrokenLinksLookupTest extends UnitTestCase
     {
         public static array $asked = [];
 

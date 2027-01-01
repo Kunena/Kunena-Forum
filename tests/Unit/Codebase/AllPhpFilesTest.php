@@ -25,7 +25,7 @@ use Throwable;
  * own, a class is in the file and the folder which its namespace says (the case of the names matters on Linux), and no method
  * is called with -> on a class name (ToolbarHelper->help() parses but fails when it runs).
  */
-class AllPhpFilesTest extends UnitTestCase
+final class AllPhpFilesTest extends UnitTestCase
 {
     /**
      * Folders of other projects which Kunena delivers: they are not checked for the rules of Kunena.

@@ -26,7 +26,7 @@ use ReflectionClass;
 /**
  * A feed is read by everybody: the text of [hide], [confidential] and [private] and the address of the author are not in it.
  */
-class TopicsDisplayHiddenTextTest extends LibraryTestCase
+final class TopicsDisplayHiddenTextTest extends LibraryTestCase
 {
     protected array $settings = [
         'rssWordCount'    => 0, 'rssAllowHtml' => 0, 'rssAuthorInTitle' => 0, 'rssAuthorFormat' => 'both', 'showEmail' => 0,

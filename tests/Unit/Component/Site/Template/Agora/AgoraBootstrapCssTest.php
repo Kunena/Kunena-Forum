@@ -28,7 +28,7 @@ use RuntimeException;
  * of it), Aurelia keeps it, and both always load the scripts. And the variables of Agora for the components of Bootstrap have the
  * names of Cassiopeia (without bs-) too, whose build did not read them: a tooltip was 200px wide, the bars of a poll were navy.
  */
-class AgoraBootstrapCssTest extends UnitTestCase
+final class AgoraBootstrapCssTest extends UnitTestCase
 {
     private const array SCRIPTS = ['dropdown', 'tooltip', 'collapse', 'offcanvas', 'alert'];
 

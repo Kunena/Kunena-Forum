@@ -33,7 +33,7 @@ use ReflectionProperty;
  * for Joomla, which counts it in minutes (10 hours), and a timeout or an error of the service was kept as "not listed", so the IP,
  * the name and the e-mail of a spammer posted without a check for 10 hours.
  */
-class TopicStopForumSpamCacheTest extends UnitTestCase
+final class TopicStopForumSpamCacheTest extends UnitTestCase
 {
     private mixed $container = null;
 

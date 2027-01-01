@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * the recent posts of a member, the last author in the feed of a category. getName() escapes it, so "Tom & Jerry" was
  * "Tom &amp; Jerry" there. (The pages need a whole site: their code is read.)
  */
-class NamesEscapedOnceTest extends UnitTestCase
+final class NamesEscapedOnceTest extends UnitTestCase
 {
     public static function places(): array
     {

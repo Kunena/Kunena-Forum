@@ -32,7 +32,7 @@ use ReflectionProperty;
  * The export of the data of a user (the privacy tools of Joomla) has his data, not the data of other users, and the removal of his
  * data leaves the data of the others.
  */
-class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterface
+final class ExportDataOfOthersTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

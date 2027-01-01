@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * past a reply of 11:00 which was unread too. (The query needs the session and the categories of a user: its code is read; it was run
  * on the test database: see the integration test KunenaTopicHelperNewStatusTest.)
  */
-class KunenaTopicHelperFirstUnreadTest extends UnitTestCase
+final class KunenaTopicHelperFirstUnreadTest extends UnitTestCase
 {
     public function testTheFirstUnreadMessageIsTheEarliestInTime(): void
     {

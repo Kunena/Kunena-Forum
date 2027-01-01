@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * caught by the task, and the post was lost on an error page. (The upload needs a posted file and the folders of a site: its code
  * is read.)
  */
-class KunenaMessageUploadRefusedTest extends UnitTestCase
+final class KunenaMessageUploadRefusedTest extends UnitTestCase
 {
     public function testARefusedFileIsAMessageAndThePostIsKept(): void
     {

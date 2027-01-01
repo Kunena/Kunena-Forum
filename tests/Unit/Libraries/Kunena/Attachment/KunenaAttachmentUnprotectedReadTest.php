@@ -27,7 +27,7 @@ use ReflectionProperty;
  * follow each other) gave the files of the hidden categories, of the unapproved and of the deleted messages to any member, and the
  * uploads of the others.
  */
-class KunenaAttachmentUnprotectedReadTest extends UnitTestCase
+final class KunenaAttachmentUnprotectedReadTest extends UnitTestCase
 {
     private ?Language $language = null;
 

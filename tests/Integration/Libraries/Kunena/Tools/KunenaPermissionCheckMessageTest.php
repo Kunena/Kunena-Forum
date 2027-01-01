@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * The tool "Permission checker" asked only the category: it told that a guest may edit a message and say thank you, and that everybody
  * may say thank you when the thank yous are off. The message refuses all of these.
  */
-class KunenaPermissionCheckMessageTest extends LibraryTestCase
+final class KunenaPermissionCheckMessageTest extends LibraryTestCase
 {
     protected array $settings = ['showThankYou' => 1];
 

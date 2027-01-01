@@ -42,7 +42,7 @@ use RuntimeException;
  * text. They came HTML-escaped already (getName()), and "Tom & Jerry" read "Tom &amp; Jerry" in the list, the conversation and the
  * list of the blocked users.
  */
-class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterface
+final class InboxHelperNamesTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -37,7 +37,7 @@ use RuntimeException;
  * The name of a category is a TINYTEXT (255 bytes) which the form does not limit: a longer name was an error of the database,
  * which Joomla runs in strict mode, and the category was not saved.
  */
-class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTestInterface
+final class TableKunenaCategoriesNameTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The threaded and indented topic layouts (issue #10246): the messages of the page in the order of the tree of the replies, each
  * with the edges which the tree of the threaded layout draws and from which the indented layout takes the depth.
  */
-class TopicItemDisplayThreadedTest extends UnitTestCase
+final class TopicItemDisplayThreadedTest extends UnitTestCase
 {
     /**
      * The topic: 1 is the first message, 2 and 4 answer 1, 3 answers 2. The page has them in the order of time: 1, 2, 4, 3.

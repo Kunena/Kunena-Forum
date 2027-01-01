@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A multilingual site: the search box inside a topic of another language than the page found nothing. The general search still finds the topics
  * of the language of the page only. (The code is read: Joomla remembers for the whole run whether a site has more languages.)
  */
-class SearchModelTopicLanguageTest extends UnitTestCase
+final class SearchModelTopicLanguageTest extends UnitTestCase
 {
     public function testTheSearchInATopicLooksInEveryLanguage(): void
     {

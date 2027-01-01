@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * the attachments and the [img] of the lightbox had max-height:0px, which hid them. (The layouts need a whole site: their code is
  * read.)
  */
-class ImageMaxHeightZeroTest extends UnitTestCase
+final class ImageMaxHeightZeroTest extends UnitTestCase
 {
     public static function layouts(): array
     {

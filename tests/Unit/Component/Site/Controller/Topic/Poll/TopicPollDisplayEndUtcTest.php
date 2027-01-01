@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The end of a poll is stored in UTC (as the vote reads it): the page read it in the time zone of PHP, and showed the poll as ended
  * (or open) hours before or after the votes were refused. (The display needs a whole topic: its code is read.)
  */
-class TopicPollDisplayEndUtcTest extends UnitTestCase
+final class TopicPollDisplayEndUtcTest extends UnitTestCase
 {
     public function testThePageReadsTheEndInUtc(): void
     {

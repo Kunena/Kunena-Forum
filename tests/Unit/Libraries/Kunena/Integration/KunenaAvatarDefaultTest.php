@@ -36,7 +36,7 @@ use ReflectionProperty;
  * A user without a picture: a person on a tint of a colour of their own, in place of the two pictures of before (the picture
  * "no photo" and the thin person icon, which looked like two kinds of missing pictures).
  */
-class KunenaAvatarDefaultTest extends UnitTestCase
+final class KunenaAvatarDefaultTest extends UnitTestCase
 {
     public function testAGuestHasNoHue(): void
     {

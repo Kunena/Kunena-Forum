@@ -32,7 +32,7 @@ use TypeError;
  * through the editor is stored and saved, the plugins of the kunena group get onKunenaAfterAttachmentUpload; a listener
  * that fails never fails the upload.
  */
-class KunenaAttachmentAfterUploadEventTest extends UnitTestCase
+final class KunenaAttachmentAfterUploadEventTest extends UnitTestCase
 {
     private const string EVENT = 'onKunenaAfterAttachmentUpload';
 

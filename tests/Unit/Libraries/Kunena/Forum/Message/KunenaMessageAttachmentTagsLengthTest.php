@@ -28,7 +28,7 @@ use ReflectionProperty;
  * file grew, and as the length of the saved text is allowed in an edit, it grew again with every edit, up to megabytes. The tags take
  * only the bytes which are left.
  */
-class KunenaMessageAttachmentTagsLengthTest extends UnitTestCase
+final class KunenaMessageAttachmentTagsLengthTest extends UnitTestCase
 {
     private mixed $application = null;
 

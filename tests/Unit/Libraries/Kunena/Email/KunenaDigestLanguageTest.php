@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * German member got an English digest with the times of the administrator. The language of the request is put back afterwards.
  * (The digest sends e-mails: its code is read.)
  */
-class KunenaDigestLanguageTest extends UnitTestCase
+final class KunenaDigestLanguageTest extends UnitTestCase
 {
     public function testTheDigestIsInTheLanguageAndTimeZoneOfItsReader(): void
     {

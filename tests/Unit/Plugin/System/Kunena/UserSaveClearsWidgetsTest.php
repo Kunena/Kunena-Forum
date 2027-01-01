@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A member who is renamed or blocked in Joomla: the copies of the widgets (the latest member of the statistics) kept the old name or the link to the blocked
  * account, as they did for a deleted one. (The event needs a whole site: its code is read.)
  */
-class UserSaveClearsWidgetsTest extends UnitTestCase
+final class UserSaveClearsWidgetsTest extends UnitTestCase
 {
     public function testTheCopiesAreForgottenAtTheSaveAndAtTheDelete(): void
     {

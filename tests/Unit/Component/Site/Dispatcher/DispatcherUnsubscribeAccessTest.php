@@ -28,7 +28,7 @@ use ReflectionProperty;
  * With "Direct Component Access" off a page of the forum needs a menu item. The links to unsubscribe in the e-mails have none: every one
  * of them ended in "Component not found".
  */
-class DispatcherUnsubscribeAccessTest extends UnitTestCase
+final class DispatcherUnsubscribeAccessTest extends UnitTestCase
 {
     /**
      * The code of the error which refuses the request, 0 for none.

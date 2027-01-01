@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The Access filter of the backend category manager: Joomla access levels and Joomla user groups.
  */
-class KunenaCategoryAccessFilterTest extends UnitTestCase
+final class KunenaCategoryAccessFilterTest extends UnitTestCase
 {
     private static function level(int $access): KunenaCategory
     {

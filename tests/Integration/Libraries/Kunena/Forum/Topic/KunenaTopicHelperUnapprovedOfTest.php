@@ -26,7 +26,7 @@ use ReflectionProperty;
  * Whether a user has messages which wait for approval in a topic (he sees them on its page, so they count for the place of a
  * message): a list of topics asks it for each of its topics, and the topics of the request are looked up together.
  */
-class KunenaTopicHelperUnapprovedOfTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicHelperUnapprovedOfTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

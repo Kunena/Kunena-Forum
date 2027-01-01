@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * "Mark as solved" is shown to the author when the task lets him do it: in a locked category, and to a banned author, the button only
  * gave an error. (The page needs a whole site: its code is read.)
  */
-class TopicSolvedButtonTest extends UnitTestCase
+final class TopicSolvedButtonTest extends UnitTestCase
 {
     public function testTheButtonHasTheRulesOfTheTask(): void
     {

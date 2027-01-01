@@ -23,7 +23,7 @@ use UnexpectedValueException;
 /**
  * The options of a display controller, and a controller which is kept (serialized) and read back.
  */
-class KunenaControllerBaseTest extends UnitTestCase
+final class KunenaControllerBaseTest extends UnitTestCase
 {
     private mixed $application = null;
 

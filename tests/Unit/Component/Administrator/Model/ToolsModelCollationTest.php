@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The system report checks the collation of the fields: it left out the texts of the posts (a mediumtext), and told that all are correct.
  */
-class ToolsModelCollationTest extends UnitTestCase
+final class ToolsModelCollationTest extends UnitTestCase
 {
     private function report(string $type, string $collation): string
     {

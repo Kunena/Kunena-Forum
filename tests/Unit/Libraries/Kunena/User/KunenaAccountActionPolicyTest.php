@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The tasks of the administrator which change an account of the site (ban, block, log out). Having the right to manage Kunena is
  * not the right to manage the users of the site: a forum manager was able to block or log out a Super User.
  */
-class KunenaAccountActionPolicyTest extends UnitTestCase
+final class KunenaAccountActionPolicyTest extends UnitTestCase
 {
     private function refusal(string $action, int $actor = 10, int $target = 20, bool $targetSuper = false, bool $targetForumAdmin = false, bool $actorSuper = false, array $rights = ['core.edit.state', 'core.delete']): ?string
     {

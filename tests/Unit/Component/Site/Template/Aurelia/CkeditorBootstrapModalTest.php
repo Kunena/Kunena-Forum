@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Bootstrap adds only its own part: the layout loaded the tabs only, and on a page which loads no other modal every dialog (map,
  * link, poll, video...) was an error of the editor (bbcode-map-params.cy.js).
  */
-class CkeditorBootstrapModalTest extends UnitTestCase
+final class CkeditorBootstrapModalTest extends UnitTestCase
 {
     public function testTheModalOfTheDialogsIsLoaded(): void
     {

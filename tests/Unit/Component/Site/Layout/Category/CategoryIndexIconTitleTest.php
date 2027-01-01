@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tooltip of the icon of a category on the index: the icon shows whether the category has new posts, so the tooltip says it
  * (for a user; a guest has no new posts, so the name only). The name next to it was the whole tooltip before.
  */
-class CategoryIndexIconTitleTest extends UnitTestCase
+final class CategoryIndexIconTitleTest extends UnitTestCase
 {
     private array $saved = [];
 

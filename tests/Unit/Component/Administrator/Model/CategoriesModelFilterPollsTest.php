@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * read into each other's variable, so the filter got the text of the search: a search also filtered on the polls, with a text
  * which is no yes or no. (The model needs the application and the session: its code is read.)
  */
-class CategoriesModelFilterPollsTest extends UnitTestCase
+final class CategoriesModelFilterPollsTest extends UnitTestCase
 {
     public function testEachFilterIsReadIntoItsOwnState(): void
     {

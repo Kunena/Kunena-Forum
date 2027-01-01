@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * was published without the approval, its notifications and the mails of its mentions, as the approval refuses a message which does
  * not wait for it. (The task needs a whole site: its code is read.)
  */
-class TopicUndeleteNotDeletedTest extends UnitTestCase
+final class TopicUndeleteNotDeletedTest extends UnitTestCase
 {
     public function testOnlyWhatIsDeletedIsRestored(): void
     {

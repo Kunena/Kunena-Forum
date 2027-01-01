@@ -29,7 +29,7 @@ require_once __DIR__ . '/endOfRequest.php';
  *
  * No file of the tests is on the disk (FOLDER is not there): the delete of a file there would be one of the site.
  */
-class TopicAttachmentsTraitTest extends ControllerTestCase
+final class TopicAttachmentsTraitTest extends ControllerTestCase
 {
     private const string FOLDER = 'media/kunena/attachments/no-folder-of-the-tests';
 

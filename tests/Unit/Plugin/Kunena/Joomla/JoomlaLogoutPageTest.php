@@ -27,7 +27,7 @@ use ReflectionProperty;
 /**
  * The option "Page after logout" of the plugin Kunena - Joomla: the address of its menu item, or nothing (the user stays on the page).
  */
-class JoomlaLogoutPageTest extends UnitTestCase
+final class JoomlaLogoutPageTest extends UnitTestCase
 {
     private mixed $application = null;
 

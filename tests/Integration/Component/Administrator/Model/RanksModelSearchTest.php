@@ -28,7 +28,7 @@ use ReflectionProperty;
  * The search of Kunena > Ranks finds the title which the list shows. The ranks of a new forum have a language key as their title: the
  * search looked in the keys, so "Administrator" found nothing, and "sample" found all of them.
  */
-class RanksModelSearchTest extends IntegrationTestCase implements DBTestInterface
+final class RanksModelSearchTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

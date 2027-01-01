@@ -22,7 +22,7 @@ use ReflectionProperty;
  * category and the shadow, which is never locked: a user voted on a poll of a topic moved to a category which he cannot read, or
  * closed by a lock, and a moderator of the old category reset the votes of a poll which he does not moderate.
  */
-class KunenaTopicPollShadowTest extends UnitTestCase
+final class KunenaTopicPollShadowTest extends UnitTestCase
 {
     public function testNoVoteThroughAShadow(): void
     {

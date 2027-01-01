@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The editor of the backend is CKEditor, whose setting "editorButtons" is the list of the buttons to leave out. With SCEditor on the forum it
  * is the list of the buttons to show: the editor of the backend removed them all. (The view needs a whole site: its code is read.)
  */
-class TopicEditorButtonsTest extends UnitTestCase
+final class TopicEditorButtonsTest extends UnitTestCase
 {
     public function testTheButtonsOfTheOtherEditorAreNotUsed(): void
     {

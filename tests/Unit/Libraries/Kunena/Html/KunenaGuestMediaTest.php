@@ -29,7 +29,7 @@ use ReflectionProperty;
  * The images and the files which are hidden from the guests are not in the stored text which a guest gets (the REST API, the feeds
  * without HTML, the edit history, a quote): it had their addresses and names, although the page hides them.
  */
-class KunenaGuestMediaTest extends UnitTestCase
+final class KunenaGuestMediaTest extends UnitTestCase
 {
     private array $saved = [];
 

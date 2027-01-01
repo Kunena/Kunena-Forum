@@ -27,7 +27,7 @@ use ReflectionProperty;
  * The SVG icons of the categories carry the class kcaticon, and knewchar when the category has new posts, so that the
  * colours of the template reach them (issue #9252).
  */
-class KunenaIconsTest extends UnitTestCase
+final class KunenaIconsTest extends UnitTestCase
 {
     private const string TEMPLATE = 'kunenaiconstest';
 

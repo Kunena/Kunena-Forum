@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * still set a text which is shown with his posts (the tooltip of his status), and a guest got "Status saved". (The tasks need a
  * whole site: their code is read.)
  */
-class UserStatusRightsTest extends UnitTestCase
+final class UserStatusRightsTest extends UnitTestCase
 {
     public function testBothTasksNeedTheRightToEditTheProfile(): void
     {

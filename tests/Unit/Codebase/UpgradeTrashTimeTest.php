@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Kunena 7.0 and is 0 for what was in the trash before; the task which empties the trash (enabled by default, every hour) takes
  * the messages whose time is older than its age, so it removed the whole trash of an upgraded forum for good in its next runs.
  */
-class UpgradeTrashTimeTest extends UnitTestCase
+final class UpgradeTrashTimeTest extends UnitTestCase
 {
     private const string QUERY = 'UPDATE `#__kunena_messages` SET `deleted_time` = UNIX_TIMESTAMP() WHERE `hold` IN (2, 3) AND `deleted_time` = 0';
 

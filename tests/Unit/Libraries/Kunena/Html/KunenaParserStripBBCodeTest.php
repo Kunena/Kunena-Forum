@@ -41,7 +41,7 @@ use stdClass;
  * link had an empty tooltip and description), and the blocks which are left out were only found in lower case and not in a
  * block of the same tag (the text of [QUOTE] and [SPOILER] was shown, and the text after a quote in a quote).
  */
-class KunenaParserStripBBCodeTest extends UnitTestCase
+final class KunenaParserStripBBCodeTest extends UnitTestCase
 {
     private const string HOST = 'https://forum.test';
 

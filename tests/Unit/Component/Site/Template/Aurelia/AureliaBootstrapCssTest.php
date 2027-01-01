@@ -23,7 +23,7 @@ use ReflectionMethod;
  * not loaded a second time: the forum loaded 227 KB more on every page. Aurelia keeps it, because Cassiopeia's build names its
  * variables without the prefix bs- and Aurelia reads the --bs-* variables; Agora sets every one of them which it reads.
  */
-class AureliaBootstrapCssTest extends UnitTestCase
+final class AureliaBootstrapCssTest extends UnitTestCase
 {
     private mixed $application = null;
 

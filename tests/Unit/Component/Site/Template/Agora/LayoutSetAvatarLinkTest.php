@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The option "Edit avatar by clicking on avatar" in the layouts Chat and Cards: the avatar opened the profile, as with the option off.
  * (The layouts need a whole site: their code is read.)
  */
-class LayoutSetAvatarLinkTest extends UnitTestCase
+final class LayoutSetAvatarLinkTest extends UnitTestCase
 {
     public static function layouts(): array
     {

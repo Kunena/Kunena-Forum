@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Duplicate topic titles" groups the topics of a category with the same title.
  */
-class KunenaDuplicateTitlesTest extends UnitTestCase
+final class KunenaDuplicateTitlesTest extends UnitTestCase
 {
     public function testTheKeyOfATitle(): void
     {

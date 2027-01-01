@@ -32,7 +32,7 @@ use RuntimeException;
 /**
  * The address of a deleted topic is kept in com_redirect as gone (410), and taken away when the topic is restored.
  */
-class KunenaTopicRedirectTest extends LibraryTestCase
+final class KunenaTopicRedirectTest extends LibraryTestCase
 {
     protected array $settings = ['redirectDeletedTopics' => 1, 'ratingEnabled' => 0, 'readOnly' => 0];
 

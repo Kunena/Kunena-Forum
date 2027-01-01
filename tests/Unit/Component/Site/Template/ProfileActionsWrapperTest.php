@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * heading: they are no heading text. The styles of Aurelia and Agora give the div the text metrics the heading had. The search
  * input of the topic has its own id, not the id of the search module of Joomla.
  */
-class ProfileActionsWrapperTest extends UnitTestCase
+final class ProfileActionsWrapperTest extends UnitTestCase
 {
     // Split, so that a grep for the old id over the repository does not find this test.
     private const string OLD_ID = 'mod-search-' . 'searchword';

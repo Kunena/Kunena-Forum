@@ -47,7 +47,7 @@ use ReflectionProperty;
  * The tools of the backend which change the posts and the data of the forum (Purge restatements, Clean up IP addresses) and the
  * tools of the social networks: what they change, and what they say.
  */
-class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTestInterface
+final class ToolsControllerPostsToolsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -24,7 +24,7 @@ use PHPUnit\Framework\MockObject\Stub;
  * The test e-mails have the sender of the real ones: they had the title of the forum, also when the option "Sender name" had another name, so a mistake in
  * that option was not seen (and the option seemed to do nothing).
  */
-class KunenaMailTestSenderTest extends LibraryTestCase
+final class KunenaMailTestSenderTest extends LibraryTestCase
 {
     protected array $settings = ['email' => 'forum@example.com', 'boardTitle' => 'My Forum', 'emailSenderName' => 'The Team'];
 

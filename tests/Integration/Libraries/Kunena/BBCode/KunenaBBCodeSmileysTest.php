@@ -26,7 +26,7 @@ use ReflectionProperty;
 /**
  * The parser shows the emoticons of the forum, and no built-in code of the parser (":/", ":-D", "D:"): Kunena does not have their pictures, so a post had broken images.
  */
-class KunenaBBCodeSmileysTest extends LibraryTestCase
+final class KunenaBBCodeSmileysTest extends LibraryTestCase
 {
     protected array $settings = ['template' => 'agora', 'debug' => 0, 'fallbackEnglish' => 0];
 

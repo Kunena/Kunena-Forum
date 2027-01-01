@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The states of a topic and of its posts (public, waits for approval, deleted) when one of them changes.
  */
-class TopicControllerTrashStatesTest extends ControllerTestCase
+final class TopicControllerTrashStatesTest extends ControllerTestCase
 {
     private const int MODERATOR = 10;
 

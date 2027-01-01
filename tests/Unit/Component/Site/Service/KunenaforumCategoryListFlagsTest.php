@@ -21,7 +21,7 @@ use SimpleXMLElement;
  * attribute is true for "0" and "false" too, so the list of the menu item "New topic" (sections="0") offered the sections. (The
  * list needs the categories of a site: the reading of the flags is tested, and its code.)
  */
-class KunenaforumCategoryListFlagsTest extends UnitTestCase
+final class KunenaforumCategoryListFlagsTest extends UnitTestCase
 {
     public function testAnXmlAttributeZeroIsFalse(): void
     {

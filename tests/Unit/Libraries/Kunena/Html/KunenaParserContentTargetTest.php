@@ -22,7 +22,7 @@ use ReflectionProperty;
 /**
  * "Run plugins on" of the system plugin of Kunena: every choice does something. "Bodies" and "section_headerdesc" were read nowhere.
  */
-class KunenaParserContentTargetTest extends UnitTestCase
+final class KunenaParserContentTargetTest extends UnitTestCase
 {
     private mixed $plugins = null;
 

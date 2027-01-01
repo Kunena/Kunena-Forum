@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * address which was stored with it, so every link of the e-mail, the button too, is $this->messageLink and not the address of the
  * request. The address has & in it: in the html it is encoded.
  */
-class EmailMessageLinkTest extends UnitTestCase
+final class EmailMessageLinkTest extends UnitTestCase
 {
     public static function layouts(): array
     {

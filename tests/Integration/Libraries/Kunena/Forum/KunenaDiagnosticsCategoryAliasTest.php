@@ -20,7 +20,7 @@ use ReflectionMethod;
  * Diagnostics, "Categories whose alias points to something else": a category named "Inbox" of before the forum had an inbox. Its address
  * opens the inbox, and the check did not find it.
  */
-class KunenaDiagnosticsCategoryAliasTest extends LibraryTestCase
+final class KunenaDiagnosticsCategoryAliasTest extends LibraryTestCase
 {
     public function testAnAliasWhichIsThePageOfTheForumIsFound(): void
     {

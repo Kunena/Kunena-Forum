@@ -23,7 +23,7 @@ use RuntimeException;
  * The tasks run in the request of any visitor, and as nobody: the visitor himself sees only the categories of the language of his page, so
  * his own scheduled reply in a category of another language was refused, and his digest and e-mails were left out.
  */
-class RunAsNobodyTest extends LibraryTestCase
+final class RunAsNobodyTest extends LibraryTestCase
 {
     /**
      * Run the task "Remove the expired bans" up to its first question, in the request of the user 5.

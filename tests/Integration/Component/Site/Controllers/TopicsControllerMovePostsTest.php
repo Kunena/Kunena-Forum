@@ -20,7 +20,7 @@ use ReflectionProperty;
 /**
  * "Move selected" of the lists of posts.
  */
-class TopicsControllerMovePostsTest extends ControllerTestCase
+final class TopicsControllerMovePostsTest extends ControllerTestCase
 {
     private const int MODERATOR = 11;
 

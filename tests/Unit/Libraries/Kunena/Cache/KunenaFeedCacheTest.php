@@ -39,7 +39,7 @@ use ReflectionProperty;
  * The option "Caching Interval" of the RSS feeds did nothing: a cache was made and never used, and each request of a feed rendered
  * the text of all its posts again. The items are kept for that time, as long as what they are made of is the same.
  */
-class KunenaFeedCacheTest extends UnitTestCase
+final class KunenaFeedCacheTest extends UnitTestCase
 {
     private array $saved = [];
 

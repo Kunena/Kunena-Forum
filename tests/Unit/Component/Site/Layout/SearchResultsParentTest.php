@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * so a result had the whole text, and its tags had no message ([confidential] knew no author and no category, [attachment] no
  * file). (The results need a whole site: their code is read.)
  */
-class SearchResultsParentTest extends UnitTestCase
+final class SearchResultsParentTest extends UnitTestCase
 {
     public function testTheMessageIsTheParentAndTheLengthIsTheLength(): void
     {

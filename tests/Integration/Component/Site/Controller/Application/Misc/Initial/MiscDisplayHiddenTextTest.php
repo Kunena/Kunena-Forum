@@ -32,7 +32,7 @@ use ReflectionClass;
  * The page with an own text (menu item "Custom content") and the cache of Joomla: its text is made for its reader. The copy of the
  * cache was the one of the first reader, so a guest read the text in [hide] after a member had opened the page.
  */
-class MiscDisplayHiddenTextTest extends LibraryTestCase
+final class MiscDisplayHiddenTextTest extends LibraryTestCase
 {
     protected array $settings = ['template' => 'aurelia', 'boardOffline' => 0, 'readOnly' => 0, 'debug' => 0, 'fallbackEnglish' => 0, 'miscId' => 0];
 

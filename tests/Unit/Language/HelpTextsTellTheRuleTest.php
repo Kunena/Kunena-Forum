@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Two texts which told another rule than the one of the code: a search needs three characters, not more than three, and the avatar is on the
  * left by default.
  */
-class HelpTextsTellTheRuleTest extends UnitTestCase
+final class HelpTextsTellTheRuleTest extends UnitTestCase
 {
     public function testTheTextsTellTheRuleOfTheCode(): void
     {

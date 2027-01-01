@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * its start, so the newest reply was #1, the first post was #N and, pinned on top of the page, #1 too. (The page needs a whole
  * site: its code is read.)
  */
-class TopicItemReplyNumberTest extends UnitTestCase
+final class TopicItemReplyNumberTest extends UnitTestCase
 {
     public function testNewestFirstCountsDown(): void
     {

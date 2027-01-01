@@ -29,7 +29,7 @@ use ReflectionProperty;
  * A user without an avatar with "Default avatar type = Icontype" (issue #9436): the person icon of the icon set of the template
  * (Font Awesome or SVG) at the size of the avatar, instead of the picture person.svg or an SVG of 1em.
  */
-class KunenaAvatarTest extends UnitTestCase
+final class KunenaAvatarTest extends UnitTestCase
 {
     private const string ROOT = 'https://example.com/forum/';
 

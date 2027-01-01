@@ -23,7 +23,7 @@ use ReflectionProperty;
  * The attachments of a member who changed his name are found by the name which the list shows, and are in the order of these names: the
  * name of the time of the post was used.
  */
-class AttachmentsModelAuthorTest extends LibraryTestCase
+final class AttachmentsModelAuthorTest extends LibraryTestCase
 {
     protected array $settings = ['username' => 1];
 

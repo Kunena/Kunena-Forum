@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The size filter of the attachments reads a size, a bound or a range.
  */
-class KunenaSizeFilterTest extends UnitTestCase
+final class KunenaSizeFilterTest extends UnitTestCase
 {
     public function testASize(): void
     {

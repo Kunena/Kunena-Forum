@@ -27,7 +27,7 @@ use ReflectionProperty;
 /**
  * The links of moved topics in the trash of the backend, and the number of topics which the dashboard shows for it.
  */
-class TrashsModelLinkTest extends ControllerTestCase
+final class TrashsModelLinkTest extends ControllerTestCase
 {
     private const int MANAGER = 10;
 

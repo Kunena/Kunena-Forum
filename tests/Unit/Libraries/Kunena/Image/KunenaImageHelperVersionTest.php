@@ -21,7 +21,7 @@ use ReflectionProperty;
 /**
  * The small copies of a picture (the sizes of an avatar).
  */
-class KunenaImageHelperVersionTest extends UnitTestCase
+final class KunenaImageHelperVersionTest extends UnitTestCase
 {
     private string $folder = '';
 

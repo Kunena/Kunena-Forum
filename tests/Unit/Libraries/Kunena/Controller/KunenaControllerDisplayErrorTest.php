@@ -21,7 +21,7 @@ use ReflectionMethod;
  * The page of an error (500) shows the message of the exception as text: a message which holds a value of the request (a
  * database error quotes the query) put the HTML of that request in the page.
  */
-class KunenaControllerDisplayErrorTest extends UnitTestCase
+final class KunenaControllerDisplayErrorTest extends UnitTestCase
 {
     private function errorMessage(Exception $e): string
     {

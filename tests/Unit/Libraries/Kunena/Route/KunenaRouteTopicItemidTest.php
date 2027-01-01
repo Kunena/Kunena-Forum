@@ -29,7 +29,7 @@ use ReflectionProperty;
  * item is never chosen, even when it is the first Kunena menu item of the site (issue #9529: the edit link of a message under
  * a "User" menu item read the message id as a user id).
  */
-class KunenaRouteTopicItemidTest extends UnitTestCase
+final class KunenaRouteTopicItemidTest extends UnitTestCase
 {
     private array $saved = [];
 

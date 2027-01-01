@@ -30,7 +30,7 @@ use ReflectionProperty;
  * any of his names: a search for a login name which the forum keeps for itself (it shows the real names) gave the messages of its
  * member, and so told which member has that login name. The accounts are found by the name which the forum shows of them only.
  */
-class KunenaSearchUserFilterShownNameTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaSearchUserFilterShownNameTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

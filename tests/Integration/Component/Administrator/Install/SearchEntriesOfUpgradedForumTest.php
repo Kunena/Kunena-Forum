@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * The entries of the posts in Smart Search which Kunena 6.4 and 7.1 made get the key of Kunena 8.0: they were found no more, so a post
  * was there twice after an edit, and the text of a deleted post stayed in the search.
  */
-class SearchEntriesOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
+final class SearchEntriesOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

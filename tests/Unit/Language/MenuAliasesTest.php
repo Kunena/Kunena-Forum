@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The items of the menu of the forum have an alias of their own in each language: Joomla refuses a second item with the same alias, and
  * Tools > Restore Kunena Menu stopped there.
  */
-class MenuAliasesTest extends UnitTestCase
+final class MenuAliasesTest extends UnitTestCase
 {
     public function testTheAliasesOfALanguageAreDifferent(): void
     {

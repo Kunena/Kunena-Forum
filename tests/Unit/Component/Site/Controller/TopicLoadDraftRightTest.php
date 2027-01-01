@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * which may not be used any more (the edit time is over, the topic is locked) was refused by the form after that, and its subject,
  * text and private part came back in the next form which the user opened. (The task needs a whole site: its code is read.)
  */
-class TopicLoadDraftRightTest extends UnitTestCase
+final class TopicLoadDraftRightTest extends UnitTestCase
 {
     public function testTheRightIsCheckedBeforeTheFieldsAreKept(): void
     {

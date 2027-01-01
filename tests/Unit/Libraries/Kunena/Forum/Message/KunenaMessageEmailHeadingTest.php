@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The heading of a notification email: the forum name (%1$s) and the author (%2$s) go where the translation puts them.
  */
-class KunenaMessageEmailHeadingTest extends UnitTestCase
+final class KunenaMessageEmailHeadingTest extends UnitTestCase
 {
     public static function texts(): array
     {

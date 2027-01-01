@@ -27,7 +27,7 @@ use ReflectionProperty;
  * A page looks for the same private message more than once (a topic, and the check of each private file of it): the message is
  * read once, from its row (not read again for each object), and kept until a private message is saved or deleted.
  */
-class KunenaPrivateMessageFinderTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaPrivateMessageFinderTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

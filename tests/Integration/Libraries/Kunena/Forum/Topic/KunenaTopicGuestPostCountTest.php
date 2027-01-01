@@ -20,7 +20,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * A reply of a guest counted all authors of the topic again, over all their topics: seconds in a big topic, while no member has a post more.
  */
-class KunenaTopicGuestPostCountTest extends ControllerTestCase
+final class KunenaTopicGuestPostCountTest extends ControllerTestCase
 {
     private const int MEMBER = 20;
 

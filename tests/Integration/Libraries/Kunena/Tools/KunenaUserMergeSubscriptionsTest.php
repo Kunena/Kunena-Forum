@@ -23,7 +23,7 @@ use ReflectionMethod;
  * row of its own (a topic in which it posted, a category which it marked read): the row of the merged account was dropped, and its
  * subscription with it.
  */
-class KunenaUserMergeSubscriptionsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserMergeSubscriptionsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

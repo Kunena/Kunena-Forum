@@ -28,7 +28,7 @@ use ReflectionProperty;
  * The recount of the users (Tools, Recount statistics) counts the thank yous which a member received. It only set the members
  * without any thank you to 0: a count which was wrong (two "unthank" requests at once took 2 off) stayed wrong.
  */
-class KunenaMessageThankyouHelperRecountTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageThankyouHelperRecountTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

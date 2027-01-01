@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * is refused. Nothing read the two options (the security audit of the tools reported the check as done, and the text of the
  * refusal was in the language file): a file with the name of a picture and another content was accepted.
  */
-class KunenaUploadMimeTest extends UnitTestCase
+final class KunenaUploadMimeTest extends UnitTestCase
 {
     private const string ALLOWED = 'image/jpeg,image/jpg,image/gif,image/png,image/webp,image/avif';
 

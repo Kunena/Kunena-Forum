@@ -26,7 +26,7 @@ use ReflectionProperty;
  * The minimum rank of a category was deleted, or marked as special: nobody gets in. The list of the form had no option for it, so the browser
  * chose the first one, and the next save of the category opened it to every registered user.
  */
-class KunenaAccessAclDeletedRankTest extends UnitTestCase
+final class KunenaAccessAclDeletedRankTest extends UnitTestCase
 {
     private mixed $language = null;
 

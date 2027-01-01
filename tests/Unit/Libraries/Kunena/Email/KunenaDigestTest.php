@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The digests of the subscriptions: the choices, who gets a digest instead of an e-mail, when a digest is due, the table in every
  * way a site gets its tables, where the posts are collected and sent, and the clean-ups.
  */
-class KunenaDigestTest extends UnitTestCase
+final class KunenaDigestTest extends UnitTestCase
 {
     public function testTheIntervalsOfTheChoices(): void
     {

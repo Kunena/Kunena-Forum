@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The recount of the user topics after a split (issue #2336): the reply of user B was split from topic 1 into topic 2, and his row
  * of topic 1 kept its posts, because its last post still existed (in topic 2). The post counter of B counted his reply twice.
  */
-class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicUserHelperTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

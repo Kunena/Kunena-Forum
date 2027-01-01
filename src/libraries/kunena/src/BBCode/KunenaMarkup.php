@@ -220,7 +220,8 @@ final class KunenaMarkup
         $text = str_replace(["\x1A", "\x1B", "\r\n", "\r"], ['', '', "\n", "\n"], $text);
 
         // Code is never converted: existing BBCode code, and the code of Markdown and HTML.
-        $text = self::blocks($text, '~\[(code|noparse|terminal)\b~i', ']', '[/%s]', fn (string $block): string => $this->stash($block));
+        // The parser shows the text of [icode] as it is too: the tags which were made of its Markdown were read as text.
+        $text = self::blocks($text, '~\[(code|noparse|terminal|icode)\b~i', ']', '[/%s]', fn (string $block): string => $this->stash($block));
 
         if ($markdown) {
             // A quote or another box has no line breaks at its tags (the button Quote, the editors): Markdown which needs a line of its own (code, a table,

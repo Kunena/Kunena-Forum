@@ -347,6 +347,17 @@ class KunenaMarkupTest extends UnitTestCase
     }
 
     /**
+     * So is the text of [icode]: "[icode]__init__[/icode]" was shown as "[b]init[/b]".
+     */
+    public function testTheTextOfInlineCodeIsNotConverted(): void
+    {
+        $text = 'Use [icode]__init__[/icode], [icode]**kw[/icode] and [icode]<b>x</b>[/icode]';
+
+        $this->assertSame($text, KunenaMarkup::toBBCode($text, true, true));
+        $this->assertSame('[icode]a [b]bold[/b]', KunenaMarkup::toBBCode('[icode]a **bold**', true, false));
+    }
+
+    /**
      * The button Quote puts the text between the tags without line breaks: a code block at the start of the quoted post was no code, its
      * end opened a code block, and the answer was in the quote.
      */

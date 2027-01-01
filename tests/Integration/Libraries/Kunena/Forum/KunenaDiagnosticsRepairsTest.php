@@ -363,6 +363,20 @@ class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTest
     }
 
     /**
+     * The recount leaves out a profile whose user is gone: it was listed again after every repair.
+     */
+    public function testAProfileWithoutItsUserHasNoWrongPosts(): void
+    {
+        $this->insertRow('#__users', ['id' => 4545, 'name' => 'Here', 'username' => 'here4545', 'params' => '']);
+
+        foreach ([4545, 4546] as $userid) {
+            $this->insertRow('#__kunena_users', ['userid' => $userid, 'posts' => 7]);
+        }
+
+        $this->assertSame(1, KunenaDiagnostics::count('userWrongPosts'));
+    }
+
+    /**
      * A reply which was sent while its topic was moved is in the link of the moved topic: it goes to the topic. Its link was deleted, and the post
      * with the next check.
      */

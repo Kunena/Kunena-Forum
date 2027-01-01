@@ -1780,6 +1780,8 @@ abstract class KunenaDiagnostics
     {
         $query = Factory::getContainer()->get('DatabaseDriver')->createQuery();
         $query->from('#__kunena_users AS a')
+            // The recount leaves out a profile whose user is gone (profileOrphaned has it): it was listed again after each repair.
+            ->innerJoin('#__users AS u ON u.id=a.userid')
             ->leftJoin('(SELECT user_id, SUM(posts) AS posts FROM #__kunena_user_topics GROUP BY user_id) AS c ON c.user_id=a.userid')
             ->where('a.posts!=COALESCE(c.posts, 0)');
 

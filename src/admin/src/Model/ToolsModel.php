@@ -901,6 +901,8 @@ class ToolsModel extends AdminModel
         $query = $db->createQuery()
             ->select($db->quoteName('socials'))
             ->from($db->quoteName('#__kunena_users'))
+            // A user who did not open the forum since the update has none: the page said that no network is configured.
+            ->where($db->quoteName('socials') . ' <> ' . $db->quote(''))
             ->order($db->quoteName('userid') . ' ASC');
         $query->setLimit(1);
         $db->setQuery($query);

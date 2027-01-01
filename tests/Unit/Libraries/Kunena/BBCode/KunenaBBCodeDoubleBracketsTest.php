@@ -64,6 +64,15 @@ class KunenaBBCodeDoubleBracketsTest extends UnitTestCase
         return (string) $parser->Parse($text);
     }
 
+    /**
+     * A link or a bold word alone in brackets was shown as its BBCode, as both editors write it.
+     */
+    public function testATagInBracketsIsATag(): void
+    {
+        $this->assertSame('text [<b>EDIT</b>] more', $this->parse('text [[b]EDIT[/b]] more'));
+        $this->assertSame('[[b]x]]', $this->parse('[[b]x]]'));
+    }
+
     public function testDoubleBracketsStayText(): void
     {
         $this->assertSame(

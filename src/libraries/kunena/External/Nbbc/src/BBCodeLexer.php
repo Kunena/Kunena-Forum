@@ -145,7 +145,8 @@ class BBCodeLexer {
             // Match wiki-links, which are of the form [[...]] or [[...|...]].  Unlike
             // tags, wiki-links treat " and ' marks as normal input characters; but they
             // still may not contain newlines.
-            ."| {$b}{$b} (?! {$hidden} ) (?: (?! {$e}?+ {$b}{$hidden} ) (?: [^{$e}\\r\\n] | {$e}[^{$e}\\r\\n] ) ){1,256} {$e}{$e}"
+            // Change made by Kunena: nor the end of a tag. A link in brackets ([[url=...]source[/url]]) was shown as its BBCode.
+            ."| {$b}{$b} (?! {$hidden} ) (?: (?! {$e}?+ {$b} (?: \\/ | {$hidden} ) ) (?: [^{$e}\\r\\n] | {$e}[^{$e}\\r\\n] ) ){1,256} {$e}{$e}"
 
             // Change made by Kunena: no single-line comments, which start with [-- or [' . They are text: a post with $row['name']
             // lost the name without a trace.

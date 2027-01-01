@@ -10,6 +10,8 @@
  * @link            https://www.kunena.org
  **/
 
+declare(strict_types=1);
+
 namespace Kunena\Tests\Integration\Component\Api\Model;
 
 use Kunena\Forum\Api\Model\CategoriesModel;

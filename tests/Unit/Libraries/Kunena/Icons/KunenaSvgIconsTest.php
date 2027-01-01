@@ -10,6 +10,8 @@
  * @link            https://www.kunena.org
  **/
 
+declare(strict_types=1);
+
 namespace Kunena\Tests\Unit\Libraries\Kunena\Icons;
 
 use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;

@@ -10,6 +10,8 @@
  * @link            https://www.kunena.org
  **/
 
+declare(strict_types=1);
+
 namespace Kunena\Forum\Plugin\Kunena\Inbox\Helper;
 
 function is_uploaded_file(string $file): bool

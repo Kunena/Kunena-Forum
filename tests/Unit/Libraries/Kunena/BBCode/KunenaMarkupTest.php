@@ -440,6 +440,25 @@ class KunenaMarkupTest extends UnitTestCase
         $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, false));
     }
 
+    public static function spoilers(): array
+    {
+        return [
+            'two lines in an item' => ["1. [spoiler]The killer is\nJohn[/spoiler]", "[ol][li][spoiler]The killer is\nJohn[/spoiler]\n[/li][/ol]"],
+            'with a title'         => ["- [spoiler=The *end*]a\nb[/spoiler]", "[ul][li][spoiler=The *end*]a\nb[/spoiler]\n[/li][/ul]"],
+            'like a list'          => ['- Winner: [spoiler]1. Ferrari[/spoiler]', "[ul][li]Winner: [spoiler]\n[ol][li]Ferrari\n[/li][/ol]\n[/spoiler]\n[/li][/ul]"],
+            'a link with the word' => ["- [spoiler alert](https://a.org)\n- [spoiler]x[/spoiler]", "[ul][li][url=https://a.org]spoiler alert[/url]\n[/li][li][spoiler]x[/spoiler]\n[/li][/ul]"],
+        ];
+    }
+
+    /**
+     * The next line of a spoiler in a list closed the item, and with it the spoiler: the rest of its text was shown.
+     */
+    #[DataProvider('spoilers')]
+    public function testASpoilerInAListStaysWhole(string $text, string $expected): void
+    {
+        $this->assertSame($expected, KunenaMarkup::toBBCode($text, true, false));
+    }
+
     /**
      * The stars of two cells of a BBCode table were the marks of italic text: both cells were empty.
      */

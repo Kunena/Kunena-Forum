@@ -250,7 +250,7 @@ final class KunenaMarkup
 
         // The name in a quote and the title of a box are no Markdown: a quote of the user "_john_" had a tag in its name. A link with
         // such a word ([quote me](https://...)) is no tag.
-        $text = self::replace('~\[(?:quote|spoiler)[=\s][^\]\n]*+(*SKIP)\](?!\()~i', fn (array $m): string => $this->stash($m[0]), $text);
+        $text = self::replace('~\[quote[=\s][^\]\n]*+(*SKIP)\](?!\()~i', fn (array $m): string => $this->stash($m[0]), $text);
 
         // The marks behind an address close the bold or struck text around it (**https://...**): they are no part of the address, nor the
         // end of the code or of the cell in which it stands. The address of a Markdown link is read with its link.
@@ -266,14 +266,17 @@ final class KunenaMarkup
 
         if ($markdown) {
             // A hidden block is read on its own: an item of a list, a quote or a cell in it closed what was around the block, and with it the block.
+            // A spoiler too: the next line of one in an item of a list closed the item, and its text was shown.
             $text = self::blocks(
                 $text,
-                '~\[(hidetext|hide|confidential|private)\b~i',
+                '~\[(hidetext|hide|confidential|private|spoiler(?=\]|[=\s][^\]\n]*+\](?!\()))\b~i',
                 ']',
                 '[/%s]',
                 fn (string $block, string $tag, string $inner, int $begin): string
                     => $this->stash($tag . $this->hiddenText($inner, self::quoteLevels($text, $begin)) . '[/' . strtolower(preg_replace('/\W.*/s', '', substr($tag, 1))) . ']'),
             );
+            // The title of a spoiler which was left open.
+            $text = self::replace('~\[spoiler[=\s][^\]\n]*+(*SKIP)\](?!\()~i', fn (array $m): string => $this->stash($m[0]), $text);
             $text = $this->markdown($text);
         }
 
@@ -847,6 +850,22 @@ final class KunenaMarkup
     }
 
     /**
+     * The texts of the cells of a row of a Markdown table.
+     *
+     * @param   string  $row  The row.
+     *
+     * @return  list<string>
+     *
+     * @since   Kunena 8.0
+     */
+    private static function cells(string $row): array
+    {
+        // One line at each side is the border: with all of them an empty first cell was lost, and the values stood one column too far to the
+        // left. A line with a backslash belongs to the text of its cell.
+        return preg_split('/(?<!\\\\)\|/', self::replace('/^\||(?<!\\\\)\|$/D', '', trim($row))) ?: [$row];
+    }
+
+    /**
      * @param   string  $row  A row of a Markdown table.
      * @param   string  $tag  th or td.
      *
@@ -861,22 +880,6 @@ final class KunenaMarkup
         }
 
         return $out;
-    }
-
-    /**
-     * The texts of the cells of a row of a Markdown table.
-     *
-     * @param   string  $row  The row.
-     *
-     * @return  list<string>
-     *
-     * @since   Kunena 8.0
-     */
-    private static function cells(string $row): array
-    {
-        // One line at each side is the border: with all of them an empty first cell was lost, and the values stood one column too far to the
-        // left. A line with a backslash belongs to the text of its cell.
-        return preg_split('/(?<!\\\\)\|/', self::replace('/^\||(?<!\\\\)\|$/D', '', trim($row))) ?: [$row];
     }
 
     /**

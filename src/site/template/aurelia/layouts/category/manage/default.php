@@ -31,6 +31,9 @@ HTMLHelper::_('bootstrap.tab');
 Text::script('COM_KUNENA_CATEGORIES_ERROR_CHOOSE_ANOTHER_ALIAS');
 
 Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js');
+
+// A double click on "Save" of a new category made two of them.
+$this->addScript('assets/js/submitonce.js');
 ?>
 
 <div class="card">
@@ -41,7 +44,7 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
     </h1>
     <div class="card-body">
         <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=category&catid=' . (int) $this->category->id) ?>"
-              method="post" id="adminForm" enctype="multipart/form-data"
+              method="post" id="adminForm" enctype="multipart/form-data" data-kunena-submit-once
               name="adminForm">
             <input type="hidden" name="task" value="save"/>
             <input type="hidden" name="catid" value="<?php echo \intval($this->category->id); ?>"/>

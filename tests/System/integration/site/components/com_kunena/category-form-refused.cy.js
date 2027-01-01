@@ -46,4 +46,20 @@ describe('Kunena categories: the category form on the site after a refused save'
     cy.get('#kcatm-name').closest('form').find('input[name="catid"]').should('have.value', '0');
     cy.get('#parentid').should('have.value', '1');
   });
+
+  it('makes one category with a double click on Save', () => {
+    cy.visit(`${base}&layout=create&parentid=1`);
+    cy.get('#kcatm-name').type(`cypress-refused twice ${stamp}`);
+    cy.get('#kcatm-name').closest('form').then(($form) => {
+      // The second submit before the first one leaves the page.
+      const sent = [];
+      $form[0].addEventListener('submit', (event) => sent.push(event.defaultPrevented));
+      const save = $form.find('input[type="submit"]')[0];
+      save.click();
+      save.click();
+      expect(sent).to.deep.eq([false, true]);
+    });
+    cy.get('#kcatm-name').should('not.exist');
+    cy.task('queryDB', `SELECT id FROM #__kunena_categories WHERE name = 'cypress-refused twice ${stamp}'`).should('have.length', 1);
+  });
 });

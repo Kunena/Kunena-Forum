@@ -243,7 +243,7 @@ abstract class KunenaAnnouncementHelper
     {
         $uri = self::getUri($layout);
 
-        return KunenaRoute::_($uri, $xhtml);
+        return (string) KunenaRoute::_($uri, $xhtml);
     }
 
     /**

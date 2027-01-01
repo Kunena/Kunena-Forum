@@ -915,7 +915,7 @@ class KunenaAttachment extends KunenaDatabaseObject
             $url = preg_replace('/\.html/', '', $url);
         }
 
-        return $url;
+        return (string) $url;
     }
 
     /**

@@ -66,7 +66,7 @@ abstract class KunenaTemplateChecksums
      *
      * @param   string  $folder  The folder of the template.
      *
-     * @return  array<string, string>  The list which was written.
+     * @return  array<string, string|false>  The list which was written.
      *
      * @since   Kunena 8.0
      */
@@ -86,7 +86,7 @@ abstract class KunenaTemplateChecksums
      * @param   string[]  $entries    The folders and files at the top of the folder to list (none: all).
      * @param   string    $algorithm  One of ALGORITHMS.
      *
-     * @return  array<string, string>  The list which was written.
+     * @return  array<string, string|false>  The list which was written.
      *
      * @since   Kunena 8.0
      */

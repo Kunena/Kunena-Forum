@@ -207,7 +207,7 @@ abstract class KunenaLinkPreview
 
         if ($charset !== '' && strcasecmp($charset, 'utf-8') !== 0 && strcasecmp($charset, 'utf8') !== 0) {
             try {
-                $body = mb_convert_encoding($body, 'UTF-8', $charset);
+                $body = (string) mb_convert_encoding($body, 'UTF-8', $charset);
             } catch (Throwable) {
                 // Unknown character set: the text is read as it is.
             }

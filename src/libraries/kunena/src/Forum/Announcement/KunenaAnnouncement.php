@@ -397,7 +397,7 @@ class KunenaAnnouncement extends KunenaDatabaseObject
      * @param   string  $layout  layout
      * @param   bool    $xhtml   xhtml
      *
-     * @return  boolean
+     * @return  boolean|string
      *
      * @throws  Exception
      * @since   Kunena 6.0

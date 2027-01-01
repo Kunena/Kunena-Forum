@@ -18,6 +18,7 @@ namespace Kunena\Forum\Administrator\Controller;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Session\Session;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\ParameterType;
@@ -589,7 +590,10 @@ class CategoriesController extends KunenaController
      */
     public function getModel($name = 'Categories', $prefix = 'Administrator', $config = ['ignore_request' => true]): object
     {
-        return parent::getModel($name, $prefix, $config);
+        /** @var BaseDatabaseModel $model */
+        $model = parent::getModel($name, $prefix, $config);
+
+        return $model;
     }
 
     /**

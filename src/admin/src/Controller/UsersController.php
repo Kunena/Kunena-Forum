@@ -19,6 +19,7 @@ use Exception;
 use Joomla\CMS\Date\Date;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\MVC\Model\BaseDatabaseModel;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
 use Joomla\CMS\User\UserFactoryInterface;
@@ -81,7 +82,10 @@ class UsersController extends KunenaController
      */
     public function getModel($name = 'User', $prefix = 'Administrator', $config = ['ignore_request' => true]): object
     {
-        return parent::getModel($name, $prefix, $config);
+        /** @var BaseDatabaseModel $model */
+        $model = parent::getModel($name, $prefix, $config);
+
+        return $model;
     }
 
     /**

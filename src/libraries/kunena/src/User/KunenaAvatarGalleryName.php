@@ -123,7 +123,7 @@ abstract class KunenaAvatarGalleryName
 
         $files = [];
 
-        foreach ((array) scandir($folder) as $file) {
+        foreach (scandir($folder) ?: [] as $file) {
             if (self::isPicture($file) && is_file($folder . '/' . $file)) {
                 $files[] = $file;
             }
@@ -131,6 +131,6 @@ abstract class KunenaAvatarGalleryName
 
         sort($files, SORT_STRING);
 
-        return $gallery === '' ? $files : array_map(static fn (string|false $file): string => $gallery . '/' . $file, $files);
+        return $gallery === '' ? $files : array_map(static fn (string $file): string => $gallery . '/' . $file, $files);
     }
 }

@@ -470,7 +470,7 @@ class TableKunenaCategories extends KunenaTable
                 $success &= $this->reOrder("parentid={$this->getDatabase()->quote($parentid)}");
             }
 
-            return $success;
+            return (bool) $success;
         }
 
         $this->numberByOrderingAndName($where);

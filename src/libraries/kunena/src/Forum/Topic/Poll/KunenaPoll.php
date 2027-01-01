@@ -61,7 +61,7 @@ class KunenaPoll
     protected mixed $_total = null;
 
     /**
-     * @var     boolean
+     * @var     array|false
      * @since   Kunena 6.0
      */
     protected mixed $options = false;
@@ -73,13 +73,13 @@ class KunenaPoll
     protected mixed $newOptions = false;
 
     /**
-     * @var     boolean
+     * @var     integer|false
      * @since   Kunena 6.0
      */
     protected mixed $usercount = false;
 
     /**
-     * @var     boolean
+     * @var     array|false
      * @since   Kunena 6.0
      */
     protected mixed $users = false;

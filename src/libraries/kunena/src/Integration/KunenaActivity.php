@@ -39,7 +39,7 @@ class KunenaActivity
     protected ?Registry $params = \null;
 
     /**
-     * @var     boolean
+     * @var     KunenaActivity|false
      * @since   Kunena 6.0
      */
     protected static mixed $instance = false;
@@ -99,7 +99,7 @@ class KunenaActivity
     }
 
     /**
-     * @return  static
+     * @return  self
      *
      * @since   Kunena 6.0
      *

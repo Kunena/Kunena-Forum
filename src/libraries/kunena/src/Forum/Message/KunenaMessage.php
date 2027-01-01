@@ -1005,7 +1005,7 @@ class KunenaMessage extends KunenaDatabaseObject
     {
         $uri = $this->getPermaUri($category);
 
-        return KunenaRoute::_($uri, $xhtml);
+        return (string) KunenaRoute::_($uri, $xhtml);
     }
 
     /**
@@ -1142,7 +1142,7 @@ class KunenaMessage extends KunenaDatabaseObject
      */
     public function getUrl($category = null, $xhtml = true, $itemid = 0): string
     {
-        return $this->getTopic()->getUrl($category, $xhtml, $this, $itemid);
+        return (string) $this->getTopic()->getUrl($category, $xhtml, $this, $itemid);
     }
 
     /**

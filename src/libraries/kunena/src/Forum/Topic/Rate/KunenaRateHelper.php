@@ -274,7 +274,7 @@ abstract class KunenaRateHelper
         $db->setQuery($query);
 
         if (empty($db->loadResult())) {
-            return '0';
+            return 0.0;
         }
 
         return round($db->loadResult());

@@ -259,7 +259,7 @@ class KunenaLayout extends KunenaBase
      * @param   int  $number     Number to be formated
      * @param   int  $precision  Significant digits for output
      *
-     * @return  string
+     * @return  float|integer|string
      *
      * @since   Kunena 4.0
      */

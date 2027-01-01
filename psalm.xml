@@ -48,8 +48,6 @@
         <InvalidMethodCall errorLevel="suppress" />
         <InvalidPropertyAssignmentValue errorLevel="suppress" />
         <InvalidPropertyFetch errorLevel="suppress" />
-        <InvalidReturnStatement errorLevel="suppress" />
-        <InvalidReturnType errorLevel="suppress" />
         <UndefinedMethod errorLevel="suppress" />
 
         <!-- The #[\Override] attribute of PHP 8.3 on every method which overrides one: a convention, not an error. -->

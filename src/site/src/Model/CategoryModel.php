@@ -26,7 +26,6 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
-use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
@@ -49,7 +48,7 @@ class CategoryModel extends CategoriesModel
     protected array $pending = [];
 
     /**
-     * @var     boolean
+     * @var     array|false
      * @since   Kunena 6.0
      */
     protected $items = false;
@@ -67,13 +66,13 @@ class CategoryModel extends CategoriesModel
     protected mixed $actionMove = false;
 
     /**
-     * @var     KunenaTopic
+     * @var     integer|false|null
      * @since   Kunena 6.0
      */
     protected mixed $total = null;
 
     /**
-     * @return  boolean
+     * @return  array|boolean
      *
      * @since   Kunena 6.0
      *
@@ -244,7 +243,7 @@ class CategoryModel extends CategoriesModel
     }
 
     /**
-     * @return  boolean
+     * @return  integer|false|null
      *
      * @since   Kunena 6.0
      *
@@ -260,7 +259,7 @@ class CategoryModel extends CategoriesModel
     }
 
     /**
-     * @return  boolean
+     * @return  array|boolean
      *
      * @since   Kunena 6.0
      *

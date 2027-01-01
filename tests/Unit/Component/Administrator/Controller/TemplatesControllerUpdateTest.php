@@ -76,6 +76,18 @@ class TemplatesControllerUpdateTest extends UnitTestCase
     }
 
     /**
+     * The package comes with an image which the site does not have, and with another logo: the site keeps its logo and gets the new image.
+     */
+    #[RunInSeparateProcess]
+    #[PreserveGlobalState(false)]
+    public function testANewImageOfThePackageComesBesideThoseOfTheSite(): void
+    {
+        $this->update(['assets/images/logo.txt' => 'logo of the package', 'assets/images/new.txt' => 'new image']);
+        $this->assertUpdated();
+        $this->assertStringEqualsFile(KPATH_SITE . '/template/mytemplate/assets/images/new.txt', 'new image');
+    }
+
+    /**
      * With the temporary files on another disk PHP moves no folder: the installed template was deleted, and the new one did not come.
      */
     #[RunInSeparateProcess]
@@ -112,8 +124,10 @@ class TemplatesControllerUpdateTest extends UnitTestCase
 
     /**
      * Update an installed template, which has files of the site, with a new version.
+     *
+     * @param   string[]  $files  More files of the new version: name => content.
      */
-    private function update(): void
+    private function update(array $files = []): void
     {
         if (!\defined('JVERSION') || !class_exists(ZipArchive::class)) {
             $this->markTestSkipped('The framework of Joomla and the extension zip are needed.');
@@ -143,6 +157,11 @@ class TemplatesControllerUpdateTest extends UnitTestCase
             . '<author>A</author><version>2.0</version><targetversion version="." /></kinstall>',
         );
         $zip->addFromString('mytemplate/new.php', 'new');
+
+        foreach ($files as $name => $content) {
+            $zip->addFromString("mytemplate/$name", $content);
+        }
+
         $zip->close();
         (new ReflectionProperty(KunenaPath::class, 'tmpdir'))->setValue(null, $this->folder . '/tmp');
         (new ReflectionProperty(KunenaForum::class, 'version'))->setValue(null, '8.0.0');

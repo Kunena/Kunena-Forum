@@ -253,14 +253,12 @@ class TemplatesController extends KunenaController
                             }
 
                             if (is_dir($dest . $template->directory . '/assets/images')) {
-                                if (is_dir($tmpKunena . $template->sourcedir . '/assets/images')) {
-                                    Folder::delete($tmpKunena . $template->sourcedir . '/assets/images');
-                                }
-
+                                // The images of the site go over those of the package, whose new ones stay: its folder was deleted, and the
+                                // pages of the new version showed no image where it came with a new one.
                                 // The package may have no folder for them: the move failed without a word, and the images were
                                 // deleted with the old template.
                                 Folder::create($tmpKunena . $template->sourcedir . '/assets');
-                                $this->copyFolder($dest . $template->directory . '/assets/images', $tmpKunena . $template->sourcedir . '/assets/images');
+                                $this->copyFolder($dest . $template->directory . '/assets/images', $tmpKunena . $template->sourcedir . '/assets/images', true);
                             }
 
                             if (is_file($dest . $template->directory . '/assets/scss/custom.scss')) {
@@ -332,14 +330,15 @@ class TemplatesController extends KunenaController
      *
      * @param   string  $from  The folder.
      * @param   string  $to    Its copy.
+     * @param   bool    $over  The folder can be there: its files with the same names are replaced, the others stay.
      *
      * @since   Kunena 8.0
      * @throws  Exception
      */
-    private function copyFolder(string $from, string $to): bool
+    private function copyFolder(string $from, string $to, bool $over = false): bool
     {
         try {
-            return Folder::copy($from, $to) === true;
+            return Folder::copy($from, $to, '', $over) === true;
         } finally {
             if ($handle = opendir(__DIR__)) {
                 closedir($handle);

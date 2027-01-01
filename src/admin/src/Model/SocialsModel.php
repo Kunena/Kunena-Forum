@@ -71,10 +71,14 @@ class SocialsModel extends AdminModel
      */
     protected function loadFormData()
     {
-        // The rows of a save which was refused (SocialsController::save()).
-        $data = Factory::getApplication()->getUserState('com_kunena.edit.socials.data', []);
+        // The rows of a save which was refused (SocialsController::save()), once: who left the page by the menu saw them the next time as if
+        // they were the saved ones.
+        $app  = Factory::getApplication();
+        $data = $app->getUserState('com_kunena.edit.socials.data', []);
 
         if (!empty($data)) {
+            $app->setUserState('com_kunena.edit.socials.data', null);
+
             return $data;
         }
 

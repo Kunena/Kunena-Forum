@@ -63,9 +63,14 @@ class BadgesModel extends AdminModel
      */
     protected function loadFormData()
     {
-        $data = Factory::getApplication()->getUserState('com_kunena.edit.badges.data', []);
+        // The rows of a save which was refused (BadgesController::save()), once: who left the page by the menu saw them the next time as if
+        // they were the saved ones.
+        $app  = Factory::getApplication();
+        $data = $app->getUserState('com_kunena.edit.badges.data', []);
 
-        if (empty($data)) {
+        if (!empty($data)) {
+            $app->setUserState('com_kunena.edit.badges.data', null);
+        } else {
             $data = ['badges' => KunenaUserBadges::getDefinitions()];
         }
 

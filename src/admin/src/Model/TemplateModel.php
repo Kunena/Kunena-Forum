@@ -109,7 +109,8 @@ class TemplateModel extends AdminModel
         $template = $app->getUserState('kunena.templatename');
         $filename = $app->getUserState('kunena.editscss.filename');
 
-        $content = @file_get_contents(KPATH_SITE . '/template/' . $template . '/assets/scss/' . $filename);
+        $file    = KPATH_SITE . '/template/' . $template . '/assets/scss/' . $filename;
+        $content = $this->takeUnwritten($file) ?? @file_get_contents($file);
 
         if ($content === false) {
             return null;
@@ -128,13 +129,31 @@ class TemplateModel extends AdminModel
         $app = Factory::getApplication();
 
         $filename = $app->getUserState('kunena.editCss.filename');
-        $content  = @file_get_contents(KPATH_MEDIA . '/core/css/' . $filename);
+        $file     = KPATH_MEDIA . '/core/css/' . $filename;
+        $content  = $this->takeUnwritten($file) ?? @file_get_contents($file);
 
         if ($content === false) {
             return null;
         }
 
         return self::fieldText($content);
+    }
+
+    /**
+     * What was typed in this file when it could not be written (TemplateController::keepUnwritten()), once.
+     *
+     * @param   string  $file  The path of the file.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function takeUnwritten(string $file): ?string
+    {
+        $app       = Factory::getApplication();
+        $unwritten = $app->getUserState('com_kunena.edit.template.file');
+        $app->setUserState('com_kunena.edit.template.file', null);
+
+        return \is_array($unwritten) && ($unwritten['file'] ?? '') === $file ? (string) $unwritten['content'] : null;
     }
 
     /**

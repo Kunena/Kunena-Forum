@@ -13,8 +13,10 @@
 namespace Kunena\Tests\Integration\Component\Administrator\Controller;
 
 use Kunena\Forum\Administrator\Controller\TemplateController;
+use Kunena\Forum\Administrator\Model\TemplateModel;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 use PHPUnit\Framework\Attributes\TestWith;
+use ReflectionClass;
 
 /**
  * A refused button of the template manager goes back to the list, where its message is shown: the page stayed empty ("Edit" without a
@@ -68,6 +70,37 @@ class TemplateControllerRefusedTest extends ControllerTestCase
                 rmdir($folder);
             }
         }
+    }
+
+    /**
+     * A style sheet which cannot be written comes back in its editor with what was typed: the list came, and the text was lost.
+     */
+    #[TestWith(['applyCss'])]
+    #[TestWith(['saveCss'])]
+    public function testTheTypedStylesAreNotLost(string $task): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        \defined('KPATH_MEDIA') || \define('KPATH_MEDIA', \dirname(__DIR__, 5) . '/src/media/kunena');
+        // A folder with the name of the file: it cannot be written.
+        $name           = 'unwritable' . bin2hex(random_bytes(6)) . '.css';
+        $file           = KPATH_MEDIA . '/core/css/' . $name;
+        $this->rights[] = 'core.admin:com_kunena';
+        $this->user(10);
+        mkdir($file, 0777, true);
+
+        try {
+            @$this->runTask($task, 10, ['cid' => ['aurelia'], 'filename' => $name, 'filecontent' => 'a > b {}', 'task' => $task], 'post', 'administrator');
+        } finally {
+            rmdir($file);
+        }
+
+        $this->assertSame(['error'], array_column($this->messages, 1));
+        $this->assertStringContainsString('layout=editcss', (string) $this->redirect);
+
+        $this->userState['kunena.editCss.filename'] = $name;
+        $model                                      = (new ReflectionClass(TemplateModel::class))->newInstanceWithoutConstructor();
+        $this->assertSame('a &gt; b {}', $model->getFileContentParsed());
+        $this->assertNull($model->getFileContentParsed(), 'Once.');
     }
 
     /**

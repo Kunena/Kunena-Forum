@@ -831,6 +831,12 @@ class TemplateController extends FormController
         $file   = KPATH_SITE . '/template/' . $templatename . '/assets/scss/' . $filename;
         $return = File::write($file, $filecontent);
 
+        if (!$return) {
+            $this->keepUnwritten($file, (string) $filecontent, 'editscss');
+
+            return;
+        }
+
         $ktemplate = KunenaFactory::getTemplate();
         $ktemplate->createCacheDir();
 
@@ -839,25 +845,11 @@ class TemplateController extends FormController
             $this->app->enqueueMessage(Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_SCSS_NOT_COMPILED', htmlspecialchars($ktemplate->getScssError(), ENT_QUOTES, 'UTF-8')), 'warning');
         }
 
-        if ($return && $task == 'applyScss') {
+        if ($task == 'applyScss') {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_FILE_SAVED'), 'success');
             $this->setRedirect(KunenaRoute::_($this->baseurlTemplate . '&layout=editscss', false));
-        } elseif (!$return && $task == 'applyScss') {
-            $this->app->enqueueMessage(
-                Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': '
-                    . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_FAILED_OPEN_FILE', $file),
-                'error',
-            );
-            $this->setRedirect(KunenaRoute::_($this->baseurlTemplate . '&layout=choosescss', false));
-        } elseif ($return && $task == 'saveScss') {
-            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_FILE_SAVED'), 'success');
-            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
         } else {
-            $this->app->enqueueMessage(
-                Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': '
-                    . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_FAILED_OPEN_FILE', $file),
-                'error',
-            );
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_FILE_SAVED'), 'success');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
         }
     }
@@ -924,19 +916,36 @@ class TemplateController extends FormController
         $file   = KPATH_MEDIA . '/core/css/' . $filename;
         $return = File::write($file, $filecontent);
 
-        if ($return && $task == 'applyCss') {
+        if (!$return) {
+            $this->keepUnwritten($file, (string) $filecontent, 'editcss');
+
+            return;
+        }
+
+        if ($task == 'applyCss') {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_FILE_SAVED'), 'success');
             $this->setRedirect(KunenaRoute::_($this->baseurlTemplate . "&layout=editcss", false));
-        } elseif (!$return && $task == 'applyCss') {
-            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': ' . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_FAILED_OPEN_FILE', $file), 'error');
-            $this->setRedirect(KunenaRoute::_($this->baseurlTemplate . "&layout=choosecss", false));
-        } elseif ($return && $task == 'saveCss') {
+        } else {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_FILE_SAVED'), 'success');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
-        } else {
-            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': ' . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_FAILED_OPEN_FILE', $file), 'error');
-            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
         }
+    }
+
+    /**
+     * A style sheet which cannot be written comes back in its editor with what was typed: the list came, and all of it was lost.
+     *
+     * @param   string  $file     The path of the file.
+     * @param   string  $content  What was typed.
+     * @param   string  $layout   The layout of the editor.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function keepUnwritten(string $file, string $content, string $layout): void
+    {
+        $this->app->setUserState('com_kunena.edit.template.file', ['file' => $file, 'content' => $content]);
+        $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': ' . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_FAILED_OPEN_FILE', $file), 'error');
+        $this->setRedirect(KunenaRoute::_($this->baseurlTemplate . '&layout=' . $layout, false));
     }
 
     /**

@@ -457,9 +457,11 @@ class TopicController extends KunenaController
             && (int) $lastTopic->last_post_userid === (int) $this->me->userid
             && ($this->me->userid || (string) $lastTopic->last_post_guest_name === (string) $message->name);
         $sent                = $duplicate ? KunenaMessageHelper::get((int) $lastTopic->last_post_id) : null;
+        // The same text as the answer to another post is another reply, with its own private part.
+        $duplicate           = $sent instanceof KunenaMessage && $this->answersTheSame($sent, $message);
 
         // The request before it was stopped after the post was saved, and its private part is not there: it is added, after the checks of its text.
-        $unfinished = $sent instanceof KunenaMessage && $this->lacksPrivatePart($sent, $fields['private']) ? $sent : null;
+        $unfinished = $duplicate && $this->lacksPrivatePart($sent, $fields['private']) ? $sent : null;
 
         if ($duplicate && !$unfinished) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_DUPLICATE_IGNORED'), 'error');
@@ -655,7 +657,7 @@ class TopicController extends KunenaController
         } catch (Exception $e) {
             $unfinished = KunenaMessageHelper::get($message->duplicateOf());
 
-            if ($this->lacksPrivatePart($unfinished, $private)) {
+            if ($this->answersTheSame($unfinished, $message) && $this->lacksPrivatePart($unfinished, $private)) {
                 $this->finishPrivatePart($unfinished, $private);
 
                 return;

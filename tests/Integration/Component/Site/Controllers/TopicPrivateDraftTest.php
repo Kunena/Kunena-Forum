@@ -206,6 +206,33 @@ class TopicPrivateDraftTest extends ControllerTestCase
     }
 
     /**
+     * The same public text to somebody else, with a private part: the private text was added to the first reply, whose receiver read it.
+     */
+    #[TestWith([20, 0])]
+    #[TestWith([20, 120])]
+    #[TestWith([10, 0])]
+    public function testThePrivateTextOfAnotherReplyIsNotAddedToTheFirst(int $user, int $secondsAgo): void
+    {
+        $this->runTask('post', 20, ['catid' => 2, 'subject' => 'Topic', 'message' => 'Question too', 'parentid' => 1], 'post', 'site');
+        $this->runTask('post', $user, ['catid' => 2, 'subject' => 'Topic', 'message' => 'Done', 'parentid' => 3], 'post', 'site');
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_messages SET time = time - ' . $secondsAgo . ' WHERE id = 4')->execute();
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET last_post_time = last_post_time - ' . $secondsAgo)->execute();
+        $this->runTask('post', $user, ['catid' => 2, 'subject' => 'Topic', 'message' => 'Done', 'message_private' => 'For 21 only', 'parentid' => 2], 'post', 'site');
+
+        $this->assertNotContains(4, array_map(intval(...), array_column($this->privateParts(), 'message_id')), json_encode($this->messages));
+
+        if ($user === 10) {
+            // The save looks for no double post of a moderator.
+            $this->assertEquals([['body' => 'For 21 only', 'message_id' => 5, 'readers' => '10,21']], $this->privateParts(), json_encode($this->messages));
+
+            return;
+        }
+
+        $this->assertContains(['COM_KUNENA_POST_DUPLICATE_IGNORED', 'error'], $this->messages);
+        $this->assertSame('For 21 only', $this->userState['com_kunena.postfields']['private'] ?? null, 'The form comes back with the private text.');
+    }
+
+    /**
      * Stopped before the topic has its new last post: the check of the save finds the double post.
      */
     public function testThePrivateTextIsAddedToAPostWhichItsTopicDoesNotKnow(): void

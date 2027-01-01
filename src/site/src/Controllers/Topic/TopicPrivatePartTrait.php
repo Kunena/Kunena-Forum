@@ -104,6 +104,21 @@ trait TopicPrivatePartTrait
     }
 
     /**
+     * Is a message with the same text the same post, sent again? The answer to the same post, or for a new topic one with its subject in its category. The
+     * private text of a second reply ("Done") to somebody else was added to the first one: the author of the other post read it.
+     *
+     * @param   KunenaMessage  $sent     The message which was saved.
+     * @param   KunenaMessage  $message  The message of the form.
+     *
+     * @since   Kunena 8.0
+     */
+    protected function answersTheSame(KunenaMessage $sent, KunenaMessage $message): bool
+    {
+        return (int) $sent->parent === (int) $message->parent
+            && ((int) $message->parent || ((int) $sent->catid === (int) $message->catid && (string) $sent->subject === (string) $message->subject));
+    }
+
+    /**
      * Is a message of the user saved without the private part which the form has? The request which posted it was stopped before the private part:
      * the same post again was refused as a double one, and the private text was lost.
      *

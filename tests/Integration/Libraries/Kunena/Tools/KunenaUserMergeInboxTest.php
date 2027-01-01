@@ -25,6 +25,7 @@ use Joomla\Event\DispatcherInterface;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Tools\KunenaUserMerge;
+use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -186,6 +187,41 @@ class KunenaUserMergeInboxTest extends IntegrationTestCase implements DBTestInte
         } finally {
             $db->setQuery('DROP TABLE IF EXISTS #__kunena_reports')->execute();
         }
+    }
+
+    /**
+     * The e-mails which wait in the queue: the merged account is blocked, so the task dropped them, and the other one was not told.
+     */
+    public function testTheWaitingEmailsGoToTheOtherAccount(): void
+    {
+        $this->insertRow('#__users', ['id' => self::INTO, 'name' => 'Into', 'username' => 'into', 'email' => 'into@example.org', 'params' => '']);
+        $this->insertRow('#__kunena_users', ['userid' => self::INTO]);
+        // Not the user of the tests before.
+        $users = $this->replace(KunenaUserHelper::class, '_instances', []);
+        $of    = static fn (int|string $id, int $moderator = 0): array => ['id' => $id, 'name' => 'x', 'username' => 'x', 'email' => "u$id@example.org", 'subscription' => 1 - $moderator, 'moderator' => $moderator, 'admin' => 0];
+        $lists = [1 => [[$of(self::FROM), $of(103)], [101, 103]], 2 => [[$of(self::INTO), $of((string) self::FROM, 1)], ['101', '102']], 3 => [[$of(1011)], [1011]]];
+
+        foreach ($lists as $id => [$list, $told]) {
+            $this->insertRow('#__kunena_notifications_mailsqueue', [
+                'id'        => $id, 'subject' => 'T', 'messageId' => 1, 'url' => '', 'emailListJson' => json_encode($list), 'categoryName' => '', 'once' => '1',
+                'sentusers' => json_encode($told), 'send' => 0,
+            ]);
+        }
+
+        KunenaUserMerge::merge(self::FROM, self::INTO);
+        $this->replace(KunenaUserHelper::class, '_instances', $users);
+
+        $found = [];
+
+        foreach ($this->fetchAll('SELECT id, emailListJson, sentusers FROM #__kunena_notifications_mailsqueue ORDER BY id') as $row) {
+            $found[(int) $row['id']] = [array_map(static fn (array $r): array => [$r['id'], $r['email'], $r['subscription'], $r['moderator']], json_decode($row['emailListJson'], true)), json_decode($row['sentusers'], true)];
+        }
+
+        $this->assertSame([
+            1 => [[[102, 'into@example.org', 1, 0], [103, 'u103@example.org', 1, 0]], [102, 103]],
+            2 => [[[102, 'into@example.org', 1, 1]], [102]],
+            3 => [[[1011, 'u1011@example.org', 1, 0]], [1011]],
+        ], $found);
     }
 
     /**

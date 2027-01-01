@@ -89,7 +89,7 @@ class TrashsController extends AdminController
 
         $type = $this->input->getCmd('type', 'topics');
 
-        if (empty($cid)) {
+        if (empty($cid) || !$this->isInTrash($cid, $type)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_NO_MESSAGES_SELECTED'), 'notice');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
@@ -113,6 +113,23 @@ class TrashsController extends AdminController
     }
 
     /**
+     * Is one of the chosen items still in the trash? In a list which was open for a while another administrator can have restored or deleted
+     * all of them: the purge said that they were deleted, and the restore said nothing.
+     *
+     * @param   int[]   $cid   The ids of the topics or messages.
+     * @param   string  $type  "topics" or "messages".
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function isInTrash(array $cid, string $type): bool
+    {
+        $items = $type === 'messages' ? KunenaMessageHelper::getMessages($cid, 'none') : KunenaTopicHelper::getTopics($cid, 'none');
+
+        return array_any($items, static fn ($item): bool => (int) $item->hold >= KunenaForum::DELETED);
+    }
+
+    /**
      * @throws  Exception
      * @since   Kunena 2.0
      */
@@ -130,7 +147,7 @@ class TrashsController extends AdminController
 
         $type = $this->input->getCmd('type', 'topics');
 
-        if (empty($cid)) {
+        if (empty($cid) || !$this->isInTrash($cid, $type)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_A_NO_MESSAGES_SELECTED'), 'notice');
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 

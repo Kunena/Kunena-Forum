@@ -19,6 +19,7 @@ use Kunena\Forum\Libraries\Event\KunenaBeforeDeleteEvent;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
+use PHPUnit\Framework\Attributes\TestWith;
 
 /**
  * The purge of the trash, on the tables, with an item which cannot be deleted (a plugin refuses it): it stopped at that item. The
@@ -98,6 +99,25 @@ class TrashsControllerPurgeTest extends ControllerTestCase
         $this->assertSame([1, 3], array_keys($this->column('#__kunena_messages', 'hold')));
         $this->assertSame([1 => 0], $this->column('#__kunena_topics', 'attachments'));
         $this->assertOnlyMessage('Refused', 'error');
+    }
+
+    /**
+     * Another administrator restored the topic and deleted the message for good while the list was open: the purge said "deleted", and the
+     * restore said nothing.
+     */
+    #[TestWith(['purge', 'topics', 1])]
+    #[TestWith(['purge', 'messages', 99999999])]
+    #[TestWith(['restore', 'topics', 1])]
+    #[TestWith(['restore', 'messages', 99999999])]
+    public function testNothingIsDoneWithWhatIsNoMoreInTheTrash(string $task, string $type, int $id): void
+    {
+        $this->topic(1, 0, 1);
+        $this->message(1, 1, 0);
+
+        $this->runTask($task, self::MANAGER, ['cid' => [$id], 'type' => $type], 'post', 'administrator');
+
+        $this->assertOnlyMessage('COM_KUNENA_A_NO_MESSAGES_SELECTED', 'notice');
+        $this->assertSame([1 => 0], $this->column('#__kunena_topics', 'hold'));
     }
 
     public function testTheTopicsAfterARefusedOneAreDeleted(): void

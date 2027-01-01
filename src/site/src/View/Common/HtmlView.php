@@ -37,7 +37,7 @@ use Kunena\Forum\Libraries\Route\KunenaFeedLink;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\View\KunenaView;
-use StdClass;
+use stdClass;
 
 /**
  * Common view
@@ -290,7 +290,7 @@ class HtmlView extends KunenaView
         $this->pathway = [];
 
         foreach ($pathway->getPathway() as $pitem) {
-            $item       = new StdClass();
+            $item       = new stdClass();
             $item->name = $this->escape($pitem->name);
             $item->link = KunenaRoute::_($pitem->link);
 

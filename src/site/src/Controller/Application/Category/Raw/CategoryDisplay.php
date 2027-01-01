@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Site\Model\CategoryModel;
-use StdClass;
+use stdClass;
 
 /**
  * @since   Kunena 6.0
@@ -80,7 +80,7 @@ class CategoryDisplay extends KunenaControllerDisplay
             }
 
             foreach ($topics as $topic) {
-                $item                    = new StdClass();
+                $item                    = new stdClass();
                 $item->id                = $topic->id;
                 $item->subject           = $topic->subject;
                 $response['topiclist'][] = $item;

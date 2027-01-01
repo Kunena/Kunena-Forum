@@ -23,7 +23,7 @@ use Joomla\CMS\Table\Menu;
 use Joomla\Database\DatabaseInterface;
 use Joomla\Database\Exception\ExecutionFailureException;
 use Kunena\Forum\Libraries\Exception\KunenaException;
-use StdClass;
+use stdClass;
 
 KunenaMenuFix::initialize();
 
@@ -33,7 +33,7 @@ KunenaMenuFix::initialize();
 abstract class KunenaMenuFix
 {
     /**
-     * @var     array|StdClass[]
+     * @var     array|stdClass[]
      * @since   Kunena 6.0
      */
     public static $items = [];
@@ -237,7 +237,7 @@ abstract class KunenaMenuFix
     }
 
     /**
-     * @param   StdClass  $item  item
+     * @param   stdClass  $item  item
      *
      * @return  object|boolean
      *

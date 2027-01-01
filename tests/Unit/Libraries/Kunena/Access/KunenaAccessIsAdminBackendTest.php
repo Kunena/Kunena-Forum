@@ -97,10 +97,12 @@ class KunenaAccessIsAdminBackendTest extends UnitTestCase
      * @param   bool   $backend  The page is of the backend.
      * @param   bool   $manage   The user may manage Kunena.
      * @param   array  $admins   The administrators which the access plugins give: user => category => 1.
+     * @param   int    $identityId  The user who is logged in.
      */
-    private function isAdmin(bool $backend, bool $manage, array $admins = []): bool
+    private function isAdmin(bool $backend, bool $manage, array $admins = [], int $identityId = self::USER): bool
     {
         $identity = $this->createStub(User::class);
+        $identity->id = $identityId;
         $identity->method('authorise')->willReturnCallback(
             static fn ($action, $asset = null): bool => $manage && $action === 'core.manage' && $asset === 'com_kunena',
         );
@@ -135,6 +137,15 @@ class KunenaAccessIsAdminBackendTest extends UnitTestCase
     public function testTheAdministratorOfTheAccessPluginsStaysOneWithoutTheRight(): void
     {
         $this->assertTrue($this->isAdmin(true, false, [self::USER => [0 => 1]]));
+    }
+
+    /**
+     * A scheduled reply which an administrator publishes in the backend: its author is the current user of the forum for that moment. He had
+     * the rights of the administrator, so the members who ignore him got his e-mails.
+     */
+    public function testTheRightOfTheLoggedInUserGivesNothingToTheAuthorForWhomHeWorks(): void
+    {
+        $this->assertFalse($this->isAdmin(true, true, [], self::USER + 1));
     }
 
     public function testTheRightToManageGivesNothingOnTheSite(): void

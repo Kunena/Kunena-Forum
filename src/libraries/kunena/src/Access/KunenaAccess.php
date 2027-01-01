@@ -881,7 +881,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (Factory::getApplication()->isClient('administrator') && $user->userid == KunenaUserHelper::getMyself()->userid) {
             $identity = Factory::getApplication()->getIdentity();
 
-            if ($identity && $identity->authorise('core.manage', 'com_kunena')) {
+            // Only for himself: while a scheduled reply is published here, its author is the current user of the forum (setMyself()), and he had
+            // the rights of the administrator who publishes it. The members who ignore him got his e-mails.
+            if ($identity && (int) $identity->id === (int) $user->userid && $identity->authorise('core.manage', 'com_kunena')) {
                 return true;
             }
         }

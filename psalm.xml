@@ -44,10 +44,7 @@
         <!-- Level 6 reports these too, most of them because of a wrong type in a docblock. To be fixed one by one: take one out, fix
              what Psalm finds. -->
         <InvalidArgument errorLevel="suppress" />
-        <InvalidArrayAccess errorLevel="suppress" />
-        <InvalidMethodCall errorLevel="suppress" />
         <InvalidPropertyAssignmentValue errorLevel="suppress" />
-        <InvalidPropertyFetch errorLevel="suppress" />
         <InvalidReturnStatement errorLevel="suppress" />
         <InvalidReturnType errorLevel="suppress" />
         <UndefinedMethod errorLevel="suppress" />

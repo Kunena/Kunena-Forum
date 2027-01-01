@@ -54,13 +54,13 @@ class MessageItemActionsDisplay extends KunenaControllerDisplay
     public mixed $topic = null;
 
     /**
-     * @var     string
+     * @var     KunenaMessage
      * @since   Kunena 6.0
      */
     public $message;
 
     /**
-     * @var     array
+     * @var     Registry
      * @since   Kunena 6.0
      */
     public mixed $messageButtons = null;

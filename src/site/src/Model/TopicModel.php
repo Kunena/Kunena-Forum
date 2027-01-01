@@ -56,7 +56,7 @@ class TopicModel extends KunenaModel
     protected $items = false;
 
     /**
-     * @var     boolean
+     * @var     KunenaTopic|false
      * @since   Kunena 6.0
      */
     protected mixed $topic = false;

@@ -23,6 +23,7 @@ use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Multilanguage;
+use Joomla\CMS\Menu\AbstractMenu;
 use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
@@ -98,7 +99,7 @@ abstract class KunenaRoute
     public static mixed $config = false;
 
     /**
-     * @var     boolean
+     * @var     AbstractMenu|false
      * @since   Kunena 6.0
      */
     public static mixed $menus = false;

@@ -470,19 +470,19 @@ class KunenaCategory extends KunenaDatabaseObject
     protected mixed $_channels = false;
 
     /**
-     * @var     boolean
+     * @var     integer|false
      * @since   Kunena 6.0
      */
     protected mixed $_topics = false;
 
     /**
-     * @var     boolean
+     * @var     integer|false
      * @since   Kunena 6.0
      */
     protected mixed $_posts = false;
 
     /**
-     * @var     boolean
+     * @var     KunenaCategory|false
      * @since   Kunena 6.0
      */
     protected mixed $_lastcat = false;

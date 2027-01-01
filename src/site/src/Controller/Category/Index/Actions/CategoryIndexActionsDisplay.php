@@ -48,7 +48,7 @@ class CategoryIndexActionsDisplay extends KunenaControllerDisplay
     public mixed $category = null;
 
     /**
-     * @var     array
+     * @var     Registry
      * @since   Kunena 6.0
      */
     public mixed $categoryButtons = null;

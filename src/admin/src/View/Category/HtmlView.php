@@ -32,7 +32,7 @@ use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 class HtmlView extends BaseHtmlView
 {
     /**
-     * @var     array|KunenaCategory[]
+     * @var     array|KunenaCategory
      * @since   Kunena 6.0
      */
     public mixed $category = [];

@@ -22,6 +22,7 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\View\HtmlView;
 use Joomla\Filesystem\Path;
+use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
@@ -135,7 +136,7 @@ class KunenaView extends HtmlView
     protected mixed $_row = 0;
 
     /**
-     * @var string
+     * @var Registry
      * @since Kunena 6.0
      */
     protected mixed $state = null;

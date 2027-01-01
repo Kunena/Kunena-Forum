@@ -55,7 +55,7 @@ use stdClass;
  * @property int    $userid
  * @property int    $status
  * @property string $status_text
- * @property int    $view
+ * @property string $view
  * @property string $signature
  * @property int    $moderator
  * @property int    $banned
@@ -116,7 +116,7 @@ class KunenaUser
     public mixed $status_text = null;
 
     /**
-     * @var     integer
+     * @var     string
      * @since   Kunena 6.0
      */
     public mixed $view = null;

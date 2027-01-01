@@ -686,7 +686,9 @@ final class KunenaMarkup
 
             // Table: a row with a pipe, followed by the row with the dashes. One dash in a column is enough ("|:-:|" and "|--|" were text), but
             // a row without a pipe needs three: a "-" alone is no table.
-            if (str_contains($line, '|') && $i + 1 < $count && preg_match('/^(?=.*(?:\||-{3}))[ \t]*\|?[ \t]*:?-+:?[ \t]*(\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/', $lines[$i + 1])) {
+            if (str_contains($line, '|') && $i + 1 < $count && preg_match('/^(?=.*(?:\||-{3}))[ \t]*\|?[ \t]*:?-+:?[ \t]*(\|[ \t]*:?-+:?[ \t]*)*\|?[ \t]*$/', $lines[$i + 1])
+                // A line of dashes only is the row of one column: below "Volvo | 2004 | 200000 km" it is a separating line, which was lost.
+                && (str_contains($lines[$i + 1], '|') || \count(self::cells($line)) === 1)) {
                 $rows = ['[tr]' . $this->tableCells($line, 'th') . '[/tr]'];
                 $i++;
 
@@ -837,16 +839,29 @@ final class KunenaMarkup
      */
     private function tableCells(string $row, string $tag): string
     {
-        // One line at each side is the border: with all of them an empty first cell was lost, and the values stood one column too far to the
-        // left. A line with a backslash belongs to the text of its cell.
-        $cells = preg_split('/(?<!\\\\)\|/', self::replace('/^\||(?<!\\\\)\|$/D', '', trim($row))) ?: [$row];
-        $out   = '';
+        $out = '';
 
-        foreach ($cells as $cell) {
+        foreach (self::cells($row) as $cell) {
             $out .= '[' . $tag . ']' . $this->inline(str_replace('\\|', '|', trim($cell))) . '[/' . $tag . ']';
         }
 
         return $out;
+    }
+
+    /**
+     * The texts of the cells of a row of a Markdown table.
+     *
+     * @param   string  $row  The row.
+     *
+     * @return  list<string>
+     *
+     * @since   Kunena 8.0
+     */
+    private static function cells(string $row): array
+    {
+        // One line at each side is the border: with all of them an empty first cell was lost, and the values stood one column too far to the
+        // left. A line with a backslash belongs to the text of its cell.
+        return preg_split('/(?<!\\\\)\|/', self::replace('/^\||(?<!\\\\)\|$/D', '', trim($row))) ?: [$row];
     }
 
     /**

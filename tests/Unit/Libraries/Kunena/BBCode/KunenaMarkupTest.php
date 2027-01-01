@@ -428,6 +428,8 @@ class KunenaMarkupTest extends UnitTestCase
             'one dash'               => ["a | b\n- | -\nc | d", $table],
             'one dash in the middle' => ["|a|b|\n|:-:|:-:|\n|c|d|", $table],
             'a line of one dash'     => ["a | b\n-\nc | d", "a | b\n-\nc | d"],
+            'a line below a text'    => ["Volvo | 2004\n-----\nFor sale", "Volvo | 2004\n-----\nFor sale"],
+            'one column'             => ["|a|\n---\n|c|", "[table][tr][th]a[/th][/tr]\n[tr][td]c[/td][/tr][/table]"],
             'a line of two dashes'   => ["a | b\n--\nc | d", "a | b\n--\nc | d"],
         ];
     }

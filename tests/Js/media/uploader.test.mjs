@@ -312,6 +312,24 @@ test('of two avatars on their way the one which is saved is shown, whichever is 
 	}
 });
 
+test('of two avatars which are both saved the one which is saved last is shown, whichever was chosen first', async () => {
+	for (const order of [[0, 1], [1, 0]]) {
+		const page = await avatar();
+
+		page.fire(page.byId('fileupload'), 'change');
+		await settle();
+		page.byId('fileupload').files = [page.file('b.png', 'image/png')];
+		page.fire(page.byId('fileupload'), 'change');
+		await settle();
+
+		for (const number of order) {
+			await page.sent[number].answer({ success: true });
+		}
+
+		assert.deepEqual(page.byId('files').children.map((item) => item.querySelector('span').textContent), [['me.png', 'b.png'][order[1]]]);
+	}
+});
+
 test('Save waits for the last of two avatars', async () => {
 	const page = await avatar();
 

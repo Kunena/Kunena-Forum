@@ -161,6 +161,8 @@
 					// This is his avatar now: for another one which is still on its way, and in place of the old one, which a refused one before it brought back.
 					saved.forEach((old) => { old.remove(); });
 					saved = [context];
+					// The next one took it off the page when it was chosen, and can have been saved first.
+					files.append(context);
 				} else {
 					files.append(...saved);
 				}

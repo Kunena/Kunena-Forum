@@ -20,7 +20,6 @@ use DateTimeZone;
 use Exception;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Log\Log;
-use Joomla\CMS\Uri\Uri;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -231,12 +230,12 @@ abstract class KunenaMessageSchedule
 
             // The reply is published: an e-mail which cannot be queued does not make it unpublished.
             try {
-                // Outside of the site (the administrator, the command line) the link of the e-mail is made for the site.
-                $url = Factory::getApplication()->isClient('site') ? null : Uri::root() . $message->getPermaUri()->toString();
+                // Not the address in the page which runs the task: the administrator, the command line, or a visitor in another language.
+                $url = $message->getMailUrl();
 
                 $message->processNotification($url);
                 // The mention e-mail gets the same link: its own address of the request was that of the command line.
-                $message->sendMentionNotifications('', true, (string) $url);
+                $message->sendMentionNotifications('', true, $url);
             } catch (Throwable $e) {
                 Log::add('Kunena: the notifications of the scheduled reply ' . (int) $message->id . ' failed: ' . $e->getMessage(), Log::ERROR, 'kunena');
             }

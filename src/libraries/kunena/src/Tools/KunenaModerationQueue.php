@@ -17,7 +17,6 @@ namespace Kunena\Forum\Libraries\Tools;
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Log\Log;
-use Joomla\CMS\Uri\Uri;
 use Joomla\Database\ParameterType;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
@@ -239,7 +238,7 @@ class KunenaModerationQueue
         // The message is approved: an e-mail which cannot be queued does not change that.
         try {
             // The link of the e-mail is made for the site.
-            $url             = Uri::root() . $message->getPermaUri()->toString();
+            $url             = $message->getMailUrl();
             $publishedBefore = (bool) $message->notified;
 
             // Once for a message: an edit can send it back to review.

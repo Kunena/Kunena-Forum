@@ -434,7 +434,7 @@ abstract class KunenaApiReply
         }
 
         // The links of the e-mails go to the site, not to the API.
-        $url = KunenaApi::siteUrl('index.php?option=com_kunena&view=topic&catid=' . (int) $message->catid . '&id=' . (int) $message->thread . '&mesid=' . (int) $message->id);
+        $url = KunenaApi::siteUrl('index.php?option=com_kunena&view=topic&catid=' . (int) $message->catid . '&id=' . (int) $message->thread . '&mesid=' . (int) $message->id . $message->getLanguageQuery());
         $message->processNotification($url);
         $message->sendMentionNotifications('', true, $url);
 

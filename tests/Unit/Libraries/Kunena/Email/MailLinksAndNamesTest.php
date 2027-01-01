@@ -41,8 +41,10 @@ class MailLinksAndNamesTest extends UnitTestCase
 
         $this->assertStringContainsString(". \$this->getPermaUrl(null, false);\n        }\n\n        \$topic = \$this->getTopic();", str_replace("\r\n", "\n", $message));
         $this->assertDoesNotMatchRegularExpression('/getPermaUrl\(\)/', $message, 'No escaped address in the notifications.');
-        $this->assertSame(2, substr_count($digest, '->getPermaUrl(null, false))'));
-        $this->assertDoesNotMatchRegularExpression('/getPermaUrl\(\)/', $digest, 'No escaped address in the digest.');
+        // KunenaMessage::getMailUrl(): not escaped either.
+        $this->assertSame(2, substr_count($digest, '->getMailUrl())'));
+        $this->assertStringContainsString("\$this->getPermaUrl(null, false) : Uri::root(true)", $message);
+        $this->assertStringNotContainsString('getPermaUrl(', $digest, 'No escaped address in the digest.');
     }
 
     public function testTheNameOfAUserIsEscapedOnce(): void

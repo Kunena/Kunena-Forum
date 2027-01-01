@@ -2648,7 +2648,7 @@ class KunenaTopic extends KunenaDatabaseObject
 
         foreach ($ids as $id) {
             $message = KunenaMessageHelper::get($id);
-            $url     = $backend ? Uri::root() . $message->getPermaUri()->toString() : null;
+            $url     = $backend ? $message->getMailUrl() : null;
             $message->processNotification($url, true);
             $message->sendApprovalMentionNotifications(false, (string) $url);
         }

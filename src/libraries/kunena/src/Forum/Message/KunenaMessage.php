@@ -18,6 +18,8 @@ namespace Kunena\Forum\Libraries\Forum\Message;
 use Exception;
 use InvalidArgumentException;
 use Joomla\CMS\Factory;
+use Joomla\CMS\Language\LanguageHelper;
+use Joomla\CMS\Language\Multilanguage;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Mail\MailHelper;
@@ -51,6 +53,7 @@ use Kunena\Forum\Libraries\Forum\Topic\User\KunenaTopicUserHelper;
 use Kunena\Forum\Libraries\Forum\Topic\User\Read\KunenaTopicUserReadHelper;
 use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\KunenaPrivate\KunenaPrivateMessage;
+use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Log\KunenaLog;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaGuestName;
@@ -1006,6 +1009,49 @@ class KunenaMessage extends KunenaDatabaseObject
         $uri = $this->getPermaUri($category);
 
         return KunenaRoute::_($uri, $xhtml);
+    }
+
+    /**
+     * The address of the message, with the host, for an e-mail which is made outside of a request of its readers: by the scheduler in the
+     * page of any visitor, in the backend or on the command line.
+     *
+     * A category of one language opens only in that language. The link had the language of the page which sent the e-mail, or none,
+     * and led the subscribers of a French category to an error page.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function getMailUrl(): string
+    {
+        $language = $this->getLanguageQuery();
+
+        if (!Factory::getApplication()->isClient('site')) {
+            return Uri::root() . $this->getPermaUri()->toString() . $language;
+        }
+
+        return KunenaRoute::siteHost() . ($language === '' ? $this->getPermaUrl(null, false) : Uri::root(true) . '/' . $this->getPermaUri()->toString() . $language);
+    }
+
+    /**
+     * The language for the address of a message in a category of one language, on a multilingual site.
+     *
+     * @return  string  Like "&lang=fr". Empty: the message opens in every language.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function getLanguageQuery(): string
+    {
+        $language = (string) $this->getCategory()->language;
+
+        if (\in_array($language, ['', KunenaMultilanguage::ALL], true) || !Multilanguage::isEnabled()) {
+            return '';
+        }
+
+        // The short code ("fr"): the language filter knows the languages of an address by it.
+        $sef = (string) (LanguageHelper::getLanguages('lang_code')[$language]->sef ?? '');
+
+        return $sef !== '' ? '&lang=' . rawurlencode($sef) : '';
     }
 
     /**

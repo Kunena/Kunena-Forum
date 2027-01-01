@@ -557,7 +557,7 @@ abstract class KunenaDigest
                     $items[] = self::postItem(
                         $message->getAuthor()->getName('', false),
                         $message->getTime()->toKunena('datetime', $timezone),
-                        KunenaEmail::utm($base . $message->getPermaUrl(null, false)),
+                        KunenaEmail::utm($message->getMailUrl()),
                         $excerpt,
                         Text::_('COM_KUNENA_DIGEST_READ'),
                     );
@@ -565,7 +565,7 @@ abstract class KunenaDigest
 
                 $part = self::topicList(
                     (string) $list[0]->getTopic()->subject,
-                    KunenaEmail::utm($base . $list[0]->getPermaUrl(null, false)),
+                    KunenaEmail::utm($list[0]->getMailUrl()),
                     $items,
                 );
                 $posts['html'] .= $part['html'];

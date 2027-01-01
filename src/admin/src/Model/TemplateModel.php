@@ -243,14 +243,16 @@ class TemplateModel extends AdminModel
      */
     protected function loadFormData()
     {
-        // Check the session for previously entered form data.
-        $data = Factory::getApplication()->getUserState('com_kunena.edit.template.data', []);
+        // The settings which could not be written (TemplateController::internalSaveParamFile()): once, and of this template only.
+        $app      = Factory::getApplication();
+        $template = $this->getState('template');
+        $refused  = $app->getUserState('com_kunena.edit.template.data');
+        $app->setUserState('com_kunena.edit.template.data', null);
 
-        if (empty($data)) {
-            $template = $this->getState('template');
-            $data     = KunenaTemplate::getInstance($template)->params->toArray();
+        if (\is_array($refused) && ($refused['template'] ?? '') === $template && !empty($refused['params'])) {
+            return $refused['params'];
         }
 
-        return $data;
+        return KunenaTemplate::getInstance($template)->params->toArray();
     }
 }

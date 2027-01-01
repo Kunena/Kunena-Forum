@@ -42,6 +42,34 @@ class TemplateControllerRefusedTest extends ControllerTestCase
         $this->assertCount(1, $this->messages);
         $this->assertStringContainsString('view=templates', (string) $this->redirect);
     }
+
+    /**
+     * The settings of a template which was uninstalled while they were open are refused: the save made its folder again.
+     */
+    #[TestWith(['save'])]
+    #[TestWith(['applychanges'])]
+    public function testTheSettingsOfAnUninstalledTemplateMakeNoFolder(string $task): void
+    {
+        \defined('KPATH_SITE') || \define('KPATH_SITE', \dirname(__DIR__, 5) . '/src/site');
+        $name           = 'uninstalled' . bin2hex(random_bytes(6));
+        $folder         = KPATH_SITE . '/template/' . $name;
+        $this->rights[] = 'core.admin:com_kunena';
+        $this->user(10);
+
+        try {
+            @$this->runTask($task, 10, ['jform' => ['editorType' => 'ckeditor', 'avatarType' => 'x'], 'templatename' => $name], 'post', 'administrator');
+
+            $this->assertOnlyMessage('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NOT_FOUND', 'error');
+            $this->assertDirectoryDoesNotExist($folder);
+        } finally {
+            if (is_dir($folder)) {
+                unlink($folder . '/config/params.ini');
+                rmdir($folder . '/config');
+                rmdir($folder);
+            }
+        }
+    }
+
     /**
      * Who manages the forum, but may not install extensions nor administer Kunena, changed the look of the forum for everybody and emptied the
      * settings of a template.

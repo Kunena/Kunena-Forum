@@ -122,7 +122,17 @@ class TemplateController extends FormController
             return;
         }
 
-        $this->internalSaveParamFile($template);
+        // Uninstalled while its settings were open: the save made its folder again, with the settings only.
+        if (!$this->isSafeTemplateName($template) || !KunenaTemplateHelper::parseXmlFile($template)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NOT_FOUND'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        if (!$this->internalSaveParamFile($template)) {
+            return;
+        }
 
         $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_CONFIGURATION_SAVED'), 'success');
         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
@@ -133,10 +143,12 @@ class TemplateController extends FormController
      *
      * @param   string  $template  The name of the template.
      *
+     * @return  boolean  False when the file cannot be written: the page of the settings comes back, with the message and what was chosen.
+     *
      * @throws Exception
      * @since   Kunena 3.0
      */
-    protected function internalSaveParamFile(string $template): void
+    protected function internalSaveParamFile(string $template): bool
     {
         $params = $this->input->get('jform', [], 'array');
 
@@ -163,9 +175,16 @@ class TemplateController extends FormController
 
             if (!$return) {
                 $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_OPERATION_FAILED') . ': ' . Text::sprintf('COM_KUNENA_A_TEMPLATE_MANAGER_FAILED_WRITE_FILE', $file), 'error');
-                $this->app->redirect(KunenaRoute::_($this->baseurl, false));
+
+                // The list of the templates came, and everything which was changed had to be chosen again (TemplateModel::loadFormData()).
+                $this->app->setUserState('com_kunena.edit.template.data', ['template' => $template, 'params' => $params]);
+                $this->setRedirect(KunenaRoute::_($this->baseurl . '&view=template&layout=edit&name=' . $template, false));
+
+                return false;
             }
         }
+
+        return true;
     }
 
     /**
@@ -512,7 +531,17 @@ class TemplateController extends FormController
             return;
         }
 
-        $this->internalSaveParamFile($template);
+        // Uninstalled while its settings were open: the save made its folder again, with the settings only.
+        if (!$this->isSafeTemplateName($template) || !KunenaTemplateHelper::parseXmlFile($template)) {
+            $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_TEMPLATE_NOT_FOUND'), 'error');
+            $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+            return;
+        }
+
+        if (!$this->internalSaveParamFile($template)) {
+            return;
+        }
 
         $this->app->enqueueMessage(Text::_('COM_KUNENA_A_TEMPLATE_MANAGER_CONFIGURATION_SAVED'), 'success');
         $this->setRedirect(KunenaRoute::_($this->baseurl . '&view=template&layout=edit&name=' . $template, false));

@@ -324,14 +324,6 @@ class TemplatesModel extends AdminModel
      */
     protected function loadFormData(): array
     {
-        // Check the session for previously entered form data.
-        $data = Factory::getApplication()->getUserState('com_kunena.edit.template.data', []);
-
-        if (empty($data)) {
-            $template = $this->getState('template');
-            $data     = KunenaTemplate::getInstance($template)->params->toArray();
-        }
-
-        return $data;
+        return KunenaTemplate::getInstance($this->getState('template'))->params->toArray();
     }
 }

@@ -24,7 +24,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * The poll which is sent with an edit of the first post is saved, also when the edit takes the post out of the topic (it waits for its
  * approval again) or away from its author (made anonymous): the right to it was asked after the save.
  */
-class TopicControllerPollOfReviewTest extends ControllerTestCase
+final class TopicControllerPollOfReviewTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

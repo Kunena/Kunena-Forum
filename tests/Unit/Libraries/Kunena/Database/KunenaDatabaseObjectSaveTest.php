@@ -28,7 +28,7 @@ use ReflectionProperty;
  * above the call), and the object said true, loaded itself again as a new object and told the plugins (onKunenaAfterSave) that it
  * was saved.
  */
-class KunenaDatabaseObjectSaveTest extends UnitTestCase
+final class KunenaDatabaseObjectSaveTest extends UnitTestCase
 {
     private array $saved = [];
 

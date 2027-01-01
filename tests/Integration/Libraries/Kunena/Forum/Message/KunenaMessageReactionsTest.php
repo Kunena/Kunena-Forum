@@ -29,7 +29,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The reactions on the real table: one per user and message, the same one removes it, another one replaces it, every emoji is
  * counted apart (the column is binary: the collation of the forum compares many emoji as equal), and a page loads them at once.
  */
-class KunenaMessageReactionsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageReactionsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

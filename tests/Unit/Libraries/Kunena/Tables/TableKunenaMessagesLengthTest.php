@@ -25,7 +25,7 @@ use UnexpectedValueException;
  * The text of a message has a maximum length: a few posts of several MB took all the memory of PHP on the pages and in the lists
  * which load them. A message which is longer already can still be saved, when its text does not grow.
  */
-class TableKunenaMessagesLengthTest extends UnitTestCase
+final class TableKunenaMessagesLengthTest extends UnitTestCase
 {
     private mixed $categories = null;
 

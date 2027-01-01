@@ -37,7 +37,7 @@ use ReflectionProperty;
  * The box "Forum Access" (the template option "Write Access") of the page of a category: the layout took the id of the category as
  * the id of a topic, so the box told the rights in the category of an unrelated topic, or "Not allowed" when there was none.
  */
-class WriteAccessCategoryTest extends LibraryTestCase
+final class WriteAccessCategoryTest extends LibraryTestCase
 {
     private const string LAYOUTS = 'src/site/template/aurelia/layouts/';
 

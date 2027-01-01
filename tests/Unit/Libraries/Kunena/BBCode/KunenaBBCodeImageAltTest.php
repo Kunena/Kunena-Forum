@@ -23,7 +23,7 @@ use ReflectionClass;
  * The alt of [img]: any text is allowed by the rule of the tag (an alt of word characters only refused the whole tag, which stayed as
  * BBCode in the message), and the words are read from the tag as written, without the quotes around them.
  */
-class KunenaBBCodeImageAltTest extends UnitTestCase
+final class KunenaBBCodeImageAltTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

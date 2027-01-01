@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tools which are started by a button of the toolbar have a form with one field: Enter in it sent the form with a task which does not exist.
  * The list of the tools opened as if the tool had run (Remove stored IP addresses). A default button which is disabled stops Enter.
  */
-class ToolsEnterKeyTest extends UnitTestCase
+final class ToolsEnterKeyTest extends UnitTestCase
 {
     public function testEnterDoesNotSendAFormWithoutItsTask(): void
     {

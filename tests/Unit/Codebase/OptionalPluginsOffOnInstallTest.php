@@ -20,7 +20,7 @@ use PHPUnit\Framework\TestCase;
  * The plugins which a forum chooses to use are off after a fresh install: Joomla installs a plugin disabled, so none of them
  * may switch itself on in its installer script (the permissions by rank did).
  */
-class OptionalPluginsOffOnInstallTest extends TestCase
+final class OptionalPluginsOffOnInstallTest extends TestCase
 {
     public static function plugins(): array
     {

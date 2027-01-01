@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The emoticons stored as an image path in messages are rebuilt with the address of the current site, so they keep working
  * after the site moved to or from a subfolder.
  */
-class KunenaBBCodeEmoticonUrlTest extends UnitTestCase
+final class KunenaBBCodeEmoticonUrlTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

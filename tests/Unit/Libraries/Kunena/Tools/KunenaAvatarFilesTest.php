@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Avatar files" finds the avatars which are broken, gone or too big.
  */
-class KunenaAvatarFilesTest extends UnitTestCase
+final class KunenaAvatarFilesTest extends UnitTestCase
 {
     public function testTheProblemsOfTheAvatars(): void
     {

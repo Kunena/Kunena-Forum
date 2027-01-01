@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * media/kunena/cache/<template>/css/kunena.css, so they must be relative to that folder (they pointed to
  * media/kunena/cache/<template>/css/media/kunena/..., so the index showed no folder images).
  */
-class LegacyFolderIconsTest extends UnitTestCase
+final class LegacyFolderIconsTest extends UnitTestCase
 {
     private const string ICONS = 'src/site/template/aurelia/assets/scss/icons.scss';
 

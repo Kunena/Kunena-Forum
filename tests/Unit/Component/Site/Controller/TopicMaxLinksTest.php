@@ -33,7 +33,7 @@ use stdClass;
  * The limit of the links of a post (maxLinks) counts all its links. A post with an eBay or X widget skipped the count, and in the
  * HTML of a post with an image one "(domain.tld)" in the text made only those be counted: either way any number of links passed.
  */
-class TopicMaxLinksTest extends UnitTestCase
+final class TopicMaxLinksTest extends UnitTestCase
 {
     private array $uri = [];
 

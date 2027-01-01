@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Category health" finds the categories which are no longer used.
  */
-class KunenaCategoryHealthTest extends UnitTestCase
+final class KunenaCategoryHealthTest extends UnitTestCase
 {
     private const int NOW = 1_800_000_000;
 

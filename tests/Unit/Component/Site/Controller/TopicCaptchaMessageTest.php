@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A wrong (or missing) answer to the captcha of a post says so: the captcha of Joomla says false without a message of its own (only
  * older captcha plugins throw one), and the form came back without a word of why. (The task needs a whole site: its code is read.)
  */
-class TopicCaptchaMessageTest extends UnitTestCase
+final class TopicCaptchaMessageTest extends UnitTestCase
 {
     public function testAWrongAnswerHasAMessage(): void
     {

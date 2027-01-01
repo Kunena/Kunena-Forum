@@ -21,7 +21,7 @@ use RuntimeException;
 /**
  * The ban which counts now of a user or an address, and the last ban of all.
  */
-class KunenaUserBansTest extends LibraryTestCase
+final class KunenaUserBansTest extends LibraryTestCase
 {
     public static function people(): array
     {

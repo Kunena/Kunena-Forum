@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (no avatar integration, or none for him) had no cell, and his name, posts and karma were one column to the left, under the wrong
  * headers.
  */
-class UserListAvatarCellTest extends UnitTestCase
+final class UserListAvatarCellTest extends UnitTestCase
 {
     public function testTheCellFollowsTheColumn(): void
     {

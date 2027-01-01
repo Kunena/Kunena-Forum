@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The option "Hide after (seconds)" of the live notices: 0 keeps a notice, so a missing or wrong value must give the default and
  * never 0.
  */
-class InboxToastHideAfterTest extends UnitTestCase
+final class InboxToastHideAfterTest extends UnitTestCase
 {
     public function testTheOptionIsInTheSettingsOfThePlugin(): void
     {

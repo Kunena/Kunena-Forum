@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The title of a page is plain text, which Joomla escapes: a "<" in it (the subject "I <3 this forum") is a part of it. The title was
  * cut there, and the name of the board, which comes after it, was lost too.
  */
-class KunenaControllerDisplayTitleTest extends UnitTestCase
+final class KunenaControllerDisplayTitleTest extends UnitTestCase
 {
     public function testATitleWithALessThanSignIsWhole(): void
     {

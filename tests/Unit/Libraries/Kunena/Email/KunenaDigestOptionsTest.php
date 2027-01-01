@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * "Include post contents" (it had a part of each post with the option off), and the name of the sender of the forum's e-mails
  * (it was the title of the board). (The digest sends e-mails: its code is read.)
  */
-class KunenaDigestOptionsTest extends UnitTestCase
+final class KunenaDigestOptionsTest extends UnitTestCase
 {
     private function send(): string
     {

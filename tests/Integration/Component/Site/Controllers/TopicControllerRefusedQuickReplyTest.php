@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\Support\Files;
  * A quick reply which is refused (the flood protection, a word which is not allowed...) opens the form of the reply, which shows what was
  * written: the member came back to the topic, with an empty box, and the text turned up in a later reply in the place of its quote.
  */
-class TopicControllerRefusedQuickReplyTest extends ControllerTestCase
+final class TopicControllerRefusedQuickReplyTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

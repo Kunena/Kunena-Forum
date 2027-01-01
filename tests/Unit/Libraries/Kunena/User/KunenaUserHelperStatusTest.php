@@ -29,7 +29,7 @@ use ReflectionProperty;
  * The member viewing the page is never shown as away or offline to themselves (issue #6196); the others keep the rules of the
  * session table.
  */
-class KunenaUserHelperStatusTest extends UnitTestCase
+final class KunenaUserHelperStatusTest extends UnitTestCase
 {
     private const int ME = 42;
 

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * forum), to an address. It went also with the e-mails of the forum off, and again at each change of an existing ban (a new end or a
  * new reason): "Your account has just been banned" a second time. (The task sends mails: its code is read.)
  */
-class UserBanMailTest extends UnitTestCase
+final class UserBanMailTest extends UnitTestCase
 {
     public function testTheMailGoesWhenTheBanBeginsOrEnds(): void
     {

@@ -20,7 +20,7 @@ use stdClass;
  * The tree of the categories: the order, the levels and the lines in front of the names (the list of the categories of the backend, the
  * select lists of the forum).
  */
-class KunenaTreeTest extends UnitTestCase
+final class KunenaTreeTest extends UnitTestCase
 {
     /**
      * @param   int[]  $parents  id => id of the parent.

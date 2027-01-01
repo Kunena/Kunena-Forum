@@ -24,7 +24,7 @@ use ReflectionClass;
 /**
  * The pages of the list of the templates: every filter which was not in the request set the page back to the first one.
  */
-class TemplatesModelPageTest extends UnitTestCase
+final class TemplatesModelPageTest extends UnitTestCase
 {
     private mixed $application = null;
 

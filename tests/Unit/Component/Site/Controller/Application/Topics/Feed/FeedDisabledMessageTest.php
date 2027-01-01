@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The answer of a feed when the feeds are turned off: its text is in a language file which the feed loads itself, and which it loaded
  * after the message, so the answer was "COM_KUNENA_RSS_DISABLED".
  */
-class FeedDisabledMessageTest extends UnitTestCase
+final class FeedDisabledMessageTest extends UnitTestCase
 {
     #[DataProvider('feeds')]
     public function testTheLanguageFileIsLoadedBeforeTheMessage(string $file): void

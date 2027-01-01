@@ -22,7 +22,7 @@ use ReflectionClass;
  * A change of the settings is in the logs of the backend with the type 0 (KunenaSettingsHistory): the list showed "???" for it, and
  * the filter by type did not have it.
  */
-class LogsTypeOfSettingsTest extends UnitTestCase
+final class LogsTypeOfSettingsTest extends UnitTestCase
 {
     public function testEveryTypeOfTheLogHasAName(): void
     {

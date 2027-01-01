@@ -19,7 +19,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * What a topic brings along when it is merged into another one.
  */
-class KunenaTopicMergeKeepsTest extends ControllerTestCase
+final class KunenaTopicMergeKeepsTest extends ControllerTestCase
 {
     protected function controller(): string
     {

@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The button which folds a section on the index of Agora has the name of the section, as in Aurelia: a screen reader told the same name for
  * all of them.
  */
-class AgoraSectionToggleNameTest extends UnitTestCase
+final class AgoraSectionToggleNameTest extends UnitTestCase
 {
     public function testTheButtonNamesItsSection(): void
     {

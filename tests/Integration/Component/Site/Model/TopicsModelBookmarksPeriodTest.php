@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * "My bookmarks" opened with the period of the lists (a month): the bookmarks of older posts were not in it.
  */
-class TopicsModelBookmarksPeriodTest extends ControllerTestCase
+final class TopicsModelBookmarksPeriodTest extends ControllerTestCase
 {
     protected function controller(): string
     {

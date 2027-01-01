@@ -24,7 +24,7 @@ use Joomla\CMS\Toolbar\ToolbarHelper;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Integration\KunenaAvatar;
-use StdClass;
+use stdClass;
 
 /**
  * User view for Kunena backend
@@ -157,7 +157,7 @@ class HtmlView extends BaseHtmlView
         $yesnoOrder [] = HTMLHelper::_('select.option', '1', Text::_('COM_KUNENA_USER_ORDER_DESC'));
 
         // Build the html select list
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'hidemail';
         $item->label      = Text::_('COM_KUNENA_USER_HIDEEMAIL');
         $options          = [];
@@ -176,7 +176,7 @@ class HtmlView extends BaseHtmlView
         );
         $this->settings[] = $item;
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'displayagebirthdate';
         $item->label      = Text::_('COM_KUNENA_USER_DISPLAY_AGE_BIRTHDATE');
         $options          = [];
@@ -196,7 +196,7 @@ class HtmlView extends BaseHtmlView
         );
         $this->settings[] = $item;
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'showonline';
         $item->label      = Text::_('COM_KUNENA_USER_AMDIN_SHOWONLINE');
         $options          = [];
@@ -214,7 +214,7 @@ class HtmlView extends BaseHtmlView
         );
         $this->settings[] = $item;
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'cansubscribe';
         $item->label      = Text::_('COM_KUNENA_USER_ADMIN_CANSUBSCRIBE');
         $options          = [];
@@ -233,7 +233,7 @@ class HtmlView extends BaseHtmlView
         );
         $this->settings[] = $item;
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'userlisttime';
         $item->label      = Text::_('COM_KUNENA_USER_ADMIN_USERLISTTIME');
         $options          = [];

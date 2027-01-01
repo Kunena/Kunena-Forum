@@ -18,7 +18,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * A category with topics is not saved as a section ("Top level"): a section shows no topics, and the repair of the diagnostics deletes them.
  */
-class CategoryControllerToSectionTest extends ControllerTestCase
+final class CategoryControllerToSectionTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

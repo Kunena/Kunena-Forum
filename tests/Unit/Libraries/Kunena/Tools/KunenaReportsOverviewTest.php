@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Reports overview" counts the reports per user and reads a report of the log.
  */
-class KunenaReportsOverviewTest extends UnitTestCase
+final class KunenaReportsOverviewTest extends UnitTestCase
 {
     public function testTheUsersWithTheMostReports(): void
     {

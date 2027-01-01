@@ -22,7 +22,7 @@ use Nbbc\BBCode;
  * The address was put into the link as it was typed: [soundcloud]javascript:alert(document.cookie)[/soundcloud] (and [instagram] with
  * an address which parse_url() does not read) ran its script for every reader of the stream.
  */
-class KunenaBBCodeStreamLinkSchemeTest extends UnitTestCase
+final class KunenaBBCodeStreamLinkSchemeTest extends UnitTestCase
 {
     protected function setUp(): void
     {

@@ -29,7 +29,7 @@ use ReflectionClass;
  * topic. The topic left the subscriptions of the user (he could not end it there), and the tool "Subscriptions" did not end it, so
  * the user was subscribed again at his next visit.
  */
-class KunenaSubscriptionsFirstPostTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaSubscriptionsFirstPostTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -21,7 +21,7 @@ use ReflectionClassConstant;
  * Guards for the features of 7.2: the parts of a feature (the layout, the script, the task of the controller, the setting) are
  * connected. A feature which loses one of its parts fails here, before a visitor finds it.
  */
-class FeatureWiringTest extends UnitTestCase
+final class FeatureWiringTest extends UnitTestCase
 {
     private const string AURELIA = 'src/site/template/aurelia';
 

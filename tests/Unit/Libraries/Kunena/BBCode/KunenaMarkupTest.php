@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * Markdown and html in a message are converted to BBCode before the message is parsed.
  */
-class KunenaMarkupTest extends UnitTestCase
+final class KunenaMarkupTest extends UnitTestCase
 {
     public static function markdown(): array
     {

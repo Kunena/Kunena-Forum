@@ -50,7 +50,7 @@ use ReflectionProperty;
  * was gone, and its text, history, attachment rows and the counts were left. It also read the attachments with the right of the
  * user who deletes, so the purge task (a guest) left the files a guest may not see.
  */
-class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageDeleteAttachmentsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

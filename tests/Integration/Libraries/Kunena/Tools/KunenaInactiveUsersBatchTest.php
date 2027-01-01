@@ -32,7 +32,7 @@ use RuntimeException;
  * took the first batch of the list again (the accounts it had just changed), so the accounts after it were never reached. And
  * when the roles could not be read, every account was listed, the staff too.
  */
-class KunenaInactiveUsersBatchTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaInactiveUsersBatchTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

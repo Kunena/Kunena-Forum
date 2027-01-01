@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The button which folds a section of the index tells that the section is open, as it is when the page opens ("collapse show"), and
  * as Agora tells it: screen readers were told "collapsed" until the first click.
  */
-class CategoryIndexSectionExpandedTest extends UnitTestCase
+final class CategoryIndexSectionExpandedTest extends UnitTestCase
 {
     public function testTheButtonTellsThatTheSectionIsOpen(): void
     {

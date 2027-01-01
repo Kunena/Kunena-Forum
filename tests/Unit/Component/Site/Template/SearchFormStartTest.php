@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The form of the search starts a new search at its first result: its field "Start" had the start of the page of results which was shown, so
  * a search from page 2 began at result 21, or found nothing. (The layout needs a whole site: its code is read.)
  */
-class SearchFormStartTest extends UnitTestCase
+final class SearchFormStartTest extends UnitTestCase
 {
     public function testANewSearchStartsAtTheFirstResult(): void
     {

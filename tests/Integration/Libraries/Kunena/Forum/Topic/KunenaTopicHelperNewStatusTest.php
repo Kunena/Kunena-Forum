@@ -42,7 +42,7 @@ use ReflectionProperty;
  * first of them count the messages after the last time the topic was read, by the user, by "Mark Topics Read" of its category
  * or in the session, whichever is the latest.
  */
-class KunenaTopicHelperNewStatusTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicHelperNewStatusTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

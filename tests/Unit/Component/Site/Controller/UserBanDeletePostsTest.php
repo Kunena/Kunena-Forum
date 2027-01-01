@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * was deleted for good although the message said so. And the posts of all the languages: on a multilingual site those in the topics
  * of another language than the page were left. (The task needs a whole site: its code is read.)
  */
-class UserBanDeletePostsTest extends UnitTestCase
+final class UserBanDeletePostsTest extends UnitTestCase
 {
     public function testThePostsOfAllModesAndLanguagesAreTaken(): void
     {

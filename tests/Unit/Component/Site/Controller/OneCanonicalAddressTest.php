@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A category and a profile have one canonical address: the one of the links of the forum. A category was an original under every menu item, and a profile under
  * every name behind its id (the old name after a rename). (The pages need a whole site: their code is read; one-canonical-address.cy.js asks for them.)
  */
-class OneCanonicalAddressTest extends UnitTestCase
+final class OneCanonicalAddressTest extends UnitTestCase
 {
     public function testTheMenuItemOfTheRequestIsNotInTheAddressOfTheCategory(): void
     {

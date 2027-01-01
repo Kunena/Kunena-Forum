@@ -19,7 +19,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
 /**
  * The rows of the log between two moments (the filter of the log in the backend).
  */
-class KunenaLogFinderTest extends LibraryTestCase
+final class KunenaLogFinderTest extends LibraryTestCase
 {
     protected function setUp(): void
     {

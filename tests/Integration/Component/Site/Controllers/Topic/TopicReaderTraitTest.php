@@ -24,7 +24,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * The tasks of the readers of a topic (TopicReaderTrait), in the database: a reader changes his own subscriptions only, and those of
  * the topics which he may read.
  */
-class TopicReaderTraitTest extends ControllerTestCase
+final class TopicReaderTraitTest extends ControllerTestCase
 {
     private const int READER = 20;
 

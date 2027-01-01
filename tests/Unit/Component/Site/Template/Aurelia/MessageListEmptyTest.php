@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * A list of posts without a post (new bookmarks, a quiet period) was an empty table.
  */
-class MessageListEmptyTest extends UnitTestCase
+final class MessageListEmptyTest extends UnitTestCase
 {
     public function testAnEmptyListSaysSo(): void
     {

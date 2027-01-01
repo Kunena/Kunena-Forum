@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * com_kunena.libraries.ini. The text was in com_kunena.views.ini of the backend, so a visitor read the key; a copy in
  * com_kunena.views.ini of the frontend, which is loaded later, replaces the translation.
  */
-class UserEditRefusalTest extends UnitTestCase
+final class UserEditRefusalTest extends UnitTestCase
 {
     private const string KEY = 'COM_KUNENA_VIEW_USER_EDIT_AUTH_FAILED';
 

@@ -29,7 +29,7 @@ use UnexpectedValueException;
  * counted in the topic, and its tag goes from the text: the topic counted one file more for good, and the text had an empty tag
  * [attachment=][/attachment]. The upload adds no attachment for a file which it refused.
  */
-class KunenaMessageAttachmentNotSavedTest extends UnitTestCase
+final class KunenaMessageAttachmentNotSavedTest extends UnitTestCase
 {
     private mixed $application = null;
 

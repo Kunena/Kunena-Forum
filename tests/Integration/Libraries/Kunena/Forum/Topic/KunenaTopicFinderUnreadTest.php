@@ -24,7 +24,7 @@ use ReflectionClass;
  * The filter of the Unread list (issue #6036), run on the real tables of the topics, the messages, the read times of the
  * topics and the categories of the users: it follows the rule of the "new" indicator (KunenaTopicHelper::fetchNewStatus()).
  */
-class KunenaTopicFinderUnreadTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicFinderUnreadTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

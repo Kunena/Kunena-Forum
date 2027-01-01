@@ -24,7 +24,7 @@ use ReflectionProperty;
  * No button to write a private message to the author of a post who is not a user any more (deleted in Joomla): the posts keep
  * his id, the profile box of the post showed the button, and it opened the form of a message to nobody (uddeIM, the inbox).
  */
-class KunenaUserPrivateIconDeletedTest extends UnitTestCase
+final class KunenaUserPrivateIconDeletedTest extends UnitTestCase
 {
     private array $saved = [];
 

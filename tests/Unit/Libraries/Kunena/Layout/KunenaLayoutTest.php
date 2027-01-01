@@ -20,7 +20,7 @@ use ReflectionProperty;
  * A page can show the same list more than once (a list of topics in each tab of a profile): its ids stay unique on the page.
  * The first one keeps its id, for the scripts and the styles which look for it.
  */
-class KunenaLayoutTest extends UnitTestCase
+final class KunenaLayoutTest extends UnitTestCase
 {
     private array $saved = [];
 

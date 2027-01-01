@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A reply can be scheduled (issue #9830): the value of the datetime-local field of the reply form is read in the time zone of the
  * user, and only a date in the future schedules the reply.
  */
-class KunenaMessageScheduleTest extends UnitTestCase
+final class KunenaMessageScheduleTest extends UnitTestCase
 {
     /**
      * 2026-06-01 12:00:00 UTC.

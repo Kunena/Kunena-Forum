@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The count of one category (after each deleted topic) read all topics of the forum in the innermost of its queries.
  */
-class KunenaCategoryHelperRecountQueryTest extends UnitTestCase
+final class KunenaCategoryHelperRecountQueryTest extends UnitTestCase
 {
     public function testTheInnermostQueryReadsItsCategoriesOnly(): void
     {

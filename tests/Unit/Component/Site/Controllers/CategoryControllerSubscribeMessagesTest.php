@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Joomla prints a message as html, so markup in the name of a category (which its administrator sets) ran for the member who
  * subscribed. The other messages of the controller already encoded the name.
  */
-class CategoryControllerSubscribeMessagesTest extends UnitTestCase
+final class CategoryControllerSubscribeMessagesTest extends UnitTestCase
 {
     private function task(string $name): string
     {

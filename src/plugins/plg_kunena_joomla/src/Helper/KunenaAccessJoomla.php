@@ -27,7 +27,7 @@ use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
-use StdClass;
+use stdClass;
 
 /**
  * Kunena Access Control for Joomla 4.0
@@ -307,7 +307,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
         $admins = array_merge($this->getAuthorisedUsers('core.admin', 'com_kunena'), $this->getAuthorisedUsers('core.manage', 'com_kunena'));
 
         foreach ($admins as $userid) {
-            $item              = new StdClass();
+            $item              = new stdClass();
             $item->user_id     = (int) $userid;
             $item->category_id = 0;
             $item->role        = KunenaForum::ADMINISTRATOR;
@@ -323,7 +323,7 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
             }
 
             foreach (array_unique($users) as $userid) {
-                $item              = new StdClass();
+                $item              = new stdClass();
                 $item->user_id     = (int) $userid;
                 $item->category_id = (int) $catid;
                 $item->role        = KunenaForum::MODERATOR;

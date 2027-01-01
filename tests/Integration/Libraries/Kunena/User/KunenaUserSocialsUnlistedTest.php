@@ -27,7 +27,7 @@ use ReflectionProperty;
  * The page Socials says that the values of the users stay when a website is removed from the list: the next save of the profile of a user
  * wrote only the websites of the list, and the value was gone when the website came back.
  */
-class KunenaUserSocialsUnlistedTest extends LibraryTestCase
+final class KunenaUserSocialsUnlistedTest extends LibraryTestCase
 {
     private const int USER = 10;
 

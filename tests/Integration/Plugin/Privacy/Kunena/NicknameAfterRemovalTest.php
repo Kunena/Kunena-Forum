@@ -34,7 +34,7 @@ use ReflectionProperty;
 /**
  * A forum which shows nicknames (a custom field): the posts of a removed member do not have it any more.
  */
-class NicknameAfterRemovalTest extends IntegrationTestCase implements DBTestInterface
+final class NicknameAfterRemovalTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

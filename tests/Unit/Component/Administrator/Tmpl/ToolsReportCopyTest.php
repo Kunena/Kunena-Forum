@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The button of the system report copies it on a site without HTTPS too: the browser has no navigator.clipboard there, so the button
  * ended in an error and did nothing.
  */
-class ToolsReportCopyTest extends UnitTestCase
+final class ToolsReportCopyTest extends UnitTestCase
 {
     public function testTheReportIsCopiedWithoutTheClipboardOfTheBrowser(): void
     {

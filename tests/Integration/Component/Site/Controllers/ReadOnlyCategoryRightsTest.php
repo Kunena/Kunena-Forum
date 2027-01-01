@@ -20,7 +20,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * "Read Only Mode": nobody writes, but an administrator still manages the categories in the backend, and a moderator sees what he may see.
  */
-class ReadOnlyCategoryRightsTest extends ControllerTestCase
+final class ReadOnlyCategoryRightsTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

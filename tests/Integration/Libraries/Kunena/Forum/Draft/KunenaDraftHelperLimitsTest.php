@@ -26,7 +26,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * with at most 100 options. A private part of megabytes was kept in each of the 50 drafts of a user, and one over the size of the
  * column ended in an error of the database shown to the user.
  */
-class KunenaDraftHelperLimitsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaDraftHelperLimitsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

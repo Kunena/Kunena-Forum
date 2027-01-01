@@ -28,7 +28,7 @@ use RuntimeException;
  * joined the groups by the topic only: the group of the deleted messages was taken too when its first or last time was the time of a
  * published message, and the topic got the number of posts and files of its deleted messages.
  */
-class KunenaTopicHelperRecountSameTimeTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicHelperRecountSameTimeTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

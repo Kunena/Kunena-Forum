@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The file of a layout (Kunena 8.0): a page renders the same layouts many times (a row and its pagination for every topic), and
  * looking for the file in every path of the templates cost about a quarter of a page. It is looked for once in a request.
  */
-class KunenaBasePathTest extends UnitTestCase
+final class KunenaBasePathTest extends UnitTestCase
 {
     private string $folder = '';
 

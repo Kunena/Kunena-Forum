@@ -21,7 +21,7 @@ use ReflectionProperty;
  * The favorites are private: a user who takes topics of others out of them is no moderator, and the moderation log (which the moderators
  * of the category read) does not name him.
  */
-class TopicsControllerUnfavoriteLogTest extends ControllerTestCase
+final class TopicsControllerUnfavoriteLogTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

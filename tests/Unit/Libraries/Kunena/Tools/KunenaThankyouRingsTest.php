@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Thank-you rings" finds two users who thank each other often and mostly each other.
  */
-class KunenaThankyouRingsTest extends UnitTestCase
+final class KunenaThankyouRingsTest extends UnitTestCase
 {
     public function testAPairWhichMostlyThanksEachOther(): void
     {

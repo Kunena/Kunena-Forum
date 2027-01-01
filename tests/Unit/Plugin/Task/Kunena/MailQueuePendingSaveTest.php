@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * of the notification, not after each e-mail: the list of a topic with many subscribers was written again for every recipient (2,000
  * recipients: 2,000 writes of up to 240 KB, 12 s of a run of 31 s). (The task sends mails: its code is read.)
  */
-class MailQueuePendingSaveTest extends UnitTestCase
+final class MailQueuePendingSaveTest extends UnitTestCase
 {
     private static function sendNotifications(): string
     {

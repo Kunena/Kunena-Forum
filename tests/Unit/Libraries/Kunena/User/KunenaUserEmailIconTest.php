@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * keeps quotes out of the accounts it saves, but an address of an integration or of an import is not checked, and a quote ended the
  * attribute. (The icon needs the template of a site: its code is read.)
  */
-class KunenaUserEmailIconTest extends UnitTestCase
+final class KunenaUserEmailIconTest extends UnitTestCase
 {
     public function testTheAddressIsEscapedInTheLink(): void
     {

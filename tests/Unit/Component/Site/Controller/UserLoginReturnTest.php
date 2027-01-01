@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * logged in (the one of Community Builder gives no error), and the address was followed only when the result was empty, so after a
  * failed login of Joomla and never after a good one. (The task needs a whole site: its code is read.)
  */
-class UserLoginReturnTest extends UnitTestCase
+final class UserLoginReturnTest extends UnitTestCase
 {
     public function testTheReturnAddressFollowsAGoodLogin(): void
     {

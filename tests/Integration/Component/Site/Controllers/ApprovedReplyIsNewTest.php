@@ -25,7 +25,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * A reply which waited for approval is new for a member who opened the topic while it waited: he was marked as having read the topic up to
  * that moment, and the reply is older. Not for its author, who knows his own reply.
  */
-class ApprovedReplyIsNewTest extends ControllerTestCase
+final class ApprovedReplyIsNewTest extends ControllerTestCase
 {
     private const int MODERATOR = 10;
 

@@ -33,7 +33,7 @@ use RuntimeException;
  * The recount of the banned state of the users after a ban or an unban in the frontend (issue #10344): the query failed on
  * MariaDB with a syntax error, shown after the ban.
  */
-class KunenaUserHelperRecountBannedTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserHelperRecountBannedTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

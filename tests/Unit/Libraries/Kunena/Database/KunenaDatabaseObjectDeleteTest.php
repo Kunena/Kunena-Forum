@@ -28,7 +28,7 @@ use RuntimeException;
  * A delete which the table refuses is no delete: Table::delete() of Joomla says it with false, not with an exception, and the
  * object said true, counted itself as deleted and told the plugins (onKunenaAfterDelete) that it was gone.
  */
-class KunenaDatabaseObjectDeleteTest extends UnitTestCase
+final class KunenaDatabaseObjectDeleteTest extends UnitTestCase
 {
     private array $saved = [];
 

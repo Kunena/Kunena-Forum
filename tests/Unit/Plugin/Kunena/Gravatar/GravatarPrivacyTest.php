@@ -26,7 +26,7 @@ use RecursiveIteratorIterator;
  * of every page with the avatar. That hash is checked against guessed or leaked addresses, so a member who hides the address gets
  * the default image instead.
  */
-class GravatarPrivacyTest extends UnitTestCase
+final class GravatarPrivacyTest extends UnitTestCase
 {
     public static function setUpBeforeClass(): void
     {

@@ -28,7 +28,7 @@ use ReflectionClass;
  * The pages of the list of the members, ordered by a number which many members share (no karma, no posts): each member is on one
  * page. The order had nothing after that number, so the database chose: members came back on a next page, and others were on none.
  */
-class UserListingDisplayPagesTest extends LibraryTestCase
+final class UserListingDisplayPagesTest extends LibraryTestCase
 {
     private const int MEMBERS = 40;
 

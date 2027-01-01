@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The mark "Topic Author" beside a post does not need an avatar: it was gone on a forum without avatars. (The layout needs a whole site: its
  * code is read.)
  */
-class TopicAuthorWithoutAvatarTest extends UnitTestCase
+final class TopicAuthorWithoutAvatarTest extends UnitTestCase
 {
     public function testTheMarkIsNotInTheConditionOfTheAvatar(): void
     {

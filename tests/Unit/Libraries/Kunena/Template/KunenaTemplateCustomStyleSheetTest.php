@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The own styles of the site (custom.scss) are on the page after those of the forum. Joomla keeps a style sheet where it was added
  * first: compiling it added kunena-custom.css too, before kunena.css, and the own styles of the site lost.
  */
-class KunenaTemplateCustomStyleSheetTest extends UnitTestCase
+final class KunenaTemplateCustomStyleSheetTest extends UnitTestCase
 {
     public function testCompilingTheOwnStylesDoesNotAddThemToThePage(): void
     {

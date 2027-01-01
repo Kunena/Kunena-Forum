@@ -39,7 +39,7 @@ use ReflectionProperty;
  * Taking a thank you back lowers the counter of the user who got it, as it was stored. It lowered the counter of the author of
  * the message now: of a post made anonymous (user 0), the thanked user kept the thank you in his counter.
  */
-class KunenaMessageThankyouDeleteTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageThankyouDeleteTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

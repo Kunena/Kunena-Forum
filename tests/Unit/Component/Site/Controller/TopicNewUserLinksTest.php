@@ -31,7 +31,7 @@ use ReflectionProperty;
  * [img=...] in lower case went, and the pattern of the other addresses finds no IP address and no domain in other letters: these were
  * posted and shown as an image or a link.
  */
-class TopicNewUserLinksTest extends UnitTestCase
+final class TopicNewUserLinksTest extends UnitTestCase
 {
     private mixed $language;
 

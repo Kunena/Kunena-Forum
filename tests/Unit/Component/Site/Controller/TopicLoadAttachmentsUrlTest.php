@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * HTML (&amp;), and the script sets them as the src of the preview, so an address of the forum (protected, private, anonymous)
  * asked for "amp;id" and the preview was broken. (The task needs a whole site: its code is read.)
  */
-class TopicLoadAttachmentsUrlTest extends UnitTestCase
+final class TopicLoadAttachmentsUrlTest extends UnitTestCase
 {
     public function testTheAddressesAreNotEscapedForHtml(): void
     {

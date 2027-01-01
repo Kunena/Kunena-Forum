@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * html. Only the filter of the request (which removes tags) stood between the address of a search and markup on the page: the
  * words are encoded where the message is made.
  */
-class SearchModelNoResultsMessageTest extends UnitTestCase
+final class SearchModelNoResultsMessageTest extends UnitTestCase
 {
     public function testWordsOfTheSearchAreEncodedInTheMessage(): void
     {

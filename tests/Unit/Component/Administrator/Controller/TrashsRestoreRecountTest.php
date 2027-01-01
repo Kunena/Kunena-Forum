@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * does. Every restore, also of one message, counted all the users, topics and categories of the forum again, which takes long on a
  * big forum. (The task needs a whole forum: its code is read.)
  */
-class TrashsRestoreRecountTest extends UnitTestCase
+final class TrashsRestoreRecountTest extends UnitTestCase
 {
     public function testOnlyWhatWasRestoredIsCountedAgain(): void
     {

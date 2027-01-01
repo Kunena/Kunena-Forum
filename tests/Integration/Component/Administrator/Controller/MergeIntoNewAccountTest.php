@@ -19,7 +19,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * Tools > Merge users, into an account of Joomla which never opened the forum.
  */
-class MergeIntoNewAccountTest extends ControllerTestCase
+final class MergeIntoNewAccountTest extends ControllerTestCase
 {
     protected array $superUsers = [10];
 

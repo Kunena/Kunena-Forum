@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * Moves and deletes in topics which are not published (they wait for approval, or are in the trash).
  */
-class TopicStatesMoveTest extends ControllerTestCase
+final class TopicStatesMoveTest extends ControllerTestCase
 {
     private const int MODERATOR = 10;
 

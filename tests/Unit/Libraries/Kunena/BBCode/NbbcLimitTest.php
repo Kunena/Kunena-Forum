@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * of a topic): a text which starts with a tag or a space was never cut (the guess of its length counted only the text before the
  * first tag), and a text without a space where it could be cut became "..." only (a post in Chinese, a long address).
  */
-class NbbcLimitTest extends UnitTestCase
+final class NbbcLimitTest extends UnitTestCase
 {
     protected function setUp(): void
     {

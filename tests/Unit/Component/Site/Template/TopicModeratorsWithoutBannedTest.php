@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The page of a topic names the moderators as the page of its category does: without the banned ones. (The page needs a whole site: its code is
  * read.)
  */
-class TopicModeratorsWithoutBannedTest extends UnitTestCase
+final class TopicModeratorsWithoutBannedTest extends UnitTestCase
 {
     public function testABannedModeratorIsNotNamed(): void
     {

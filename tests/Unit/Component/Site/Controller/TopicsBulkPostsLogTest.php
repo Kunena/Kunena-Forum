@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The actions on the selected messages of the lists (approve, delete, restore, delete for good) are in the moderation log, as the
  * action on one message: they were not logged at all, a delete for good neither. (The tasks need a whole site: their code is read.)
  */
-class TopicsBulkPostsLogTest extends UnitTestCase
+final class TopicsBulkPostsLogTest extends UnitTestCase
 {
     private static function method(string $signature): string
     {

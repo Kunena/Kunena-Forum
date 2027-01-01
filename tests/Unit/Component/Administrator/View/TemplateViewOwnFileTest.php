@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Templates > Edit CSS (and Edit SCSS): the page made an empty custom.css (custom.scss) when it was opened, so a page which is
  * only viewed wrote a file. The file of the own styles is in the list before it exists, and it is made when it is saved.
  */
-class TemplateViewOwnFileTest extends UnitTestCase
+final class TemplateViewOwnFileTest extends UnitTestCase
 {
     protected function setUp(): void
     {

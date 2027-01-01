@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * "SecretWord42!", and the user was locked out with the password he had just chosen. (The task needs a whole site: the filter is
  * shown with the input of Joomla, the controller is read.)
  */
-class UserSavePasswordRawTest extends UnitTestCase
+final class UserSavePasswordRawTest extends UnitTestCase
 {
     public function testTheCheckedPasswordIsTheOneWhichIsStored(): void
     {

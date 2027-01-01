@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * A post can have several attached images: the box of one has no id, which would be on the page several times.
  */
-class AttachmentImageWithoutIdTest extends UnitTestCase
+final class AttachmentImageWithoutIdTest extends UnitTestCase
 {
     public function testTheBoxOfAnImageHasNoFixedId(): void
     {

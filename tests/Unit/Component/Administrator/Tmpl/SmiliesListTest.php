@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * raised, so all boxes were "cb0" and the label of each row named the box of the first one. The set of tabs is closed, and opens the tab
  * which exists.
  */
-class SmiliesListTest extends UnitTestCase
+final class SmiliesListTest extends UnitTestCase
 {
     public function testEachRowHasItsOwnBox(): void
     {

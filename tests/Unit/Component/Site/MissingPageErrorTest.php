@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * message; only with the debug mode of Joomla and the one of Kunena on, an administrator or a global moderator sees the name of the
  * missing class.
  */
-class MissingPageErrorTest extends UnitTestCase
+final class MissingPageErrorTest extends UnitTestCase
 {
     private function missingClassBlock(): string
     {

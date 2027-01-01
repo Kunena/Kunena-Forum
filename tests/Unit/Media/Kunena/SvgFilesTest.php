@@ -25,7 +25,7 @@ use RecursiveIteratorIterator;
  * weibo), and a browser shows no image of such a file. The icons are written into the page, so the ids and the classes of their
  * styles are the ones of the page: every icon had "Layer_1", and two icons could take the gradients or the colours of each other.
  */
-class SvgFilesTest extends UnitTestCase
+final class SvgFilesTest extends UnitTestCase
 {
     private const string SVG = 'http://www.w3.org/2000/svg';
 

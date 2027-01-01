@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Access overview" reads the groups of a category from its access level or from its groups (with their child
  * groups when asked), and knows when everybody can read.
  */
-class KunenaAccessOverviewTest extends UnitTestCase
+final class KunenaAccessOverviewTest extends UnitTestCase
 {
     private const array LEVELS = [1 => [1], 2 => [2, 6], 9 => []];
 

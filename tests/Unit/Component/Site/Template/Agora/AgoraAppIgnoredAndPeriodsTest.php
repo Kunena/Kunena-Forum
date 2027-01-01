@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  *   month), all the posts and thank yous of the member (the lists stopped at the last month).
  * (The layouts need a whole site: their code is read.)
  */
-class AgoraAppIgnoredAndPeriodsTest extends UnitTestCase
+final class AgoraAppIgnoredAndPeriodsTest extends UnitTestCase
 {
     private const string APP = 'src/site/template/agora/layoutsets/app/pages/category/list/default.php';
 

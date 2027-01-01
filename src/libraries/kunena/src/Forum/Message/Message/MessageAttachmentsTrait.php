@@ -24,7 +24,7 @@ use Kunena\Forum\Libraries\Attachment\KunenaPendingAttachment;
 use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use RuntimeException;
-use StdClass;
+use stdClass;
 
 /**
  * The attachments of a message. A part of the KunenaMessage.
@@ -185,7 +185,7 @@ trait MessageAttachmentsTrait
     /**
      * Get the number of attachments into a message
      *
-     * @return  StdClass
+     * @return  stdClass
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -194,7 +194,7 @@ trait MessageAttachmentsTrait
     {
         $attachments = KunenaAttachmentHelper::getNumberAttachments($this->id);
 
-        $attachs                       = new StdClass();
+        $attachs                       = new stdClass();
         $attachs->inline               = 0;
         $attachs->image                = 0;
         $attachs->file                 = 0;

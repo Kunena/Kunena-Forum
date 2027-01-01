@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * ("Show deleted messages": the administrators only by default, or also the moderators). They took every category he moderates:
  * the count had the deleted topics which the list then left out (empty pages, and the size of the trash), and the feed showed them.
  */
-class KunenaAccessSeeDeletedTest extends UnitTestCase
+final class KunenaAccessSeeDeletedTest extends UnitTestCase
 {
     public function testOnlyTheCategoriesWhereTheUserSeesTheDeletedOnesAreKept(): void
     {

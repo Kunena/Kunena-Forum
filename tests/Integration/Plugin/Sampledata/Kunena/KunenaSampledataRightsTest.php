@@ -30,7 +30,7 @@ use PHPUnit\Framework\MockObject\Stub;
  * The sample data replaces the categories and the messages of the forum: com_ajax calls the plugin on the site too, and every visitor
  * has a token. Only who may manage the forum installs it, in the backend.
  */
-class KunenaSampledataRightsTest extends LibraryTestCase
+final class KunenaSampledataRightsTest extends LibraryTestCase
 {
     protected function setUp(): void
     {

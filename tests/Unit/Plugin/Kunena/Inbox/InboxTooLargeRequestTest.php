@@ -35,7 +35,7 @@ use Throwable;
  * A private message with a file larger than PHP takes (post_max_size): the request arrives empty, without its task. The answer was the
  * list of the messages, which the form took for "sent": the message was gone.
  */
-class InboxTooLargeRequestTest extends UnitTestCase
+final class InboxTooLargeRequestTest extends UnitTestCase
 {
     private ?Container $savedContainer = null;
 

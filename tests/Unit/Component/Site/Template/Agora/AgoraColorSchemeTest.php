@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The colour scheme of Agora: the attributes of #kunena and, for the scheme auto, the script which takes the colours of the site
  * template around the forum (its data-bs-theme, else its background), not the colours of the device.
  */
-class AgoraColorSchemeTest extends UnitTestCase
+final class AgoraColorSchemeTest extends UnitTestCase
 {
     protected function setUp(): void
     {

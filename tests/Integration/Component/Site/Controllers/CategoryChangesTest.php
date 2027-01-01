@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * What the members see after a change of the categories.
  */
-class CategoryChangesTest extends ControllerTestCase
+final class CategoryChangesTest extends ControllerTestCase
 {
     protected string $class = CategoryChangesCode::class;
 

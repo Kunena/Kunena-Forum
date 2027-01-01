@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * "Gender: Unknown" stood beside almost every post with the profile above or below it: getGender() gives that text, which is never empty.
  */
-class GenderOnlyWhenKnownTest extends UnitTestCase
+final class GenderOnlyWhenKnownTest extends UnitTestCase
 {
     public function testTheGenderIsShownWhenItIsKnown(): void
     {

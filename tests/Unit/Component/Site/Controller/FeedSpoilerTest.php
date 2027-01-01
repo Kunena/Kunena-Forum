@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The feeds leave the text of a spoiler out, also of one with a title or in capitals: [spoiler=The end]He dies[/spoiler] was given away. (The
  * feeds need a whole site: their code is read.)
  */
-class FeedSpoilerTest extends UnitTestCase
+final class FeedSpoilerTest extends UnitTestCase
 {
     public function testTheFeedsTakeOutEverySpoiler(): void
     {

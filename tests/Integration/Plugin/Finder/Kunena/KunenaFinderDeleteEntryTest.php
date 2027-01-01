@@ -23,7 +23,7 @@ use Throwable;
  * An entry deleted in the list of Smart Search (an article, for example): the forum message whose id is the number of that entry was taken
  * out of the search.
  */
-class KunenaFinderDeleteEntryTest extends LibraryTestCase
+final class KunenaFinderDeleteEntryTest extends LibraryTestCase
 {
     public function testAnEntryOfTheListIsNoMessage(): void
     {

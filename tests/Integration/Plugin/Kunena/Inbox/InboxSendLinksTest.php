@@ -37,7 +37,7 @@ use RuntimeException;
  * may not send them by private message either: the posts and the signature lose them, but the inbox sent them, and its page makes
  * every address a link, so a new account could send links to every member.
  */
-class InboxSendLinksTest extends IntegrationTestCase implements DBTestInterface
+final class InboxSendLinksTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

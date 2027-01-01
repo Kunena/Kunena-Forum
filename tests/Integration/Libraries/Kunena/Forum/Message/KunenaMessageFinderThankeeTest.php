@@ -29,7 +29,7 @@ use ReflectionProperty;
  * The messages for which a user was thanked (the list of the thank yous received, MessageListingRecentDisplay): each message once.
  * The finder joined the thank yous, a row for each member who thanked, so the count was too high and the pages short or empty.
  */
-class KunenaMessageFinderThankeeTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageFinderThankeeTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

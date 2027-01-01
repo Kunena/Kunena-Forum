@@ -23,7 +23,7 @@ use ReflectionProperty;
  * and the one of the review of new users: with 10, a user of 10 posts was refused (he needed 11), and a minimum of 0 refused the
  * users without a post.
  */
-class KunenaUserAllowedLinksImagesTest extends UnitTestCase
+final class KunenaUserAllowedLinksImagesTest extends UnitTestCase
 {
     public static function users(): array
     {

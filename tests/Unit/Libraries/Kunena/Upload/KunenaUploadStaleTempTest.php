@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * folder once they are a day old, by the task which cleans the pending uploads: they stayed for good, outside the limit of the
  * pending uploads (which counts rows, and they have none), so a user could fill the disk file after file.
  */
-class KunenaUploadStaleTempTest extends UnitTestCase
+final class KunenaUploadStaleTempTest extends UnitTestCase
 {
     private string $folder = '';
 

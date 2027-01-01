@@ -21,7 +21,7 @@ use PlgTaskKunenaInstallerScript;
  * An update leaves the plugin of the tasks switched off, and does not make a task again which an administrator deleted ("Trash purge" deletes
  * posts for good): it makes only the tasks which are new since the installed version.
  */
-class TaskUpdateKeepsChoiceTest extends UnitTestCase
+final class TaskUpdateKeepsChoiceTest extends UnitTestCase
 {
     public function testAnUpdateMakesOnlyTheNewTasks(): void
     {

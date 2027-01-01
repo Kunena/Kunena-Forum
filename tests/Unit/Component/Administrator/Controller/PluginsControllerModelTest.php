@@ -30,7 +30,7 @@ use ReflectionProperty;
  * model of the plugins of Joomla, as the publishing is. Kunena has no model of a plugin: the check-in stopped with the error
  * "Call to a member function checkIn() on false".
  */
-class PluginsControllerModelTest extends UnitTestCase
+final class PluginsControllerModelTest extends UnitTestCase
 {
     public function testTheModelIsThePluginModelOfJoomla(): void
     {

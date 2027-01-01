@@ -29,7 +29,7 @@ use ReflectionProperty;
  * [video type=...] with the id of a video: the id went into the address of the player as it was, escaped only. A path (../) or a
  * query took the frame of the post to another page of the provider's site.
  */
-class KunenaBBCodeVideoTypeTest extends UnitTestCase
+final class KunenaBBCodeVideoTypeTest extends UnitTestCase
 {
     private array $saved = [];
 

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * no success: the result of save() was not read, so the log was written again, the activity integrations (JomSocial, EasySocial)
  * gave the author his points twice and the inbox had the thanks twice. (The task needs a whole site: its code is read.)
  */
-class TopicThankyouTwiceTest extends UnitTestCase
+final class TopicThankyouTwiceTest extends UnitTestCase
 {
     public function testAThankYouWhichIsNotSavedStopsTheTask(): void
     {

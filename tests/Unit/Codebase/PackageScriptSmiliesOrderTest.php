@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The smilies of a new forum have their order: all of them had 0, so the first drag in the list of the backend sent smilies which nobody
  * touched to the end of the list.
  */
-class PackageScriptSmiliesOrderTest extends UnitTestCase
+final class PackageScriptSmiliesOrderTest extends UnitTestCase
 {
     public function testEverySmileyHasItsPlace(): void
     {

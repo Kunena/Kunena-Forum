@@ -22,7 +22,7 @@ use ReflectionProperty;
  * The friends of a user, for the files which he gives to his friends only: in Kunena, the users whom he follows (he chose them).
  * Following somebody does not make him a friend of the other way round, and nobody is a friend when following is turned off.
  */
-class KunenaProfileFriendTest extends UnitTestCase
+final class KunenaProfileFriendTest extends UnitTestCase
 {
     private array $saved = [];
 

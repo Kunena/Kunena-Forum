@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Agora. The button of the menu on small screens named an element which is not there (knav-offcanvas, a class), and its text was
  * English in every language.
  */
-class IndexAndMenuIdsTest extends UnitTestCase
+final class IndexAndMenuIdsTest extends UnitTestCase
 {
     public static function templates(): array
     {

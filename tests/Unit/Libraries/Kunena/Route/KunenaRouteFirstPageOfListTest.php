@@ -25,7 +25,7 @@ use ReflectionProperty;
  * The form of the period of a list goes to the address of its first page without a period: a list opened by a link with one (sel=24, in
  * the path with Kunena's own addresses) had that period again on its second page and after each refresh.
  */
-class KunenaRouteFirstPageOfListTest extends UnitTestCase
+final class KunenaRouteFirstPageOfListTest extends UnitTestCase
 {
     protected function setUp(): void
     {

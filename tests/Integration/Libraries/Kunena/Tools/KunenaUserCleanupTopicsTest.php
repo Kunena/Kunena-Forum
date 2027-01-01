@@ -36,7 +36,7 @@ use ReflectionProperty;
  * The tool "Clean up a user" counts the topics of the user: the shadow of a moved topic (the link which stays in the old category) is
  * no topic of its own, and a topic moved with a shadow was counted twice.
  */
-class KunenaUserCleanupTopicsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserCleanupTopicsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

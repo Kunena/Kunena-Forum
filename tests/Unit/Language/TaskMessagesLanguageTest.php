@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * itself are there then. The files of the pages (com_kunena.views.ini, .templates.ini, .models.ini) are loaded for a page only, so a
  * key of them showed as its name: "COM_KUNENA_WARNING_READONLY" was the notice of every task refused in read-only mode.
  */
-class TaskMessagesLanguageTest extends UnitTestCase
+final class TaskMessagesLanguageTest extends UnitTestCase
 {
     public function testTheKeysOfTheTasksAreInAFileWhichIsLoaded(): void
     {

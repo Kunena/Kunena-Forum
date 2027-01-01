@@ -23,7 +23,7 @@ use RecursiveIteratorIterator;
  * The tool "Restore the build tokens" puts back the tokens which an installed package replaced in a linked git clone, and
  * leaves a file with its tokens alone.
  */
-class KunenaTokenRestoreTest extends UnitTestCase
+final class KunenaTokenRestoreTest extends UnitTestCase
 {
     private string $dir = '';
 

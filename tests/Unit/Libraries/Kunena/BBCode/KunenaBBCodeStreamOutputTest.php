@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The short output of [spoiler] and [file] in an activity stream (forceMinimal, used by the JomSocial plugin). The parser encodes
  * the content of a tag, but it hands the parameters over as the member wrote them, and these two printed a parameter as it was.
  */
-class KunenaBBCodeStreamOutputTest extends UnitTestCase
+final class KunenaBBCodeStreamOutputTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

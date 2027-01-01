@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * only in the site and the backend: a user deleted through the web services of Joomla (the API) kept his profile, bans, follows,
  * inbox and avatar files.
  */
-class UserEventsEveryApplicationTest extends UnitTestCase
+final class UserEventsEveryApplicationTest extends UnitTestCase
 {
     private mixed $application;
 

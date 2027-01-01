@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * The lists of the module "Kunena Latest", which gives its settings to the model of the topics.
  */
-class TopicsModelLatestModuleTest extends ControllerTestCase
+final class TopicsModelLatestModuleTest extends ControllerTestCase
 {
     protected function controller(): string
     {

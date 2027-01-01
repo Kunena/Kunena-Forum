@@ -29,7 +29,7 @@ use Throwable;
  * (the placeholder of a git checkout, or nothing) is older than every version for version_compare(): the whole history of the
  * upgrade then ran on a current database and stopped at the first step which uses a column that is renamed since.
  */
-class InstallerScriptVersionTest extends UnitTestCase
+final class InstallerScriptVersionTest extends UnitTestCase
 {
     /**
      * @return  array<string,array{0:string}>

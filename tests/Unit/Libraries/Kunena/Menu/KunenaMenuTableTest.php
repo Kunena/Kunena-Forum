@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The menu table throws the reason which the table of Joomla gives (instead of getError() of Joomla, deprecated).
  */
-class KunenaMenuTableTest extends UnitTestCase
+final class KunenaMenuTableTest extends UnitTestCase
 {
     private function table(bool $check): KunenaMenuTable
     {

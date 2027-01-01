@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The stored value of an avatar is a path which is used to delete files (Kunena 7.1): only the forms which Kunena makes are
  * accepted, and a delete removes the upload of the user himself, never a file outside the folder of the avatars.
  */
-class KunenaAvatarPathTest extends UnitTestCase
+final class KunenaAvatarPathTest extends UnitTestCase
 {
     public static function valid(): array
     {

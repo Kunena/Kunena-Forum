@@ -34,7 +34,7 @@ use RuntimeException;
  * ten seconds each held up the page. The page has a link to the tweet with the address which loads it; that address has a key made
  * with the secret of the site, so that nobody makes the forum ask X for other tweets.
  */
-class KunenaBBCodeTweetLoadTest extends UnitTestCase
+final class KunenaBBCodeTweetLoadTest extends UnitTestCase
 {
     private array $saved = [];
 

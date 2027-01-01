@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * they may not read. The removal logs the user whose thank you went (a moderator removes the one of another user), not the author of
  * the post. (The tasks need a whole site: their code is read.)
  */
-class TopicThankyouCategoryTest extends UnitTestCase
+final class TopicThankyouCategoryTest extends UnitTestCase
 {
     public function testTheCategoryOfTheMessageAndTheUserOfTheThanksAreLogged(): void
     {

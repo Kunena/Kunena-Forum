@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * upload ended in a division by zero. The upload of the editor and the upload without it take the size of the picture for a limit
  * of 0. (The uploads need a whole site: their code is read.)
  */
-class KunenaAttachmentImageLimitZeroTest extends UnitTestCase
+final class KunenaAttachmentImageLimitZeroTest extends UnitTestCase
 {
     public static function uploads(): array
     {

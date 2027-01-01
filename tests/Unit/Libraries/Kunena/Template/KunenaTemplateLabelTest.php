@@ -15,14 +15,14 @@ namespace Kunena\Tests\Unit\Libraries\Kunena\Template;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Tests\Unit\UnitTestCase;
-use StdClass;
+use stdClass;
 
 /**
  * The label of a topic is a label also when the labels file of the template cannot be read, or the labels are off: the methods
- * say they return one (StdClass) and ended without a return, which PHP stops with "Return value must be of type stdClass, none
+ * say they return one (stdClass) and ended without a return, which PHP stops with "Return value must be of type stdClass, none
  * returned".
  */
-class KunenaTemplateLabelTest extends UnitTestCase
+final class KunenaTemplateLabelTest extends UnitTestCase
 {
     public function testAnUnreadableLabelsFileGivesAnEmptyLabel(): void
     {
@@ -31,7 +31,7 @@ class KunenaTemplateLabelTest extends UnitTestCase
         // loadXmlFileCached() gives false for a file which is missing or broken.
         $label = self::bare(KunenaTemplate::class)->get_xml_label(false, 3);
 
-        $this->assertInstanceOf(StdClass::class, $label);
+        $this->assertInstanceOf(stdClass::class, $label);
         $this->assertSame(0, $label->id);
         $this->assertSame('', $label->name);
         $this->assertSame('', $label->labeltype);
@@ -41,7 +41,7 @@ class KunenaTemplateLabelTest extends UnitTestCase
     {
         $this->requireJoomla();
 
-        $label = self::bare(KunenaTemplate::class, ['params' => new Registry(['labels' => 0])])->getTopicLabel(new StdClass());
+        $label = self::bare(KunenaTemplate::class, ['params' => new Registry(['labels' => 0])])->getTopicLabel(new stdClass());
 
         $this->assertSame(0, $label->id);
         $this->assertSame('', $label->name);

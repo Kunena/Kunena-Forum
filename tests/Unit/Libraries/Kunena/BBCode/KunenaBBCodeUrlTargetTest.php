@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * there matters: without it the link opens in the same window, with it in a new window, and the value the member wrote never
  * reaches the HTML.
  */
-class KunenaBBCodeUrlTargetTest extends UnitTestCase
+final class KunenaBBCodeUrlTargetTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

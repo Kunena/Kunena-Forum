@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * an escaped name was shown in the list as "Tom &amp; Jerry" and posted so in the mention. (The tasks need a whole site: their code
  * is read, with the scripts which use the names.)
  */
-class UserMentionNamesTest extends UnitTestCase
+final class UserMentionNamesTest extends UnitTestCase
 {
     public function testTheNamesAreSentAsText(): void
     {

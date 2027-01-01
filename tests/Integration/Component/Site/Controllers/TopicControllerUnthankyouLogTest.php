@@ -23,7 +23,7 @@ use ReflectionProperty;
 /**
  * A thank you which is taken back: by the member himself it is his own action, by a moderator it is moderation.
  */
-class TopicControllerUnthankyouLogTest extends ControllerTestCase
+final class TopicControllerUnthankyouLogTest extends ControllerTestCase
 {
     private const int MODERATOR = 11;
 

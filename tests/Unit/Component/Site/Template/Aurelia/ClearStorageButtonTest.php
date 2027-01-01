@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * loaded with the option of the template which remembers it (off by default): without it the button did nothing at all.
  * (The layout needs a whole site: its code is read.)
  */
-class ClearStorageButtonTest extends UnitTestCase
+final class ClearStorageButtonTest extends UnitTestCase
 {
     public function testTheButtonIsOnlyThereWithItsScript(): void
     {

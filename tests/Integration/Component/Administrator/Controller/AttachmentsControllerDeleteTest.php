@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * request and kept the file which it had deleted already: the save for the second file stopped at the first one ("no access"), so
  * only one file was deleted for each message.
  */
-class AttachmentsControllerDeleteTest extends ControllerTestCase
+final class AttachmentsControllerDeleteTest extends ControllerTestCase
 {
     private const int MANAGER = 10;
 

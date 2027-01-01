@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The column with the type of an attachment has its length of a new installation after the update to 8.0: sites which had an early build of 6.0.9
  * kept varchar(20), and a .docx (71 characters) could not be uploaded.
  */
-class UpgradeAttachmentTypeTest extends UnitTestCase
+final class UpgradeAttachmentTypeTest extends UnitTestCase
 {
     public function testTheUpdateGivesTheColumnItsLength(): void
     {

@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The buttons of the tabs of a profile name their own panel and only the active one is selected, in both templates: Aurelia gave
  * every button aria-controls="home" (no such panel) and aria-selected="true", so a screen reader announced every tab as selected.
  */
-class ProfileTabsAriaTest extends UnitTestCase
+final class ProfileTabsAriaTest extends UnitTestCase
 {
     public function testEveryTabNamesItsPanelAndOnlyTheActiveOneIsSelected(): void
     {

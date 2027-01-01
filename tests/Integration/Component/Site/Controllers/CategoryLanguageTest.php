@@ -30,7 +30,7 @@ use Kunena\Tests\Unit\Support\Files;
 /**
  * The language of the categories and of their topics, on a site with three languages.
  */
-class CategoryLanguageTest extends ControllerTestCase
+final class CategoryLanguageTest extends ControllerTestCase
 {
     public static ?Closure $do = null;
 

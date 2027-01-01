@@ -33,7 +33,7 @@ use ReflectionProperty;
  * columns. Only the first 100 users were moved (chunk() gave the first chunk), and only the users without a ban date: the others
  * lost their social websites for good.
  */
-class MoveUsersSocialsTest extends IntegrationTestCase implements DBTestInterface
+final class MoveUsersSocialsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

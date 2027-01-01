@@ -23,7 +23,7 @@ use RecursiveIteratorIterator;
  * The links of the backend to the forum are escaped once. Route::link() escapes the address itself unless it is told not to: escaped again
  * it was "index.php?option=com_kunena&amp;amp;view=topic" on a site without search engine friendly addresses, and opened another page.
  */
-class SiteLinksEscapedOnceTest extends UnitTestCase
+final class SiteLinksEscapedOnceTest extends UnitTestCase
 {
     /**
      * @return array<string, array{string}>

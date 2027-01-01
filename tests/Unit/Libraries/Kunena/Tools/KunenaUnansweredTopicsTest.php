@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Unanswered topics" sums the unanswered topics per category, the most first.
  */
-class KunenaUnansweredTopicsTest extends UnitTestCase
+final class KunenaUnansweredTopicsTest extends UnitTestCase
 {
     public function testTheCategoriesWithTheMostFirst(): void
     {

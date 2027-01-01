@@ -33,7 +33,7 @@ use ReflectionProperty;
  * went in (the check "the table is empty" ran for each insert, and after the section the table of the categories was not empty), so
  * the welcome topic had no category.
  */
-class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaSampleDataTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

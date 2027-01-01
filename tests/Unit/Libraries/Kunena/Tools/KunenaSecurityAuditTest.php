@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Security audit" warns about the settings which make the forum easy to abuse.
  */
-class KunenaSecurityAuditTest extends UnitTestCase
+final class KunenaSecurityAuditTest extends UnitTestCase
 {
     private const array SAFE_CONFIG = [
         'fileTypes'   => 'txt,pdf,zip', 'imageTypes' => 'jpg,png', 'avatarTypes' => 'jpg,png', 'pubWrite' => 0, 'captcha' => 0,

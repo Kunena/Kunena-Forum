@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The lists of the posts and of the topics of one member are the tabs of the profile: "Allow Guests to see User Profiles" counts for them.
  */
-class TopicsModelGuestProfileTest extends ControllerTestCase
+final class TopicsModelGuestProfileTest extends ControllerTestCase
 {
     private const int MEMBER = 20;
 

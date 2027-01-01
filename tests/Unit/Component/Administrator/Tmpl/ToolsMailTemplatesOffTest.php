@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * sends the saved texts, and its own test e-mail had them, but the e-mails of the forum did not. (The page needs the backend: its code is
  * read.)
  */
-class ToolsMailTemplatesOffTest extends UnitTestCase
+final class ToolsMailTemplatesOffTest extends UnitTestCase
 {
     public function testThePageTellsThatTheTemplatesAreNotUsed(): void
     {

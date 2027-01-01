@@ -20,7 +20,7 @@ use PlgKunenaInboxInstallerScript;
 /**
  * Uninstalling only the plugin of the inbox removes its tables: the files of the private messages stayed in media/kunena/inbox, and nothing knew them any more.
  */
-class InboxUninstallTest extends LibraryTestCase
+final class InboxUninstallTest extends LibraryTestCase
 {
     public function testTheScriptDeletesOnlyTheFilesOfTheInbox(): void
     {

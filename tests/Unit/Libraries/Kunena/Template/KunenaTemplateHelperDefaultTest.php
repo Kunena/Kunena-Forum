@@ -22,7 +22,7 @@ use ReflectionProperty;
  * The uninstall of a template refuses the locked templates and the one in use. Both were compared with the case of the name of
  * the request: on Windows and macOS "Agora" is the folder agora, and the uninstall of "Agora" deleted it.
  */
-class KunenaTemplateHelperDefaultTest extends UnitTestCase
+final class KunenaTemplateHelperDefaultTest extends UnitTestCase
 {
     public function testTheTemplateInUseIsFoundWhateverTheCase(): void
     {

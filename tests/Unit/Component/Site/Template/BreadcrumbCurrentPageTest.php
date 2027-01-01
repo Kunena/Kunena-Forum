@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The breadcrumb tells a screen reader which entry is the current page: the last one. It was always the first one, the start of the forum.
  */
-class BreadcrumbCurrentPageTest extends UnitTestCase
+final class BreadcrumbCurrentPageTest extends UnitTestCase
 {
     public function testOnlyTheLastEntryIsTheCurrentPage(): void
     {

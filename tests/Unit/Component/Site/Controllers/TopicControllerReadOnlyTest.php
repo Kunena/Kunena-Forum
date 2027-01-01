@@ -26,7 +26,7 @@ use ReflectionProperty;
  * topic are refused. Their buttons are hidden in that mode, but the tasks themselves did not look at it: a request with a token
  * still wrote them (posting, editing and moderating are refused by the rights of the message and the topic).
  */
-class TopicControllerReadOnlyTest extends UnitTestCase
+final class TopicControllerReadOnlyTest extends UnitTestCase
 {
     private mixed $savedLanguage = null;
 

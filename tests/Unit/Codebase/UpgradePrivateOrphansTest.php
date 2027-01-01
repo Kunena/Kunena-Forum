@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * post, with its text, behind), with their recipients and links: the same queries in the update of Joomla and in the upgrade of
  * Kunena. The queries themselves are run by the integration test of the diagnostics.
  */
-class UpgradePrivateOrphansTest extends UnitTestCase
+final class UpgradePrivateOrphansTest extends UnitTestCase
 {
     public function testTheUpgradeOfKunenaHasTheQueriesOfTheUpdateOfJoomla(): void
     {

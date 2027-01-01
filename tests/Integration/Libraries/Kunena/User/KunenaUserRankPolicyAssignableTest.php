@@ -25,7 +25,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The rank which the user has stays a choice of the list, also when it is a special rank no more (unmarked in the backend since):
  * the list preselected "No rank given" then, and a moderator who changed nothing else and clicked "Change rank" took the rank away.
  */
-class KunenaUserRankPolicyAssignableTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserRankPolicyAssignableTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

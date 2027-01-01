@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * The draft of a reply whose topic was merged with another one: the post replied to is in that topic now. The form of the reply takes only
  * the fields of its own topic and was empty, and the diagnostics deleted the draft, as its topic is gone.
  */
-class KunenaDraftMovedReplyTest extends LibraryTestCase
+final class KunenaDraftMovedReplyTest extends LibraryTestCase
 {
     private const int USER = 10;
 

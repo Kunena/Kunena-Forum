@@ -36,7 +36,7 @@ use Kunena\Forum\Libraries\Tools\KunenaDatabaseTables;
 use Kunena\Forum\Libraries\Tools\KunenaRecountProgress;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserSocials;
-use StdClass;
+use stdClass;
 
 /**
  * The tools which repair the database: the counters, the menu, the old languages and the fields of the socials. A part of the
@@ -76,7 +76,7 @@ trait ToolsRepairTrait
 
         // What is ticked in the form: a recount which was not finished (the page was closed, or a step ended in an error) went on with its own
         // choices instead. The next steps of this one are asked for by doRecount().
-        $state         = new StdClass();
+        $state         = new stdClass();
         $state->step   = 0;
         $state->start  = 0;
         $state->reload = 0;

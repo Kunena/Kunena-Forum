@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * as the lists of topics show them: a topic of another language was "new" in the index, and no list of the page gave it. (The count
  * needs the session and the read marks of a user: its code is read.)
  */
-class KunenaCategoryHelperNewLanguageTest extends UnitTestCase
+final class KunenaCategoryHelperNewLanguageTest extends UnitTestCase
 {
     public function testTheTopicsOfAnotherLanguageAreNotNew(): void
     {

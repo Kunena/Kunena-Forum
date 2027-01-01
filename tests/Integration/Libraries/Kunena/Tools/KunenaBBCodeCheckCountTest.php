@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\Support\Files;
 /**
  * Tools > BBCode check stops when its list is full, and said that it had read all the messages: "100 of 3000" was 100 of 150.
  */
-class KunenaBBCodeCheckCountTest extends LibraryTestCase
+final class KunenaBBCodeCheckCountTest extends LibraryTestCase
 {
     public static function setUpBeforeClass(): void
     {

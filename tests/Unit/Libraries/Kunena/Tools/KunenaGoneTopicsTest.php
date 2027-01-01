@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Deleted topic addresses" sends an address only to a web address or a path of the site.
  */
-class KunenaGoneTopicsTest extends UnitTestCase
+final class KunenaGoneTopicsTest extends UnitTestCase
 {
     public function testAPlaceToSendAVisitorTo(): void
     {

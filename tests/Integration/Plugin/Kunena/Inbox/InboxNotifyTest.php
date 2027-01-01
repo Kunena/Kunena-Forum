@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
 /**
  * The notifications which the inbox keeps of a post: one for a user and an author, whatever the reasons, until something new happens.
  */
-class InboxNotifyTest extends LibraryTestCase
+final class InboxNotifyTest extends LibraryTestCase
 {
     protected function setUp(): void
     {

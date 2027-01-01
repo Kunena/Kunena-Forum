@@ -20,7 +20,7 @@ use ReflectionMethod;
  * The list of the categories of the API comes in the order of the forum: the categories of all sections were mixed, by their number
  * within their own section.
  */
-class CategoriesModelOrderTest extends ControllerTestCase
+final class CategoriesModelOrderTest extends ControllerTestCase
 {
     protected function controller(): string
     {

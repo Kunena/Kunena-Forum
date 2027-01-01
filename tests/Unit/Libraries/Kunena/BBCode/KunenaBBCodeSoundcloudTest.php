@@ -23,7 +23,7 @@ use ReflectionClass;
  * A SoundCloud address does not break out of the src of the frame (Kunena 7.1, #10323): a quote in it added attributes (onload...)
  * to the iframe.
  */
-class KunenaBBCodeSoundcloudTest extends UnitTestCase
+final class KunenaBBCodeSoundcloudTest extends UnitTestCase
 {
     protected function setUp(): void
     {

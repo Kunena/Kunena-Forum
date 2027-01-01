@@ -21,7 +21,7 @@ use Throwable;
  * The tool "Clean up a user" bans a user who never opened the forum (a spammer who only registered) too, and tells that a ban was refused:
  * both ended in an error page, after the posts were deleted.
  */
-class KunenaUserCleanupAccountTest extends ControllerTestCase
+final class KunenaUserCleanupAccountTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

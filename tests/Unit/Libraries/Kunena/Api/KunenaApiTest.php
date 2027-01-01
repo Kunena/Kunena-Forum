@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The REST API of Kunena: what of the text of a post a user gets, the dates, the routes of the plugin (GET only), the models which
  * check the permissions, and the API part in the manifest, the package and the build.
  */
-class KunenaApiTest extends UnitTestCase
+final class KunenaApiTest extends UnitTestCase
 {
     public function testTheConfidentialPrivateAndHiddenPartsAreNeverGiven(): void
     {

@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The topic layout (flat, threaded or indented) which the topic page shows: the one asked for, else the choice of the user in this
  * session, else the choice saved in the profile, else the default layout of the configuration.
  */
-class KunenaUserTopicLayoutTest extends UnitTestCase
+final class KunenaUserTopicLayoutTest extends UnitTestCase
 {
     private function user(?string $session, mixed $view, string $config = 'flat'): KunenaUser
     {

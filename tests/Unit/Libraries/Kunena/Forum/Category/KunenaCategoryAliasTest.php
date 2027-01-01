@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The alias of a category which starts with its id (the setting Category id in the alias).
  */
-class KunenaCategoryAliasTest extends UnitTestCase
+final class KunenaCategoryAliasTest extends UnitTestCase
 {
     private function category(int $id): KunenaCategory
     {

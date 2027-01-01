@@ -21,7 +21,7 @@ use stdClass;
  * The tool "User data export" turns the domains of the privacy plugin of Kunena into plain data, and names the files of
  * the ZIP without a folder of their own.
  */
-class KunenaUserExportTest extends UnitTestCase
+final class KunenaUserExportTest extends UnitTestCase
 {
     public function testTheDomainsBecomePlainData(): void
     {

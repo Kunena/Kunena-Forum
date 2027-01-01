@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The image in the head of the topic page (og:image, twitter:image and the JSON-LD block): the first [img] of the first message.
  * With "Show Images for Guests" off the message shows a guest a note in place of the image, and the head gave him its address.
  */
-class TopicItemDisplayImageTest extends UnitTestCase
+final class TopicItemDisplayImageTest extends UnitTestCase
 {
     private const string IMAGE = 'https://192.0.2.1/photo.jpg';
 

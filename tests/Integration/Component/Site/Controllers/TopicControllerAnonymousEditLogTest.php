@@ -23,7 +23,7 @@ use ReflectionProperty;
  * A member who makes his own post anonymous with an edit: the moderation log, which the moderators of the category read, does not name
  * him with the topic of an anonymous post.
  */
-class TopicControllerAnonymousEditLogTest extends ControllerTestCase
+final class TopicControllerAnonymousEditLogTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The sections of the configuration view and of the dashboard are the tabs of config.xml: a tab added to config.xml
  * without a section would still be shown, but without its icon and its description.
  */
-class ConfigHelperTest extends UnitTestCase
+final class ConfigHelperTest extends UnitTestCase
 {
     /**
      * @return  string[]  The names of the tabs of config.xml, in their order.

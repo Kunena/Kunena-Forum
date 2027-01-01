@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The card of a link is made from the Open Graph data of a page: the rules for the text and the picture.
  */
-class KunenaLinkPreviewTest extends UnitTestCase
+final class KunenaLinkPreviewTest extends UnitTestCase
 {
     /**
      * The protected methods of the class are the rules which are tested here.

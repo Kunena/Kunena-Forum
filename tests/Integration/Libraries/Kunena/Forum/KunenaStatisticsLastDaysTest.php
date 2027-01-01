@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The topics and replies of today and of yesterday in the statistics are counted by the days of the site (its time zone). The days
  * started at midnight of the server (UTC): east of UTC a topic of yesterday evening was counted as one of today.
  */
-class KunenaStatisticsLastDaysTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaStatisticsLastDaysTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

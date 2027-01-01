@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * left out the children he may not read from the list which is kept for every action. (The channels need the categories of a site:
  * the code is read.)
  */
-class KunenaCategoryChannelsChildrenTest extends UnitTestCase
+final class KunenaCategoryChannelsChildrenTest extends UnitTestCase
 {
     public function testTheChildrenAreTakenWithoutACheck(): void
     {

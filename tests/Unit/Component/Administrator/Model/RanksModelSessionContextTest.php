@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The list of the ranks of the backend: the filters are kept in the session under the context of the list. The dot before "filter"
  * in the key was missing (com_kunena.admin.ranksfilter.search): the search and the other filters were forgotten on every new visit.
  */
-class RanksModelSessionContextTest extends UnitTestCase
+final class RanksModelSessionContextTest extends UnitTestCase
 {
     public function testEachFilterUsesTheContextOfTheList(): void
     {

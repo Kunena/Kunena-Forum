@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * The owner of a topic wrote its first post. When that post went into the trash, the author of the next one was the author of the topic, but
  * the topic stayed in the list of the topics which the old author started, and the new one could not change the poll.
  */
-class TopicControllerOwnerTest extends ControllerTestCase
+final class TopicControllerOwnerTest extends ControllerTestCase
 {
     protected function controller(): string
     {

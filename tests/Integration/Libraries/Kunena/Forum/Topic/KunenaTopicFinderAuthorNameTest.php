@@ -30,7 +30,7 @@ use ReflectionProperty;
  * name of the accounts, whichever name the forum shows: on a forum which shows the real names, anybody could find out the username
  * (the login) of a member by trying it in the filter, and on a forum which shows the usernames, the real names.
  */
-class KunenaTopicFinderAuthorNameTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicFinderAuthorNameTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * "moderator" on, which it is for a member of a moderator group) made him a global moderator. (The list needs the HTML helpers of a
  * site: its code is read.)
  */
-class UserModelModeratorListTest extends UnitTestCase
+final class UserModelModeratorListTest extends UnitTestCase
 {
     public function testAUserWithoutARowHasNothingSelected(): void
     {

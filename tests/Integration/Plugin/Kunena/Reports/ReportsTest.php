@@ -45,7 +45,7 @@ use ReflectionProperty;
  * The topic of the reports of a post: a moderator who handled the reports deletes it (it goes to the trash). A new report of the same
  * post was added as a reply to that deleted topic, where no moderator sees it; it starts a new topic instead.
  */
-class ReportsTest extends IntegrationTestCase implements DBTestInterface
+final class ReportsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

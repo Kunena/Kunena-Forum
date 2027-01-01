@@ -27,7 +27,7 @@ use ReflectionProperty;
  * The cached list of options carries a mark of config.xml in its cache id: a list built from another config.xml (or stored
  * under the old fixed id 'config') is built again, a current one is used as it is, and an unreadable config.xml is never cached.
  */
-class KunenaConfigTest extends UnitTestCase
+final class KunenaConfigTest extends UnitTestCase
 {
     private const string XML_OLD = '<?xml version="1.0" encoding="utf-8"?>
 <config>

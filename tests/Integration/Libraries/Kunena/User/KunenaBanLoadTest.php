@@ -28,7 +28,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * A ban which is in the table is loaded as existing: the table returned nothing from bind(), so load() gave null and every
  * ban was "new" (the edit form said "new ban", and the expired bans were never marked as handled).
  */
-class KunenaBanLoadTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaBanLoadTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

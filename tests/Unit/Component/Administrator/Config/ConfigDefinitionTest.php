@@ -22,7 +22,7 @@ use SimpleXMLElement;
  * The options of the features of 7.2: each one is in the configuration with its type and start value, has its texts in the
  * language files and is listed in the properties of the configuration class.
  */
-class ConfigDefinitionTest extends UnitTestCase
+final class ConfigDefinitionTest extends UnitTestCase
 {
     private static ?SimpleXMLElement $xml = null;
 

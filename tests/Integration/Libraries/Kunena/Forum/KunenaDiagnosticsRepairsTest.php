@@ -35,7 +35,7 @@ use ReflectionProperty;
  * - a topic with a wrong poll is repaired, not deleted: deleting it left its messages without a topic (and the next repair deleted
  *   them).
  */
-class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaDiagnosticsRepairsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

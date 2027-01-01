@@ -37,7 +37,7 @@ use ReflectionProperty;
  * nobody may make (KunenaMessageReactions::mayReact()): neither the button nor the task could take it away, and it counted. It is
  * removed with the merge, as the thank yous, the karma, the follows and the ignores of a user to himself.
  */
-class KunenaUserMergeOwnReactionsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserMergeOwnReactionsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

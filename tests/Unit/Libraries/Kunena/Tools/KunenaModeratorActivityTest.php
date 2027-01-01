@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Moderator activity" sums the actions of the log per moderator, the most active first.
  */
-class KunenaModeratorActivityTest extends UnitTestCase
+final class KunenaModeratorActivityTest extends UnitTestCase
 {
     public function testTheActionsArePerModerator(): void
     {

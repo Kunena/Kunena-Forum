@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The suggestions of names while a name is typed (the search of the users, the recipient of the inbox): "mat" gave Admata, Aftermath
  * and amateur before Matias, in the order of the usernames, so on a big forum the name which was meant was not among the ten.
  */
-class KunenaUserNameOrderSuggestionsTest extends UnitTestCase
+final class KunenaUserNameOrderSuggestionsTest extends UnitTestCase
 {
     public function testTheNamesWhichStartWithTheTextComeFirst(): void
     {

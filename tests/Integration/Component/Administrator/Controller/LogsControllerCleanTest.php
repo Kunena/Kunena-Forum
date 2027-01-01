@@ -19,7 +19,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * "Clean entries" of the logs keeps the changes of the settings, the entries of the page Settings history, as the tool Data retention does.
  */
-class LogsControllerCleanTest extends ControllerTestCase
+final class LogsControllerCleanTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * ago which he never opened stayed in the count ("2 new" for 1) and the link went to it. (The function needs the session of a
  * site: its query is read.)
  */
-class KunenaTopicHelperNewStatusTest extends UnitTestCase
+final class KunenaTopicHelperNewStatusTest extends UnitTestCase
 {
     public function testTheMessagesBeforeTheCategoryWasMarkedReadAreNotNew(): void
     {

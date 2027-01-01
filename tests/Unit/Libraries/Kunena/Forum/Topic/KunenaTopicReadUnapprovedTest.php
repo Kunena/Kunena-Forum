@@ -30,7 +30,7 @@ use ReflectionProperty;
 /**
  * The author of a topic which waits for approval (hold 1) can read it (issue #5381); the others keep the rule of the holds.
  */
-class KunenaTopicReadUnapprovedTest extends UnitTestCase
+final class KunenaTopicReadUnapprovedTest extends UnitTestCase
 {
     private const int CATEGORY = 5;
 

@@ -41,7 +41,7 @@ use stdClass;
  * Who gets the e-mail of a queued notification, which is sent later than the message was posted. The task takes who may not get it
  * any more off the list, as sent: a recipient who was refused by mistake never got the e-mail, and nothing told it.
  */
-class KunenaMessageQueuedRecipientTest extends UnitTestCase
+final class KunenaMessageQueuedRecipientTest extends UnitTestCase
 {
     private const int CATEGORY = 5;
 

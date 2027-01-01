@@ -27,7 +27,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * of the pills, the table in every way a site gets its tables, and the clean-ups which remove the reactions with their messages and
  * users.
  */
-class KunenaMessageReactionsTest extends UnitTestCase
+final class KunenaMessageReactionsTest extends UnitTestCase
 {
     private const array LIST = ['👍', '❤️', '😂'];
 

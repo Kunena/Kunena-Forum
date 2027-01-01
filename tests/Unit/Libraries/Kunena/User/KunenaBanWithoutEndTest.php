@@ -22,7 +22,7 @@ use ReflectionProperty;
  * compared the end with null, which a string never is: the empty end became the date of now, compared with the time when the first
  * ban of the request was made. The same ban was off in that second and on once a second had passed.
  */
-class KunenaBanWithoutEndTest extends UnitTestCase
+final class KunenaBanWithoutEndTest extends UnitTestCase
 {
     private mixed $savedNow;
 

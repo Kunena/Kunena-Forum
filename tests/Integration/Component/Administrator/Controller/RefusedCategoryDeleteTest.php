@@ -25,7 +25,7 @@ use RuntimeException;
 /**
  * A category whose delete is refused keeps its subcategories: the child of a hidden category is not shown.
  */
-class RefusedCategoryDeleteTest extends ControllerTestCase
+final class RefusedCategoryDeleteTest extends ControllerTestCase
 {
     protected array $superUsers = [10];
 

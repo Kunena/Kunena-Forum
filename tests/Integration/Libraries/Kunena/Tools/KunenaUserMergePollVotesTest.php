@@ -22,7 +22,7 @@ use ReflectionMethod;
  * The tool "Merge users" and the polls: when both accounts voted in a poll, the vote of the merged account is dropped (a user
  * has one row in a poll). Its option kept the vote, so the person behind both accounts stayed counted twice.
  */
-class KunenaUserMergePollVotesTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserMergePollVotesTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -39,7 +39,7 @@ use ReflectionProperty;
  * messages with it. KunenaTopic::delete() removed the texts, the thank yous, the history... but not the files (a note: "delete
  * attachments"): their rows stayed without a message, and the files on the disk, reachable by their address without the protection.
  */
-class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicDeleteAttachmentsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

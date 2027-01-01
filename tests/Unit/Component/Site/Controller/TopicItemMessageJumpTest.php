@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * - the description of a page whose first post has no text is the subject, escaped once (by Joomla): it was escaped twice more.
  * (The page needs a whole site: its code is read.)
  */
-class TopicItemMessageJumpTest extends UnitTestCase
+final class TopicItemMessageJumpTest extends UnitTestCase
 {
     private function source(): string
     {

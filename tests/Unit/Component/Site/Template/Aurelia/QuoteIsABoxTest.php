@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A quote without a link to its message: its text can have a list, a table or another quote, which HTML does not allow in a paragraph.
  * The browser ended the paragraph before it, and the rest of the quote stood outside of the box.
  */
-class QuoteIsABoxTest extends UnitTestCase
+final class QuoteIsABoxTest extends UnitTestCase
 {
     public function testAListStaysInTheBoxOfTheQuote(): void
     {

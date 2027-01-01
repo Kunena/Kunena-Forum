@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Joomla. Two of them had another name (anonymous, level) and the depth of the category had no dot between "filter" and "levels" in
  * the session key: the two filters did not stay between two visits.
  */
-class CategoriesModelFilterRequestVarsTest extends UnitTestCase
+final class CategoriesModelFilterRequestVarsTest extends UnitTestCase
 {
     public function testAnonymousAndLevelsUseTheNamesOfTheSearchTools(): void
     {

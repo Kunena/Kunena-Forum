@@ -19,7 +19,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * "Copy category permissions" on a category which another administrator has open: his form has the old access, and its save put it back
  * without a word. As the other changes of the lists, the copy leaves such a category alone and says so.
  */
-class KunenaCategoryPermissionsCheckedOutTest extends ControllerTestCase
+final class KunenaCategoryPermissionsCheckedOutTest extends ControllerTestCase
 {
     public static array $result = [];
 

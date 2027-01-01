@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * send it, and a search form sent without the box means "without them", so a search from a category found nothing in its
  * subcategories. (The layout needs a whole site: its code is read.)
  */
-class SearchBoxChildForumsTest extends UnitTestCase
+final class SearchBoxChildForumsTest extends UnitTestCase
 {
     public function testTheBoxSendsTheSubcategories(): void
     {

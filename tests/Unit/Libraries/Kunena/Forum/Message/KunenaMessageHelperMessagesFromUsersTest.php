@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The topics of the posts of no users are no topics: the method gave nothing (null), and the list of the topics of the moderators
  * went through it with foreach ("foreach() argument must be of type array|object").
  */
-class KunenaMessageHelperMessagesFromUsersTest extends UnitTestCase
+final class KunenaMessageHelperMessagesFromUsersTest extends UnitTestCase
 {
     public function testNoUsersAreNoTopics(): void
     {

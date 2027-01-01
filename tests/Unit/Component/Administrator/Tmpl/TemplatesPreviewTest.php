@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The picture of a template in the list of the templates is shown as a picture. It was in a title with the separator "::" of an old script,
  * so the browser showed the code of the image: "Agora::<img loading=lazy border="1" src=...".
  */
-class TemplatesPreviewTest extends UnitTestCase
+final class TemplatesPreviewTest extends UnitTestCase
 {
     public function testTheTitleHasNoCode(): void
     {

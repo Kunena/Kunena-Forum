@@ -26,7 +26,7 @@ use ReflectionProperty;
  * A message or a topic which is approved in the backend (the tool "Moderation queue", the list of the topics) is told to the
  * subscribers, as after an approval on the site.
  */
-class ApproveNotifiesTest extends ControllerTestCase
+final class ApproveNotifiesTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

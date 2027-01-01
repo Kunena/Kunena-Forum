@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the private part was refused ("no message"), or put the message in the trash for a user who may delete it. (The task needs a
  * whole site: its code is read.)
  */
-class TopicEditPrivatePartTest extends UnitTestCase
+final class TopicEditPrivatePartTest extends UnitTestCase
 {
     public function testTheEditReadsThePrivatePartWhichTheEditorsSend(): void
     {

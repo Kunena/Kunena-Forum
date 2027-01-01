@@ -1158,6 +1158,14 @@ trait MessageNotificationTrait
                 && ((!empty($emailTo->follower) && !(int) $this->userid)
                     || !$this->mayGetNotification(KunenaUserHelper::get((int) $emailTo->id), !empty($emailTo->moderator) || !empty($emailTo->admin)))
             ) {
+                // The approval does not tell them again: they stay on the list until then. They were taken off it, and nobody told them of a post
+                // whose author corrected it (or which was reported) before the task ran.
+                if ($this->waitsAgain() && (empty($emailTo->follower) || (int) $this->userid)) {
+                    $success = false;
+
+                    continue;
+                }
+
                 if ($onRecipientSent !== null) {
                     $onRecipientSent($recipientIndex);
                 }
@@ -1235,6 +1243,17 @@ trait MessageNotificationTrait
         // The subscriptions are marked by processNotification(), not here: when the task sends the queue, a subscriber may have read the
         // topic since the post. He was marked again, and got no e-mail of the next replies.
         return $success;
+    }
+
+    /**
+     * Does a message whose subscribers were told (or are on the list of the queue) wait for approval again, or its topic?
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function waitsAgain(): bool
+    {
+        return !empty($this->notified) && max((int) $this->hold, (int) $this->getTopic()->hold) === KunenaForum::UNAPPROVED;
     }
 
     /**

@@ -458,6 +458,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         $processedCount = 0;
         /** @var list<int> $failedIds The ids which failed in this run (filled in the loop). */
         $failedIds = [];
+        $waiting   = 0;
 
         // Process the notifications by batch
         do {
@@ -564,7 +565,10 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                     $savePending();
                 }
 
-                if (!$sent && !$stopped) {
+                if (!$sent && $message->waitsAgain()) {
+                    // Its subscribers wait for the approval of the post: no failure.
+                    $waiting++;
+                } elseif (!$sent && !$stopped) {
                     if (self::giveUp($pendingRecipients)) {
                         $savePending();
                     }
@@ -627,7 +631,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         }
 
         // The failed ones stay in the queue for the next run: the task itself went on with the others.
-        if ($failedIds !== []) {
+        if (\count($failedIds) > $waiting) {
             $this->logTask(Text::_('PLG_TASK_SENDNOTIFICATIONSKUNENA_DELIVERY_FAILED'), 'warning');
         }
 

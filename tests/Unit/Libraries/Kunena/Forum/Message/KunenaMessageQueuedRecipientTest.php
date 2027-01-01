@@ -189,6 +189,22 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
     }
 
     /**
+     * A post which was published, and went back to wait for approval before the task ran (its author corrected it, or it was reported): its
+     * subscribers were taken off the list, and the approval tells only those of a post which was not published before.
+     */
+    public function testTheSubscribersOfAPostWhichWaitsAgainStayOnTheList(): void
+    {
+        $this->category('joomla.level', [self::MEMBER, self::NO_PROFILE, self::MODERATOR]);
+
+        $this->assertSame([[self::MODERATOR], [self::MODERATOR]], $this->send(1, [], null, 1));
+        $this->assertSame([[self::MODERATOR], [self::MODERATOR]], $this->send(0, [], 1, 1));
+
+        // It is approved, or deleted.
+        $this->assertSame([self::MEMBER, self::NO_PROFILE, self::MODERATOR], $this->send(0, [], null, 1)[0]);
+        $this->assertCount(5, $this->send(2, [], null, 1)[1]);
+    }
+
+    /**
      * An address of an imported account which Joomla takes and the mailer refuses: the e-mails to all who came after it on the list never went.
      */
     public function testAnAddressWhichTheMailerRefusesDoesNotStopTheOthers(): void
@@ -253,6 +269,18 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
      */
     private function mailed(int $hold, array $moderators = [], ?int $topicHold = null): array
     {
+        [$mailed, $taken] = $this->send($hold, $moderators, $topicHold);
+
+        $this->assertSame([self::MEMBER, self::NO_PROFILE, self::BLOCKED, self::DELETED, self::MODERATOR], $taken);
+
+        return $mailed;
+    }
+
+    /**
+     * The users who got the e-mail, and the users who were taken off the list.
+     */
+    private function send(int $hold, array $moderators = [], ?int $topicHold = null, int $notified = 0): array
+    {
         // The message gives the users whom it would mail (the body of the e-mail needs the template of a site).
         $class = new class () extends KunenaMessage {
             public array $mailed = [];
@@ -273,6 +301,7 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
             'catid'   => self::CATEGORY,
             'userid'  => 42,
             'hold'    => $hold,
+            'notified' => $notified,
             '_exists' => true,
             '_config' => KunenaConfig::getInstance(),
             '_topic'  => $this->bare(KunenaTopic::class, ['id' => 1, 'category_id' => self::CATEGORY, 'hold' => $topicHold ?? $hold, '_exists' => true]),
@@ -289,9 +318,7 @@ class KunenaMessageQueuedRecipientTest extends UnitTestCase
             $taken[] = $index;
         });
 
-        $this->assertSame(array_keys($list), $taken);
-
-        return $message->mailed;
+        return [$message->mailed, array_map(static fn (int $index): int => $list[$index]->id, $taken)];
     }
 
     private function replace(string $class, string $name, mixed $value): void

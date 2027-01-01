@@ -327,6 +327,19 @@ test('an edited message opens with its files: a protected one by its hash, a pri
 	assert.equal(page.text, tag(1, 'a.png') + tag(2, 'abc'));
 });
 
+test('a file which was put in, but is not in the text of the message, can be put in or made private', async () => {
+	const file = (id, name) => ({ id, name, path: `/media/${name}`, inline: true, protected: 0 });
+	const page = await form({
+		messageId: '12',
+		options: { 'com_kunena.privateMessage': 1 },
+		text: tag(2, 'b.pdf') + '[attachment]C.pdf[/attachment]',
+		files: { 1: file(1, 'a.pdf'), 2: file(2, 'b.pdf'), 3: file(3, 'c.pdf') },
+	});
+
+	assert.deepEqual(page.buttons('insert').map((button) => button.classList.contains('btn-success')), [false, true, true]);
+	assert.deepEqual(page.buttons('private').map((button) => button.style.display === 'none'), [false, true, true]);
+});
+
 test('the uploads of a post which was refused are back, the private ones named again', async () => {
 	const page = await form({ submit: ' disabled', options: { 'com_kunena.pending_files': [{ id: 7, name: 'a.png' }, { id: 8, name: 'b.png', protected: 32 }] } });
 

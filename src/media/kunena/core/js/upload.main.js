@@ -652,10 +652,16 @@
 
 		let allPrivate = true;
 		let hasInlineAttachments = false;
+		// "Insert" marks a file at once: with the edit cancelled, or the tag taken out again, it is not in the text (as
+		// KunenaAttachment::isInText()), and it could not be made private any more.
+		const content = (byId('message')?.value || editorText()).toLowerCase();
+		const isInText = (file) => Boolean(file.inline) && (content.includes('[attachment=' + file.id + ']')
+			|| content.includes(']' + String(file.name).toLowerCase() + '[/attachment]') || (Boolean(file.path) && content.includes(file.path.toLowerCase())));
 
 		files.forEach((file) => {
 			const isPrivate = Boolean(file.private) || file.protected === 32 || marked.includes(Number(file.id));
 			const isProtected = file.protected === 1 || file.protected === 32;
+			const inText = isInText(file);
 			const item = fileItem(file.name);
 			const paragraph = item.firstElementChild;
 
@@ -680,7 +686,7 @@
 				uploaded: true,
 				name: file.name,
 				hash: file.hash,
-				inline: Boolean(file.inline),
+				inline: inText,
 				private: isPrivate,
 				protected: isProtected,
 				result: { data: { id: file.id, filename: isProtected ? (file.hash || file.name) : file.name } }
@@ -693,7 +699,7 @@
 
 			if (isPrivate) {
 				show(insert, false);
-			} else if (file.inline) {
+			} else if (inText) {
 				markDone(insert, 'com_kunena.icons.upload', 'COM_KUNENA_EDITOR_IN_MESSAGE');
 				hasInlineAttachments = true;
 			}
@@ -705,7 +711,7 @@
 
 				if (isPrivate) {
 					markDone(privateBtn, 'com_kunena.icons.secure', 'COM_KUNENA_EDITOR_ATTACHMENT_IS_SECURED', true);
-				} else if (file.inline) {
+				} else if (inText) {
 					show(privateBtn, false);
 				}
 
@@ -720,7 +726,7 @@
 			// "undefined" ([attachment=N]undefined[/attachment] with "Insert all").
 			addHiddenFields(file.id, isProtected ? (file.hash || file.name) : file.name);
 
-			if (file.inline) {
+			if (inText) {
 				fileeditinline++;
 			}
 

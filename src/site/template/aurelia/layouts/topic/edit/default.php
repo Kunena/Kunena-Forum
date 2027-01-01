@@ -110,6 +110,8 @@ $this->doc->addScriptOptions(
 );
 // The uploads of a post which was refused: the form came back without them.
 $this->doc->addScriptOptions('com_kunena.pending_files', KunenaPendingAttachment::getFormFiles((array) ($this->savedFields['files'] ?? []), (array) ($this->savedFields['private_files'] ?? [])));
+// And which files of the message itself were marked private: the mark is only in the form until it is saved.
+$this->doc->addScriptOptions('com_kunena.private_files', array_values(array_map(intval(...), (array) ($this->savedFields['private_files'] ?? []))));
 $this->doc->addScriptOptions(
     'com_kunena.kunena_url_topic_get_mentions',
     KunenaRoute::_('index.php?option=com_kunena&view=user&task=getusersmentions&topicid=' . $this->topic->id . '&' . Session::getFormToken() . '=1', false)

@@ -334,6 +334,18 @@ test('the uploads of a post which was refused are back, the private ones named a
 	assert.equal(page.byId('attachment_private').value, '8');
 });
 
+test('a file of the message which was marked private in a refused edit is still marked', async () => {
+	const page = await form({
+		messageId: '12',
+		options: { 'com_kunena.privateMessage': 1, 'com_kunena.private_files': [2] },
+		files: { 1: { id: 1, name: 'a.png', protected: 0 }, 2: { id: 2, name: 'b.pdf', protected: 0 } },
+	});
+
+	assert.equal(page.byId('attachment_private')?.value, '2');
+	assert.deepEqual(page.buttons('private').map((button) => button.disabled), [false, true]);
+	assert.deepEqual(page.buttons('insert').map((button) => button.style.display === 'none'), [false, true]);
+});
+
 test('the name of a file is a text, never markup', async () => {
 	const page = await form();
 	const name = '<img src=x onerror=alert(1)>.png';

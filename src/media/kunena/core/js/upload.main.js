@@ -640,6 +640,8 @@
 	const preload = async () => {
 		const waiting = Joomla.getOptions('com_kunena.pending_files') || [];
 		const files = [...await messageFiles(), ...waiting];
+		// Marked private in an edit which was refused, or kept as a draft: the files of the message came back as normal ones, and everybody could read them.
+		const marked = (Joomla.getOptions('com_kunena.private_files') || []).map(Number);
 
 		if (files.length === 0) {
 			return;
@@ -652,7 +654,7 @@
 		let hasInlineAttachments = false;
 
 		files.forEach((file) => {
-			const isPrivate = Boolean(file.private) || file.protected === 32;
+			const isPrivate = Boolean(file.private) || file.protected === 32 || marked.includes(Number(file.id));
 			const isProtected = file.protected === 1 || file.protected === 32;
 			const item = fileItem(file.name);
 			const paragraph = item.firstElementChild;
@@ -728,7 +730,7 @@
 		});
 
 		// The form itself names the private files of the edited message only.
-		const waitingPrivate = waiting.filter((file) => Number(file.protected) === 32).map((file) => file.id);
+		const waitingPrivate = files.filter((file) => marked.includes(Number(file.id)) || (waiting.includes(file) && Number(file.protected) === 32)).map((file) => file.id);
 
 		if (waitingPrivate.length > 0) {
 			addPrivateIds(waitingPrivate);

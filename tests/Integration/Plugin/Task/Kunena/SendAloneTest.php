@@ -18,6 +18,7 @@ use Joomla\Component\Scheduler\Administrator\Event\ExecuteTaskEvent;
 use Joomla\Component\Scheduler\Administrator\Task\Status;
 use Joomla\Registry\Registry;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessage;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Plugin\Task\Kunena\Extension\Kunena;
 use Kunena\Tests\Integration\Component\FailingQueryDriver;
@@ -136,5 +137,51 @@ class SendAloneTest extends LibraryTestCase
 
         $this->assertSame(1, $this->sent());
         $this->assertSame('[]', $this->fetchAll('SELECT emailListJson FROM #__kunena_notifications_mailsqueue')[0]['emailListJson']);
+    }
+
+    /**
+     * The entry has recipients whose address the mail server refuses, in each run.
+     */
+    private function refused(string $recipients): array
+    {
+        $this->queue(1);
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_notifications_mailsqueue SET emailListJson = ' . $this->getDBDriver()->quote($recipients))->execute();
+        $this->replace(KunenaMessageHelper::class, '_instances', [999 => new class () extends KunenaMessage {
+            public function __construct()
+            {
+            }
+
+            public function exists($exists = null): bool
+            {
+                return true;
+            }
+
+            public function sendNotificationNow($emailToList, $subject, $url, $once, $sentusers, ?callable $onRecipientSent = null): bool
+            {
+                return false;
+            }
+        }]);
+        $this->runTask('add.mailsqueue');
+
+        return json_decode((string) $this->fetchAll('SELECT emailListJson FROM #__kunena_notifications_mailsqueue')[0]['emailListJson'], true);
+    }
+
+    /**
+     * An address which is refused for days was tried again at every run, for good.
+     */
+    public function testAnAddressWhichIsRefusedForDaysIsGivenUp(): void
+    {
+        $this->assertSame([], $this->refused('[{"id":5,"email":"a@example.org","failed":' . (time() - 4 * 86400) . '}]'));
+        $this->assertSame(1, $this->sent());
+    }
+
+    public function testAnAddressWhichIsRefusedIsTriedAgain(): void
+    {
+        $left = $this->refused('[{"id":5,"email":"a@example.org"},{"id":6,"email":"b@example.org","failed":' . (time() - 86400) . '}]');
+
+        $this->assertSame([5, 6], array_column($left, 'id'));
+        $this->assertEqualsWithDelta(time(), $left[0]['failed'], 30);
+        $this->assertEqualsWithDelta(time() - 86400, $left[1]['failed'], 30);
+        $this->assertSame(0, $this->sent());
     }
 }

@@ -70,6 +70,13 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
     private const int PENDING_SAVE_INTERVAL = 50;
 
     /**
+     * For how long the e-mail to an address which is refused is tried again, in seconds.
+     *
+     * @since   Kunena 8.0
+     */
+    private const int RETRY_TIME = 259200;
+
+    /**
      * @var string[]
      */
     private const array TASKS_MAP = [
@@ -534,6 +541,8 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                     }
                 };
 
+                $stopped = false;
+
                 try {
                     $sent = $message->sendNotificationNow(
                         $emailToList,
@@ -544,7 +553,8 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                         $persistRecipientSent,
                     );
                 } catch (Throwable $e) {
-                    $sent = false;
+                    $sent    = false;
+                    $stopped = true;
                     $this->logTask(Text::sprintf('PLG_TASK_SENDNOTIFICATIONSKUNENA_SEND_EXCEPTION', (int) $mail->id, $e->getMessage()), 'error');
                 }
 
@@ -552,6 +562,14 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
                 // stopped before the end of the batch, where the notifications are marked as sent. (A sent one keeps no addresses.)
                 if ($unsaved) {
                     $savePending();
+                }
+
+                if (!$sent && !$stopped) {
+                    if (self::giveUp($pendingRecipients)) {
+                        $savePending();
+                    }
+
+                    $sent = $pendingRecipients === [];
                 }
 
                 if (!$sent) {
@@ -614,6 +632,34 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
         }
 
         return Status::OK;
+    }
+
+    /**
+     * The recipients whose e-mail was refused get the time of the first refusal, and are taken off the list when it was refused for three days
+     * (long enough for a mail server which is down in a weekend): an address which does not exist any more was tried again at every
+     * run, for good, with an entry in the log of the forum each time.
+     *
+     * @param   array  $recipients  The recipients who are left.
+     *
+     * @return  boolean  The list was changed.
+     *
+     * @since   Kunena 8.0
+     */
+    private static function giveUp(array &$recipients): bool
+    {
+        $changed = false;
+
+        foreach ($recipients as $index => $recipient) {
+            if (empty($recipient->failed)) {
+                $recipient->failed = time();
+                $changed           = true;
+            } elseif ((int) $recipient->failed < time() - self::RETRY_TIME) {
+                unset($recipients[$index]);
+                $changed = true;
+            }
+        }
+
+        return $changed;
     }
 
     /**

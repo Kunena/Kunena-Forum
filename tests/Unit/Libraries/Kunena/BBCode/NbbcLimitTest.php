@@ -130,6 +130,21 @@ class NbbcLimitTest extends UnitTestCase
     /**
      * An image whose address does not fit is left out: half its address was a link to nothing.
      */
+    /**
+     * The last piece of a code which is cut got emoticons and links (the results of the search).
+     */
+    public function testTheEndOfACodeWhichIsCutIsCode(): void
+    {
+        $parser = new BBCode();
+        $parser->SetDetectURLs(true);
+        $parser->SetLimit(60);
+
+        $html = (string) $parser->Parse('[code]see http://e.example/a/b and a lot more of this long line which goes on and on[/code]');
+
+        $this->assertStringContainsString('see http://e.example/a/b and', $html);
+        $this->assertStringNotContainsString('<a ', $html);
+    }
+
     public function testAnImageWhichDoesNotFitIsLeftOut(): void
     {
         // A tag whose text is not read, as the media tags of Kunena.

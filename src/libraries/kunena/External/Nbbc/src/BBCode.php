@@ -2362,7 +2362,8 @@ REGEX;
                     $this->text_length += mb_strlen($text, 'UTF-8');
                     $this->stack[] = Array(
                         self::BBCODE_STACK_TOKEN => self::BBCODE_TEXT,
-                        self::BBCODE_STACK_TEXT => $this->fixupOutput($text),
+                        // Change made by Kunena: as the whole pieces below, the last one of a code got emoticons and links.
+                        self::BBCODE_STACK_TEXT => htmlspecialchars($text, ENT_QUOTES),
                         self::BBCODE_STACK_TAG => false,
                         self::BBCODE_STACK_CLASS => $this->current_class,
                     );

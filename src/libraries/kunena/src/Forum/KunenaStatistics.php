@@ -207,8 +207,9 @@ class KunenaStatistics
         $this->showGenStats         = (bool) $this->_config->showGenStats;
         $this->showPopUserStats     = (bool) $this->_config->showPopUserStats;
         $this->showPopSubjectStats  = (bool) $this->_config->showPopSubjectStats;
-        $this->showPopPollStats     = (bool) $this->_config->showPopPollStats;
-        $this->showPopThankYouStats = (bool) $this->_config->showPopThankYouStats;
+        // Not of what is off in the configuration: the page had the links to the polls, and who got the most thank-yous, from before.
+        $this->showPopPollStats     = $this->_config->showPopPollStats && $this->_config->pollEnabled;
+        $this->showPopThankYouStats = $this->_config->showPopThankYouStats && $this->_config->showThankYou;
     }
 
     /**

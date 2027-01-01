@@ -433,8 +433,11 @@ abstract class KunenaApiReply
             KunenaLog::log(KunenaLog::TYPE_ACTION, KunenaLog::LOG_POST_CREATE, ['mesid' => $message->id, 'parentid' => $parent->id], $category, $topic);
         }
 
-        // The links of the e-mails go to the site, not to the API.
-        $url = KunenaApi::siteUrl('index.php?option=com_kunena&view=topic&catid=' . (int) $message->catid . '&id=' . (int) $message->thread . '&mesid=' . (int) $message->id . $message->getLanguageQuery());
+        // The links of the e-mails go to the site, not to the API. Not a short address in a category of one language: the API takes the menu item of the
+        // forum in any language, and the English one leads to an error page for a French post.
+        $url = $message->getLanguageQuery() !== ''
+            ? $message->getMailUrl()
+            : KunenaApi::siteUrl('index.php?option=com_kunena&view=topic&catid=' . (int) $message->catid . '&id=' . (int) $message->thread . '&mesid=' . (int) $message->id);
         $message->processNotification($url);
         $message->sendMentionNotifications('', true, $url);
 

@@ -142,6 +142,6 @@ class KunenaMessageMailUrlTest extends UnitTestCase
         $root = 'src/libraries/kunena/src/';
         $this->assertSame(2, substr_count(Files::read($root . 'Email/KunenaDigest.php'), 'getMailUrl()'));
         $this->assertStringContainsString('$url = $message->getMailUrl();', Files::read($root . 'Forum/Message/KunenaMessageSchedule.php'));
-        $this->assertStringContainsString('$message->getLanguageQuery());', Files::read($root . 'Api/KunenaApiReply.php'));
+        $this->assertMatchesRegularExpression('/\$url = \$message->getLanguageQuery\(\) !== \'\'\s+\? \$message->getMailUrl\(\)\s+: KunenaApi::siteUrl\([^;]+->id\);/', Files::read($root . 'Api/KunenaApiReply.php'));
     }
 }

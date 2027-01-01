@@ -113,8 +113,8 @@ class KunenaAccessJoomla extends KunenaAccessAbstract
     /**
      * Get group name in selected access type.
      *
-     * @param   string               $accesstype  Access type.
-     * @param   integer|string|null  $id          Group id.
+     * @param   string           $accesstype  Access type.
+     * @param   int|string|null  $id          Group id.
      *
      * @return  string|null|array
      *

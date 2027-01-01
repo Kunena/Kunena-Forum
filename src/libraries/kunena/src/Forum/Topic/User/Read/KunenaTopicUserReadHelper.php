@@ -82,8 +82,8 @@ abstract class KunenaTopicUserReadHelper
     }
 
     /**
-     * @param   array|boolean|integer  $ids   ids
-     * @param   mixed                  $user  user
+     * @param   array|bool|int  $ids   ids
+     * @param   mixed           $user  user
      *
      * @return  KunenaRead[]
      *

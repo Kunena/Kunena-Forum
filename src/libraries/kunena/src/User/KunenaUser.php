@@ -401,7 +401,7 @@ class KunenaUser
     private ?CMSApplicationInterface $_app = null;
 
     /**
-     * @param   boolean|integer  $identifier  identifier
+     * @param   bool|int  $identifier  identifier
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -714,8 +714,8 @@ class KunenaUser
     }
 
     /**
-     * @param   string|int      $sizex  sizex
-     * @param   integer|string  $sizey  sizey
+     * @param   string|int  $sizex  sizex
+     * @param   int|string  $sizey  sizey
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1611,8 +1611,8 @@ class KunenaUser
     /**
      * Get users type as a string inside the specified category.
      *
-     * @param   int             $catid  Category id or 0 for global.
-     * @param   boolean|string  $code   True if we want to return the code, otherwise return translation key.
+     * @param   int          $catid  Category id or 0 for global.
+     * @param   bool|string  $code   True if we want to return the code, otherwise return translation key.
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1666,7 +1666,7 @@ class KunenaUser
      * @param   bool         $xhtml  xhtml
      * @param   string|null  $task   task
      *
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @throws  Exception
      * @since   Kunena 6.0

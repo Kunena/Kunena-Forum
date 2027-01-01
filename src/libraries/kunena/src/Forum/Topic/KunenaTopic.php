@@ -1282,7 +1282,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   bool            $xhtml     xhtml
      * @param   string          $action    action
      *
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1584,7 +1584,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   KunenaMessage|string|null  $action    action
      * @param   int                        $itemid    itemid
      *
-     * @return  boolean|string
+     * @return  bool|string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -3584,11 +3584,11 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @param   integer|false  $id       id
-     * @param   int            $time     time
-     * @param   int            $userid   userid
-     * @param   string         $message  message
-     * @param   string         $name     name
+     * @param   int|false  $id       id
+     * @param   int        $time     time
+     * @param   int        $userid   userid
+     * @param   string     $message  message
+     * @param   string     $name     name
      *
      * @since   Kunena 6.0
      */

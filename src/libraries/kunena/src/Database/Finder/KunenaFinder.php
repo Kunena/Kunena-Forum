@@ -274,10 +274,10 @@ abstract class KunenaFinder
     /**
      * Filter by field.
      *
-     * @param   string                     $field      Field name.
-     * @param   string                     $operation  Operation (>|>=|<|<=|=|IN|NOT IN)
-     * @param   array|integer|string|null  $value      Value.
-     * @param   bool                       $escape     Only works for LIKE / NOT LIKE.
+     * @param   string                 $field      Field name.
+     * @param   string                 $operation  Operation (>|>=|<|<=|=|IN|NOT IN)
+     * @param   array|int|string|null  $value      Value.
+     * @param   bool                   $escape     Only works for LIKE / NOT LIKE.
      *
      * @return  $this
      *

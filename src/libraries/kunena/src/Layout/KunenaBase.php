@@ -306,7 +306,7 @@ class KunenaBase extends KunenaLayoutBase implements Stringable
      * @internal param bool $value
      * @internal param bool $value
      *
-     * @param   array|boolean  $data  data
+     * @param   array|bool  $data  data
      *
      * @return  static Instance of $this to allow chaining (a KunenaLayout stays one: its render() has no required argument).
      *

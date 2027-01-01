@@ -87,6 +87,34 @@ class KunenaAccessOverview
     }
 
     /**
+     * Each category directly before its children: sortTree() gives all the sections first, and the categories of all the sections stood
+     * below the last one.
+     *
+     * @param   array  $rows  The categories (KunenaCategoryTransfer::sortTree()).
+     *
+     * @since   Kunena 8.0
+     */
+    private static function inTree(array $rows): array
+    {
+        $children = [];
+
+        foreach ($rows as $row) {
+            $children[(int) $row['parentid']][] = $row;
+        }
+
+        $sorted = [];
+        $todo   = array_reverse($children[0] ?? []);
+
+        while ($todo) {
+            $row      = array_pop($todo);
+            $sorted[] = $row;
+            array_push($todo, ...array_reverse($children[(int) $row['id']] ?? []));
+        }
+
+        return $sorted;
+    }
+
+    /**
      * The categories of this site with their readers, in the order of the tree.
      *
      * @since   Kunena 8.0
@@ -109,7 +137,7 @@ class KunenaAccessOverview
         }
 
         $access = KunenaAccess::getInstance();
-        $rows   = KunenaCategoryTransfer::sortTree(KunenaCategoryTransfer::rowsOnSite());
+        $rows   = self::inTree(KunenaCategoryTransfer::sortTree(KunenaCategoryTransfer::rowsOnSite()));
         $depth  = [];
         $list   = [];
 

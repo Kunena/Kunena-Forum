@@ -45,7 +45,7 @@ jobs:
       uses: peter-evans/create-pull-request@v8
       with:
         base: K8.0
-        branch: i18n/crowdin-translations
+        branch: i18n/crowdin-translations-K8
         commit-message: 'chore(i18n): update Crowdin translations'
         title: 'chore(i18n): update Crowdin translations'
         body: |

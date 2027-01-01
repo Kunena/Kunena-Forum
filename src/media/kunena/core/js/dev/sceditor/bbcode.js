@@ -649,15 +649,17 @@
 				float = element.style['float'];
 				altxt = attr(element, 'alt');
 
+				// Kunena: a width only ([img size=300]) stays one, also when the picture is loaded. It got its height then, and a post
+				// which nobody had changed was a changed one (the question at Cancel, the recovered text).
+				if (/^\d+$/.test(attr(element, 'width') || '') && !height &&
+					!style('width')) {
+					attribs = ' size=' + attr(element, 'width');
 				// only add width and height if one is specified
-				if ((element.complete && (width || height)) ||
+				} else if ((element.complete && (width || height)) ||
 					(width && height)) {
 
 					attribs = ' size=' + dom.width(element) + 'x' +
 						dom.height(element);
-				} else if (/^\d+$/.test(attr(element, 'width') || '')) {
-					// Kunena: the picture is not loaded (yet), its height is not known: the size was lost.
-					attribs = ' size=' + attr(element, 'width');
 				}
 				
 				if (float){

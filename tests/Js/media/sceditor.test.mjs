@@ -92,6 +92,27 @@ test('an image which is not loaded keeps its size, and its text the quotes', () 
 
 	assert.equal(image.html({}, { size: '100', alt: 'My "big" cat' }, 'https://example.org/x.png'), '<img width="100" alt="My &#34;big&#34; cat" src="https://example.org/x.png" />');
 	assert.equal(image.format({ width: '100', src: 'https://example.org/x.png', complete: false, style: {} }, ''), '[img size=100]https://example.org/x.png[/img]');
+	// Nor is it another text when it is loaded: the post was a changed one.
+	assert.equal(image.format({ width: '100', src: 'https://example.org/x.png', complete: true, style: {} }, ''), '[img size=100]https://example.org/x.png[/img]');
+	// Made smaller in the editor, and with both sizes: the size as it is shown.
+	assert.match(image.format({ width: '100', src: 'x.png', complete: true, style: { width: '50px' } }, ''), /size=0x0/);
+	assert.match(image.format({ width: '100', height: '50', src: 'x.png', complete: false, style: {} }, ''), /size=0x0/);
+});
+
+test('the end of the load of the page keeps what was typed before it', () => {
+	const editorCode = readFileSync(new URL('../../../src/media/kunena/core/js/dev/sceditor/sceditor.js', import.meta.url), 'utf8').replace(/\r/g, '');
+	const name = editorCode.match(/on\(window, 'pageshow', (\w+)\)/)[1];
+	const handler = editorCode.match(new RegExp(`\\n\\t\\t${name} = (function \\([\\s\\S]*?\\n\\t\\t\\});`))[1];
+	const shown = (textarea, persisted = false) => {
+		let text = 'typed';
+		new Function('base', 'original', 'savedValue', `return ${handler};`)({ val: (value) => { text = value; } }, { value: textarea }, 'from the server')({ persisted });
+
+		return text;
+	};
+
+	assert.equal(shown('from the server'), 'typed');
+	assert.equal(shown('put back by the browser'), 'put back by the browser');
+	assert.equal(shown('kept with the page', true), 'kept with the page');
 });
 
 test('undo tells the page that the text changed', () => {

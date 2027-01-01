@@ -7130,6 +7130,8 @@
 			handleBackSpace,
 			handleKeyPress,
 			handleFormReset,
+			handlePageShow,
+			savedValue,
 			handleMouseDown,
 			handleComposition,
 			handleEvent,
@@ -7418,6 +7420,7 @@
 			// load any textarea value into the editor
 			hide(original);
 			base.val(original.value);
+			savedValue = original.value;
 
 			var placeholder = options.placeholder ||
 				attr(original, 'placeholder');
@@ -7480,7 +7483,7 @@
 			}
 
 			on(window, 'pagehide', base.updateOriginal);
-			on(window, 'pageshow', handleFormReset);
+			on(window, 'pageshow', handlePageShow);
 			on(wysiwygBody, 'keypress', handleKeyPress);
 			on(wysiwygBody, 'keydown', handleKeyDown);
 			on(wysiwygBody, 'keydown', handleBackSpace);
@@ -8225,7 +8228,7 @@
 			}
 
 			off(window, 'pagehide', base.updateOriginal);
-			off(window, 'pageshow', handleFormReset);
+			off(window, 'pageshow', handlePageShow);
 			remove(sourceEditor);
 			remove(toolbar);
 			remove(editorContainer);
@@ -8969,6 +8972,7 @@
 		 */
 		base.updateOriginal = function () {
 			original.value = base.val();
+			savedValue = original.value;
 		};
 
 		/**
@@ -9423,6 +9427,17 @@
 		 */
 		handleFormReset = function () {
 			base.val(original.value);
+		};
+
+		/**
+		 * Kunena: the text which the browser put back into the textarea (a return to the page) goes into the editor. The event comes at
+		 * the end of the load of every page too: what was typed before a slow picture or script was there was wiped.
+		 * @private
+		 */
+		handlePageShow = function (e) {
+			if (e.persisted || original.value !== savedValue) {
+				base.val(original.value);
+			}
 		};
 
 		/**

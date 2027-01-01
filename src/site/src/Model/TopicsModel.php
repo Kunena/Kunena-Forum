@@ -684,6 +684,11 @@ class TopicsModel extends KunenaModel
                     $klatestCategory = [];
                 }
 
+                // "Show" with the list of the menu item on "Use Global": its value is no category, and the page was empty.
+                if (!$klatestContext && (int) $latestCategoryIn === 1 && $latestCategory === ['']) {
+                    $latestCategoryIn = -1;
+                }
+
                 /*
                  * Check if topics_catselection is set on "Use Global"=empty, "Show Categories"=1 or "Hide Categories"=0 then if selected "Show Categories" or "Hide Categories",
                  * get the list of categories from the menu item with topics_categories.
@@ -718,6 +723,11 @@ class TopicsModel extends KunenaModel
                     // A single category or a list in a text (the posts of a profile give 0: all the categories).
                     if (!\is_array($latestCategory)) {
                         $latestCategory = explode(',', (string) $latestCategory);
+                    }
+
+                    // "Show" without a chosen one: all of them, as in the module above.
+                    if ((int) $latestCategoryIn === 1 && $latestCategory === []) {
+                        $latestCategory = false;
                     }
 
                     // Check if it selected show all, else show only the category(ies) selected in the list are shown

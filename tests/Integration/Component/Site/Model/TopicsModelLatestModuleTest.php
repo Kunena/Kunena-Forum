@@ -15,6 +15,7 @@ namespace Kunena\Tests\Integration\Component\Site\Model;
 use Joomla\CMS\Document\Document;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Menu\AbstractMenu;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
 use Kunena\Forum\Libraries\User\KunenaUserIgnore;
 use Kunena\Forum\Site\Controllers\TopicController;
 use Kunena\Forum\Site\Model\TopicsModel;
@@ -136,6 +137,25 @@ class TopicsModelLatestModuleTest extends ControllerTestCase
         $this->setting(['latestCategory' => [99], 'latestCategoryIn' => 0]);
 
         $this->assertSame([11, 12], $this->authors($this->model(['layout' => 'default', 'mode' => 'topics', 'topics_catselection_klatest' => -1])));
+    }
+
+    /**
+     * A menu item with "Show" and the list of the categories on "Use Global", or without a chosen one, was an empty page.
+     */
+    #[TestWith([[''], [self::CATEGORY], true])]
+    #[TestWith([[''], [self::OTHER_CATEGORY], false])]
+    #[TestWith([[], [self::OTHER_CATEGORY], true])]
+    #[TestWith([[self::OTHER_CATEGORY], [self::CATEGORY], false])]
+    public function testAMenuItemWithTheGlobalCategories(array $chosen, array $global, bool $listed): void
+    {
+        $this->setting(['latestCategory' => $global, 'latestCategoryIn' => 1]);
+
+        $model = $this->model(['layout' => 'default', 'mode' => 'topics', 'modlastestcontext' => false, 'topics_catselection' => 1, 'topics_categories' => $chosen]);
+
+        // The categories as the pages (TopicListingRecentDisplay, MessageListingRecentDisplay) take them from the model.
+        $categories = KunenaCategoryHelper::getCategories($model->getState('list.categories'), !$model->getState('list.categories.in'));
+
+        $this->assertSame($listed, isset($categories[self::CATEGORY]));
     }
 
     /**

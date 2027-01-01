@@ -40,7 +40,8 @@ class KunenaAttachmentImageLimitZeroTest extends UnitTestCase
         $this->assertStringContainsString('$maxWidth  = (int) ' . $config . 'imageWidth > 0 ? (int) ' . $config . 'imageWidth : (int) $imageInfo->width;', $source);
         $this->assertStringContainsString('$maxHeight = (int) ' . $config . 'imageHeight > 0 ? (int) ' . $config . 'imageHeight : (int) $imageInfo->height;', $source);
         $this->assertStringContainsString('$imageInfo->width > $maxWidth || $imageInfo->height > $maxHeight', $source);
-        $this->assertMatchesRegularExpression('/->resize\(\$maxWidth, \$maxHeight, false\)/', $source);
+        // (A limit of 0 in shrink() is none: KunenaImageOrientationTest.)
+        $this->assertStringContainsString('$image->shrink((int) ' . $config . 'imageWidth, (int) ' . $config . 'imageHeight);', $source);
         $this->assertStringNotContainsString('resize(' . $config . 'imageWidth', $source);
     }
 }

@@ -526,7 +526,7 @@ final class KunenaMarkup
         // The cells of a BBCode table are texts of their own: the star in one cell was the end of the italic text of another one.
         $parts = preg_split('~(\[/?(?:table|tr|td|th)\b[^\]]*\])~i', $text, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$text];
 
-        return implode('', array_map(static fn (string $part): string => self::emphasis($part), $parts));
+        return implode('', array_map(self::emphasis(...), $parts));
     }
 
     /**

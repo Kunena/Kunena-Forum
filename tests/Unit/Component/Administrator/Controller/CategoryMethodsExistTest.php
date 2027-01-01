@@ -10,6 +10,8 @@
  * @link            https://www.kunena.org
  **/
 
+declare(strict_types=1);
+
 namespace Kunena\Tests\Unit\Component\Administrator\Controller;
 
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;

@@ -10,6 +10,8 @@
  * @link            https://www.kunena.org
  **/
 
+declare(strict_types=1);
+
 namespace Kunena\Tests\Unit\Component\Site\Controller\Message\Listing\Recent;
 
 use Joomla\CMS\Uri\Uri;

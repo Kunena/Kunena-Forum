@@ -10,6 +10,8 @@
  * @link            https://www.kunena.org
  **/
 
+declare(strict_types=1);
+
 namespace Kunena\Tests\Unit\Libraries\Kunena\Forum\Message;
 
 use Joomla\CMS\Application\CMSApplicationInterface;

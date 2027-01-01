@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Kunena\Tests\Integration\Component\Site\Controllers;
 
 use Joomla\Registry\Registry;

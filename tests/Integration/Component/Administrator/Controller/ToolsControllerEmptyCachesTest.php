@@ -10,6 +10,8 @@
  * @link            https://www.kunena.org
  **/
 
+declare(strict_types=1);
+
 namespace Kunena\Forum\Libraries\Tools {
     use Kunena\Tests\Integration\Component\Administrator\Controller\ToolsControllerEmptyCachesTest;
 

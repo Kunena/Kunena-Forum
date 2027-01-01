@@ -10,6 +10,8 @@
  * @link            https://www.kunena.org
  **/
 
+declare(strict_types=1);
+
 namespace Kunena\Tests\Unit\Component\Site\Layout\Widget;
 
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;

@@ -257,8 +257,8 @@ abstract class ControllerTestCase extends LibraryTestCase
     private function access(): KunenaAccess
     {
         $access = new KunenaAccess();
-        $plugin = new class ($this->pluginRoles) {
-            public function __construct(private readonly array $roles)
+        $plugin = new readonly class ($this->pluginRoles) {
+            public function __construct(private array $roles)
             {
             }
 

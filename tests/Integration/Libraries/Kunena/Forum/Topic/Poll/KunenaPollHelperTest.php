@@ -43,11 +43,13 @@ class KunenaPollHelperTest extends LibraryTestCase
     {
         DBTestHelper::markDirty('#__kunena_topics');
 
-        $this->insertRows('#__kunena_topics', [['id' => 1, 'category_id' => 2, 'subject' => 'A', 'poll_id' => 0], ['id' => 2, 'category_id' => 2, 'subject' => 'B', 'poll_id' => 0]]);
+        $this->insertRows('#__kunena_topics', [['id' => 1, 'category_id' => 2, 'subject' => 'A', 'poll_id' => 0], ['id' => 2, 'category_id' => 2, 'subject' => 'B', 'poll_id' => 0], ['id' => 3, 'category_id' => 2, 'subject' => 'C', 'poll_id' => 9]]);
+        // Two left-over polls of the topic 3, which has its poll: it could get one of them.
+        $this->insertRows('#__kunena_polls', array_map(static fn (int $id): array => ['id' => $id, 'title' => 'Poll', 'threadid' => 3, 'polltimetolive' => '1000-01-01 00:00:00'], [5, 9, 11]));
         $this->insertRow('#__kunena_polls', ['id' => 7, 'title' => 'Poll', 'threadid' => 2, 'polltimetolive' => '1000-01-01 00:00:00']);
 
         KunenaPollHelper::recount();
 
-        $this->assertSame([0, 7], array_map(intval(...), array_column($this->fetchAll('SELECT poll_id FROM #__kunena_topics ORDER BY id'), 'poll_id')));
+        $this->assertSame([0, 7, 9], array_map(intval(...), array_column($this->fetchAll('SELECT poll_id FROM #__kunena_topics ORDER BY id'), 'poll_id')));
     }
 }

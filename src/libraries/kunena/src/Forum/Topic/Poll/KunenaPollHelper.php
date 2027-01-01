@@ -69,7 +69,10 @@ abstract class KunenaPollHelper
         $query = $db->createQuery();
         $query->update($db->quoteName('#__kunena_topics', 'a'))
             ->innerJoin($db->quoteName('#__kunena_polls', 'b') . ' ON ' . $db->quoteName('a.id') . ' = ' . $db->quoteName('b.threadid'))
-            ->set($db->quoteName('a.poll_id') . ' = ' . $db->quoteName('b.id'));
+            // A topic which has its poll keeps it: with a left-over poll of the same topic it could get that one, and lost the votes.
+            ->leftJoin($db->quoteName('#__kunena_polls', 'c') . ' ON ' . $db->quoteName('c.id') . ' = ' . $db->quoteName('a.poll_id') . ' AND ' . $db->quoteName('c.threadid') . ' = ' . $db->quoteName('a.id'))
+            ->set($db->quoteName('a.poll_id') . ' = ' . $db->quoteName('b.id'))
+            ->where($db->quoteName('c.id') . ' IS NULL');
 
         $db->setQuery($query);
         $db->execute();

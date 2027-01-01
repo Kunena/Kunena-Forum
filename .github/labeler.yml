@@ -13,6 +13,10 @@ Agora:
   - changed-files:
     - any-glob-to-any-file: 'src/site/template/agora/**'
 
+# Add 'Language' label to changes to INI files
+Language:
+  - changed-files:
+    - any-glob-to-any-file: '**/*.ini'
 
 # Add 'Feature' label to any PR where the head branch name starts with `feature` or has a `feature` section in the name
 feature:

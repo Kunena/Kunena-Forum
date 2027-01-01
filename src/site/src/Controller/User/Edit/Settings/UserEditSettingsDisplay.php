@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Email\KunenaDigest;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 use Kunena\Forum\Libraries\User\KunenaUserName;
 use Kunena\Forum\Site\Controller\User\Edit\UserEditDisplay;
-use StdClass;
+use stdClass;
 
 /**
  * Class ComponentUserControllerEditSettingsDisplay
@@ -53,7 +53,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
     {
         parent::before();
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'messageordering';
         $item->label      = Text::_('COM_KUNENA_USER_ORDER');
         $options          = [];
@@ -72,7 +72,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
         );
         $this->settings[] = $item;
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'hidemail';
         $item->label      = Text::_('COM_KUNENA_USER_HIDEEMAIL');
         $options          = [];
@@ -92,7 +92,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
 
         $this->settings[] = $item;
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'displayagebirthdate';
         $item->label      = Text::_('COM_KUNENA_USER_DISPLAY_AGE_BIRTHDATE');
         $options          = [];
@@ -113,7 +113,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
 
         $this->settings[] = $item;
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'showonline';
         $item->label      = Text::_('COM_KUNENA_USER_SHOWONLINE');
         $options          = [];
@@ -131,7 +131,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
         );
         $this->settings[] = $item;
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'cansubscribe';
         $item->label      = Text::_('COM_KUNENA_USER_CANSUBSCRIBE');
         $options          = [];
@@ -153,7 +153,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
         // The e-mails of the subscriptions: one for each post, or a daily or weekly digest (when the forum sends digests: the
         // option is on and a task of the scheduler sends them).
         if (!empty($this->config->digestEmails) && !empty($this->config->allowSubscriptions) && KunenaDigest::isAvailable()) {
-            $item             = new StdClass();
+            $item             = new stdClass();
             $item->name       = 'digest';
             $item->label      = Text::_('COM_KUNENA_USER_DIGEST');
             $options          = [];
@@ -173,7 +173,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             $this->settings[] = $item;
         }
 
-        $item             = new StdClass();
+        $item             = new stdClass();
         $item->name       = 'userlisttime';
         $item->label      = Text::_('COM_KUNENA_USER_USERLISTTIME');
         $options          = [];
@@ -202,7 +202,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
 
         // The e-mail when the user is mentioned in a post (when the forum sends it).
         if (!empty($this->config->mentionEmail)) {
-            $item             = new StdClass();
+            $item             = new stdClass();
             $item->name       = 'mentionemail';
             $item->label      = Text::_('COM_KUNENA_USER_MENTION_EMAIL');
             $options          = [];
@@ -223,7 +223,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
 
         // The popups for mentions and replies (when the forum shows them).
         if (!empty($this->config->popupNotifications)) {
-            $item             = new StdClass();
+            $item             = new stdClass();
             $item->name       = 'popupnotifications';
             $item->label      = Text::_('COM_KUNENA_USER_POPUP_NOTIFICATIONS');
             $options          = [];
@@ -244,7 +244,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
 
         // The name which others see: the choice of the user, when the forum lets the users choose.
         if (KunenaUserName::userCanChoose()) {
-            $item             = new StdClass();
+            $item             = new stdClass();
             $item->name       = 'namechoice';
             $item->label      = Text::_('COM_KUNENA_USER_NAME_SHOWN');
             $options          = [];

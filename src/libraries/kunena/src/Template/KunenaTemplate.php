@@ -47,7 +47,7 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
 use SimpleXMLElement;
-use StdClass;
+use stdClass;
 
 /**
  * Kunena Template Class
@@ -816,7 +816,7 @@ class KunenaTemplate
      * @param   int     $id     Icon id
      * @param   string  $style  Icon style, e.g. src
      *
-     * @return  StdClass
+     * @return  stdClass
      *
      * @since   Kunena 6.0
      */
@@ -845,7 +845,7 @@ class KunenaTemplate
      *
      * @since   Kunena 6.0
      */
-    public function get_xml_label($src, $id = 0, $style = 'src'): StdClass
+    public function get_xml_label($src, $id = 0, $style = 'src'): stdClass
     {
         if (isset($src->labels)) {
             $label = $src->xpath('/kunena-topiclabels/labels/label[@id=' . $id . ']');
@@ -855,7 +855,7 @@ class KunenaTemplate
             }
 
             $attributes       = $label[0]->attributes();
-            $label            = new StdClass();
+            $label            = new stdClass();
             $label->id        = (int) $attributes->id;
             $label->svg       = (string) $attributes->svg;
             $label->fa        = (string) $attributes->fa;
@@ -868,7 +868,7 @@ class KunenaTemplate
         }
 
         // The labels file is missing or broken (false): an empty label. Without the return, PHP stopped with "Return value must be
-        // of type StdClass, none returned".
+        // of type stdClass, none returned".
         return $this->getEmptyLabel();
     }
 
@@ -879,7 +879,7 @@ class KunenaTemplate
      *
      * @since      Kunena 5.0.0-Beta4
      */
-    public function get_xml_systemicon($src, $id = 0, $style = 'src'): StdClass
+    public function get_xml_systemicon($src, $id = 0, $style = 'src'): stdClass
     {
         if (isset($src->icons)) {
             $icon = $src->xpath('/kunena-systemicons/icons/icon[@id=' . $id . ']');
@@ -1105,7 +1105,7 @@ HTML;
 
                             foreach ($icons->icon as $icon) {
                                 $attributes = $icon->attributes();
-                                $icon       = new StdClass();
+                                $icon       = new stdClass();
                                 $icon->id   = (int) $attributes->id;
                                 $icon->type = (string) $attributes->type ?: $type;
                                 $icon->name = (string) $attributes->name;
@@ -1128,7 +1128,7 @@ HTML;
 
             // Make sure that default icon exists (use user/default.png in current template)
             if (!isset($this->categoryIcons[0])) {
-                $icon                   = new StdClass();
+                $icon                   = new stdClass();
                 $icon->id               = 0;
                 $icon->type             = 'user';
                 $icon->name             = 'default';
@@ -1206,7 +1206,7 @@ HTML;
      *
      * @since Kunena 8.0
      */
-    private function getEmptyLabel(): StdClass
+    private function getEmptyLabel(): stdClass
     {
         $label            = $this->getEmptyIcon();
         $label->labeltype = '';
@@ -1217,12 +1217,12 @@ HTML;
     /**
      * An icon without any data, returned when the icon definition cannot be found
      *
-     * @return StdClass
+     * @return stdClass
      * @since Kunena 8.0
      */
     private function getEmptyIcon()
     {
-        $icon       = new StdClass();
+        $icon       = new stdClass();
         $icon->id   = 0;
         $icon->name = '';
         $icon->svg  = '';
@@ -1286,14 +1286,14 @@ HTML;
      *
      * @param   SimpleXMLElement[]  $icon  The icon elements of the XML file.
      *
-     * @return  StdClass
+     * @return  stdClass
      *
      * @since   Kunena 5.2
      */
     private function getIconsAttributes($icon)
     {
         $attributes = $icon[0]->attributes();
-        $icon       = new StdClass();
+        $icon       = new stdClass();
         $icon->id   = (int) $attributes->id;
         $icon->name = (string) $attributes->name;
         $icon->svg  = (string) $attributes->svg;
@@ -1309,14 +1309,14 @@ HTML;
      *
      * @param   SimpleXMLElement[]  $icon  The icon elements of the XML file.
      *
-     * @return  StdClass
+     * @return  stdClass
      *
      * @since   Kunena 6.0
      */
     private function getIconsAttributesSystem($icon)
     {
         $attributes = $icon[0]->attributes();
-        $icon       = new StdClass();
+        $icon       = new stdClass();
         $icon->id   = (int) $attributes->id;
         $icon->name = (string) $attributes->name;
         $icon->svg  = (string) $attributes->svg;
@@ -1960,7 +1960,7 @@ HTML;
 
                             foreach ($icons->icon as $icon) {
                                 $attributes = $icon->attributes();
-                                $icon       = new StdClass();
+                                $icon       = new stdClass();
                                 $icon->id   = (int) $attributes->id;
                                 $icon->type = (string) $attributes->type ?: $type;
                                 $icon->name = (string) $attributes->name;
@@ -1986,7 +1986,7 @@ HTML;
 
             // Make sure that default icon exists (use user/default.png in current template)
             if (!isset($this->topicIcons[0])) {
-                $icon                = new StdClass();
+                $icon                = new stdClass();
                 $icon->id            = 0;
                 $icon->type          = 'user';
                 $icon->name          = 'default';
@@ -2025,7 +2025,7 @@ HTML;
      *
      * @since   Kunena 6.0
      */
-    public function getTopicLabel($topic): StdClass
+    public function getTopicLabel($topic): stdClass
     {
         $topicicontype = $this->params->get('topicicontype');
         $topiclabels   = $this->params->get('labels');
@@ -2049,7 +2049,7 @@ HTML;
                 if ($xml && isset($xml->labels)) {
                     foreach ($xml->labels->label as $labelNode) {
                         $attributes         = $labelNode->attributes();
-                        $label              = new StdClass();
+                        $label              = new stdClass();
                         $label->id          = (int) $attributes->id;
                         $label->svg         = (string) $attributes->svg;
                         $label->fa          = (string) $attributes->fa;

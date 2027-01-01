@@ -22,7 +22,7 @@ use Kunena\Forum\Libraries\Email\KunenaEmail;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Log\KunenaLog;
-use StdClass;
+use stdClass;
 use Throwable;
 
 /**
@@ -286,7 +286,7 @@ abstract class KunenaError
                 header('Content-type: application/json');
 
                 // Emulate Joomla\CMS\Response\JsonResponse.
-                $response           = new StdClass();
+                $response           = new stdClass();
                 $response->success  = false;
                 $response->message  = '500 ' . $errorMsg;
                 $response->messages = null;

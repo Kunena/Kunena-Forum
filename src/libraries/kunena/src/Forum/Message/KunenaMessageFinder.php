@@ -24,6 +24,7 @@ use Kunena\Forum\Libraries\Database\Finder\KunenaFinder;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicListPreload;
 use Kunena\Forum\Libraries\User\KunenaUser;
 
@@ -185,6 +186,22 @@ class KunenaMessageFinder extends KunenaFinder
     public function filterNotScheduled(): self
     {
         $this->query->where('(' . $this->db->quoteName('a.scheduled_time') . ' = 0 OR ' . $this->db->quoteName('a.scheduled_review') . ' <> 0)');
+
+        return $this;
+    }
+
+    /**
+     * Leave out the messages of the topics in the trash: a reply which waited when its topic was deleted still waits, and it can not be
+     * approved before the topic is restored (as KunenaModerationQueue leaves them out).
+     *
+     * @return  $this
+     *
+     * @since   Kunena 8.0
+     */
+    public function filterNotInTrash(): self
+    {
+        $this->query->where($this->db->quoteName('a.thread') . ' NOT IN (SELECT ' . $this->db->quoteName('id') . ' FROM ' . $this->db->quoteName('#__kunena_topics')
+            . ' WHERE ' . $this->db->quoteName('hold') . ' >= ' . KunenaForum::DELETED . ')');
 
         return $this;
     }

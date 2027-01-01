@@ -299,7 +299,10 @@ abstract class KunenaMessageHelper
             case 'unapproved':
                 $authorise = 'approve';
                 // Not a reply which waits for its date only: no moderator has to approve it (as in the queue of the moderation).
-                $hold = $db->quoteName('m.hold') . ' = 1 AND (' . $db->quoteName('m.scheduled_time') . ' = 0 OR ' . $db->quoteName('m.scheduled_review') . ' <> 0)';
+                // Nor one of a topic in the trash: it can not be approved before the topic is restored.
+                $hold = $db->quoteName('m.hold') . ' = 1 AND (' . $db->quoteName('m.scheduled_time') . ' = 0 OR ' . $db->quoteName('m.scheduled_review') . ' <> 0)'
+                    . ' AND ' . $db->quoteName('m.thread') . ' NOT IN (SELECT ' . $db->quoteName('id') . ' FROM ' . $db->quoteName('#__kunena_topics')
+                    . ' WHERE ' . $db->quoteName('hold') . ' >= ' . KunenaForum::DELETED . ')';
                 break;
             case 'deleted':
                 $authorise = 'undelete';

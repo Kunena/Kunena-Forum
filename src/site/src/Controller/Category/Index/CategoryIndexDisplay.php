@@ -28,6 +28,7 @@ use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Error\KunenaError;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\KunenaStatistics;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
@@ -348,14 +349,16 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
 
             if ($moderate !== []) {
                 // Get pending messages. Not the scheduled replies, which wait for their time and not for a moderator: the list of the link
-                // does not have them (KunenaMessageFinder::filterNotScheduled()).
+                // does not have them (KunenaMessageFinder::filterNotScheduled()). Nor the replies of a topic in the trash: a moderator who does not
+                // see the deleted topics got a number with an empty list, which he could not clear.
                 $catlist = implode(',', array_keys($moderate));
                 $db      = Factory::getContainer()->get('DatabaseDriver');
                 $query   = $db->createQuery();
-                $query->select('catid, COUNT(*) AS count')
-                    ->from($db->quoteName('#__kunena_messages'))
-                    ->where('catid IN (' . $catlist . ') AND hold=1 AND (scheduled_time = 0 OR scheduled_review <> 0)')
-                    ->group('catid');
+                $query->select('m.catid, COUNT(*) AS count')
+                    ->from($db->quoteName('#__kunena_messages', 'm'))
+                    ->innerJoin($db->quoteName('#__kunena_topics', 't') . ' ON t.id = m.thread AND t.hold < ' . KunenaForum::DELETED)
+                    ->where('m.catid IN (' . $catlist . ') AND m.hold = 1 AND (m.scheduled_time = 0 OR m.scheduled_review <> 0)')
+                    ->group('m.catid');
                 $db->setQuery($query);
 
                 $pending = [];

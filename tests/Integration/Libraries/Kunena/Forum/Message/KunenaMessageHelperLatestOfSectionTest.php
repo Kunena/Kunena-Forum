@@ -12,6 +12,7 @@
 
 namespace Kunena\Tests\Integration\Libraries\Kunena\Forum\Message;
 
+use Kunena\Forum\Libraries\Forum\Message\KunenaMessageFinder;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageHelper;
 use Kunena\Tests\Integration\Component\ControllerTestCase;
 
@@ -59,5 +60,17 @@ class KunenaMessageHelperLatestOfSectionTest extends ControllerTestCase
         [$total, $messages] = $this->controller()::$found;
 
         $this->assertSame([1, [1]], [(int) $total, array_map(intval(...), array_keys($messages))]);
+    }
+
+    /**
+     * A reply which waited when its topic was deleted can not be approved before the topic is restored: it is not in the lists of a moderator.
+     */
+    public function testNotThePostsOfATopicInTheTrash(): void
+    {
+        $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET hold = 3 WHERE id = 1')->execute();
+        $this->runTask('unapproved', self::MODERATOR, ['view' => 'search'], '', 'site');
+
+        $this->assertSame([0, []], [(int) $this->controller()::$found[0], $this->controller()::$found[1]]);
+        $this->assertSame(1, (new KunenaMessageFinder())->filterByHold([1])->filterNotInTrash()->count());
     }
 }

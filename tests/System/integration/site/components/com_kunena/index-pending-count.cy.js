@@ -1,6 +1,6 @@
 // The index tells a moderator how many posts of a category wait for his approval, with a link to them. A scheduled reply (it waits for
 // its time, not for a moderator) was counted and is not in the list; a post which waits for more than a month was counted, and the
-// list of the link has the posts of the last month only. The number and the list agree now.
+// list of the link has the posts of the last month only. A reply which waited when its topic was deleted was counted too. The number and the list agree now.
 describe('Kunena index: the number of the waiting posts', () => {
   const base = '/index.php?option=com_kunena';
   const stamp = Date.now();
@@ -50,6 +50,8 @@ describe('Kunena index: the number of the waiting posts', () => {
     addTopic('public', 'The first post.');
     cy.then(() => addMessage('public', ids.public.first, 'A scheduled reply.', { hold: 1, age: 60, scheduled: 2000000000 }));
     cy.then(() => addMessage('public', ids.public.first, `An old waiting reply ${stamp}`, { hold: 1, age: 60 * 86400 }));
+    addTopic('trashed', 'The first post of a deleted topic.', { hold: 3 });
+    cy.then(() => addMessage('trashed', ids.trashed.first, 'A waiting reply of a deleted topic.', { hold: 1, age: 60 }));
   });
 
   afterEach(clean);

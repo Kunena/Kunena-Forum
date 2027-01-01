@@ -134,7 +134,8 @@ class MessageListingRecentDisplay extends ListDisplay
                 $finder
                     ->filterByUser(null, 'author')
                     ->filterByHold([1])
-                    ->filterNotScheduled();
+                    ->filterNotScheduled()
+                    ->filterNotInTrash();
                 break;
             case 'deleted':
                 $authorise = 'topic.post.undelete';

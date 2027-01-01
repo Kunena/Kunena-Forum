@@ -26,7 +26,7 @@ class MessageListingUnapprovedScheduledTest extends UnitTestCase
     {
         $display = str_replace("\r\n", "\n", Files::read('src/site/src/Controller/Message/Listing/Recent/MessageListingRecentDisplay.php'));
 
-        $this->assertMatchesRegularExpression("/->filterByHold\(\[1\]\)\n\s*->filterNotScheduled\(\);/", $display);
+        $this->assertMatchesRegularExpression("/->filterByHold\(\[1\]\)\n\s*->filterNotScheduled\(\)\n\s*->filterNotInTrash\(\);/", $display);
 
         $finder = Files::read('src/libraries/kunena/src/Forum/Message/KunenaMessageFinder.php');
 

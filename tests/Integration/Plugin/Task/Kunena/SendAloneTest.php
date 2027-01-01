@@ -36,6 +36,11 @@ use ReflectionProperty;
 class SendAloneTest extends LibraryTestCase
 {
     /**
+     * "Send Mail" of Joomla.
+     */
+    private int $mailonline = 1;
+
+    /**
      * Run the task as the scheduler does: the method which its list has for it.
      */
     private function runTask(string $routine): int
@@ -63,6 +68,8 @@ class SendAloneTest extends LibraryTestCase
      */
     private function queue(int $sendEmails): void
     {
+        Factory::$application->method('get')->willReturnCallback(fn ($name, $default = null) => $name === 'mailonline' ? $this->mailonline : $default);
+
         // The log of the task, and the address of the site which the API of the forum reads.
         Factory::$application->method('getLanguage')->willReturn(Factory::$language);
         $_SERVER['HTTP_HOST'] ??= 'localhost';
@@ -173,6 +180,17 @@ class SendAloneTest extends LibraryTestCase
     {
         $this->assertSame([], $this->refused('[{"id":5,"email":"a@example.org","failed":' . (time() - 4 * 86400) . '}]'));
         $this->assertSame(1, $this->sent());
+    }
+
+    /**
+     * "Send Mail" of Joomla is off for days (the mail server moves): every e-mail was refused, and the whole queue was given up.
+     */
+    public function testNobodyIsGivenUpWhileJoomlaSendsNoMail(): void
+    {
+        $this->mailonline = 0;
+
+        $this->assertCount(1, $this->refused('[{"id":5,"email":"a@example.org","failed":' . (time() - 4 * 86400) . '}]'));
+        $this->assertSame(0, $this->sent());
     }
 
     public function testAnAddressWhichIsRefusedIsTriedAgain(): void

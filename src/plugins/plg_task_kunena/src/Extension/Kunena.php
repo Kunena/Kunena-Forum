@@ -431,7 +431,8 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
 
         // The forum sends no e-mail now ("Send E-mails to Users"): the queue waits, as the digests do. The option was read only when a post
         // was written, so what was in the queue (a copy of a live site) still went to the members.
-        if (!$config->sendEmails) {
+        // The same for "Send Mail" of Joomla: every recipient was refused then, and given up after three days (giveUp()).
+        if (!$config->sendEmails || !Factory::getApplication()->get('mailonline', 1)) {
             return Status::OK;
         }
 

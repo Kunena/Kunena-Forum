@@ -157,8 +157,10 @@
 				// "Remove avatar" for an avatar which was saved only: the task removes the avatar of the user, whatever its name,
 				// so the button of a refused upload (a file too large) deleted his current avatar, which the list no longer showed.
 				if (result.success === true) {
-					saved = [];
 					context.append(removeButton(userId(), file.name));
+					// This is his avatar now: for another one which is still on its way, and in place of the old one, which a refused one before it brought back.
+					saved.forEach((old) => { old.remove(); });
+					saved = [context];
 				} else {
 					files.append(...saved);
 				}

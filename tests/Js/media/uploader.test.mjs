@@ -293,6 +293,25 @@ test('the avatar of the user is back when the new one is lost, not when he remov
 	assert.equal(page.all('#files img').length, 0);
 });
 
+test('of two avatars on their way the one which is saved is shown, whichever is refused', async () => {
+	for (const good of [0, 1]) {
+		const page = await avatar({ server: (request) => (request.path === '/preload' ? { name: 'now.png', path: '/now.png' } : {}) });
+
+		page.fire(page.byId('fileupload'), 'change');
+		await settle();
+		page.byId('fileupload').files = [page.file('b.png', 'image/png')];
+		page.fire(page.byId('fileupload'), 'change');
+		await settle();
+
+		for (const number of [0, 1]) {
+			await page.sent[number].answer({ success: number === good, message: '' });
+		}
+
+		// The items with "Remove avatar".
+		assert.deepEqual(page.byId('files').children.filter((item) => item.querySelector('button')).map((item) => item.querySelector('span').textContent), [['me.png', 'b.png'][good]]);
+	}
+});
+
 test('Save waits for the last of two avatars', async () => {
 	const page = await avatar();
 

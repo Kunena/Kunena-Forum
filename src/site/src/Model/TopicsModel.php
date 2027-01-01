@@ -694,11 +694,11 @@ class TopicsModel extends KunenaModel
                         $latestCategory = false;
                     } else {
                         // Without the categories which were deleted: when the only chosen one was gone, the recent topics were empty for everybody. None
-                        // left: all of them, as without a choice.
+                        // left: all of them, as without a choice ("Hide": none is left out; with false it is every one).
                         $latestCategory = array_values(array_filter(
                             (array) $this->config->latestCategory,
                             static fn (mixed $id): bool => KunenaCategoryHelper::get((int) $id)->exists(),
-                        )) ?: false;
+                        )) ?: ($this->config->latestCategoryIn ? false : []);
                     }
 
                     $latestCategoryIn = $this->config->latestCategoryIn;

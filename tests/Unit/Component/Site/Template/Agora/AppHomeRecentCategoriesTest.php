@@ -26,7 +26,9 @@ class AppHomeRecentCategoriesTest extends UnitTestCase
     {
         $page = Files::read('src/site/template/agora/layoutsets/app/pages/category/list/default.php');
 
-        $this->assertStringContainsString('$recentCategories = array_values(array_filter((array) $config->latestCategory, static fn (mixed $id): bool => $id && KunenaCategoryHelper::get((int) $id)->exists())) ?: false;', $page);
+        $this->assertStringContainsString('$recentCategories = array_values(array_filter((array) $config->latestCategory, static fn (mixed $id): bool => $id && KunenaCategoryHelper::get((int) $id)->exists()))', $page);
+        // None left: all of them. With "Hide" that is an empty list: false is every category, and all of them were left out.
+        $this->assertStringContainsString('?: ($config->latestCategoryIn || empty($config->latestCategory[0]) ? false : []);', $page);
         $this->assertStringContainsString('$recentReverse    = !$config->latestCategoryIn;', $page);
         $this->assertSame(2, substr_count($page, 'KunenaTopicHelper::getLatestTopics($recentCategories, 0, '));
         $this->assertStringNotContainsString('KunenaTopicHelper::getLatestTopics(false, ', $page);

@@ -127,6 +127,17 @@ class TopicsModelLatestModuleTest extends ControllerTestCase
     {
         $this->assertSame([11, 12], $this->authors($this->model(['layout' => $layout, 'mode' => $mode, 'topics_categories_klatest' => $none])));
     }
+
+    /**
+     * "Hide categories" with only a deleted one: it hides nothing. It hid all of them.
+     */
+    public function testADeletedCategoryHidesNothing(): void
+    {
+        $this->setting(['latestCategory' => [99], 'latestCategoryIn' => 0]);
+
+        $this->assertSame([11, 12], $this->authors($this->model(['layout' => 'default', 'mode' => 'topics', 'topics_catselection_klatest' => -1])));
+    }
+
     /**
      * The only category of the global setting was deleted: nobody saw a topic any more. A category which is there still limits the list.
      */

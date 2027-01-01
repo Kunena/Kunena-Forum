@@ -90,8 +90,8 @@ abstract class KunenaCategoryHelper
         }
 
         // All the topics of the forum are counted: the numbers are kept until a topic or a post is added or removed, which changes the totals
-        // of the categories (any save of the forum empties them too).
-        $totals = md5(json_encode(array_map(static fn ($category): array => [(int) $category->numTopics, (int) $category->numPosts], (array) self::$_instances)));
+        // or the last post of the categories (any save of the forum empties them too).
+        $totals = md5(json_encode(array_map(static fn ($category): array => [(int) $category->numTopics, (int) $category->numPosts, (int) $category->last_post_id], (array) self::$_instances)));
 
         try {
             $cache = Factory::getContainer()->get(CacheControllerFactoryInterface::class)
@@ -114,11 +114,11 @@ abstract class KunenaCategoryHelper
     }
 
     /**
-     * Counts the topics and posts of each category in a language and for all languages.
+     * Counts the topics and posts of each category in a language and for all languages, and finds the topic with the newest post of them.
      *
      * @param   string  $language  The language.
      *
-     * @return  array  By category: topics, posts.
+     * @return  array  By category: topics, posts, last (the id of the topic), time (of its last post).
      *
      * @since   Kunena 8.0
      */
@@ -126,7 +126,10 @@ abstract class KunenaCategoryHelper
     {
         $db    = Factory::getContainer()->get('DatabaseDriver');
         $query = $db->createQuery()
-            ->select([$db->quoteName('category_id'), 'COUNT(*) AS ' . $db->quoteName('topics'), 'SUM(' . $db->quoteName('posts') . ') AS ' . $db->quoteName('posts')])
+            ->select([$db->quoteName('category_id'), 'COUNT(*) AS ' . $db->quoteName('topics'), 'SUM(' . $db->quoteName('posts') . ') AS ' . $db->quoteName('posts'),
+                'MAX(' . $db->quoteName('last_post_time') . ') AS ' . $db->quoteName('time'),
+                // The first id of the list (a long list is cut at its end).
+                'SUBSTRING_INDEX(GROUP_CONCAT(' . $db->quoteName('id') . ' ORDER BY ' . $db->quoteName('last_post_time') . ' DESC, ' . $db->quoteName('id') . " DESC), ',', 1) AS " . $db->quoteName('last')])
             ->from($db->quoteName('#__kunena_topics'))
             ->where($db->quoteName('hold') . ' = 0')
             ->where($db->quoteName('moved_id') . ' = 0')
@@ -134,7 +137,7 @@ abstract class KunenaCategoryHelper
             ->group($db->quoteName('category_id'));
 
         return array_map(
-            static fn (array $row): array => ['topics' => (int) $row['topics'], 'posts' => (int) $row['posts']],
+            static fn (array $row): array => array_map(intval(...), array_diff_key($row, ['category_id' => 0])),
             (array) $db->setQuery($query)->loadAssocList('category_id'),
         );
     }

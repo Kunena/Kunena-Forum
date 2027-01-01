@@ -118,8 +118,10 @@ class CategorySubscriptionsDisplay extends KunenaControllerDisplay
 
         foreach ($this->categories as $category) {
             // Get list of topics.
-            if ($category->last_topic_id) {
-                $topicIds[$category->last_topic_id] = $category->last_topic_id;
+            $last = $category->getShownLastTopicId();
+
+            if ($last !== 0) {
+                $topicIds[$last] = $last;
             }
         }
 

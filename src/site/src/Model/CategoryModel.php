@@ -152,11 +152,11 @@ class CategoryModel extends CategoriesModel
 
             foreach ($allsubcats as $subcat) {
                 if ($flat || isset($categories [0] [$subcat->parentid])) {
-                    $last = $subcat->getLastCategory();
+                    $last = $subcat->getLastCategory()->getShownLastTopicId();
 
-                    if ($last->last_topic_id) {
+                    if ($last !== 0) {
                         // Get list of topics
-                        $topiclist[$last->last_topic_id] = $last->last_topic_id;
+                        $topiclist[$last] = $last;
                     }
 
                     if ($this->config->listCatShowModerators) {

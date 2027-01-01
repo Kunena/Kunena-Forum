@@ -450,7 +450,8 @@ class TopicController extends KunenaController
         // A second send of the same post by the same poster within a minute is ignored (a double click). Only the text was compared:
         // another user who replied the same ("Thanks!") within the minute lost his reply. For a guest, also his name.
         $duplicatetimewindow = $dateNowUnix - 60;
-        $lastTopic           = $topic->getCategory()->getLastTopic();
+        // The last topic of the category itself, in any language: getLastTopic() is the one which the page shows.
+        $lastTopic           = KunenaTopicHelper::get((int) $topic->getCategory()->last_topic_id);
         $duplicate           = $lastTopic->subject == $topic->subject && $lastTopic->last_post_time >= $duplicatetimewindow
             && $lastTopic->category_id == $topic->category_id && $lastTopic->last_post_id == $topic->last_post_id
             && $lastTopic->id == $topic->id && $lastTopic->last_post_message == $message->message

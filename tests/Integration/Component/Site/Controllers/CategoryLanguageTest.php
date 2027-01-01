@@ -153,6 +153,35 @@ class CategoryLanguageTest extends ControllerTestCase
         $this->assertMatchesRegularExpression('/filterOutAuthors\([^\n]+\n[^\n]*\n\s*\$finder->filterByLanguage\(\);/', $source);
     }
     /**
+     * The last post of a category, beside the numbers of its topics: the newest topic is French, and an English page named it.
+     */
+    public function testTheLastTopicIsOfTheLanguageOfThePage(): void
+    {
+        $this->topic(1, self::CATEGORY, 'en-GB');
+        $this->topic(2, self::CATEGORY, '*');
+        $this->topic(3, self::CATEGORY, 'fr-FR');
+        $this->topic(4, self::OTHER_CATEGORY, 'fr-FR');
+
+        foreach ([self::CATEGORY => 3, self::OTHER_CATEGORY => 4] as $category => $last) {
+            $this->getDBDriver()->setQuery("UPDATE #__kunena_categories c, #__kunena_topics t SET c.last_topic_id = t.id, c.last_post_id = t.last_post_id, c.last_post_time = t.last_post_time, c.numTopics = 1, c.numPosts = 1 WHERE c.id = $category AND t.id = $last")->execute();
+        }
+
+        $seen = [];
+
+        foreach (['en-GB', 'nl-NL', 'fr-FR'] as $tag) {
+            $this->on($tag, 11, static function () use (&$seen, $tag): void {
+                $seen[$tag] = array_map(static fn (int $id): int => (int) KunenaCategoryHelper::get($id)->getLastTopic()->id, [self::SECTION, self::CATEGORY, self::OTHER_CATEGORY]);
+            });
+        }
+
+        $this->assertSame(['en-GB' => [2, 2, 0], 'nl-NL' => [2, 2, 0], 'fr-FR' => [4, 3, 4]], $seen);
+        // The lists of all languages, and a site with one language: the last topic of the category.
+        $this->on('en-GB', 11, static function () use (&$seen): void {
+            $seen = (int) KunenaCategoryHelper::get(self::SECTION)->getLastTopic()->id;
+        }, ['flang' => 'all']);
+        $this->assertSame(4, $seen);
+    }
+    /**
      * The "moved" link left by a move into a category of one language.
      */
     public function testTheLinkOfAMovedTopicIsShownWhereItOpens(): void

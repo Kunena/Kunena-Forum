@@ -1160,8 +1160,8 @@ class KunenaCategory extends KunenaDatabaseObject
             // A child where the users see only their own topics, and the newest topic is of somebody else: it is not shown (getLastTopic()), and
             // this category had "No topics" in the place of its own last post.
             if (
-                $lastCategory->last_post_time && $this->_lastcat->last_post_time < $lastCategory->last_post_time
-                && (!$lastCategory->params->get('ownTopicsOnly') || KunenaTopicHelper::get($lastCategory->last_topic_id)->isAuthorised('read'))
+                $lastCategory->shownLastPostTime() && $this->_lastcat->shownLastPostTime() < $lastCategory->shownLastPostTime()
+                && (!$lastCategory->params->get('ownTopicsOnly') || KunenaTopicHelper::get($lastCategory->getShownLastTopicId())->isAuthorised('read'))
             ) {
                 $this->_lastcat = $lastCategory;
             }
@@ -1933,12 +1933,39 @@ class KunenaCategory extends KunenaDatabaseObject
     }
 
     /**
+     * The topic with the newest post of this category (without its children) which the lists of the page show: on a multilingual site the one of
+     * the language of the page or of all languages. The index had the French subject beside the number of the English topics.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function getShownLastTopicId(): int
+    {
+        $counts = KunenaCategoryHelper::getLanguageCounts();
+
+        return $counts === null ? (int) $this->last_topic_id : $counts[$this->id]['last'] ?? 0;
+    }
+
+    /**
+     * The time of the last post of that topic.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    private function shownLastPostTime(): int
+    {
+        $counts = KunenaCategoryHelper::getLanguageCounts();
+
+        return $counts === null ? (int) $this->last_post_time : $counts[$this->id]['time'] ?? 0;
+    }
+
+    /**
      * @since   Kunena 6.0
      * @throws  Exception
      */
     public function getLastTopic(): KunenaTopic
     {
-        $topic = KunenaTopicHelper::get($this->getLastCategory()->last_topic_id);
+        $topic = KunenaTopicHelper::get($this->getLastCategory()->getShownLastTopicId());
 
         // The last topic is shown only to those who may read it: a category where the users only see their own topics, or a
         // last topic which is not in a category the user may see.

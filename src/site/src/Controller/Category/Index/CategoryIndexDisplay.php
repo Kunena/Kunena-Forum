@@ -271,10 +271,10 @@ class CategoryIndexDisplay extends KunenaControllerDisplay
             }
 
             // Get list of topics.
-            $last = $category->getLastCategory();
+            $last = $category->getLastCategory()->getShownLastTopicId();
 
-            if ($last->last_topic_id) {
-                $topicIds[$last->last_topic_id] = $last->last_topic_id;
+            if ($last !== 0) {
+                $topicIds[$last] = $last;
             }
 
             $this->categories[$category->parentid][] = $category;

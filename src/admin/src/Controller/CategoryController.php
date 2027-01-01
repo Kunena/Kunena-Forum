@@ -252,8 +252,9 @@ class CategoryController extends KunenaController
 
             $this->setRedirect(KunenaRoute::_($this->baseurl, false));
             // The groups which may post and reply first: without them the form came back with all the members in both.
+            // A category which was deleted meanwhile has no form: the form of a new one.
             $this->refused = [
-                'id'     => max(0, $this->input->post->getInt('catid', 0)),
+                'id'     => $edited->exists() ? (int) $edited->id : 0,
                 'name'   => '',
                 'params' => $this->input->get("params-{$accesstype}", [], 'array') + $this->input->get('params', [], 'array'),
                 'access' => $this->input->getInt("access-{$accesstype}", 1),

@@ -41,7 +41,7 @@ $rank         = $this->profile->exists() && $this->config->showUserStats ? (stri
 <div class="agora-chat message<?php echo $own ? ' agora-chat-own' : ''; ?>">
     <div class="agora-chat-avatar">
         <?php if ($avatar) : ?>
-            <?php echo $this->profile->getLink($avatar, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $this->profile->getName()), '', '', null, $this->category->id); ?>
+            <?php echo $this->profile->getLink($avatar, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $this->profile->getName()), '', '', null, $this->category->id, $this->config->avatarEdit); ?>
         <?php endif; ?>
     </div>
     <div class="agora-chat-bubble message-<?php echo $this->message->getState(); ?>">

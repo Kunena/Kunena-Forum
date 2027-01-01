@@ -69,7 +69,7 @@ if (!empty($this->spacing)) : ?>
         <article class="agora-card<?php echo $topic->unread ? ' topic-item-unread' : ''; ?>">
             <header class="agora-card-head">
                 <?php if ($avatar) : ?>
-                    <span class="agora-card-avatar"><?php echo $starter->getLink($avatar, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $starter->getName()), '', '', null, $category->id); ?></span>
+                    <span class="agora-card-avatar"><?php echo $starter->getLink($avatar, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $starter->getName()), '', '', null, $category->id, $config->avatarEdit); ?></span>
                 <?php endif; ?>
                 <span class="agora-card-who">
                     <?php echo $topic->getAuthor()->getLink(null, Text::sprintf('COM_KUNENA_VIEW_USER_LINK_TITLE', $starter->getName()), '', '', $tooltips, $category->id); ?>

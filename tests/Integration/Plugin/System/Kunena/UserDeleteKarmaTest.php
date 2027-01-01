@@ -243,6 +243,35 @@ class UserDeleteKarmaTest extends IntegrationTestCase implements DBTestInterface
     }
 
     /**
+     * The notifications which wait have the names and the addresses of their recipients: his stayed in them.
+     */
+    public function testTheWaitingNotificationsDoNotNameHimAnyMore(): void
+    {
+        foreach ([1 => self::USER, 2 => '"' . self::USER . '"', 3 => self::USER . '1'] as $id => $user) {
+            $this->insertRow('#__kunena_notifications_mailsqueue', [
+                'id'           => $id, 'subject' => 'Topic', 'messageId' => 5, 'url' => '', 'categoryName' => '', 'once' => '0', 'sentusers' => '[]', 'send' => 0,
+                'emailListJson' => '[{"id":' . $user . ',"email":"his@example.org"},{"id":7,"email":"other@example.org"}]',
+            ]);
+        }
+
+        $plugin = (new ReflectionClass(Kunena::class))->newInstanceWithoutConstructor();
+        $plugin->setDatabase($this->getDBDriver());
+
+        $event = $this->createStub(AfterDeleteEvent::class);
+        $event->method('getDeletingResult')->willReturn(true);
+        $event->method('getUser')->willReturn(['id' => self::USER]);
+
+        $plugin->onUserAfterDelete($event);
+
+        $lists = array_column($this->fetchAll('SELECT id, emailListJson FROM #__kunena_notifications_mailsqueue ORDER BY id'), 'emailListJson', 'id');
+
+        $this->assertSame('[{"id":7,"email":"other@example.org"}]', $lists[1]);
+        $this->assertSame($lists[1], $lists[2]);
+        // Somebody else, whose number begins with his.
+        $this->assertStringContainsString('his@example.org', $lists[3]);
+    }
+
+    /**
      * Also while the forum is disabled: nothing removed his data afterwards.
      */
     public function testTheDataGoesWhileTheForumIsDisabled(): void

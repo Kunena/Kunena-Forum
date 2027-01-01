@@ -32,6 +32,7 @@ use Joomla\Database\ParameterType;
 use Joomla\Event\SubscriberInterface;
 use Kunena\Forum\Libraries\Cache\KunenaCacheHelper;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
+use Kunena\Forum\Libraries\Email\KunenaMailQueue;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReporters;
 use Kunena\Forum\Libraries\Forum\Message\Thankyou\KunenaMessageThankyouHelper;
 use Kunena\Forum\Libraries\Forum\Topic\Poll\KunenaPollHelper;
@@ -291,6 +292,9 @@ class Kunena extends PrivacyPlugin implements SubscriberInterface, DatabaseAware
         KunenaPollHelper::takeOffVotesOf((int) $user->id);
         KunenaHelper::deleteUserData('#__kunena_polls_users', 'userid', $user->id);
         KunenaHelper::deleteUserData('#__kunena_private_user_map', 'user_id', $user->id);
+
+        // His name and his address in the notifications which are still to be sent.
+        KunenaMailQueue::forget((int) $user->id);
 
         // His id in the lists of who reported a message (plugin Kunena - Reports) stayed.
         KunenaMessageReporters::forget((int) $user->id);

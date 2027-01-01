@@ -35,6 +35,7 @@ use Joomla\Registry\Registry;
 use Joomla\Utilities\IpHelper;
 use Kunena\Forum\Libraries\Cache\KunenaLayoutCache;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
+use Kunena\Forum\Libraries\Email\KunenaMailQueue;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\KunenaForum;
 use Kunena\Forum\Libraries\Forum\Message\KunenaMessageReporters;
@@ -333,6 +334,9 @@ class Kunena extends CMSPlugin implements SubscriberInterface, DatabaseAwareInte
         }
 
         KunenaRateHelper::recountTopics($rated);
+
+        // His name and his address in the notifications which are still to be sent.
+        KunenaMailQueue::forget($userid);
 
         // His id in the lists of who reported a message (plugin Kunena - Reports) stayed.
         KunenaMessageReporters::forget($userid);

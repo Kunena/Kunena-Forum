@@ -470,19 +470,19 @@ class KunenaCategory extends KunenaDatabaseObject
     protected mixed $_channels = false;
 
     /**
-     * @var     boolean
+     * @var     int|false
      * @since   Kunena 6.0
      */
     protected mixed $_topics = false;
 
     /**
-     * @var     boolean
+     * @var     int|false
      * @since   Kunena 6.0
      */
     protected mixed $_posts = false;
 
     /**
-     * @var     boolean
+     * @var     KunenaCategory|false
      * @since   Kunena 6.0
      */
     protected mixed $_lastcat = false;
@@ -1717,7 +1717,7 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   int  $number     Number to be formated
      * @param   int  $precision  Significant digits for output
      *
-     * @return  string
+     * @return  float|int|string
      *
      * @since   Kunena 6.0
      */
@@ -1996,7 +1996,7 @@ class KunenaCategory extends KunenaDatabaseObject
         $catid    = $this->id ? "&catid={$this->id}" : '';
         $token    = '&' . Session::getFormToken() . '=1';
 
-        return KunenaRoute::_("index.php?option=com_kunena&view=category&task=markread{$catid}{$children}{$token}", $xhtml);
+        return (string) KunenaRoute::_("index.php?option=com_kunena&view=category&task=markread{$catid}{$children}{$token}", $xhtml);
     }
 
     /**
@@ -2083,7 +2083,7 @@ class KunenaCategory extends KunenaDatabaseObject
     /**
      * @param   bool  $xhtml  xhtml
      *
-     * @return  boolean|null
+     * @return  bool|string|null
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -2175,7 +2175,7 @@ class KunenaCategory extends KunenaDatabaseObject
      *
      * @param   bool|string  $xhtml  xhtml
      *
-     * @return  boolean|void
+     * @return  bool|string|void
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -2334,7 +2334,7 @@ class KunenaCategory extends KunenaDatabaseObject
      * @param   mixed  $category  Fake category (or null).
      * @param   bool   $xhtml     True if URL needs to be escaped for XHTML.
      *
-     * @return  string
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      * @throws  Exception

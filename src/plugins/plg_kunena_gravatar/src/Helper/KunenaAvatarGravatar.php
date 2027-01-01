@@ -41,7 +41,7 @@ class KunenaAvatarGravatar extends KunenaAvatar
      */
     public function getEditURL(): string
     {
-        return KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit');
+        return (string) KunenaRoute::_('index.php?option=com_kunena&view=user&layout=edit');
     }
 
     /**

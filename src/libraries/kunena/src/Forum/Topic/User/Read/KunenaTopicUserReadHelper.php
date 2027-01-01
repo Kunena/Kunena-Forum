@@ -31,7 +31,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 abstract class KunenaTopicUserReadHelper
 {
     /**
-     * @var     array| KunenaRead[]
+     * @var     array<KunenaRead[]>
      * @since   Kunena 6.0
      */
     protected static mixed $_instances = [];

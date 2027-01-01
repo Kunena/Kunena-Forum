@@ -621,7 +621,7 @@ class SearchModel extends KunenaModel
      * @param   string  $params      params
      * @param   bool    $xhtml       xhtml
      *
-     * @return  boolean
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      *

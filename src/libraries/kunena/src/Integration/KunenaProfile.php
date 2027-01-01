@@ -136,10 +136,10 @@ class KunenaProfile
         $my     = Factory::getApplication()->getIdentity();
 
         if ($config->statsLinkAllowed == 0 && $my->id == 0) {
-            return false;
+            return '';
         }
 
-        return KunenaRoute::_('index.php?option=com_kunena&view=statistics' . $action, $xhtml);
+        return (string) KunenaRoute::_('index.php?option=com_kunena&view=statistics' . $action, $xhtml);
     }
 
     /**

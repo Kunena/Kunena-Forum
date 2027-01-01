@@ -276,7 +276,7 @@ class KunenaTemplate
     protected mixed $map = null;
 
     /**
-     * @var     string
+     * @var     bool|null
      * @since   Kunena 6.0
      */
     protected mixed $hmvc = null;

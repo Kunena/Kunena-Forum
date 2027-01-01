@@ -23,6 +23,7 @@ use Joomla\CMS\Cache\CacheControllerFactoryInterface;
 use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Multilanguage;
+use Joomla\CMS\Menu\AbstractMenu;
 use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Session\Session;
@@ -98,7 +99,7 @@ abstract class KunenaRoute
     public static mixed $config = false;
 
     /**
-     * @var     boolean
+     * @var     AbstractMenu|false
      * @since   Kunena 6.0
      */
     public static mixed $menus = false;
@@ -516,7 +517,7 @@ abstract class KunenaRoute
     /**
      * @param   bool  $object  object
      *
-     * @return  boolean|Uri|null|string
+     * @return  bool|Uri|array|null|string
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -614,7 +615,7 @@ abstract class KunenaRoute
      * @param   KunenaCategory  $category  category
      * @param   bool            $xhtml     xhtml
      *
-     * @return  boolean
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -700,7 +701,7 @@ abstract class KunenaRoute
      * @param   ?KunenaTopic         $topic     topic
      * @param   ?KunenaCategory      $category  category
      *
-     * @return  string   The address of the message (the page of the topic with its anchor).
+     * @return  bool|string   The address of the message (the page of the topic with its anchor).
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -815,7 +816,7 @@ abstract class KunenaRoute
      * @param   ?KunenaCategory       $category  category
      * @param   int                   $Itemid    itemid
      *
-     * @return  boolean
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      * @throws Exception
@@ -833,7 +834,7 @@ abstract class KunenaRoute
      * @param   KunenaUser  $user   user
      * @param   bool        $xhtml  xhtml
      *
-     * @return  boolean
+     * @return  bool|string
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -1047,7 +1048,7 @@ abstract class KunenaRoute
      * @param   Uri   $uri     uri
      * @param   bool  $object  object
      *
-     * @return  Uri|string
+     * @return  Uri|bool|string|null
      *
      * @since   Kunena 6.0
      * @throws  Exception

@@ -219,7 +219,7 @@ class CategoryIndex extends KunenaLayout
      * @param   int  $categoryId  The category Id
      * @param   int  $numTopics   The number of topics
      *
-     * @return  string|void
+     * @return  bool|string|void
      *
      * @throws  Exception
      * @since   Kunena 6.0

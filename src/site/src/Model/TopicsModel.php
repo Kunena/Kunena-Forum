@@ -71,7 +71,7 @@ class TopicsModel extends KunenaModel
     protected mixed $actionMove = false;
 
     /**
-     * @return  boolean
+     * @return  array|bool
      *
      * @since   Kunena 6.0
      *
@@ -227,7 +227,7 @@ class TopicsModel extends KunenaModel
     }
 
     /**
-     * @return  boolean
+     * @return  array|bool
      *
      * @since   Kunena 6.0
      *

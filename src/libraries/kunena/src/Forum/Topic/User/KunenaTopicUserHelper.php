@@ -32,7 +32,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 abstract class KunenaTopicUserHelper
 {
     /**
-     * @var     array|KunenaTopicUser[]
+     * @var     array<KunenaTopicUser[]>
      * @since   Kunena 6.0
      */
     protected static mixed $_instances = [];

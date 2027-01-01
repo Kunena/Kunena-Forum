@@ -55,7 +55,7 @@ use stdClass;
  * @property int    $userid
  * @property int    $status
  * @property string $status_text
- * @property int    $view
+ * @property string $view
  * @property string $signature
  * @property int    $moderator
  * @property int    $banned
@@ -116,7 +116,7 @@ class KunenaUser
     public mixed $status_text = null;
 
     /**
-     * @var     integer
+     * @var     string
      * @since   Kunena 6.0
      */
     public mixed $view = null;
@@ -1127,7 +1127,7 @@ class KunenaUser
      * @param   string     $type     Possible values: 'title' | 'image' | false (for object).
      * @param   bool|null  $special  True if special only, false if post count, otherwise combined.
      *
-     * @return  stdClass|string|void
+     * @return  stdClass|int|string|void
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1666,7 +1666,7 @@ class KunenaUser
      * @param   bool         $xhtml  xhtml
      * @param   string|null  $task   task
      *
-     * @return  boolean|void
+     * @return  bool|string
      *
      * @throws  Exception
      * @since   Kunena 6.0

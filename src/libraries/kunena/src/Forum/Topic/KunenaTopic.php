@@ -1282,7 +1282,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   bool            $xhtml     xhtml
      * @param   string          $action    action
      *
-     * @return  boolean
+     * @return  bool|string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1389,7 +1389,7 @@ class KunenaTopic extends KunenaDatabaseObject
      */
     public function getReviewCount(): int
     {
-        return KunenaRateHelper::getCount($this->id);
+        return (int) KunenaRateHelper::getCount($this->id);
     }
 
     /**
@@ -1584,7 +1584,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   KunenaMessage|null  $action    action
      * @param   int                 $itemid    itemid
      *
-     * @return  boolean
+     * @return  bool|string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -3186,7 +3186,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   KunenaUser|null  $user    user
      * @param   bool             $throw   throw
      *
-     * @return  boolean
+     * @return  KunenaExceptionAuthorise|bool
      *
      * @throws Exception
      * @since   Kunena 4.0

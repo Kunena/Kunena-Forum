@@ -70,7 +70,7 @@ class KunenaPrivateInbox extends KunenaPrivate
     }
 
     /**
-     * @return  string
+     * @return  bool|string
      *
      * @since   Kunena 8.0
      */
@@ -92,7 +92,7 @@ class KunenaPrivateInbox extends KunenaPrivate
             return '';
         }
 
-        return KunenaRoute::_('index.php?option=com_kunena&view=inbox&inboxto=' . $userid);
+        return (string) KunenaRoute::_('index.php?option=com_kunena&view=inbox&inboxto=' . $userid);
     }
 
     /**

@@ -87,6 +87,46 @@ class UserControllerBanTwiceTest extends ControllerTestCase
         $this->assertContains(['COM_KUNENA_USER_UNBANNED_DONE', 'success'], $this->messages);
     }
 
+    /**
+     * The form of the profile was opened before another moderator banned the user for the whole site: it changed that ban.
+     */
+    public function testAFormOfANewBanDoesNotChangeTheBanOfAnother(): void
+    {
+        $this->moderatorAndMember();
+        $this->insertRow('#__kunena_users_banned', ['id' => 7, 'userid' => self::MEMBER, 'blocked' => 1, 'expiration' => '9999-12-31 23:59:59', 'reason_public' => 'Spam',
+            'created_by' => 10, 'created_time' => '2026-01-01 00:00:00', 'comments' => '[]', 'params' => '[]']);
+
+        $this->runTask('ban', self::ADMIN, ['userid' => self::MEMBER, 'banid' => 0, 'banlevel' => 0, 'expiration' => '2099-01-01 00:00:00', 'reason_public' => 'Rude'], 'post', 'site');
+
+        $this->assertSame([['7', '1', 'Spam']], array_map(static fn (array $ban): array => array_map(strval(...), array_values($ban)), $this->fetchAll('SELECT id, blocked, reason_public FROM #__kunena_users_banned')));
+        $this->assertContains(['COM_KUNENA_USER_BAN_ALREADY', 'warning'], $this->messages);
+
+        // The form which shows this ban changes it.
+        $this->runTask('ban', self::ADMIN, ['userid' => self::MEMBER, 'banid' => 7, 'banlevel' => 1, 'expiration' => '9999-12-31 23:59:59', 'reason_public' => 'Rude'], 'post', 'site');
+        $this->assertSame('Rude', $this->fetchAll('SELECT reason_public FROM #__kunena_users_banned')[0]['reason_public']);
+    }
+
+    /**
+     * The form of a ban was opened before the ban was lifted: a changed reason banned the user again.
+     */
+    public function testAFormOfABanWhichIsGoneDoesNotBanAgain(): void
+    {
+        $this->moderatorAndMember();
+
+        $this->runTask('ban', self::ADMIN, ['userid' => self::MEMBER, 'banid' => 7, 'banlevel' => 0, 'expiration' => '9999-12-31 23:59:59', 'reason_public' => 'Spam'], 'post', 'site');
+
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_users_banned WHERE userid = ' . self::MEMBER));
+        $this->assertContains(['COM_KUNENA_USER_UNBANNED_DONE', 'warning'], $this->messages);
+    }
+
+    /**
+     * The task reads the field only when the form has it.
+     */
+    public function testTheFormSaysWhichBanItShows(): void
+    {
+        $this->assertStringContainsString('name="banid"', (string) file_get_contents(\dirname(__DIR__, 5) . '/src/site/template/aurelia/layouts/user/ban/form/default.php'));
+    }
+
     private function moderatorAndMember(): void
     {
         \defined('KPATH_SITE') || \define('KPATH_SITE', JPATH_ROOT . '/components/com_kunena');

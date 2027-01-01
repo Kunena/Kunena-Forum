@@ -30,6 +30,8 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
       id="kform-ban" name="kformban" method="post">
     <input type="hidden" name="task" value="ban"/>
     <input type="hidden" name="userid" value="<?php echo (int) $this->profile->userid; ?>"/>
+    <?php // The ban which this form shows (0 for a new one): the task changes no other one. ?>
+    <input type="hidden" name="banid" value="<?php echo $this->banInfo->isEnabled() ? (int) $this->banInfo->id : 0; ?>"/>
     <?php echo HTMLHelper::_('form.token'); ?>
 
     <table class="table table-bordered table-striped table-hover">

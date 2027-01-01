@@ -1031,6 +1031,18 @@ class UserController extends KunenaController
             return;
         }
 
+        // The form of the profile says which ban it shows (0 for a new one). From a page opened before another moderator banned the user,
+        // "New ban" changed that ban: a block of the whole site became a ban of a day, and the account was open again. From one opened before
+        // the ban was lifted, a changed reason banned the user again.
+        $active = $ban->id && $ban->isEnabled() ? (int) $ban->id : 0;
+
+        if ($this->app->getInput()->getInt('banid', $active) !== $active) {
+            $this->app->enqueueMessage(Text::_($active ? 'COM_KUNENA_USER_BAN_ALREADY' : 'COM_KUNENA_USER_UNBANNED_DONE'), 'warning');
+            $this->setRedirect($user->getUrl(false));
+
+            return;
+        }
+
         // Whether the user was banned before this change (for the mail below).
         $wasBanned = $ban->id && $ban->isEnabled();
 

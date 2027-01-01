@@ -70,6 +70,14 @@ class KunenaSubscriberAddressesTest extends UnitTestCase
     /**
      * A DNS which does not answer says nothing about the domain: every subscriber was listed as "has no mail server".
      */
+    /**
+     * Name servers which do not answer held the page for minutes. (The lookups need the network: the code is read.)
+     */
+    public function testTheLookupsHaveATimeLimit(): void
+    {
+        $this->assertStringContainsString('self::DOMAIN_LIMIT || time() >= $until) {', Files::read('src/libraries/kunena/src/Tools/KunenaSubscriberAddresses.php'));
+    }
+
     public function testADnsWhichDoesNotAnswerIsNoMissingMailServer(): void
     {
         $this->assertTrue(A::hasMail(static fn (int $type): array|false => $type === DNS_A ? [['ip' => '192.0.2.1']] : false));

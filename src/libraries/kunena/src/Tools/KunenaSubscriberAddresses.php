@@ -56,6 +56,13 @@ class KunenaSubscriberAddresses
     public const DOMAIN_LIMIT = 200;
 
     /**
+     * No domain is looked up any more after this many seconds.
+     *
+     * @since   Kunena 8.0
+     */
+    private const int TIME_LIMIT = 20;
+
+    /**
      * Typing errors in the names of big providers: wrong => right.
      *
      * @since   Kunena 8.0
@@ -178,10 +185,12 @@ class KunenaSubscriberAddresses
         $domains = [];
         $items   = [];
 
-        // A domain is looked up once; after the limit, the others are not looked up in this run.
-        $hasMail = static function (string $domain) use (&$domains): ?bool {
+        $until   = time() + self::TIME_LIMIT;
+
+        // A domain is looked up once; after the limit (a few name servers which do not answer held the page for minutes), the others are not looked up in this run.
+        $hasMail = static function (string $domain) use (&$domains, $until): ?bool {
             if (!\array_key_exists($domain, $domains)) {
-                if (\count($domains) >= self::DOMAIN_LIMIT) {
+                if (\count($domains) >= self::DOMAIN_LIMIT || time() >= $until) {
                     return null;
                 }
 

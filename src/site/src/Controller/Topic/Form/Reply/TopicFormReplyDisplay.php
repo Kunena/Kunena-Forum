@@ -177,7 +177,7 @@ class TopicFormReplyDisplay extends KunenaControllerDisplay
         unset($saved['_topic']);
 
         if ($this->config->readOnly) {
-            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 401);
         }
 
         $doc = $this->app->getDocument();

@@ -116,7 +116,7 @@ class TopicModerateDisplay extends KunenaControllerDisplay
         }
 
         if ($this->config->readOnly) {
-            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 401);
         }
 
         $this->category = $this->topic->getCategory();

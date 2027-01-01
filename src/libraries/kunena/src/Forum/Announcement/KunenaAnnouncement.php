@@ -235,11 +235,11 @@ class KunenaAnnouncement extends KunenaDatabaseObject
             case 'id':
                 return \intval($this->id);
             case 'title':
-                return KunenaParser::parseText($this->title, '', 'announcement_title');
+                return KunenaParser::parseText($this->title, 0, 'announcement_title');
             case 'sdescription':
-                return KunenaParser::parseBBCode($this->sdescription, '', '', '', 'announcement_sdescription');
+                return KunenaParser::parseBBCode($this->sdescription, null, 0, '', 'announcement_sdescription');
             case 'description':
-                return KunenaParser::parseBBCode($this->description, '', '', '', 'announcement_description');
+                return KunenaParser::parseBBCode($this->description, null, 0, '', 'announcement_description');
             case 'created_by':
                 return $this->getAuthor()->getLink();
             case 'publish_up':

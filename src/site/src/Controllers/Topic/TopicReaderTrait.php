@@ -443,7 +443,7 @@ trait TopicReaderTrait
         }
 
         try {
-            if (!$topic->favorite(1)) {
+            if (!$topic->favorite(true)) {
                 throw new Exception(Text::_('COM_KUNENA_POST_NO_FAVORITED_TOPIC'));
             }
 
@@ -487,7 +487,7 @@ trait TopicReaderTrait
         }
 
         try {
-            if (!$topic->favorite(0)) {
+            if (!$topic->favorite(false)) {
                 throw new Exception(Text::_('COM_KUNENA_POST_NO_UNFAVORITED_TOPIC'));
             }
 

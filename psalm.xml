@@ -43,12 +43,33 @@
     <issueHandlers>
         <!-- Level 6 reports these too, most of them because of a wrong type in a docblock. To be fixed one by one: take one out, fix
              what Psalm finds. -->
-        <InvalidArgument errorLevel="suppress" />
         <InvalidArrayAccess errorLevel="suppress" />
         <InvalidMethodCall errorLevel="suppress" />
         <InvalidPropertyAssignmentValue errorLevel="suppress" />
         <InvalidPropertyFetch errorLevel="suppress" />
         <UndefinedMethod errorLevel="suppress" />
+
+        <!-- These methods of Joomla take more than their docblocks say: a number (or a boolean) where a text is written, the list of
+             ids where one id is. -->
+        <InvalidArgument>
+            <errorLevel type="suppress">
+                <referencedFunction name="Joomla\Database\DatabaseDriver::quote" />
+                <referencedFunction name="Joomla\Database\DatabaseInterface::quote" />
+                <referencedFunction name="Joomla\CMS\Application\CMSWebApplicationInterface::setHeader" />
+                <referencedFunction name="Joomla\CMS\Date\Date::__construct" />
+                <referencedFunction name="Joomla\CMS\Language\Text::plural" />
+                <referencedFunction name="Joomla\CMS\Language\Text::sprintf" />
+                <referencedFunction name="Joomla\CMS\Pagination\PaginationObject::__construct" />
+                <referencedFunction name="Joomla\CMS\Uri\Uri::setVar" />
+                <referencedFunction name="Joomla\Component\Finder\Administrator\Indexer\Result::addInstruction" />
+                <referencedFunction name="Joomla\Component\Plugins\Administrator\Model\PluginModel::reorder" />
+                <referencedFunction name="Joomla\Component\Plugins\Administrator\Model\PluginModel::saveorder" />
+                <referencedFunction name="Kunena\Forum\Administrator\Model\LogsModel::getUserStateFromRequest" />
+                <referencedFunction name="Kunena\Forum\Libraries\Date\KunenaDate::__construct" />
+                <referencedFunction name="Kunena\Forum\Plugin\Finder\Kunena\Extension\Kunena::getUrl" />
+                <referencedFunction name="Kunena\Forum\Plugin\Finder\Kunena\Extension\Kunena::remove" />
+            </errorLevel>
+        </InvalidArgument>
 
         <!-- The #[\Override] attribute of PHP 8.3 on every method which overrides one: a convention, not an error. -->
         <MissingOverrideAttribute errorLevel="suppress" />

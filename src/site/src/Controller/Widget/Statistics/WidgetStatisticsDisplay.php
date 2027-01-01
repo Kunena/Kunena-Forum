@@ -116,7 +116,7 @@ class WidgetStatisticsDisplay extends KunenaControllerDisplay
         $this->config = KunenaConfig::getInstance();
 
         if (!$this->config->showStats) {
-            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '404');
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 404);
         }
 
         $statistics = KunenaStatistics::getInstance();

@@ -105,7 +105,7 @@ class KunenaSchemaUpdate
     public static function statusOnSite(): array
     {
         $db      = Factory::getContainer()->get('DatabaseDriver');
-        $all     = (array) glob(self::folderOnSite() . '/*.sql');
+        $all     = glob(self::folderOnSite() . '/*.sql') ?: [];
         $current = self::currentOnSite();
         $files   = self::filesFrom($all, $current);
         $status  = ['current' => $current, 'latest' => self::latest($all), 'files' => array_map(basename(...), $files), 'pending' => [], 'applied' => 0, 'skipped' => 0, 'items' => []];

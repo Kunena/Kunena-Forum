@@ -1045,8 +1045,8 @@ abstract class KunenaRoute
     }
 
     /**
-     * @param   Uri   $uri     uri
-     * @param   bool  $object  object
+     * @param   Uri|string|null  $uri     uri
+     * @param   bool             $object  object
      *
      * @return  Uri|bool|string|null
      *

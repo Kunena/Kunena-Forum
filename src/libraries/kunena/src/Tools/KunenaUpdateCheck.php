@@ -272,7 +272,7 @@ class KunenaUpdateCheck
      */
     private static function schemaCheck($db): array
     {
-        $latest = self::latestSchema((array) glob(JPATH_ADMINISTRATOR . '/components/com_kunena/sql/updates/mysql/*.sql'));
+        $latest = self::latestSchema(glob(JPATH_ADMINISTRATOR . '/components/com_kunena/sql/updates/mysql/*.sql') ?: []);
 
         try {
             $query = $db->createQuery()

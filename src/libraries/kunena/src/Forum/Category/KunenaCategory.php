@@ -1698,11 +1698,11 @@ class KunenaCategory extends KunenaDatabaseObject
     {
         return match ($field) {
             'id'            => \intval($this->id),
-            'name'          => KunenaParser::parseText((string) $this->name, '', 'category_name'),
-            'icon'          => KunenaParser::parseText((string) $this->name, '', 'category_icon'),
-            'description'   => KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_description'),
-            'topictemplate' => KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', 'category_topictemplate'),
-            'headerdesc'    => KunenaParser::parseBBCode((string) $this->{$field}, '', '', '', $this->isSection() ? 'section_headerdesc' : 'category_headerdesc'),
+            'name'          => KunenaParser::parseText((string) $this->name, 0, 'category_name'),
+            'icon'          => KunenaParser::parseText((string) $this->name, 0, 'category_icon'),
+            'description'   => KunenaParser::parseBBCode((string) $this->{$field}, null, 0, '', 'category_description'),
+            'topictemplate' => KunenaParser::parseBBCode((string) $this->{$field}, null, 0, '', 'category_topictemplate'),
+            'headerdesc'    => KunenaParser::parseBBCode((string) $this->{$field}, null, 0, '', $this->isSection() ? 'section_headerdesc' : 'category_headerdesc'),
             default         => '',
         };
     }

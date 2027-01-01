@@ -146,13 +146,13 @@ class UserController extends KunenaController
             if (!empty($url)) {
                 $this->setRedirect($url);
 
-                throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');
+                throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 401);
             }
         }
 
         if ($layout == 'list') {
             if (!KunenaFactory::getConfig()->userlistAllowed && $this->app->getIdentity()->guest) {
-                throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');
+                throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 401);
             }
         }
 

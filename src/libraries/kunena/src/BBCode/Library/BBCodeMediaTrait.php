@@ -557,7 +557,7 @@ trait BBCodeMediaTrait
             $headers = ['X-EBAY-API-IAF-TOKEN' => $token, 'X-EBAY-API-CALL-NAME' => 'GetSingleItem', 'X-EBAY-API-VERSION' => 1157];
 
             $response = $http->get('https://open.api.ebay.com/shopping?callname=GetSingleItem&siteid=0&responseencoding=JSON&ItemID='
-                . $ItemID . '&trackingid=' . $config->ebayAffiliateId . '&trackingpartnercode=9', $headers, '10');
+                . $ItemID . '&trackingid=' . $config->ebayAffiliateId . '&trackingpartnercode=9', $headers, 10);
 
             if ($response->getStatusCode() == '200') {
                 $responseItem = json_decode((string) $response->getBody());
@@ -684,7 +684,7 @@ trait BBCodeMediaTrait
             ];
 
             $data     = "grant_type=client_credentials";
-            $response = $http->post($url, $data, $headers, '10');
+            $response = $http->post($url, $data, $headers, 10);
 
             if ($response->getStatusCode() == 200) {
                 $this->token = (string) (json_decode((string) $response->getBody())->access_token ?? '');
@@ -715,7 +715,7 @@ trait BBCodeMediaTrait
                 'Authorization' => "Bearer " . $this->token,
             ];
 
-            $response = $http->get($url, $headers, '10');
+            $response = $http->get($url, $headers, 10);
 
             if ($response->getStatusCode() == 200) {
                 $tweet_data = json_decode((string) $response->getBody());

@@ -446,12 +446,12 @@ class KunenaView extends HtmlView
     }
 
     /**
-     * @param   KunenaTopic          $topic     topic
-     * @param   KunenaMessage|null   $action    action
-     * @param   string|null          $content   content
-     * @param   string|null          $title     title
-     * @param   string|null          $class     class
-     * @param   KunenaCategory|null  $category  category
+     * @param   KunenaTopic                $topic     topic
+     * @param   KunenaMessage|string|null  $action    action
+     * @param   string|null                $content   content
+     * @param   string|null                $title     title
+     * @param   string|null                $class     class
+     * @param   KunenaCategory|null        $category  category
      *
      * @return  mixed
      *

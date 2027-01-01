@@ -524,13 +524,13 @@ class ToolsModel extends AdminModel
     /**
      * Method to put readable correctly the kunena template params
      *
-     * @param   object  $params  params
+     * @param   Registry  $params  params
      *
      * @since   Kunena 5.1.1
      */
     protected function getKunenaTemplateParams(object $params): string
     {
-        $templateParams  = json_decode($params);
+        $templateParams  = json_decode((string) $params);
         $ktemplateParams = '[table]';
 
         foreach ($templateParams as $param => $value) {

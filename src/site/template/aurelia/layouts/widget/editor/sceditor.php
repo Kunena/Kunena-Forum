@@ -90,12 +90,12 @@ Text::script('COM_KUNENA_SCEDITOR_BUTTON_INSERT_POLL_LIFE_SPAN');
 
 $this->doc->addScriptOptions('com_kunena.template_editor_buttons_configuration', $this->template->params->get('editorButtons'));
 $this->doc->addScriptOptions('com_kunena.root_path', Uri::root(true));
-$this->doc->addScriptOptions('com_kunena.editor_emoticons', json_encode(KunenaParser::getEmoticons(0, 1, 0)));
+$this->doc->addScriptOptions('com_kunena.editor_emoticons', json_encode(KunenaParser::getEmoticons(false, true, false)));
 
 HTMLHelper::_('bootstrap.tab');
 
 $topictemplate = !$this->config->pickupCategory;
-$this->doc->addScriptOptions('com_kunena.ckeditor_emoticons', json_encode(KunenaParser::getEmoticons(0, 1, 0)));
+$this->doc->addScriptOptions('com_kunena.ckeditor_emoticons', json_encode(KunenaParser::getEmoticons(false, true, false)));
 $this->doc->addScriptOptions('com_kunena.localstorage', $this->template->params->get('localstorage'));
 
 $template = KunenaTemplate::getInstance();

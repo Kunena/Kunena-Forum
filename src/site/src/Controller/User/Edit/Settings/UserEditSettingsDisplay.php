@@ -67,7 +67,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'class="kinputbox form-select" size="1"',
             'value',
             'text',
-            $this->escape($this->profile->ordering),
+            $this->escape((string) $this->profile->ordering),
             'kmessageordering',
         );
         $this->settings[] = $item;
@@ -86,7 +86,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'class="kinputbox form-select" size="1"',
             'value',
             'text',
-            $this->escape($this->profile->hideEmail),
+            $this->escape((string) $this->profile->hideEmail),
             'khidemail',
         );
 
@@ -107,7 +107,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'class="kinputbox form-select" size="1"',
             'value',
             'text',
-            $this->escape($this->profile->displayAgeBirthdate ?? 1),
+            $this->escape((string) ($this->profile->displayAgeBirthdate ?? 1)),
             'kdisplayagebirthdate',
         );
 
@@ -126,7 +126,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'class="kinputbox form-select" size="1"',
             'value',
             'text',
-            $this->escape($this->profile->showOnline),
+            $this->escape((string) $this->profile->showOnline),
             'kshowonline',
         );
         $this->settings[] = $item;
@@ -145,7 +145,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'class="kinputbox form-select" size="1"',
             'value',
             'text',
-            $this->escape($this->profile->canSubscribe),
+            $this->escape((string) $this->profile->canSubscribe),
             'kcansubscribe',
         );
         $this->settings[] = $item;
@@ -195,7 +195,7 @@ class UserEditSettingsDisplay extends UserEditDisplay
             'class="kinputbox form-select" size="1"',
             'value',
             'text',
-            $this->escape($this->profile->userListtime),
+            $this->escape((string) $this->profile->userListtime),
             'kuserlisttime',
         );
         $this->settings[] = $item;

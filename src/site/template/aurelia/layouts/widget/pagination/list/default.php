@@ -25,7 +25,7 @@ if ($count === 0) {
     return;
 }
 
-if ($count === 1 && empty($display)) {
+if ($count === 1 && !$display) {
     return;
 }
 

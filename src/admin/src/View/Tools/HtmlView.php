@@ -330,8 +330,8 @@ class HtmlView extends BaseHtmlView
                     $topic->getCategory()->id,
                     $id,
                     KunenaAccess::CATEGORY_SUBSCRIPTION | KunenaAccess::TOPIC_SUBSCRIPTION,
-                    1,
-                    1,
+                    true,
+                    true,
                 );
             }
 

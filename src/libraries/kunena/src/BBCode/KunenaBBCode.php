@@ -250,6 +250,7 @@ class KunenaBBCode extends BBCode
             $this->rebuildSmileys();
         }
 
+        /** @var string[] $chunks */
         $chunks = $this->splitAddresses($text, false);
 
         // The text could not be split.

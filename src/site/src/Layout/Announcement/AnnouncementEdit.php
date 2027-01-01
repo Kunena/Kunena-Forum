@@ -75,7 +75,7 @@ class AnnouncementEdit extends KunenaLayout
                 $app      = Factory::getApplication();
                 $timezone = (string) $app->getIdentity()->getParam('timezone', $app->get('offset', 'UTC'));
 
-                return '<input type="datetime-local" class="form-control"' . ($id ? ' id="' . $this->escape($id) . '"' : '') . ' name="' . $name
+                return '<input type="datetime-local" class="form-control"' . ($id ? ' id="' . $this->escape((string) $id) . '"' : '') . ' name="' . $name
                     . '" value="' . $this->escape(KunenaDate::toDateTimeLocal((string) $this->announcement->{$name}, $timezone)) . '">' . $attributes;
             case 'showdate':
                 $options   = [];

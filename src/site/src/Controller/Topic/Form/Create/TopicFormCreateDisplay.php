@@ -204,7 +204,7 @@ class TopicFormCreateDisplay extends KunenaControllerDisplay
         }
 
         if ($this->config->readOnly) {
-            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 401);
         }
 
         // The categories where a message is anonymous by default and those with polls, for edit.js: the arrays as they are (they

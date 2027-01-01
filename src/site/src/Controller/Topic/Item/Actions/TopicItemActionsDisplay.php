@@ -88,7 +88,7 @@ class TopicItemActionsDisplay extends KunenaControllerDisplay
         $button = (bool) $fullactions;
 
         if ($this->config->readOnly) {
-            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 401);
         }
 
         if ($this->topic->isAuthorised('reply')) {

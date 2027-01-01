@@ -307,6 +307,7 @@ class KunenaRate
 
         $time   = Factory::getDate();
         $query  = $this->_db->createQuery();
+        /** @var list<int|string> $values */
         $values = [
             $this->_db->quote($this->topic_id),
             $this->_db->quote($user->userid),

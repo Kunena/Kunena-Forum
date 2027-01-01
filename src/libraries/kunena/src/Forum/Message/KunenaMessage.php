@@ -1133,9 +1133,9 @@ class KunenaMessage extends KunenaDatabaseObject
     }
 
     /**
-     * @param   null|KunenaCategory  $category  Fake category if needed. Used for aliases.
-     * @param   bool                 $xhtml     xhtml
-     * @param   int                  $itemid    itemid
+     * @param   KunenaCategory|int|null  $category  Fake category if needed. Used for aliases.
+     * @param   bool                     $xhtml     xhtml
+     * @param   int                      $itemid    itemid
      *
      * @throws Exception
      * @since   Kunena 6.0

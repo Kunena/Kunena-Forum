@@ -187,7 +187,7 @@ trait TopicAttachmentsTrait
      * Set inline to 0 or 1 on the attachment object.
      *
      * @param   KunenaAttachment|KunenaAttachment[]  $attachments  The attachment, or the attachments.
-     * @param   integer                              $inline       1 to show the attachment in the text, 0 not.
+     * @param   int|string                           $inline       1 to show the attachment in the text, 0 not.
      *
      *
      * @throws  Exception

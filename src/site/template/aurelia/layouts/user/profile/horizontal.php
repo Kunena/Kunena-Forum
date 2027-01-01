@@ -115,7 +115,7 @@ $medals   = $activity?->getUserMedals((int) $user->userid);
                 ?>
             <li>
                 <strong> <?php echo Text::_('COM_KUNENA_POSTS'); ?> </strong>
-                <span> <?php echo Text::sprintf((int) $user->posts); ?> </span>
+                <span> <?php echo (int) $user->posts; ?> </span>
             </li>
             <?php endif; ?>
 
@@ -137,7 +137,7 @@ $medals   = $activity?->getUserMedals((int) $user->userid);
                 ?>
             <li>
                 <strong> <?php echo Text::_('COM_KUNENA_THANK_YOU_RECEIVED'); ?>:</strong>
-                <span> <?php echo Text::sprintf((int) $user->thankyou); ?> </span>
+                <span> <?php echo (int) $user->thankyou; ?> </span>
             </li>
             <?php endif; ?>
             <?php

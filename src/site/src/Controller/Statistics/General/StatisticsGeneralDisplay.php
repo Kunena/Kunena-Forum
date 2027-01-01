@@ -119,11 +119,11 @@ class StatisticsGeneralDisplay extends KunenaControllerDisplay
         }
 
         if (!$this->config->showStats) {
-            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '404');
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 404);
         }
 
         if (!$this->config->statsLinkAllowed && $this->app->getIdentity()->guest) {
-            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), '401');
+            throw new KunenaExceptionAuthorise(Text::_('COM_KUNENA_NO_ACCESS'), 401);
         }
 
         $statistics = KunenaStatistics::getInstance();

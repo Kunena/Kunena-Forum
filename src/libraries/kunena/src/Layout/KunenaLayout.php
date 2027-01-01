@@ -461,14 +461,14 @@ class KunenaLayout extends KunenaBase
     }
 
     /**
-     * @param   KunenaTopic          $topic      topic
-     * @param   KunenaMessage|null   $action     action
-     * @param   string|null          $content    content
-     * @param   string|null          $title      title
-     * @param   string|null          $class      class
-     * @param   KunenaCategory|null  $category   category
-     * @param   bool                 $follow     follow
-     * @param   bool                 $canonical  canonical
+     * @param   KunenaTopic                $topic      topic
+     * @param   KunenaMessage|string|null  $action     action
+     * @param   string|null                $content    content
+     * @param   string|null                $title      title
+     * @param   string|null                $class      class
+     * @param   KunenaCategory|null        $category   category
+     * @param   bool                       $follow     follow
+     * @param   bool                       $canonical  canonical
      *
      * @return  mixed
      *

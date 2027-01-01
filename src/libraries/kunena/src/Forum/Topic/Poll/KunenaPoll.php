@@ -804,10 +804,12 @@ class KunenaPoll
         // at the same time found the same votes of the user, and each one counted its vote in the option.
         if (!$myvotes) {
             // First vote: the key of the table (pollid, userid) keeps one row of the user.
-            $query = $this->_db->createQuery()
+            /** @var list<int|string> $values */
+            $values = [(int) $this->id, $userid, 1, $option, $this->_db->quote($now)];
+            $query  = $this->_db->createQuery()
                 ->insert($this->_db->quoteName('#__kunena_polls_users'))
                 ->columns($this->_db->quoteName(['pollid', 'userid', 'votes', 'lastvote', 'lasttime']))
-                ->values(implode(',', [(int) $this->id, $userid, 1, $option, $this->_db->quote($now)]));
+                ->values(implode(',', $values));
             $this->_db->setQuery($query);
 
             try {

@@ -42,6 +42,17 @@ class ListPageLinksTest extends UnitTestCase
     }
 
     /**
+     * The list of a member without a mode had his favorites first for everybody, who may not see them ("favorites" gives 403).
+     */
+    public function testTheOrderDoesNotTellTheFavorites(): void
+    {
+        $this->assertMatchesRegularExpression(
+            "/if \(!\\\$private\) \{\s*\\\$finder->order\('favorite', -1, 'ut'\);/",
+            Files::read('src/site/src/Controller/Topic/Listing/User/TopicListingUserDisplay.php'),
+        );
+    }
+
+    /**
      * The name in the filter of the moderation log (ci-admin, j.doe) was not in the links to the other pages.
      */
     public function testTheLogKeepsTheNameOfItsFilter(): void

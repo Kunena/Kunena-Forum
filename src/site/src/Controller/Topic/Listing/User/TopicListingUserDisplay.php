@@ -167,9 +167,13 @@ class TopicListingUserDisplay extends ListDisplay
                 break;
 
             default:
-                $finder
-                    ->filterByUser($this->user, $private ? 'posted' : 'involved')
-                    ->order('favorite', -1, 'ut');
+                $finder->filterByUser($this->user, $private ? 'posted' : 'involved');
+
+                // His favorites first is for himself: for others the order told which topics they are.
+                if (!$private) {
+                    $finder->order('favorite', -1, 'ut');
+                }
+
                 break;
         }
 

@@ -821,9 +821,10 @@ final class KunenaMarkup
     {
         $url = trim(htmlspecialchars_decode($url, ENT_QUOTES));
 
-        // Brackets behind the host (?list[]=1) would end the tag: they are written as in an encoded address. The link was lost.
+        // Brackets behind the host (?list[]=1) would end the tag: they are written as in an encoded address. The link was lost,
+        // also with an apostrophe (Guns_N'_Roses).
         if (preg_match('~^((?:https?:/)?/[^/?#]*+)(.*)$~is', $url, $m)) {
-            $url = $m[1] . str_replace(['[', ']'], ['%5B', '%5D'], $m[2]);
+            $url = $m[1] . str_replace(['[', ']', "'"], ['%5B', '%5D', '%27'], $m[2]);
         }
 
         if (!preg_match('~^(?:https?://|mailto:|/(?!/))[^\s"\'<>\[\]\\\\\x00-\x1F]+$~i', $url)) {

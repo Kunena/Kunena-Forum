@@ -490,7 +490,9 @@ class KunenaMarkupTest extends UnitTestCase
     {
         $this->assertSame('[url=https://e.example/a%5B1%5D]t[/url]', KunenaMarkup::toBBCode('<a href="https://e.example/a[1]">t</a>', false, true));
         $this->assertSame('[url=https://e.example/?f%5B%5D=1]t[/url]', KunenaMarkup::toBBCode('[t](https://e.example/?f[]=1)', true, false));
+        $this->assertSame('[url=https://e.example/Guns_N%27_Roses]t[/url]', KunenaMarkup::toBBCode("[t](https://e.example/Guns_N'_Roses)", true, false));
         $this->assertNull(KunenaMarkup::safeUrl('javascript:a[1]'));
+        $this->assertNull(KunenaMarkup::safeUrl("https://e'x.example/"));
     }
 
     /**

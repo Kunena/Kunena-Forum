@@ -2439,6 +2439,7 @@ class KunenaTopic extends KunenaDatabaseObject
             // And the read marks of the users: their category stayed the old one, so the topic was missing from the unread topics
             // of the new category (Diagnostics found the rows as "user read in the wrong category").
             KunenaTopicUserReadHelper::move($this, $target);
+            KunenaTopicUserReadHelper::followMessages((int) $target->id);
 
             // Remove topic and posts from the old category
             $categoryFrom->update($this, $published ? -1 : 0, $published ? -$this->posts : 0);
@@ -2522,6 +2523,8 @@ class KunenaTopic extends KunenaDatabaseObject
             if ($newTarget) {
                 KunenaTopicUserReadHelper::copy($this, $target);
             }
+
+            KunenaTopicUserReadHelper::followMessages((int) $target->id);
 
             // The accepted answer goes with its question, as in a merge.
             if ($answer && $movesFirstPost && (int) KunenaMessageHelper::get($answer, true)->thread === (int) $target->id) {

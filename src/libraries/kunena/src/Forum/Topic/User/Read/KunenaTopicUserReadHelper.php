@@ -341,6 +341,40 @@ abstract class KunenaTopicUserReadHelper
     }
 
     /**
+     * A move gives a message of the same second as the one before it the next second: the mark of who has read it goes with it, else the
+     * message is new again.
+     *
+     * @param   int  $topicId  The topic which has the messages now.
+     *
+     * @since   Kunena 8.0
+     *
+     * @throws  Exception
+     */
+    public static function followMessages(int $topicId): bool
+    {
+        $db    = Factory::getContainer()->get('DatabaseDriver');
+        $query = $db->createQuery()
+            ->update($db->quoteName('#__kunena_user_read', 'ur'))
+            ->innerJoin($db->quoteName('#__kunena_messages', 'm') . ' ON ' . $db->quoteName('m.id') . ' = ' . $db->quoteName('ur.message_id'))
+            ->set($db->quoteName('ur.time') . ' = ' . $db->quoteName('m.time'))
+            ->where($db->quoteName('ur.topic_id') . ' = ' . $topicId)
+            ->where($db->quoteName('m.thread') . ' = ' . $topicId)
+            ->where($db->quoteName('m.time') . ' > ' . $db->quoteName('ur.time'));
+
+        try {
+            $db->setQuery($query)->execute();
+        } catch (ExecutionFailureException $e) {
+            KunenaError::displayDatabaseError($e);
+
+            return false;
+        }
+
+        self::reloadTopic($topicId);
+
+        return true;
+    }
+
+    /**
      * @param   int  $days  days
      *
      * @since   Kunena 6.0

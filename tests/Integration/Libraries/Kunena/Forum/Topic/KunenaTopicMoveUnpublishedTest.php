@@ -338,8 +338,11 @@ class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTe
         $this->insertRow('#__kunena_messages', ['id' => 3, 'parent' => 1, 'thread' => self::TARGET, 'catid' => self::CATEGORY, 'subject' => 'Target', 'time' => 1100, 'hold' => 0]);
         $this->getDBDriver()->setQuery('UPDATE #__kunena_topics SET posts = 3, last_post_id = 3 WHERE id = ' . self::TARGET)->execute();
 
+        $this->insertRow('#__kunena_user_read', ['user_id' => 42, 'topic_id' => self::TARGET, 'category_id' => self::CATEGORY, 'message_id' => 3, 'time' => 1100]);
+
         $id = (int) KunenaTopicHelper::get(self::TARGET)->move(KunenaCategoryHelper::get(self::OTHER_CATEGORY), false, $shadow)->id;
 
+        $this->assertSame([[42, $id, self::OTHER_CATEGORY, 3, 1101]], $this->readMarks(true), 'Who has read the last post has still read it.');
         $this->assertSame(1101, (int) $this->fetchAll('SELECT time FROM #__kunena_messages WHERE id = 3')[0]['time']);
         $this->assertSame(1101, (int) $this->fetchAll("SELECT last_post_time FROM #__kunena_topics WHERE id = $id")[0]['last_post_time']);
         $this->assertSame(1101, (int) $this->fetchAll('SELECT last_post_time FROM #__kunena_categories WHERE id = ' . self::OTHER_CATEGORY)[0]['last_post_time']);

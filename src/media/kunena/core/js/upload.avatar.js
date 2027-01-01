@@ -101,6 +101,10 @@
 			return;
 		}
 
+		// The avatar which the user has (the item with "Remove avatar"), while a new one is on its way: it is still his when that one is refused, and it was
+		// gone from the page as if it was lost.
+		let saved = [];
+
 		// The upload of the avatar (uploader.js): the file is sent as soon as it is chosen or dropped; one avatar, so one file. Not with
 		// the gallery only: the avatar is shown and removed there too.
 		input && KunenaUploader.attach(input, {
@@ -117,6 +121,7 @@
 			previewHeight: 100,
 			accept: (chosen) => chosen.slice(0, max_avatar),
 			add: (file) => {
+				saved = uploading > 0 ? saved : [...files.children].filter((child) => child.querySelector('button'));
 				setProgress(0);
 				setSubmit(1);
 				files.replaceChildren();
@@ -152,7 +157,10 @@
 				// "Remove avatar" for an avatar which was saved only: the task removes the avatar of the user, whatever its name,
 				// so the button of a refused upload (a file too large) deleted his current avatar, which the list no longer showed.
 				if (result.success === true) {
+					saved = [];
 					context.append(removeButton(userId(), file.name));
+				} else {
+					files.append(...saved);
 				}
 
 				// A picture of the gallery which was chosen before: Save sent it (a radio button can not be unticked), and the new avatar was replaced and
@@ -178,6 +186,7 @@
 				error.className = 'text-danger';
 				error.textContent = message;
 				context.firstElementChild.append(document.createElement('br'), error);
+				files.append(...saved);
 			}
 		});
 

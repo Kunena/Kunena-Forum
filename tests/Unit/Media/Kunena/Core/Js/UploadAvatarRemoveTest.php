@@ -26,7 +26,7 @@ class UploadAvatarRemoveTest extends UnitTestCase
     {
         $script = str_replace("\r\n", "\n", Files::read('src/media/kunena/core/js/upload.avatar.js'));
 
-        $this->assertMatchesRegularExpression("/if \(result\.success === true\) \{\n\s*context\.append\(removeButton\(userId\(\), file\.name\)\);\n\s*\}/", $script);
+        $this->assertMatchesRegularExpression("/if \(result\.success === true\) \{\n\s*saved = \[\];\n\s*context\.append\(removeButton\(userId\(\), file\.name\)\);\n\s*\}/", $script);
     }
 
     /**

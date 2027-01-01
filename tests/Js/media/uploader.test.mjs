@@ -265,10 +265,32 @@ test('one new avatar takes the place of the old one; the removal is offered for 
 		assert.deepEqual(page.texts('#files span'), ['me.png']);
 		assert.equal(page.byId('save').disabled, true, 'the page would be left while the file is on its way');
 		await page.sent[0].answer({ success, message: success ? '' : '<b>Too large</b>' });
-		assert.equal(page.all('#files button').length, success ? 1 : 0);
+		// A refused one: the avatar which the user has is shown again, with its button. The refused picture has none (it removed the avatar).
+		assert.deepEqual(page.byId('files').children.map((item) => [item.querySelector('span')?.textContent ?? item.querySelector('a').textContent, item.querySelectorAll('button').length]),
+			success ? [['me.png', 1]] : [['me.png<b>Too large</b>', 0], ['now.png', 1]]);
 		assert.equal(page.byId('save').disabled, false);
 		assert.deepEqual(page.texts('.alert'), success ? [] : ['<b>Too large</b>']);
 	}
+});
+
+test('the avatar of the user is back when the new one is lost, not when he removed it', async () => {
+	const page = await avatar({ server: (request) => (request.path === '/preload' ? { name: 'now.png', path: '/now.png' } : {}) });
+	const lose = async (number) => {
+		page.byId('fileupload').files = [page.file('me.png', 'image/png')];
+		page.fire(page.byId('fileupload'), 'change');
+		await settle();
+		page.sent[number].on.error();
+		await settle();
+	};
+
+	await lose(0);
+	assert.equal(page.find('#files img').src, 'http://localhost/now.png');
+	await lose(1);
+	assert.equal(page.all('#files img').length, 1);
+	await page.find('#files button').click();
+	await settle();
+	await lose(2);
+	assert.equal(page.all('#files img').length, 0);
 });
 
 test('Save waits for the last of two avatars', async () => {

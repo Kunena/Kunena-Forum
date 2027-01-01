@@ -86,6 +86,11 @@
 			return;
 		}
 
+		// A button which closes the dialog of the form sends nothing: the form is free when the dialog opens again.
+		if (event.submitter && event.submitter.formMethod === 'dialog') {
+			return;
+		}
+
 		if (locked.has(form)) {
 			event.preventDefault();
 

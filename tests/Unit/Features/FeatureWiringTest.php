@@ -153,8 +153,15 @@ class FeatureWiringTest extends UnitTestCase
         $this->assertFileExists(Files::path(self::AURELIA . '/assets/js/submitonce.js'));
         $this->assertFileHas(self::AURELIA . '/assets/js/submitonce.js', 'data-kunena-submit-once', 'pageshow');
 
-        foreach (['topic/edit/default.php', 'message/edit/quickreply.php', 'message/edit/full.php'] as $layout) {
-            $this->assertFileHas(self::AURELIA . '/layouts/' . $layout, 'data-kunena-submit-once', 'submitonce.js');
+        $posting = ['topic/edit', 'message/edit/quickreply', 'message/edit/full', 'topic/report', 'announcement/edit', 'category/manage'];
+
+        foreach ($posting as $layout) {
+            $this->assertFileHas(self::AURELIA . '/layouts/' . $layout . (substr_count($layout, '/') > 1 ? '.php' : '/default.php'), 'data-kunena-submit-once', 'submitonce.js');
+        }
+
+        // The layouts of Agora, and the forms of the backend which make something new.
+        foreach (['src/site/template/agora/layouts/announcement/edit/default.php', 'src/admin/tmpl/category/edit.php', 'src/admin/tmpl/rank/edit.php', 'src/admin/tmpl/smiley/edit.php'] as $layout) {
+            $this->assertFileHas($layout, 'data-kunena-submit-once', 'submitonce.js');
         }
     }
 

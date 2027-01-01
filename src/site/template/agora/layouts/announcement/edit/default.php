@@ -28,6 +28,9 @@ $dates = [
 
 // The session stays while the form is open, as in the form of a topic.
 HTMLHelper::_('behavior.keepalive');
+
+// A double click on "Save" of a new announcement made two of them.
+$this->addScript('assets/js/submitonce.js');
 ?>
 <h1 class="agora-ann-edit-title">
     <?php echo Text::_('COM_KUNENA_ANN_ANNOUNCEMENTS'); ?>:
@@ -36,7 +39,7 @@ HTMLHelper::_('behavior.keepalive');
 
 <div class="agora-ann-edit">
     <form action="<?php echo KunenaRoute::_('index.php?option=com_kunena&view=announcement'); ?>" method="post"
-          name="editform" id="editform">
+          name="editform" id="editform" data-kunena-submit-once>
         <input type="hidden" name="task" value="save"/>
         <?php echo $this->displayInput('id'); ?>
         <?php echo HTMLHelper::_('form.token'); ?>

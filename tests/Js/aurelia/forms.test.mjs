@@ -480,6 +480,18 @@ test('submitonce: a second click sends nothing, until the first one is stopped o
 	assert.equal(page.byId('g').requestSubmit().defaultPrevented, false);
 });
 
+test('submitonce: a button which closes the dialog leaves the form free', async () => {
+	const page = openPage('<form id="f" data-kunena-submit-once><button type="submit" id="b">Send</button></form>').run(js('submitonce'));
+	const form = page.byId('f');
+
+	// The event as the browser gives it for a button with formmethod="dialog".
+	page.fire(form, 'submit', { submitter: { formMethod: 'dialog' } });
+	await page.wait(0);
+	assert.equal(page.byId('b').classList.contains('disabled'), false);
+	assert.equal(form.requestSubmit().defaultPrevented, false);
+	assert.equal(form.requestSubmit().defaultPrevented, true);
+});
+
 /* ---- similartopics.js ---- */
 
 const similar = (server, value = '') => openPage(`<input id="subject" value="${value}"><div id="similar-topics" class="d-none"><ul id="similar-topics-list"></ul></div>`, {

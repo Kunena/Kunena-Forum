@@ -49,13 +49,16 @@ $this->document->addScriptDeclaration(
 /** @var WebAssetManager $wa */
 $wa = $this->document->getWebAssetManager();
 $wa->useScript('multiselect');
+
+// A double click on "Save" of a new rank made two of them.
+$this->document->addScript(Uri::root() . 'components/com_kunena/template/aurelia/assets/js/submitonce.js');
 ?>
 
 <div id="kunena" class="container-fluid">
     <div class="row">
         <div id="j-main-container" class="col-md-12" role="main">
             <form action="<?php echo KunenaRoute::_('administrator/index.php?option=com_kunena') ?>" method="post"
-                  id="adminForm" name="adminForm">
+                  id="adminForm" name="adminForm" data-kunena-submit-once>
                 <input type="hidden" name="view" value="ranks"/>
                 <input type="hidden" name="task" value="rank.save"/>
                 <?php if ($this->state->get('item.id')) :

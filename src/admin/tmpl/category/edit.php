@@ -34,6 +34,9 @@ Text::script('COM_KUNENA_CATEGORIES_ERROR_CHOOSE_ANOTHER_ALIAS');
 
 // The check of the aliases, the same script as the form of a category in the forum.
 $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js');
+
+// A double click on "Save" of a new category made two of them.
+$this->document->addScript(Uri::root() . 'components/com_kunena/template/aurelia/assets/js/submitonce.js');
 ?>
 
 <div id="kunena" class="container-fluid">
@@ -41,7 +44,7 @@ $this->document->addScript(Uri::root() . 'media/kunena/core/js/category-edit.js'
         <div id="j-main-container" class="col-md-12" role="main">
             <div class="card card-block bg-faded p-2">
                 <form action="<?php echo KunenaRoute::_('administrator/index.php?option=com_kunena&view=category') ?>"
-                      method="post" id="adminForm" enctype="multipart/form-data"
+                      method="post" id="adminForm" enctype="multipart/form-data" data-kunena-submit-once
                       name="adminForm">
                     <input type="hidden" name="task" value=""/>
                     <input type="hidden" name="catid" value="<?php echo intval($this->category->id); ?>"/>

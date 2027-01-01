@@ -22,9 +22,12 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 
 // The form is rendered once per message: the ids must be unique.
 $uid = $this->message ? (int) $this->message->id : 0;
+
+// A double click on "Send" sent the report twice, or said that it was refused although it was sent.
+$this->addScript('assets/js/submitonce.js');
 ?>
 
-<form method="post" action="<?php echo KunenaRoute::_('index.php?option=com_kunena'); ?>" class="form-horizontal">
+<form method="post" action="<?php echo KunenaRoute::_('index.php?option=com_kunena'); ?>" class="form-horizontal" data-kunena-submit-once>
     <input type="hidden" name="view" value="topic"/>
     <input type="hidden" name="task" value="report"/>
     <input type="hidden" name="catid" value="<?php echo (int) $this->category->id; ?>"/>

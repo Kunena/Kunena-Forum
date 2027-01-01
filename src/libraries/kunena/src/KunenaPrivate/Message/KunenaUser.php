@@ -30,6 +30,31 @@ use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
 class KunenaUser extends KunenaDatabaseObject
 {
     /**
+     * @since   Kunena 8.0
+     */
+    public mixed $private_id = null;
+
+    /**
+     * @since   Kunena 8.0
+     */
+    public mixed $user_id = null;
+
+    /**
+     * @since   Kunena 8.0
+     */
+    public mixed $read_at = null;
+
+    /**
+     * @since   Kunena 8.0
+     */
+    public mixed $replied_at = null;
+
+    /**
+     * @since   Kunena 8.0
+     */
+    public mixed $deleted_at = null;
+
+    /**
      * @var     string
      * @since   Kunena 6.0
      */

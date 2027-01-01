@@ -81,6 +81,11 @@ class HtmlView extends KunenaView
     public mixed $header = null;
 
     /**
+     * @since   Kunena 8.0
+     */
+    public mixed $body = null;
+
+    /**
      * @param   string|null  $layout  layout
      * @param   string|null  $tpl     tpl
      *

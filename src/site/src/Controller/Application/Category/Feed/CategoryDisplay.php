@@ -182,7 +182,10 @@ class CategoryDisplay extends KunenaControllerDisplay
         $image->url            = Uri::root() . 'media/kunena/core/images/icons/rss.png';
         $image->link           = Uri::getInstance()->toString(['scheme', 'host', 'port']) . $this->document->link;
         $image->description    = $this->document->getDescription();
-        $this->document->image = $image;
+
+        if ($this->document instanceof FeedDocument) {
+            $this->document->image = $image;
+        }
     }
 
     /**

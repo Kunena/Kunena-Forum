@@ -87,7 +87,7 @@ class KunenaView extends HtmlView
     public mixed $teaser = null;
 
     /**
-     * @var string
+     * @var object
      * @since Kunena 6.0
      */
     public mixed $common = null;
@@ -550,6 +550,7 @@ class KunenaView extends HtmlView
 
         // Load the template script
         $filetofind             = $this->_createFileName('template', ['name' => $file]);
+        /** @psalm-suppress InvalidArrayOffset */
         $this->_template[$file] = Path::find($this->_path['template'], $filetofind);
 
         // If alternate layout can't be found, fall back to default layout

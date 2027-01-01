@@ -68,7 +68,7 @@ use stdClass;
  * @property int    $uhits
  * @property string $personalText
  * @property int    $gender
- * @property object $birthdate
+ * @property string $birthdate
  * @property string $location
  * @property string $websitename
  * @property string $websiteurl
@@ -856,7 +856,7 @@ class KunenaUser
      * @param   null|string  $title       title
      * @param   string       $rel         rel
      * @param   string       $task        task
-     * @param   string       $class       class
+     * @param   null|string  $class       class
      * @param   int          $catid       catid
      * @param   int          $avatarLink  avatar link
      *

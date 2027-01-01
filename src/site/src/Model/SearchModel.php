@@ -80,7 +80,7 @@ class SearchModel extends KunenaModel
     protected mixed $total = false;
 
     /**
-     * @var     boolean
+     * @var     array|boolean
      * @since   Kunena 6.0
      */
     protected mixed $messages = false;

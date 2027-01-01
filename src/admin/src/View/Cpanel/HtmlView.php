@@ -44,6 +44,11 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 class HtmlView extends BaseHtmlView
 {
     /**
+     * @since   Kunena 8.0
+     */
+    public mixed $model = null;
+
+    /**
      * @param   string|null  $tpl  tmpl
      *
      * @return  void

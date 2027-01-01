@@ -280,6 +280,7 @@ class CategoryModel extends CategoriesModel
             $hold               = $format == 'feed' ? 0 : $access->getAllowedHold($this->me, $catid);
             $moved              = $format == 'feed' ? 0 : 1;
             $hasModeratorStatus = !empty($access->getModeratorStatus());
+            /** @var array<string, mixed> $params */
             $params             = [
                 'hold'  => $hold,
                 'moved' => $moved, ];

@@ -21,7 +21,9 @@ use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Email\KunenaEmailUnsubscribe;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Topic\KunenaTopic;
 use Kunena\Forum\Libraries\Forum\Topic\KunenaTopicHelper;
+use Kunena\Forum\Libraries\User\KunenaUser;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
 
 /**
@@ -83,7 +85,7 @@ class TopicUnsubscribeDisplay extends KunenaControllerDisplay
             'id'   => $id,
             'uid'  => $uid,
             'sig'  => $sig,
-            'name' => $type === KunenaEmailUnsubscribe::TOPIC ? $item->subject : ($type === KunenaEmailUnsubscribe::FOLLOW ? $item->getName('', false) : $item->name),
+            'name' => $item instanceof KunenaTopic ? $item->subject : ($item instanceof KunenaUser ? $item->getName('', false) : $item->name),
         ];
     }
 

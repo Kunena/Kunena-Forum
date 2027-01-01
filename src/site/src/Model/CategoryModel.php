@@ -583,7 +583,8 @@ class CategoryModel extends CategoriesModel
         // $value = $this->getUserStateFromRequest ( "com_kunena.category{$catid}_{$format}_{$active}_list_ordering", 'filter_order', 'time', 'cmd' );
         // $this->setState ( 'list.ordering', $value );
 
-        $value = $this->getUserStateFromRequest("com_kunena.category{$catid}_{$format}_list_start", 'limitstart', 0, 'int');
+        // The start of the address, as the lists of topics: the one of an earlier request (kept in the session) left out the newest topics.
+        $value = max(0, $this->getInt('limitstart', 0));
         $this->setState('list.start', $value);
 
         $value = $this->getUserStateFromRequest("com_kunena.category{$catid}_{$format}_{$active}_list_direction", 'filter_order_Dir', 'desc', 'word');

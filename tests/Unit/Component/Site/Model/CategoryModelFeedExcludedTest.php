@@ -23,6 +23,17 @@ use Kunena\Tests\Unit\UnitTestCase;
  */
 class CategoryModelFeedExcludedTest extends UnitTestCase
 {
+    /**
+     * The start of an earlier request was kept in the session: the same feed without a start left out the newest topics.
+     */
+    public function testTheStartIsTheOneOfTheAddress(): void
+    {
+        $source = Files::read('src/site/src/Model/CategoryModel.php');
+
+        $this->assertStringContainsString("\$value = max(0, \$this->getInt('limitstart', 0));", $source);
+        $this->assertStringNotContainsString('_list_start"', $source);
+    }
+
     public function testTheExcludedCategoriesAreNotInTheFeed(): void
     {
         $source = str_replace("\r\n", "\n", Files::read('src/site/src/Model/CategoryModel.php'));

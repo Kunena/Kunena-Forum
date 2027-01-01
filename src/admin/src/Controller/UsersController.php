@@ -808,9 +808,9 @@ class UsersController extends KunenaController
                 }
             }
 
-            // Global moderator is a special case
-            if ($this->me->isAdmin() && \in_array(0, $catids)) {
-                $failed = !KunenaAccess::getInstance()->setModerator(0, $user, true) || $failed;
+            // Global moderator is a special case: the administrator of some categories may not give it, and was told "done".
+            if (\in_array(0, $catids)) {
+                $failed = !$this->me->isAdmin() || !KunenaAccess::getInstance()->setModerator(0, $user, true) || $failed;
             }
         }
 

@@ -441,6 +441,7 @@ class UsersControllerTasksTest extends ControllerTestCase
 
         $this->task('batchmoderators', ['cid' => [self::SPAMMER], 'catid' => [0, self::CATEGORY, self::OTHER_CATEGORY]]);
 
+        $this->assertOnlyMessage('COM_KUNENA_USER_MODERATE_FAILED', 'error');
         $this->assertSame([self::MANAGER . ':' . self::CATEGORY => 2, self::SPAMMER . ':' . self::CATEGORY => 1, self::MEMBER . ':0' => 1], $this->categories('role'));
     }
 

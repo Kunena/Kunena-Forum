@@ -20,7 +20,6 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Uri\Uri;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryIcon;
-use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryTranslation;
 use Kunena\Forum\Libraries\Language\KunenaMultilanguage;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 
@@ -146,7 +145,7 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                             <tr>
                                                 <td class="kunena-w-20"><label for="kcatm-icon"><?php echo Text::_('COM_KUNENA_ICON'); ?></label></td>
                                                 <td class="kunena-w-20">
-                                                        <input id="kcatm-icon" class="inputbox form-control" type="text" name="icon"
+                                                        <input id="kcatm-icon" class="inputbox form-control" type="text" name="icon" maxlength="50"
                                                                size="80"
                                                                value="<?php echo $this->escape($this->category->icon); ?>"/>
                                                     <p><?php echo Text::_('COM_KUNENA_ICON_DESC'); ?></p>
@@ -353,13 +352,11 @@ Factory::getApplication()->getDocument()->addScript(Uri::root() . 'media/kunena/
                                         </table>
                                     </fieldset>
                                 </div>
-                                <?php if (KunenaMultilanguage::hasLanguages()) :
-                                    $translations = $this->category->id ? KunenaCategoryTranslation::getAll((int) $this->category->id) : [];
-                                    ?>
+                                <?php if (KunenaMultilanguage::hasLanguages()) : ?>
                                     <div class="tab-pane" id="tab-translations">
                                         <p class="text-muted"><?php echo Text::_('COM_KUNENA_CATEGORY_TRANSLATIONS_DESC'); ?></p>
                                         <?php foreach (KunenaMultilanguage::getLanguages() as $code => $title) :
-                                            $row = $translations[$code] ?? null;
+                                            $row = $this->translations[$code] ?? null;
                                             ?>
                                             <fieldset class="mb-4">
                                                 <legend class="fs-6 fw-semibold"><?php echo $this->escape($title); ?> <small class="text-muted">(<?php echo $this->escape($code); ?>)</small></legend>

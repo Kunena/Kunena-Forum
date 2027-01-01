@@ -56,6 +56,12 @@ class CategoryManage extends KunenaLayout
     public mixed $moderators = null;
 
     /**
+     * @var     object[]  The translations of the category, by language code.
+     * @since   Kunena 8.0
+     */
+    public array $translations = [];
+
+    /**
      * Method to return a KunenaPagination object
      *
      * @param   integer  $maxpages  Maximum that are allowed for pagination

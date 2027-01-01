@@ -88,6 +88,14 @@ class CategoryController extends CategoriesController
 
         $controller = new AdminCategoryController();
         $category   = $controller->saveCategory();
+        $refused    = $controller->keepRefused();
+
+        // Back to the form with what was typed, as in the backend: it went to the page of the category, or to an empty form, and everything was lost.
+        if ($refused !== null) {
+            $this->setRedirect(KunenaRoute::_('index.php?option=com_kunena&view=category&layout=' . ($refused > 0 ? 'manage&catid=' . $refused : 'create'), false));
+
+            return;
+        }
 
         if ($category instanceof KunenaCategory && $category->exists()) {
             // A new category: the page of the category.

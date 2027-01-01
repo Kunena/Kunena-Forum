@@ -20,12 +20,14 @@ use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Language\Text;
 use Joomla\Filesystem\Folder;
 use Joomla\Registry\Registry;
+use Kunena\Forum\Administrator\Model\RefusedFormTrait;
 use Kunena\Forum\Libraries\Access\KunenaAccess;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
 use Kunena\Forum\Libraries\Exception\KunenaExceptionAuthorise;
 use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategory;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
+use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryTranslation;
 use Kunena\Forum\Libraries\Pagination\KunenaPagination;
 use Kunena\Forum\Libraries\Template\KunenaTemplate;
 use Kunena\Forum\Libraries\User\KunenaUser;
@@ -38,6 +40,8 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
  */
 class CategoryManageDisplay extends KunenaControllerDisplay
 {
+    use RefusedFormTrait;
+
     /**
      * @var     string
      * @since   Kunena 6.0
@@ -95,6 +99,13 @@ class CategoryManageDisplay extends KunenaControllerDisplay
     * @since   Kunena 7.1
     */
     public mixed $moderators = [];
+
+    /**
+     * @var     object[]  The translations of the category, by language code.
+     * @since   Kunena 8.0
+     */
+    public array $translations = [];
+
     /**
      * Prepare category display.
      *
@@ -149,6 +160,17 @@ class CategoryManageDisplay extends KunenaControllerDisplay
         if (!$category) {
             return false;
         }
+
+        $this->translations = $category->id ? KunenaCategoryTranslation::getAll((int) $category->id) : [];
+
+        // The values of a save which was refused, once (the category is a copy or a new one).
+        $refused = $this->getRefused('com_kunena.category.refused', (int) $category->id);
+
+        if ($refused) {
+            $category->bind((array) $refused, ['id', 'translations']);
+            $this->translations = array_map(static fn ($row): object => (object) $row, (array) ($refused->translations ?? []));
+        }
+
         $this->moderators = $category->getModerators(false);
         $category->params = new Registry($category->params);
 

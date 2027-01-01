@@ -93,15 +93,34 @@ class CategoryController extends KunenaController
      */
     private function backToRefused(): bool
     {
-        if ($this->refused === null) {
+        $id = $this->keepRefused();
+
+        if ($id === null) {
             return false;
         }
 
-        $id = $this->refused['id'];
-        $this->app->setUserState('com_kunena.category.refused', $this->refused);
         $this->setRedirect(KunenaRoute::_($this->basecategoryurl . ($id > 0 ? "&layout=edit&catid={$id}" : '&layout=create'), false));
 
         return true;
+    }
+
+    /**
+     * Keep the values of a save which was refused for the form, which is shown next.
+     *
+     * @return  int|null  The id of the category of that form (0: a new one). Null: nothing was refused.
+     *
+     * @throws  Exception
+     * @since   Kunena 8.0
+     */
+    public function keepRefused(): ?int
+    {
+        if ($this->refused === null) {
+            return null;
+        }
+
+        $this->app->setUserState('com_kunena.category.refused', $this->refused);
+
+        return (int) $this->refused['id'];
     }
 
     /**

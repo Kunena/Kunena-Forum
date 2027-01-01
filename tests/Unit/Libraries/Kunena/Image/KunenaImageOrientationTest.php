@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * warning "File not supported", which, shown, broke the answer of the upload. Without the extension exif of PHP (Joomla does not
  * need it) the picture is not turned, and not refused: every picture which the server had to resize was refused.
  */
-class KunenaImageOrientationTest extends UnitTestCase
+final class KunenaImageOrientationTest extends UnitTestCase
 {
     private array $files = [];
 

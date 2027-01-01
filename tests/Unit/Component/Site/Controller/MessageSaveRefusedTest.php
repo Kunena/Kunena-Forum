@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the edit and of the reply of the API: they went on as if it was saved, said so, and sent the mails of the subscribers about
  * a post which is not there. (The tasks need a whole site: their code is read.)
  */
-class MessageSaveRefusedTest extends UnitTestCase
+final class MessageSaveRefusedTest extends UnitTestCase
 {
     public function testTheSiteRefusesAMessageWhichIsNotSaved(): void
     {

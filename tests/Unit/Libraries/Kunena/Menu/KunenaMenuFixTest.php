@@ -23,7 +23,7 @@ use ReflectionClass;
 /**
  * Tools > Menu manager: which menu items are of the forum, and which aliases point to one which is gone.
  */
-class KunenaMenuFixTest extends UnitTestCase
+final class KunenaMenuFixTest extends UnitTestCase
 {
     private array $saved = [];
 

@@ -26,7 +26,7 @@ use RecursiveIteratorIterator;
  * every controller which is asked for exists, with the name (and the case of the letters) which the request gives it. The pages of
  * the forum are listed too.
  */
-class PageControllersTest extends UnitTestCase
+final class PageControllersTest extends UnitTestCase
 {
     private const string TEMPLATE = 'src/site/template/aurelia';
 

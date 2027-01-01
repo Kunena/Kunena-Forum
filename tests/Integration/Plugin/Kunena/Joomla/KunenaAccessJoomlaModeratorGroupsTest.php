@@ -28,7 +28,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The moderator groups of a category (the category parameter moderatorGroups), turned into moderator roles by the Joomla access
  * plugin, on the real tables of the categories and of the user groups.
  */
-class KunenaAccessJoomlaModeratorGroupsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaAccessJoomlaModeratorGroupsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

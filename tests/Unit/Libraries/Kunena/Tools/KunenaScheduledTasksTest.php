@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Scheduled tasks" tells for each routine of plg_task_kunena whether its task is missing, disabled, failing, late.
  */
-class KunenaScheduledTasksTest extends UnitTestCase
+final class KunenaScheduledTasksTest extends UnitTestCase
 {
     private const int NOW = 1_800_000_000;
 

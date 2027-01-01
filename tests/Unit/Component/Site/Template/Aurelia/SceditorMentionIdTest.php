@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * [mention userid=1"style="...]x[/mention] of another post added attributes to the span of a moderator who edited the post.
  * (The script runs in a browser: its code is read.)
  */
-class SceditorMentionIdTest extends UnitTestCase
+final class SceditorMentionIdTest extends UnitTestCase
 {
     public function testTheIdOfAMentionIsANumber(): void
     {

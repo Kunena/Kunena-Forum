@@ -26,7 +26,7 @@ use RecursiveIteratorIterator;
  * before everything else on the page, several pages had no main heading, and the selects of the category form had their text in the
  * table cell next to them without a label.
  */
-class AccessibleMarkupTest extends UnitTestCase
+final class AccessibleMarkupTest extends UnitTestCase
 {
     public function testTheKeyboardFollowsTheOrderOfThePage(): void
     {

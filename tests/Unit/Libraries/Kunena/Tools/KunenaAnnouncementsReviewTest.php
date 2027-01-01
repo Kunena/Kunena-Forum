@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Announcements review" finds the announcements which are past their end, old, waiting or unpublished.
  */
-class KunenaAnnouncementsReviewTest extends UnitTestCase
+final class KunenaAnnouncementsReviewTest extends UnitTestCase
 {
     private const int NOW = 1_800_000_000;
 

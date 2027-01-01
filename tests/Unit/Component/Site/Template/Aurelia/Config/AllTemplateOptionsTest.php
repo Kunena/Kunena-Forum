@@ -22,7 +22,7 @@ use SimpleXMLElement;
 /**
  * Every option of the template Aurelia (src/site/template/aurelia/config/config.xml): one test case for each option.
  */
-class AllTemplateOptionsTest extends UnitTestCase
+final class AllTemplateOptionsTest extends UnitTestCase
 {
     private const string FILE = 'src/site/template/aurelia/config/config.xml';
 

@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * the answer was the list of the whole forum (or of the topic 1) as if it were the filtered one. (The lists need the database:
  * their code is read.)
  */
-class ApiFilterInvalidTest extends UnitTestCase
+final class ApiFilterInvalidTest extends UnitTestCase
 {
     public static function filters(): array
     {

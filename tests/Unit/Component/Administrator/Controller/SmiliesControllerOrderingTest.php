@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The manual order of the smilies: the positions which a drag in the backend list gives, and the column in every way a site gets
  * its tables (a new install, the upgrade of the installer of Kunena, the update file of Joomla, the sample data).
  */
-class SmiliesControllerOrderingTest extends UnitTestCase
+final class SmiliesControllerOrderingTest extends UnitTestCase
 {
     private function root(): string
     {

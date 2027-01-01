@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The save of a category took the third field out of the request, whatever it was: the token of the form as Kunena sends it, but the
  * name or the parent when the fields came in another order. The token needs no removal: bind() takes the properties of the category only.
  */
-class CategorySaveFieldsByNameTest extends UnitTestCase
+final class CategorySaveFieldsByNameTest extends UnitTestCase
 {
     public function testNoFieldIsRemovedByItsPlace(): void
     {

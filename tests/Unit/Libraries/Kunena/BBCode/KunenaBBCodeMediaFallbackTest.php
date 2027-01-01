@@ -24,7 +24,7 @@ use Nbbc\BBCode;
  * [video] of a provider which is not embedded (DivX, QuickTime... which the dialog of the editor still offers) gave nothing, and the
  * post lost the address.
  */
-class KunenaBBCodeMediaFallbackTest extends UnitTestCase
+final class KunenaBBCodeMediaFallbackTest extends UnitTestCase
 {
     protected function setUp(): void
     {

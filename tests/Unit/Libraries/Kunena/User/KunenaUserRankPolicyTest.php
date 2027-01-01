@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Who may give a rank to a user on his profile page: the administrators and the global moderators, but a moderator who is not an
  * administrator does not change his own rank nor the rank of an administrator.
  */
-class KunenaUserRankPolicyTest extends UnitTestCase
+final class KunenaUserRankPolicyTest extends UnitTestCase
 {
     private function refusal(int $actor = 10, int $target = 20, bool $admin = false, bool $moderator = false, bool $exists = true, bool $targetAdmin = false, int $rank = 5, array $ranks = [0, 5, 6]): ?string
     {

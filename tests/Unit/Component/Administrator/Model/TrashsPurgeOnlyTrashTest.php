@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The permanent delete of the trash deletes only topics and messages which are in the trash: the ids come from the request, and a
  * request with the id of a live topic or message deleted it for good. (The delete needs a whole forum: its code is read.)
  */
-class TrashsPurgeOnlyTrashTest extends UnitTestCase
+final class TrashsPurgeOnlyTrashTest extends UnitTestCase
 {
     public function testOnlyTheItemsOfTheTrashAreDeleted(): void
     {

@@ -27,7 +27,7 @@ use SimpleXMLElement;
  * The media folder of a checkout which a test site is linked to has the uploads of that site: the build put the attachments and the
  * avatars of its users into the install package.
  */
-class PackageMediaFilesTest extends UnitTestCase
+final class PackageMediaFilesTest extends UnitTestCase
 {
     private string $folder = '';
 

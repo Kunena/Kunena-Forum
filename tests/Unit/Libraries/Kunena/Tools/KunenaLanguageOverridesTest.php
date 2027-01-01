@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Language overrides check" finds overrides of Kunena texts which no longer fit their text.
  */
-class KunenaLanguageOverridesTest extends UnitTestCase
+final class KunenaLanguageOverridesTest extends UnitTestCase
 {
     public function testTheProblemsOfTheOverrides(): void
     {

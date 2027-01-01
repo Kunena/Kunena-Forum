@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * "validate" attribute only. A request saved 0 messages per page (all on one page, and a division by zero in the old views) or
  * a batch of 0 mails (the whole queue at once).
  */
-class ConfigNumberRangesTest extends UnitTestCase
+final class ConfigNumberRangesTest extends UnitTestCase
 {
     public function testEveryBoundedNumberIsValidated(): void
     {

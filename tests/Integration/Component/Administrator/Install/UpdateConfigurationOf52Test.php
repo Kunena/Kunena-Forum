@@ -29,7 +29,7 @@ use Kunena\Tests\Unit\Support\Files;
  * the text of the settings: post_dateformat also changed the start of post_dateformat_hover, which then kept a name that nothing
  * reads (postDateFormat_hover), so the forum lost its format.
  */
-class UpdateConfigurationOf52Test extends IntegrationTestCase implements DBTestInterface
+final class UpdateConfigurationOf52Test extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

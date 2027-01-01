@@ -24,7 +24,7 @@ use ReflectionClass;
  * class, what follows "\Component\": the namespace of Kunena has no such part, and Joomla made "com_m" of "...\Model". The events
  * of the model (the clean-up of the cache, the plugins of a form) and the context of its saved filters then had that name.
  */
-class ModelOptionTest extends UnitTestCase
+final class ModelOptionTest extends UnitTestCase
 {
     /**
      * The model classes of the backend and of the site. The model of the configuration is no model of the database of Joomla and

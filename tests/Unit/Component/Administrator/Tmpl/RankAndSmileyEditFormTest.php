@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * named Senior "Boarder" lost the rest of its title in the form, and markup in the value ran for the administrator who opened
  * the form.
  */
-class RankAndSmileyEditFormTest extends UnitTestCase
+final class RankAndSmileyEditFormTest extends UnitTestCase
 {
     public static function forms(): array
     {

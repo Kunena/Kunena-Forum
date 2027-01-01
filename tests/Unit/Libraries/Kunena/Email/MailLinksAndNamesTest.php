@@ -26,7 +26,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  *   default too, so "Tom & Jerry" was shown as "Tom &amp; Jerry".
  * (The mails need the router and the mailer of a site: the code is read. htmlspecialchars() itself is shown below.)
  */
-class MailLinksAndNamesTest extends UnitTestCase
+final class MailLinksAndNamesTest extends UnitTestCase
 {
     public function testEscapingTwiceBreaksAnAddressAndAName(): void
     {

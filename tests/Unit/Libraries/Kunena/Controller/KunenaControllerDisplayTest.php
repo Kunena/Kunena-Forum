@@ -28,7 +28,7 @@ use ReflectionProperty;
  * The canonical link of the later pages of a topic or a category points to that page, without the tracking parameters and the
  * other variables of the request, and a page has only one canonical link (issue #6302).
  */
-class KunenaControllerDisplayTest extends UnitTestCase
+final class KunenaControllerDisplayTest extends UnitTestCase
 {
     private mixed $current;
 

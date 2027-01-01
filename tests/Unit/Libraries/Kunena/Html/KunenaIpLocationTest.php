@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The place of an IP address: a local or reserved address has none, and no plugin is asked for it.
  */
-class KunenaIpLocationTest extends UnitTestCase
+final class KunenaIpLocationTest extends UnitTestCase
 {
     public static function localAddresses(): array
     {

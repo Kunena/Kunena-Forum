@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A guest who may not see the files of a post is told that there are some: only with the profile above or below the post, not with the
  * default position beside it.
  */
-class HiddenAttachmentsNoticeTest extends UnitTestCase
+final class HiddenAttachmentsNoticeTest extends UnitTestCase
 {
     public function testEveryPositionOfTheProfileTellsIt(): void
     {

@@ -27,7 +27,7 @@ use ReflectionProperty;
  * The image of [img alt=... float=...]: the words of alt and the float come from the message, they are attribute values only. The
  * alt text is taken from the tag as it was written (KunenaBBCode), quotes and angle brackets included.
  */
-class BBCodeImageTest extends UnitTestCase
+final class BBCodeImageTest extends UnitTestCase
 {
     private mixed $savedConfig;
 

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A new topic which was refused comes back with the category which was chosen: its box "post as anonymous" was the one of the category of
  * the address, hidden and not ticked, and the topic was sent again with the name of the member (anonymous-category-change.cy.js).
  */
-class RefusedTopicCategoryTest extends UnitTestCase
+final class RefusedTopicCategoryTest extends UnitTestCase
 {
     public function testTheFormIsOfTheChosenCategory(): void
     {

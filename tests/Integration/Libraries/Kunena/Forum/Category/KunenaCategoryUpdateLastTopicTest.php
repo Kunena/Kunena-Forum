@@ -41,7 +41,7 @@ use ReflectionProperty;
  * took the topic with the highest id of its last post, and a scheduled reply keeps its id when it is published later, so the category
  * showed an older post as its last one.
  */
-class KunenaCategoryUpdateLastTopicTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaCategoryUpdateLastTopicTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

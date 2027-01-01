@@ -27,7 +27,7 @@ use Kunena\Forum\Libraries\Factory\KunenaFactory;
 use Kunena\Forum\Libraries\Icons\KunenaSvgIcons;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\User\KunenaUser;
-use StdClass;
+use stdClass;
 
 /**
  * Class \Kunena\Forum\Libraries\Integration\Avatar
@@ -210,14 +210,14 @@ class KunenaAvatar
      *
      * @param   KunenaUser  $user           user
      * @param   string      $class          class
-     * @param   StdClass    $size           the size of the avatar
+     * @param   stdClass    $size           the size of the avatar
      * @param   string      $topicicontype  fa or svg
      * @param   string      $online         the status of the user
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function getIcon(KunenaUser $user, $class, StdClass $size, string $topicicontype, string $online): string
+    protected function getIcon(KunenaUser $user, $class, stdClass $size, string $topicicontype, string $online): string
     {
         $classes = trim(($class == 'none' ? 'kavatar' : trim((string) $class)) . ' d-inline-block lh-1');
 
@@ -306,13 +306,13 @@ class KunenaAvatar
      *
      * @param   KunenaUser  $user    user
      * @param   string      $class   class
-     * @param   StdClass    $size    the size of the avatar
+     * @param   stdClass    $size    the size of the avatar
      * @param   string      $online  the status of the user
      *
      * @throws  Exception
      * @since   Kunena 8.0
      */
-    protected function getDefault(KunenaUser $user, $class, StdClass $size, string $online): string
+    protected function getDefault(KunenaUser $user, $class, stdClass $size, string $online): string
     {
         $application = Factory::getApplication();
         $document    = method_exists($application, 'getDocument') ? $application->getDocument() : \null;
@@ -373,9 +373,9 @@ class KunenaAvatar
      * @throws  Exception
      * @since   Kunena 6.0
      */
-    public function getSize($sizex = 90, $sizey = 90): StdClass
+    public function getSize($sizex = 90, $sizey = 90): stdClass
     {
-        $size    = new StdClass();
+        $size    = new stdClass();
         $size->x = \intval($sizex);
         $size->y = \intval($sizey);
 

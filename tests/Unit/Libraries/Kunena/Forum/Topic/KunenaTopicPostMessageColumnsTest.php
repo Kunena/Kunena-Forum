@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The copies of the first and the last post in a topic are as long as a post (mediumtext, issue #9719), in every way a site gets
  * its tables.
  */
-class KunenaTopicPostMessageColumnsTest extends UnitTestCase
+final class KunenaTopicPostMessageColumnsTest extends UnitTestCase
 {
     private const string MODIFY = 'ALTER TABLE `#__kunena_topics` MODIFY `first_post_message` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL, MODIFY `last_post_message` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL';
 

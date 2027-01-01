@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The warnings with points: the points of a request, when a warning expires, the active points, the automatic ban, who may warn, the
  * tasks which give and remove a warning, the options, the table and the clean-ups.
  */
-class KunenaUserWarningsTest extends UnitTestCase
+final class KunenaUserWarningsTest extends UnitTestCase
 {
     public static function points(): array
     {

@@ -22,7 +22,7 @@ use ReflectionClass;
  * The bootstrap of the tests: the classes of Kunena and of the tests are found, and the framework of Joomla is loaded when a Joomla
  * installation is given (KUNENA_TEST_JOOMLA).
  */
-class BootstrapTest extends UnitTestCase
+final class BootstrapTest extends UnitTestCase
 {
     public function testTheFilesOfKunenaRefuseToRunWithoutTheConstantOfJoomla(): void
     {

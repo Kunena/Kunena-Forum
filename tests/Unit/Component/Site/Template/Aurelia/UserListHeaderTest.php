@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The header of the user list of Aurelia: the column of the real name (the list without usernames) showed a "-->" left of an
  * old comment, and the cell of the e-mail was not closed. Every header cell is closed, and no comment end is left.
  */
-class UserListHeaderTest extends UnitTestCase
+final class UserListHeaderTest extends UnitTestCase
 {
     public function testTheHeaderCellsAreClosedAndHaveNoCommentEnd(): void
     {

@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * of "http" at the start was made, and the address of a video had none: any other address of the answer was a link as it came
  * (javascript:, a quote which closed the attribute). An address is now http or https, and escaped.
  */
-class KunenaBBCodeTweetLinkTest extends UnitTestCase
+final class KunenaBBCodeTweetLinkTest extends UnitTestCase
 {
     protected function setUp(): void
     {

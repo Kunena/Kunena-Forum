@@ -30,7 +30,7 @@ use ReflectionProperty;
  * A picture in the attachment list of a message is shown from its inline address, never from the download address, which
  * the forum sends as a forced download when the attachments are protected (issue #10013).
  */
-class AttachmentItemThumbnailTest extends UnitTestCase
+final class AttachmentItemThumbnailTest extends UnitTestCase
 {
     private const string TEMPLATE = 'attachmentitemthumbnailtest';
 

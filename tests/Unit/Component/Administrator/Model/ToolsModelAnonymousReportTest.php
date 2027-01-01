@@ -26,7 +26,7 @@ use ReflectionProperty;
  * mails: it had the address of the site, and the user (an e-mail address, often) and the host of the mail server. The full report
  * keeps them. (The report needs a whole site: its code is read.)
  */
-class ToolsModelAnonymousReportTest extends UnitTestCase
+final class ToolsModelAnonymousReportTest extends UnitTestCase
 {
     private static function report(string $signature): string
     {

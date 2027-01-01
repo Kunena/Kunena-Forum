@@ -26,7 +26,7 @@ use SimpleXMLElement;
  * A query of the upgrade file which fails is reported, unless it is marked silenterror: before, it was only reported when the
  * failed query had changed rows, which a failed query never has.
  */
-class KunenaModelInstallTest extends UnitTestCase
+final class KunenaModelInstallTest extends UnitTestCase
 {
     private function model(): KunenaModelInstall
     {

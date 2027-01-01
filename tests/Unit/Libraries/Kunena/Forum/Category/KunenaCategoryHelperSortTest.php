@@ -26,7 +26,7 @@ use ReflectionProperty;
  * review, polls and anonymous only turned the ordering of the categories around (the helper knew the title and "catid" only),
  * and the sort list asked for "p.id", which the model did not accept.
  */
-class KunenaCategoryHelperSortTest extends UnitTestCase
+final class KunenaCategoryHelperSortTest extends UnitTestCase
 {
     private array $saved = [];
 

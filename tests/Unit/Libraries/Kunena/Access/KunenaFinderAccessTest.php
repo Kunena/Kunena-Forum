@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The access level which Smart Search stores for a message (Kunena 7.1): the id of a view level. A category of a user group got 0,
  * a level which nobody has, so its messages were not found by the users who may read them either.
  */
-class KunenaFinderAccessTest extends UnitTestCase
+final class KunenaFinderAccessTest extends UnitTestCase
 {
     /**
      * The default view levels of Joomla: id => groups.

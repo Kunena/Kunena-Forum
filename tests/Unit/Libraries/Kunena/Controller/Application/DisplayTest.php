@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A visitor of a forum for registered users only gets the 403 page with the login form of the forum below the message
  * (issue #9675), and the offline page stays as it was.
  */
-class DisplayTest extends UnitTestCase
+final class DisplayTest extends UnitTestCase
 {
     private const string FILE = 'src/libraries/kunena/src/Controller/Application/Display.php';
 

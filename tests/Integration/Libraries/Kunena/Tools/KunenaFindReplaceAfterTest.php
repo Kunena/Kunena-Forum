@@ -41,7 +41,7 @@ use ReflectionProperty;
  * text ("example.com" by "www.example.com") still matches the messages which it changed, so each batch took the same messages
  * again (www.www.example.com) and never reached the others; a change of the case ("colour" by "Colour") did the same.
  */
-class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaFindReplaceAfterTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -30,7 +30,7 @@ use ReflectionProperty;
  * search, the new topic, the move of a topic, the jump menu, the categories of the backend). The loop which computes it started
  * with null, which ended it at once (Kunena 6, "Add Namespaces"): every category had level 0 and the lists were flat.
  */
-class KunenaCategoryLevelTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaCategoryLevelTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

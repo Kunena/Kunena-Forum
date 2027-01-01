@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * ("Forum › › New"): the category of the address is then an empty one, without a name. Its steps are only added for a category
  * which exists. Agora uses this page. (The page needs a whole site: its code is read.)
  */
-class TopicCreateBreadcrumbTest extends UnitTestCase
+final class TopicCreateBreadcrumbTest extends UnitTestCase
 {
     public function testTheCategoryStepsAreOnlyThereForACategoryWhichExists(): void
     {

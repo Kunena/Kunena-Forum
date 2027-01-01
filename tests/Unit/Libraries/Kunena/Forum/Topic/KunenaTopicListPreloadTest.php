@@ -23,7 +23,7 @@ use ReflectionProperty;
  * The lists of one page (the tabs of a profile) add what they need while the page prepares them; it is loaded once, together,
  * when the page closes the collection. A list which is prepared when nothing collects loads its own.
  */
-class KunenaTopicListPreloadTest extends UnitTestCase
+final class KunenaTopicListPreloadTest extends UnitTestCase
 {
     /**
      * What the loader was given, one entry per loading.

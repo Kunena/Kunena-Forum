@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The social websites which are shut down are removed from the stored profiles by every way a site is upgraded: the update file of
  * Joomla (sql/updates) and the upgrade file of the installer of Kunena (install/kunena.install.upgrade.xml, which script.php runs).
  */
-class KunenaUserSocialsUpgradeTest extends UnitTestCase
+final class KunenaUserSocialsUpgradeTest extends UnitTestCase
 {
     private function root(): string
     {

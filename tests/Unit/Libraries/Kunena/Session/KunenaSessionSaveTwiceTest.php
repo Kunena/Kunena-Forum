@@ -34,7 +34,7 @@ use ReflectionProperty;
  * saves the session, the task saves it again): the second save updates the row. It inserted it again, and the duplicate key ended
  * the request in an error.
  */
-class KunenaSessionSaveTwiceTest extends UnitTestCase
+final class KunenaSessionSaveTwiceTest extends UnitTestCase
 {
     private const int USER = 42;
 

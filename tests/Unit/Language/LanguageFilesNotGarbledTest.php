@@ -24,7 +24,7 @@ use RecursiveIteratorIterator;
  * The texts of all languages are readable. Nine files had texts whose UTF-8 bytes were read as Windows-1252 and saved as UTF-8 again
  * ("Ngá»«ng" for "Ngừng"): a file of valid UTF-8, so a check of the encoding finds nothing, but about 1700 texts which nobody can read.
  */
-class LanguageFilesNotGarbledTest extends UnitTestCase
+final class LanguageFilesNotGarbledTest extends UnitTestCase
 {
     /**
      * The first byte of a letter of two bytes or of three bytes as a character of Windows-1252, then the bytes which follow it as

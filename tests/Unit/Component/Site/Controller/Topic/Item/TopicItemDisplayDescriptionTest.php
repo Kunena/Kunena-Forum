@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The description of a topic: the lines of the first post were joined before its Markdown was read, so a quote at the start took the whole text
  * (KunenaParserStripBBCodeTest has the texts). The code is read: the page needs a whole site.
  */
-class TopicItemDisplayDescriptionTest extends UnitTestCase
+final class TopicItemDisplayDescriptionTest extends UnitTestCase
 {
     public function testTheTextIsReadWithItsLines(): void
     {

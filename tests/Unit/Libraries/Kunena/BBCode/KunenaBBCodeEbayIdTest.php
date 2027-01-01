@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * 1.5 or a number beyond an int of PHP, which renderEbayLayout(int) refused with a TypeError, and the post was an error box for
  * every reader. (The tag needs the template of a site: the method which checks the number is run, the callers are read.)
  */
-class KunenaBBCodeEbayIdTest extends UnitTestCase
+final class KunenaBBCodeEbayIdTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

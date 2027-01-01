@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * feeds). The user 0 became the user of the guests, and the list had only the posts of guests and of anonymous posters. (The list
  * needs a whole site: its code is read.)
  */
-class MessageListingRecentEverybodyTest extends UnitTestCase
+final class MessageListingRecentEverybodyTest extends UnitTestCase
 {
     public function testTheUserZeroIsNoFilter(): void
     {

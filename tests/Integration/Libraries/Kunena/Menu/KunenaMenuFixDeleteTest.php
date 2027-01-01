@@ -28,7 +28,7 @@ use ReflectionClass;
 /**
  * Uninstalling Kunena deletes its menu items: an item of another extension below one of them (an article "Rules") was deleted with it.
  */
-class KunenaMenuFixDeleteTest extends LibraryTestCase
+final class KunenaMenuFixDeleteTest extends LibraryTestCase
 {
     public function testTheItemsOfOtherExtensionsStay(): void
     {

@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The users subscribed to a category (the Subscribers tab of the category form in the backend), on the real tables of the
  * user categories and of the users.
  */
-class KunenaCategoryUserHelperSubscribersTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaCategoryUserHelperSubscribersTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

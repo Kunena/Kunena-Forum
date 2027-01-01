@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Duplicate posts" groups the messages with the same text (without BBCode, case and spaces), keeps the first of
  * each group, and never takes a short text for a duplicate.
  */
-class KunenaDuplicatePostsTest extends UnitTestCase
+final class KunenaDuplicatePostsTest extends UnitTestCase
 {
     private const string SPAM = 'Buy the best watches in our shop today, cheap and fast.';
 

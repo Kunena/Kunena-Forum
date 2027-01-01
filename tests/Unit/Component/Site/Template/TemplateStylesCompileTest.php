@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The style sheets of the templates compile with the compiler of the forum. A source which does not compile keeps the style
  * sheet of before (KunenaTemplateScssErrorTest), so a mistake in one is not seen on a site: its style just never changes.
  */
-class TemplateStylesCompileTest extends UnitTestCase
+final class TemplateStylesCompileTest extends UnitTestCase
 {
     /**
      * @return array<string, array{string, string}>

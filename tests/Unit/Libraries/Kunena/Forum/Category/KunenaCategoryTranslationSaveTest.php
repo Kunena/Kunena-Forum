@@ -25,7 +25,7 @@ use ReflectionMethod;
  * - saved what was typed: the original values were saved again, so a change of the name in the form was lost;
  * - shows the original values: a save without a change would write the translation over them.
  */
-class KunenaCategoryTranslationSaveTest extends UnitTestCase
+final class KunenaCategoryTranslationSaveTest extends UnitTestCase
 {
     private function translated(): KunenaCategory
     {

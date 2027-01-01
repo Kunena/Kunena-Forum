@@ -28,7 +28,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The check and the save of a new message run for one message of a poster at a time: requests which were sent together all passed the
  * flood protection and the check for the same text again.
  */
-class KunenaMessageLockTest extends UnitTestCase
+final class KunenaMessageLockTest extends UnitTestCase
 {
     private array $saved = [];
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * field of the nickname is gone, or the database refused it), and the page said "Profile saved" with the old nickname. (The task
  * needs a whole site: its code is read.)
  */
-class UserSaveNicknameRefusedTest extends UnitTestCase
+final class UserSaveNicknameRefusedTest extends UnitTestCase
 {
     public function testANicknameWhichIsNotSavedIsAnError(): void
     {

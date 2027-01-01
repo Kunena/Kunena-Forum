@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * counted): the database chose their order for each page, so at the end of a page one of them was shown twice and the other on no
  * page. (The page needs a whole site: its code is read.)
  */
-class TopicItemSameTimeOrderTest extends UnitTestCase
+final class TopicItemSameTimeOrderTest extends UnitTestCase
 {
     public function testTheMessagesOfTheSameSecondAreInTheOrderOfTheirIds(): void
     {

@@ -41,7 +41,7 @@ use ReflectionProperty;
  * of their authors, as the delete of a topic does. The count of a user is the sum of his posts in the topics (#__kunena_user_topics),
  * which nothing recounted: every author kept the posts of his trashed topics, and his rank, until a recount of the tools.
  */
-class KunenaCategoryTrashUserPostsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaCategoryTrashUserPostsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

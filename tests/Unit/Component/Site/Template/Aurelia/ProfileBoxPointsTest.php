@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Nothing set the variables which it read since Kunena 6.1, so they were in the profile only.
  * (The layout needs a whole site: its code is read.)
  */
-class ProfileBoxPointsTest extends UnitTestCase
+final class ProfileBoxPointsTest extends UnitTestCase
 {
     public static function layouts(): array
     {

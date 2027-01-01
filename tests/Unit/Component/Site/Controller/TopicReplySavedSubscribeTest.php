@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * form of a new topic: a member with a setting of his own got his setting again, so the box he ticked came back empty. (The form
  * needs a whole site: its code is read.)
  */
-class TopicReplySavedSubscribeTest extends UnitTestCase
+final class TopicReplySavedSubscribeTest extends UnitTestCase
 {
     public function testTheSavedBoxComesFirst(): void
     {

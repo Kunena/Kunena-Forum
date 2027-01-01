@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Every page of the template (pages/<view>/<layout>) is opened by at least one of the Cypress specs of the site: a new page which
  * has no system test fails here.
  */
-class PageTestCoverageTest extends UnitTestCase
+final class PageTestCoverageTest extends UnitTestCase
 {
     private const array SPECS = [
         'tests/System/integration/site/components/com_kunena/all-pages.cy.js',

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * onUserAfterDelete). The profile of the forum was deleted before: when the delete of the account then failed, the account stayed
  * without its profile, and his ban (a column of the profile) was lifted. (The task needs a whole site: its code is read.)
  */
-class UsersRemoveAccountFirstTest extends UnitTestCase
+final class UsersRemoveAccountFirstTest extends UnitTestCase
 {
     public function testTheProfileIsNotDeletedBeforeTheAccount(): void
     {

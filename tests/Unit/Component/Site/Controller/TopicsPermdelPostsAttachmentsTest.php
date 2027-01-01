@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The delete for good of messages does not take their files off the topic itself: the topic counts the files of its visible posts again
  * (KunenaTopic::update()), and a post of the trash was taken off twice. (The tasks need a whole site: their code is read.)
  */
-class TopicsPermdelPostsAttachmentsTest extends UnitTestCase
+final class TopicsPermdelPostsAttachmentsTest extends UnitTestCase
 {
     public function testTheTopicCountsItsFilesItself(): void
     {

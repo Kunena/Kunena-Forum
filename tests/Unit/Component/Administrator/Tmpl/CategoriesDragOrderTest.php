@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * moves the values which it finds): the list gave the place of the category on the page (from 0), which was stored as its
  * ordering, so a drag on the second page or with a search put the categories of that page before the others of their parent.
  */
-class CategoriesDragOrderTest extends UnitTestCase
+final class CategoriesDragOrderTest extends UnitTestCase
 {
     public function testTheOrderOfTheRowIsTheOrderingOfTheCategory(): void
     {

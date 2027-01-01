@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * client could not tell them apart. The handler of Save keeps the message and the status. (The controller needs the API application:
  * its code is read.)
  */
-class PostsRefusalReasonTest extends UnitTestCase
+final class PostsRefusalReasonTest extends UnitTestCase
 {
     public function testARefusalKeepsItsReason(): void
     {

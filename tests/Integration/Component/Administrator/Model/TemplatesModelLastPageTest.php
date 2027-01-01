@@ -23,7 +23,7 @@ use ReflectionProperty;
 /**
  * The only template of the last page was uninstalled: the list was empty, and stayed so.
  */
-class TemplatesModelLastPageTest extends ControllerTestCase
+final class TemplatesModelLastPageTest extends ControllerTestCase
 {
     protected function controller(): string
     {

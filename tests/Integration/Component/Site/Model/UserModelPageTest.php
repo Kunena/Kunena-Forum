@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * The page of the list of the members is the one of the address: the link to the first page has no number, and opened the page on which
  * the visitor was before.
  */
-class UserModelPageTest extends LibraryTestCase
+final class UserModelPageTest extends LibraryTestCase
 {
     protected array $settings = [
         'userlistRows' => 30, 'userlistJoinDate' => 1, 'userlistLastVisitDate' => 1, 'userlistPosts' => 1, 'userlistKarma' => 1,

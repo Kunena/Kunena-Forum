@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * once, or one after the other before their last parts) all passed, and the limit was passed. (The upload needs posted parts of a
  * file: its code is read.)
  */
-class TopicUploadPendingLimitTest extends UnitTestCase
+final class TopicUploadPendingLimitTest extends UnitTestCase
 {
     public function testTheLimitIsCheckedAtTheStartAndWhenTheFileIsComplete(): void
     {

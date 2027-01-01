@@ -33,7 +33,7 @@ use ReflectionProperty;
  * The plugins for Community Builder, JomSocial, EasyBlog, EasySocial and UddeIM are no longer in the package. Joomla keeps the one of an
  * earlier Kunena as a part of the package, which nobody can uninstall: after an update it is an extension of its own.
  */
-class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
+final class ReleaseAddonsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

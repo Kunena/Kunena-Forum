@@ -22,7 +22,7 @@ use ReflectionProperty;
  * A page which prepares its lists twice (the tabs of a profile: a survey, then for real) remembers the answers of the searches
  * of the finders while it does, so each search runs once; other pages do not remember them.
  */
-class KunenaFinderRememberTest extends UnitTestCase
+final class KunenaFinderRememberTest extends UnitTestCase
 {
     protected function tearDown(): void
     {

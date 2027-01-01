@@ -31,7 +31,7 @@ use ReflectionProperty;
 /**
  * The file with the settings in the cache is cut off (a full disk): the settings are read from the database again.
  */
-class KunenaConfigBrokenCacheTest extends UnitTestCase
+final class KunenaConfigBrokenCacheTest extends UnitTestCase
 {
     private array $saved = [];
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * language: only a language which was not empty was stored, so the forum kept the old one, and his mails stayed in it. Parameters
  * without the language change nothing. (The event needs a whole site: its code is read.)
  */
-class UserLanguageDefaultTest extends UnitTestCase
+final class UserLanguageDefaultTest extends UnitTestCase
 {
     public function testTheDefaultLanguageIsStoredToo(): void
     {

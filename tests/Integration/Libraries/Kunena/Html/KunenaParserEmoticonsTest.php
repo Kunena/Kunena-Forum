@@ -34,7 +34,7 @@ use ReflectionProperty;
  * is listed like the others: the size of each picture was read for nothing (it was never used), and the exception of the missing
  * one made every page with an editor (a new topic, a reply) an error page.
  */
-class KunenaParserEmoticonsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaParserEmoticonsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

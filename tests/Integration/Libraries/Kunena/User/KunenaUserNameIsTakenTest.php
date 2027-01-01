@@ -31,7 +31,7 @@ use ReflectionProperty;
  * 100 characters afterwards: the 100 characters of the nickname (or the real name) of another member plus one more were accepted,
  * and saved as his name.
  */
-class KunenaUserNameIsTakenTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserNameIsTakenTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

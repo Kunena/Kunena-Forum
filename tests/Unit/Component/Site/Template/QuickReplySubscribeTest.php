@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The box to follow the topic is ticked for a member who follows the category, in both forms of the quick reply.
  */
-class QuickReplySubscribeTest extends UnitTestCase
+final class QuickReplySubscribeTest extends UnitTestCase
 {
     public function testBothFormsLookAtTheSubscriptionOfTheCategory(): void
     {

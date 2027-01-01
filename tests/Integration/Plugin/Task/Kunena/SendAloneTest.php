@@ -35,7 +35,7 @@ use ReflectionProperty;
  * Joomla starts a task again when its run takes more than five minutes, also when that run is still busy: both runs of the mail queue
  * sent the e-mail to the same subscribers.
  */
-class SendAloneTest extends LibraryTestCase
+final class SendAloneTest extends LibraryTestCase
 {
     /**
      * "Send Mail" of Joomla.

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The profile shows the day of the registration in the time zone of the reader, as the list of the members: it was the day in UTC, so in Sydney somebody who
  * registered this morning was there since "Yesterday". (The layout needs a whole site: its code is read.)
  */
-class ProfileRegisterDateZoneTest extends UnitTestCase
+final class ProfileRegisterDateZoneTest extends UnitTestCase
 {
     public function testTheDayIsTheOneOfTheReader(): void
     {

@@ -25,7 +25,7 @@ use RecursiveIteratorIterator;
  * The English language files: every line is valid (a wrong quote breaks the file for Joomla), and the texts of the features of
  * 7.2 are there.
  */
-class LanguageFilesTest extends UnitTestCase
+final class LanguageFilesTest extends UnitTestCase
 {
     public static function files(): array
     {

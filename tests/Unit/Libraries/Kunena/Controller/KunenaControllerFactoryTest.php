@@ -30,7 +30,7 @@ use RuntimeException;
  * The old controllers of the site get the MVC factory of Kunena, so that they find the namespaced views and models instead of
  * failing with "View not found" through the LegacyFactory of Joomla (issue #10257).
  */
-class KunenaControllerFactoryTest extends UnitTestCase
+final class KunenaControllerFactoryTest extends UnitTestCase
 {
     private mixed $application;
 

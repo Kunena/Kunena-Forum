@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The dashboard says "Up to date" only when it knows: an administrator who may not see the updates of Joomla (the group
  * Administrator has no right to its installer) read it while an update waited.
  */
-class CpanelUpToDateTest extends UnitTestCase
+final class CpanelUpToDateTest extends UnitTestCase
 {
     /**
      * The pill of the updates, as the page prints it for an answer of CpanelController::getUpdateInfo() (the page itself needs the backend).

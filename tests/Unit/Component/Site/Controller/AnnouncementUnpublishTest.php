@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * with a date object, twice: an unpublished announcement with an end was skipped or saved again by chance, and one without an end was
  * saved again and reported as "unpublished". (The task needs a whole site: its code is read.)
  */
-class AnnouncementUnpublishTest extends UnitTestCase
+final class AnnouncementUnpublishTest extends UnitTestCase
 {
     public function testAnUnpublishedAnnouncementIsSkipped(): void
     {

@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Multi-quote: the ids which the reply form takes from the request, the [quote] block of a message (the same for Quote and
  * Multi-quote), and where the reply form and the buttons use them.
  */
-class KunenaMessageQuotesTest extends UnitTestCase
+final class KunenaMessageQuotesTest extends UnitTestCase
 {
     public static function ids(): array
     {

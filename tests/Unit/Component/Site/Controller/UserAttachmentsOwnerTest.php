@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the tab was shown to them only, but the address of the page listed the files of any member (their names, sizes and messages)
  * to every visitor, the guests too. (The page needs a whole site: its code is read.)
  */
-class UserAttachmentsOwnerTest extends UnitTestCase
+final class UserAttachmentsOwnerTest extends UnitTestCase
 {
     public function testThePageHasTheRuleOfTheTab(): void
     {

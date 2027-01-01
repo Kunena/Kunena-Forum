@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * An edit which removes the poll and is refused: the form came back without the fields of the poll, which means "the poll as it was", so
  * the next save kept it. (The form needs a whole site: only its part of the poll runs.)
  */
-class RefusedEditRemovedPollTest extends UnitTestCase
+final class RefusedEditRemovedPollTest extends UnitTestCase
 {
     private function fields(mixed $saved, bool $unsent, bool $edit): string
     {

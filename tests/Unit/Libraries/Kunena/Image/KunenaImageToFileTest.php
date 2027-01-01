@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * empty file, and the transparent parts of a PNG became black. The tool then deletes the original.
  */
 #[RequiresPhpExtension('gd')]
-class KunenaImageToFileTest extends UnitTestCase
+final class KunenaImageToFileTest extends UnitTestCase
 {
     private array $files = [];
 

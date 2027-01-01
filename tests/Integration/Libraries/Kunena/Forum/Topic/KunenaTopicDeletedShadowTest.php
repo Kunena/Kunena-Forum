@@ -42,7 +42,7 @@ use ReflectionProperty;
  * The shadow topics in the frontend list of the deleted topics (issue #6258): the list finds them, and restoring or deleting one
  * for good changes the shadow only, never the topic it points to.
  */
-class KunenaTopicDeletedShadowTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicDeletedShadowTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The suggestions of similar topics come back for a subject which was shortened and typed again (the list was emptied, and the same
  * subject was "asked already"), and after a failed request. (The script runs in a browser: its code is read.)
  */
-class SimilarTopicsAgainTest extends UnitTestCase
+final class SimilarTopicsAgainTest extends UnitTestCase
 {
     public function testTheSameSubjectIsAskedAgainAfterAnEmptyListOrAFailure(): void
     {

@@ -25,7 +25,7 @@ use RecursiveIteratorIterator;
  * search.js without the library of the autocomplete, so the page had the error "Tribute is not defined"; the autocomplete is now
  * Kunena's own user-autocomplete.js).
  */
-class ScriptDependenciesTest extends UnitTestCase
+final class ScriptDependenciesTest extends UnitTestCase
 {
     private const string TEMPLATE = 'src/site/template/aurelia';
 

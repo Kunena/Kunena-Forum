@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The optional extraClass of a pagination item is appended to the class of its list item; without it the item renders as before.
  */
-class WidgetPaginationItemTest extends UnitTestCase
+final class WidgetPaginationItemTest extends UnitTestCase
 {
     private const string LAYOUT = 'src/site/template/aurelia/layouts/widget/pagination/item/default.php';
 

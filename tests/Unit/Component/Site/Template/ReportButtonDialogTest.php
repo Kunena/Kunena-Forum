@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The button "Report" of a message is there when its dialog is: on an own message it opened nothing.
  */
-class ReportButtonDialogTest extends UnitTestCase
+final class ReportButtonDialogTest extends UnitTestCase
 {
     public function testTheButtonHasTheConditionOfItsDialog(): void
     {

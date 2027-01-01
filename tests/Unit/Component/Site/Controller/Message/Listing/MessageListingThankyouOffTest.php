@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * off: their buttons and the tab of the profile are hidden then, and the lists still opened by their address, also for the guests.
  * (The list needs a whole site: the code is read.)
  */
-class MessageListingThankyouOffTest extends UnitTestCase
+final class MessageListingThankyouOffTest extends UnitTestCase
 {
     public function testTheListsOfTheThankYousFollowTheSetting(): void
     {

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The address of an avatar (Kunena 8.0): a page shows the avatar of a user many times, at three pixel densities, and every
  * address looked on the disk for the picture and its resized copy. It is made once in a request for a user, a file and a size.
  */
-class KunenaAvatarUrlCacheTest extends UnitTestCase
+final class KunenaAvatarUrlCacheTest extends UnitTestCase
 {
     /**
      * An integration which counts the addresses it makes.

@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * page open never had a new visit, and "since your last visit" stayed at the visit of days before. The scripts mark these requests,
  * the dispatcher neither moves nor saves the visit for them. (The dispatcher needs a whole site: its code is read.)
  */
-class BackgroundRequestNoVisitTest extends UnitTestCase
+final class BackgroundRequestNoVisitTest extends UnitTestCase
 {
     public function testTheDispatcherDoesNotCountABackgroundRequest(): void
     {

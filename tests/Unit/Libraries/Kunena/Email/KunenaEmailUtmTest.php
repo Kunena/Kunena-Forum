@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The option "UTM Source" ("Add UTM source to the email"): the links of the e-mails of the forum say that the visit comes from an
  * e-mail of the forum, for the statistics of the site. The option was in the configuration and nothing read it.
  */
-class KunenaEmailUtmTest extends UnitTestCase
+final class KunenaEmailUtmTest extends UnitTestCase
 {
     private const string UTM = 'utm_source=kunena&utm_medium=email';
 

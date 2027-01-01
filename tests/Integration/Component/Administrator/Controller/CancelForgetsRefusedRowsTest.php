@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Close of the pages Badges and Socials forgets the rows of a refused save, as Close of the configuration does: the page showed them the
  * next time as if they were the saved ones, and the next save stored them.
  */
-class CancelForgetsRefusedRowsTest extends ControllerTestCase
+final class CancelForgetsRefusedRowsTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

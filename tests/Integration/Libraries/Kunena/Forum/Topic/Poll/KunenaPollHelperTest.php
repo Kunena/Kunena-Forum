@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
 /**
  * The votes of a user who is deleted are taken off, and the recount gives each topic its poll again.
  */
-class KunenaPollHelperTest extends LibraryTestCase
+final class KunenaPollHelperTest extends LibraryTestCase
 {
     public function testTheVotesOfAUserAreTakenOff(): void
     {

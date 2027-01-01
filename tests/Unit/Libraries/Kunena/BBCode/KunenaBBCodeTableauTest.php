@@ -27,7 +27,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * [tableau]: two parts of the address were printed into attributes with single quotes, and a single quote is not always encoded
  * by the parser. The parts are plain names now, and the layout encodes single quotes too.
  */
-class KunenaBBCodeTableauTest extends UnitTestCase
+final class KunenaBBCodeTableauTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The tasks of the moderators with a topic or a message (TopicModerationTrait), in the database: who may not do them changes
  * nothing, only the chosen topic or message is changed, and the moderation log has an entry for what was done only.
  */
-class TopicModerationTraitTest extends ControllerTestCase
+final class TopicModerationTraitTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

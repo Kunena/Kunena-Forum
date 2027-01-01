@@ -38,7 +38,7 @@ use ReflectionProperty;
  * [url]address[/url]: the address inside the tag was auto-linked first (scheme removed, text shortened, a card or a player), and
  * DoURL() read a damaged address back out of that HTML: the tags were printed as text instead of one link to the address.
  */
-class KunenaBBCodeUrlWithoutDefinitionTest extends UnitTestCase
+final class KunenaBBCodeUrlWithoutDefinitionTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

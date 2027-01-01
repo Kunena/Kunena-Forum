@@ -27,7 +27,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * An integration rewards a thank you (points, a notification) once per user and message. The record was in the cache of Joomla:
  * after a clean of the cache, a thank you which was taken back and given again was rewarded again.
  */
-class KunenaMessageThankyouRewardTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageThankyouRewardTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

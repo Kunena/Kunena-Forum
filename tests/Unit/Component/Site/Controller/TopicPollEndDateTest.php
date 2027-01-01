@@ -23,7 +23,7 @@ use ReflectionMethod;
  * A poll without an end keeps it when its topic is edited. Its end is stored as 1000-01-01, and the poll dialog of CKEditor sends
  * that date back: it was the end of that day, so any edit of the topic closed the poll ("poll expired").
  */
-class TopicPollEndDateTest extends UnitTestCase
+final class TopicPollEndDateTest extends UnitTestCase
 {
     protected function setUp(): void
     {

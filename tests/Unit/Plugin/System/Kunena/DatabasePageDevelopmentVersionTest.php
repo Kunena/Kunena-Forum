@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  *
  * The strings are those of Joomla, given to the method (the unit tests have no application, so no language).
  */
-class DatabasePageDevelopmentVersionTest extends UnitTestCase
+final class DatabasePageDevelopmentVersionTest extends UnitTestCase
 {
     private const string ERRORS = 'There are tables not up to date!';
 

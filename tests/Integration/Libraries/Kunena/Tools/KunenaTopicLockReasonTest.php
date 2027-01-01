@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
 /**
  * A topic which is unlocked and later locked again in the backend: the reason of the first lock was shown at the second one too.
  */
-class KunenaTopicLockReasonTest extends LibraryTestCase
+final class KunenaTopicLockReasonTest extends LibraryTestCase
 {
     protected function setUp(): void
     {

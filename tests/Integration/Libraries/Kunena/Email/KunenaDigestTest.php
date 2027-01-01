@@ -30,7 +30,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * with the oldest time, the choices of the users from their Joomla parameters, and the diagnostics which find the collected posts
  * of messages which are gone.
  */
-class KunenaDigestTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaDigestTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The page of a category names its moderators (not a banned one) when "Show moderators" is on: its layout has the block, nothing gave
  * it the moderators, so the moderators of a category were named nowhere on its page. (The page needs a whole site: its code is read.)
  */
-class CategoryTopicsModeratorsTest extends UnitTestCase
+final class CategoryTopicsModeratorsTest extends UnitTestCase
 {
     public function testThePageHasTheModerators(): void
     {

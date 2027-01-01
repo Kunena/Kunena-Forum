@@ -29,7 +29,7 @@ use ReflectionProperty;
  * message was then that file alone. A crafted edit which named one of the files of a message counted one file against the limit
  * of the attachments (and the delete of a topic or a category could leave the others).
  */
-class KunenaAttachmentHelperByMessageTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaAttachmentHelperByMessageTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

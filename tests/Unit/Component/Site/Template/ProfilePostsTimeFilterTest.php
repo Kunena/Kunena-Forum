@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The list of posts in the tabs of a profile has no choice of the time, as the lists of topics there: the tabs show all the posts, and
  * the choice did nothing.
  */
-class ProfilePostsTimeFilterTest extends UnitTestCase
+final class ProfilePostsTimeFilterTest extends UnitTestCase
 {
     public function testTheChoiceOfTheTimeIsNotInAProfile(): void
     {

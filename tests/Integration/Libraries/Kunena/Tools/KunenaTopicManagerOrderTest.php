@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * The topics of the backend which have the same time (an import) are in the order of their ids: without an order of their own one could be
  * on two pages and another on none.
  */
-class KunenaTopicManagerOrderTest extends LibraryTestCase
+final class KunenaTopicManagerOrderTest extends LibraryTestCase
 {
     public function testTopicsOfTheSameSecondAreOnOnePageEach(): void
     {

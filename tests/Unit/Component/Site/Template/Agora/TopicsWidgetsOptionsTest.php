@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Agora shows who is online and the statistics under the lists of topics (Recent Topics and its modes), each one with an option of
  * the template which is No by default: the page and the one of the layout Dense left both blocks out, which the index has.
  */
-class TopicsWidgetsOptionsTest extends UnitTestCase
+final class TopicsWidgetsOptionsTest extends UnitTestCase
 {
     public function testTheOptionsAreNoByDefault(): void
     {

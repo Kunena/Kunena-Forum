@@ -25,7 +25,7 @@ use ReflectionProperty;
  * version is a string also when it is asked first: it starts as null and the method looked for false, so it gave null back,
  * which is an error of PHP for a method which gives a string.
  */
-class KunenaForumVersionTypesTest extends UnitTestCase
+final class KunenaForumVersionTypesTest extends UnitTestCase
 {
     private array $saved = [];
 

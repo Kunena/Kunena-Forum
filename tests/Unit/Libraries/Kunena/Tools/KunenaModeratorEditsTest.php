@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Moderator edits" counts the edits per editor and the edits without a reason.
  */
-class KunenaModeratorEditsTest extends UnitTestCase
+final class KunenaModeratorEditsTest extends UnitTestCase
 {
     public function testTheEditsPerEditor(): void
     {

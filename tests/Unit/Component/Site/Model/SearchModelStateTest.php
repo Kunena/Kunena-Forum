@@ -25,7 +25,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * - "last year" was left out of the address as a default (365) while the page read the period of the settings.
  * (The state of the model needs a whole site: its code is read.)
  */
-class SearchModelStateTest extends UnitTestCase
+final class SearchModelStateTest extends UnitTestCase
 {
     private function source(): string
     {

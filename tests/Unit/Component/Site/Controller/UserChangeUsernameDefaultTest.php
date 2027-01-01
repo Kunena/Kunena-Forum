@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * value for "Change Username" Joomla refuses it (its default is No), and the forum allowed it (its default was Yes), in the form and
  * in the save. (The form and the save need a whole site: their code is read.)
  */
-class UserChangeUsernameDefaultTest extends UnitTestCase
+final class UserChangeUsernameDefaultTest extends UnitTestCase
 {
     public function testTheDefaultIsTheOneOfJoomla(): void
     {

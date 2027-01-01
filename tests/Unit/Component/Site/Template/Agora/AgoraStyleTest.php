@@ -30,7 +30,7 @@ use RecursiveIteratorIterator;
  * searched before the one of Agora; each style and each layout has its option and its style sheet, and the rules of a layout only
  * use the tokens, so every layout goes with every style.
  */
-class AgoraStyleTest extends UnitTestCase
+final class AgoraStyleTest extends UnitTestCase
 {
     private const string AGORA = 'src/site/template/agora';
 

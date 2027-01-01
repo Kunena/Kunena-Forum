@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The meta description of a category page comes from the category itself before the description of a menu item of another
  * page, such as the "Forum" menu item (issue #7475).
  */
-class CategoryTopicsDisplayTest extends UnitTestCase
+final class CategoryTopicsDisplayTest extends UnitTestCase
 {
     private const array FORUM = ['option' => 'com_kunena', 'view' => 'home'];
 

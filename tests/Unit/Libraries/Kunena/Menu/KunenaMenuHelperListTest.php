@@ -33,7 +33,7 @@ use PHPUnit\Framework\MockObject\Stub;
  * the list of Kunena wrote on them (the escaped title, the link, the level): a title was escaped for the other modules too (a note
  * said that the titles were escaped twice "for some reason"), and their items carried the marks of the menu of the forum.
  */
-class KunenaMenuHelperListTest extends UnitTestCase
+final class KunenaMenuHelperListTest extends UnitTestCase
 {
     private mixed $savedApplication = null;
 

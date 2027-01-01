@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The list "Topics need attention" of the moderators has no period to choose (its controller sets no state): the button "Apply" of the period
  * stood there alone and only loaded the page again. (The layout needs a whole site: its code is read.)
  */
-class TopicListPeriodButtonTest extends UnitTestCase
+final class TopicListPeriodButtonTest extends UnitTestCase
 {
     public static function templates(): array
     {

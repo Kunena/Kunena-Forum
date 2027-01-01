@@ -35,7 +35,7 @@ use ReflectionProperty;
  * blocked: it was the last id of the users which the setting of the count takes, which by default counts the blocked accounts which
  * were activated, so a spammer whom the administrator blocked right after he registered was the latest member, with a link.
  */
-class KunenaUserHelperLastIdTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserHelperLastIdTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

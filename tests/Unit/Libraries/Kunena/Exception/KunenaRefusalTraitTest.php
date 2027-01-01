@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The reason of a refused save (a plugin which stops it calls setError()) reaches the message of the exception.
  */
-class KunenaRefusalTraitTest extends UnitTestCase
+final class KunenaRefusalTraitTest extends UnitTestCase
 {
     private function object(): object
     {

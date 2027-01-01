@@ -30,7 +30,7 @@ use stdClass;
  * An item of eBay is asked once and then comes from the cache: the cache was made but never used, so each time a post with an item was
  * rendered, the page waited for two requests to eBay. The cache time of the forum (in seconds) was changed for the rest of the page.
  */
-class KunenaBBCodeEbayCacheTest extends UnitTestCase
+final class KunenaBBCodeEbayCacheTest extends UnitTestCase
 {
     private ?Container $container = null;
 

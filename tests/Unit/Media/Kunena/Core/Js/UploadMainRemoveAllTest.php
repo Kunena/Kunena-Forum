@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * quotes a post has the files of that post in its quote, so a moderator (or the author of the quoted post) deleted them from the
  * quoted post. (The script runs in a browser: its code is read.)
  */
-class UploadMainRemoveAllTest extends UnitTestCase
+final class UploadMainRemoveAllTest extends UnitTestCase
 {
     public function testOnlyTheFilesOfTheListAreRemoved(): void
     {

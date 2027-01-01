@@ -32,7 +32,7 @@ use RuntimeException;
  * What others do while a reply is being sent (its uploads, the spam check): another reply was not counted, and the lock or the move of a
  * moderator was undone, because the save of the topic wrote the values which it had read before.
  */
-class TopicControllerMeanwhileTest extends ControllerTestCase
+final class TopicControllerMeanwhileTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

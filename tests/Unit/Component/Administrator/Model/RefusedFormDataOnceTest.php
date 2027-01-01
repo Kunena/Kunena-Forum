@@ -29,7 +29,7 @@ use ReflectionProperty;
 /**
  * What was typed before a refused save is shown once: who left the page by the menu saw it the next time as if it was saved.
  */
-class RefusedFormDataOnceTest extends UnitTestCase
+final class RefusedFormDataOnceTest extends UnitTestCase
 {
     private mixed $application = null;
 

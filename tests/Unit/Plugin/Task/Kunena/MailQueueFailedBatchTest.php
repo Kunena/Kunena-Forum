@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * past them, and the later notifications were never sent. A batch with a sent mail still ends the run. (The task sends mails: its code
  * is read.)
  */
-class MailQueueFailedBatchTest extends UnitTestCase
+final class MailQueueFailedBatchTest extends UnitTestCase
 {
     public function testABatchWithoutAnySentMailDoesNotEndTheRun(): void
     {

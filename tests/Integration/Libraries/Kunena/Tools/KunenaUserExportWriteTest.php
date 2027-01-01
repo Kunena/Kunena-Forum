@@ -33,7 +33,7 @@ use RuntimeException;
  * The tool "User data export" writes its ZIP when it closes it: with a full disk (here a folder which is gone by then) the result was not
  * looked at, and an empty or broken file was sent as the data of the user.
  */
-class KunenaUserExportWriteTest extends LibraryTestCase
+final class KunenaUserExportWriteTest extends LibraryTestCase
 {
     public function testAZipWhichCannotBeWrittenIsTold(): void
     {

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * member in that component: the profile of member 42 went to the profile of the visitor (a guest to the page of the guests).
  * (The redirect needs a whole site with the integration: its code is read.)
  */
-class UserProfileIntegrationRedirectTest extends UnitTestCase
+final class UserProfileIntegrationRedirectTest extends UnitTestCase
 {
     public function testTheRedirectGoesToTheProfileOfTheAddress(): void
     {

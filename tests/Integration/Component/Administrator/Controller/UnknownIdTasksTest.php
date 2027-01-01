@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The tasks of the backend for an unknown user or category (a text in the request is the id 0): nothing changes, and a message says
  * why. The id 0 trashed or moved the messages of all the users.
  */
-class UnknownIdTasksTest extends ControllerTestCase
+final class UnknownIdTasksTest extends ControllerTestCase
 {
     private string $class = UsersController::class;
 

@@ -36,7 +36,7 @@ namespace Kunena\Tests\Integration\Component\Administrator\Controller {
     /**
      * The tool "Empty the caches" with nothing ticked: it emptied all the caches, as the library takes no name as all the folders.
      */
-    class ToolsControllerEmptyCachesTest extends ControllerTestCase
+    final class ToolsControllerEmptyCachesTest extends ControllerTestCase
     {
         private const int ADMIN = 10;
 

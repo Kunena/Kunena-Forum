@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * list which its tile opens: it took every category which the visitor reads, so the tile counted topics (and the activity showed
  * them) which the list leaves out (5 new today, the list showed 3).
  */
-class AppHomeRecentCategoriesTest extends UnitTestCase
+final class AppHomeRecentCategoriesTest extends UnitTestCase
 {
     public function testTheTileAndTheActivityHaveTheCategoriesOfTheRecentTopics(): void
     {

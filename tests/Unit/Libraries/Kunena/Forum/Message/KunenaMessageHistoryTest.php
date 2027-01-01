@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The edit history of the messages: who sees it, which edit keeps a version, the change word by word, the table in every way a site
  * gets its tables, and the clean-ups which remove the history with its messages and users.
  */
-class KunenaMessageHistoryTest extends UnitTestCase
+final class KunenaMessageHistoryTest extends UnitTestCase
 {
     public static function whoSees(): array
     {

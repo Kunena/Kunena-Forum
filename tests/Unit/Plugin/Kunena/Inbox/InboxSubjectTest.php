@@ -23,7 +23,7 @@ use ReflectionMethod;
 /**
  * The subject of a private message is sent as it was typed: the filter of a string took a "<" for a tag, and cut the subject there.
  */
-class InboxSubjectTest extends UnitTestCase
+final class InboxSubjectTest extends UnitTestCase
 {
     public function testTheSubjectIsSentAsItWasTyped(): void
     {

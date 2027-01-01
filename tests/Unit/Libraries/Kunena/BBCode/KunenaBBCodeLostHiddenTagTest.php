@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * a message with an open [hide]): the parser counts the tag as lost, and the handlers then gave the block as text, "[hide]" and its
  * content, before any check of who reads, to a guest, in the e-mails and in the activity stream.
  */
-class KunenaBBCodeLostHiddenTagTest extends UnitTestCase
+final class KunenaBBCodeLostHiddenTagTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

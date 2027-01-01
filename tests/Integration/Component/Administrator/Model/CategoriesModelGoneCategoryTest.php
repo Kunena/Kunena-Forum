@@ -26,7 +26,7 @@ use ReflectionProperty;
 /**
  * The list of the categories of the backend with the filter of a category which was deleted (the session keeps it): it had one empty row.
  */
-class CategoriesModelGoneCategoryTest extends ControllerTestCase
+final class CategoriesModelGoneCategoryTest extends ControllerTestCase
 {
     protected array $superUsers = [10];
 

@@ -31,7 +31,7 @@ use SimpleXMLElement;
  * an uninstallation deletes them. The installer script looked at the version of the installed Kunena instead, and called a class by a name
  * which does not exist: it never refused. The folders of these tests are links (junctions on Windows) in a temporary folder.
  */
-class PackageScriptLinkedFoldersTest extends UnitTestCase
+final class PackageScriptLinkedFoldersTest extends UnitTestCase
 {
     private string $root = '';
 

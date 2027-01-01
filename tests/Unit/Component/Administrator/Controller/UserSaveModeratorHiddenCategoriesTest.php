@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * unpublished categories now, and the sections (which it cannot have) are left as they are. (The save needs a whole site: its code
  * is read.)
  */
-class UserSaveModeratorHiddenCategoriesTest extends UnitTestCase
+final class UserSaveModeratorHiddenCategoriesTest extends UnitTestCase
 {
     public function testTheRightsOutsideTheListAreKept(): void
     {

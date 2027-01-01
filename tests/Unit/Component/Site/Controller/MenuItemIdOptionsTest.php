@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * "MISC ID" did nothing, and the form of a new topic took "SEARCH ID", so it was sent to the menu item of the search. (The pages
  * need a whole site: their code is read.)
  */
-class MenuItemIdOptionsTest extends UnitTestCase
+final class MenuItemIdOptionsTest extends UnitTestCase
 {
     public function testTheHelpPageReadsMiscId(): void
     {

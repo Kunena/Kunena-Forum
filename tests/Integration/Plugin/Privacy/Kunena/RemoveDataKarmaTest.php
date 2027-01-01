@@ -35,7 +35,7 @@ use ReflectionProperty;
  * A request to remove the data of a user (the privacy tools of Joomla) removes the karma he gave and the karma he got, as it does
  * for the thank yous, the follows and the ignores. The karma which other users gave him stayed, with his id.
  */
-class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
+final class RemoveDataKarmaTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

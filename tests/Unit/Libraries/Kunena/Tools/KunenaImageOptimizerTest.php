@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Optimize images" fits an image into the size of the settings, never makes it bigger, and renames a file for
  * WebP without touching a private file (which has no extension).
  */
-class KunenaImageOptimizerTest extends UnitTestCase
+final class KunenaImageOptimizerTest extends UnitTestCase
 {
     public function testAnImageFitsIntoTheBox(): void
     {

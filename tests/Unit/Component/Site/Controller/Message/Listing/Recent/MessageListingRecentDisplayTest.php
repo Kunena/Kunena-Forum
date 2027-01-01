@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The page links of a list of messages embedded in the profile keep the time selection of the list (issue #5382: page 2 used the
  * default time filter instead of "all posts").
  */
-class MessageListingRecentDisplayTest extends UnitTestCase
+final class MessageListingRecentDisplayTest extends UnitTestCase
 {
     protected function setUp(): void
     {

@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 /**
  * A post which goes to the trash has the time of it from the first query on: the task which empties the trash deletes a post without one.
  */
-class KunenaMessageLockTrashTimeTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageLockTrashTimeTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

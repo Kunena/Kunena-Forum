@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * The links to the pages of a topic in the lists count the posts which the reader sees: a moderator missed the last page of a topic with
  * deleted or waiting posts.
  */
-class KunenaTopicPageLinksTest extends ControllerTestCase
+final class KunenaTopicPageLinksTest extends ControllerTestCase
 {
     protected function controller(): string
     {

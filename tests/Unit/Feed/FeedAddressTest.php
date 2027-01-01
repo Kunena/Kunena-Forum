@@ -22,7 +22,7 @@ use PHPUnit\Framework\TestCase;
  * The addresses of the feeds: only the layout "feed" has a controller for a feed, so view=category&format=feed (without
  * layout=feed), layout=default and layout=posts ended in "View not found", and some links of the forum were built that way.
  */
-class FeedAddressTest extends TestCase
+final class FeedAddressTest extends TestCase
 {
     private const string SRC = __DIR__ . '/../../../src/';
 

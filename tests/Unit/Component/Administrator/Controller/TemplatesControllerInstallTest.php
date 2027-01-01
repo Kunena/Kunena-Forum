@@ -26,7 +26,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  *   the folder agora, which was deleted and replaced.
  * (The task needs the backend: its code is read.)
  */
-class TemplatesControllerInstallTest extends UnitTestCase
+final class TemplatesControllerInstallTest extends UnitTestCase
 {
     /**
      * The body of a method of the controller.

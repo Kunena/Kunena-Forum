@@ -23,7 +23,7 @@ use Nbbc\BBCode;
  * [hr] is a horizontal line, as [rule]: SCEditor writes it (its button of the horizontal line), the reports of plg_kunena_reports
  * have it, and the help of the editor shows it. The tag was not known, so it was shown as text.
  */
-class KunenaBBCodeHrTest extends UnitTestCase
+final class KunenaBBCodeHrTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

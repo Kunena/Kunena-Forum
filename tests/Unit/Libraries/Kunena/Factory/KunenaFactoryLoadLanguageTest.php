@@ -30,7 +30,7 @@ use ReflectionProperty;
  * component was only read when Joomla's folder had no file, so after an update the pack of the older Kunena hid every new text
  * (a topic showed COM_KUNENA_TOPIC_NEW_REPLIES).
  */
-class KunenaFactoryLoadLanguageTest extends UnitTestCase
+final class KunenaFactoryLoadLanguageTest extends UnitTestCase
 {
     private mixed $application = null;
 

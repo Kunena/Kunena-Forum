@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The unread topics of one category without the filter bar (the template option "ajaxTopicList" off): the list was that of the whole
  * forum, as the category was read only with the filters of the bar.
  */
-class ListDisplayCategoryTest extends UnitTestCase
+final class ListDisplayCategoryTest extends UnitTestCase
 {
     public function testTheCategoryIsReadWithoutTheFilterBar(): void
     {

@@ -37,7 +37,7 @@ use ReflectionProperty;
  * authors first (loadUsers), which keeps the deleted user in memory without a name, and the author was then given back without the
  * name of the message, so the list showed no author.
  */
-class KunenaUserHelperGetAuthorDeletedTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserHelperGetAuthorDeletedTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

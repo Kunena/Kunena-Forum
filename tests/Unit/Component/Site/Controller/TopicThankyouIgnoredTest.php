@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The thanks of a user whom the author ignores do not come to the inbox of the author, as the mentions, the private messages and the
  * popups of an ignored user are left out. (The task needs a whole site: its code is read.)
  */
-class TopicThankyouIgnoredTest extends UnitTestCase
+final class TopicThankyouIgnoredTest extends UnitTestCase
 {
     public function testTheThanksOfAnIgnoredUserAreNoNotification(): void
     {

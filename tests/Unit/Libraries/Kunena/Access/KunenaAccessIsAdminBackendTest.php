@@ -34,7 +34,7 @@ use ReflectionProperty;
  * of Kunena (the dashboard, a module, another extension), where Joomla did not ask that right, so a manager without it was an
  * administrator of the forum there.
  */
-class KunenaAccessIsAdminBackendTest extends UnitTestCase
+final class KunenaAccessIsAdminBackendTest extends UnitTestCase
 {
     private const int USER = 5;
 

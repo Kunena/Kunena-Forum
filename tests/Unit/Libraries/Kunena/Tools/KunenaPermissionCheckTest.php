@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Permission checker" checks actions which the categories know.
  */
-class KunenaPermissionCheckTest extends UnitTestCase
+final class KunenaPermissionCheckTest extends UnitTestCase
 {
     public function testTheActionsOfTheCheckerAreActionsOfTheCategories(): void
     {

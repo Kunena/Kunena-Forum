@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * only, and a "</table>" which nothing opened (the table opens for a list with topics). Agora uses this layout. (The layout needs a
  * whole site: its code is read.)
  */
-class CategoryNoTopicsTest extends UnitTestCase
+final class CategoryNoTopicsTest extends UnitTestCase
 {
     public function testAnEmptyCategorySaysSo(): void
     {

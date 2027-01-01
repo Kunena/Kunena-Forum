@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * showed the error page of the exception. Now the error is shown, without the message of success. (The task needs a whole site:
  * its code is read.)
  */
-class AttachmentsDeleteFailedSaveTest extends UnitTestCase
+final class AttachmentsDeleteFailedSaveTest extends UnitTestCase
 {
     public function testAFailedSaveIsAnError(): void
     {

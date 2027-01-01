@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The size of an attached file, behind the button with the information, was told in English in every language.
  */
-class AttachmentSizeTextTest extends UnitTestCase
+final class AttachmentSizeTextTest extends UnitTestCase
 {
     public function testTheLabelOfTheSizeIsALanguageKey(): void
     {

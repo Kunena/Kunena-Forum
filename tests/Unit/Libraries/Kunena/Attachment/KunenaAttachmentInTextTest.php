@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A file which was put into the text and taken out again is in the list of the files of the post. With its name elsewhere in the text (two
  * pictures of the clipboard are both image.png, a sentence names the file) it was shown nowhere.
  */
-class KunenaAttachmentInTextTest extends UnitTestCase
+final class KunenaAttachmentInTextTest extends UnitTestCase
 {
     public static function texts(): array
     {

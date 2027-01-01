@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The ban button on the messages is there with both kinds of buttons of the template ("Show default actions"): without the menus the
  * warn button was shown, the ban button and its box were not, and the setting "Ban button on messages" did nothing.
  */
-class QuickBanButtonTest extends UnitTestCase
+final class QuickBanButtonTest extends UnitTestCase
 {
     public function testTheBanButtonIsShownWithAndWithoutTheMenus(): void
     {

@@ -30,7 +30,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * topic icons a moved, deleted, sticky or locked topic shows its status icon without losing the icon chosen for it, and
  * the label follows the chosen icon or label: "Sticky" only for a sticky topic without one.
  */
-class KunenaTemplateTest extends UnitTestCase
+final class KunenaTemplateTest extends UnitTestCase
 {
     public static function topics(): array
     {

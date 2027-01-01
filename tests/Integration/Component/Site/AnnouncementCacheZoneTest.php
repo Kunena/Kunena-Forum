@@ -26,7 +26,7 @@ use ReflectionProperty;
  * The announcement at the top of the pages is kept in the cache with its date, which is in the time zone of the user who opened the
  * page first: a user of another time zone could read the date of the day before.
  */
-class AnnouncementCacheZoneTest extends LibraryTestCase
+final class AnnouncementCacheZoneTest extends LibraryTestCase
 {
     public function testAUserOfAnotherTimeZoneHasACopyOfItsOwn(): void
     {

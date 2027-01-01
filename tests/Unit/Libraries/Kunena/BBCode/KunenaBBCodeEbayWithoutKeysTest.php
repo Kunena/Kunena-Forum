@@ -26,7 +26,7 @@ use ReflectionProperty;
  * has the keys of the eBay API, else as a link to the item. Without the keys (the default) the item printed the error for the
  * administrator ("No eBay APP ID ...") into the post, for every reader, and the link of the member disappeared from the post.
  */
-class KunenaBBCodeEbayWithoutKeysTest extends UnitTestCase
+final class KunenaBBCodeEbayWithoutKeysTest extends UnitTestCase
 {
     protected function setUp(): void
     {

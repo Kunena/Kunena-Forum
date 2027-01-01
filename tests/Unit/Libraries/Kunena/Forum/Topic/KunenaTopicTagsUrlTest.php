@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the list of its tag, for every guest and every member with the default time. (The address goes through the router of a site: its
  * code is read.)
  */
-class KunenaTopicTagsUrlTest extends UnitTestCase
+final class KunenaTopicTagsUrlTest extends UnitTestCase
 {
     public function testTheLinkOfATagHasAllTheTimes(): void
     {

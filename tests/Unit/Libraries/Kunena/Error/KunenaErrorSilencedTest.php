@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The debug mode prints the warnings of the forum, not those which the code silenced with @ (the end of the buffers before a JSON answer).
  */
-class KunenaErrorSilencedTest extends UnitTestCase
+final class KunenaErrorSilencedTest extends UnitTestCase
 {
     public function testAWarningSilencedWithAnAtIsNotPrinted(): void
     {

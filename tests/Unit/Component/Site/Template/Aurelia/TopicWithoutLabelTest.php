@@ -28,7 +28,7 @@ use ReflectionProperty;
 /**
  * "Show Labels: Custom id" shows the label of a topic. A topic without one had the first label of the list: "Question" stood at every topic.
  */
-class TopicWithoutLabelTest extends UnitTestCase
+final class TopicWithoutLabelTest extends UnitTestCase
 {
     private array $saved = [];
 

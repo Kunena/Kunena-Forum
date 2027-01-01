@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * An absolute address of the site itself is valid for [img] and [url], also on a host without a domain (localhost, a name of an
  * intranet), which the pattern of IsValidURL() refuses: the images of the forum stayed raw BBCode on such a site.
  */
-class KunenaBBCodeSiteUrlTest extends UnitTestCase
+final class KunenaBBCodeSiteUrlTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

@@ -28,7 +28,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * the new topic and left the poll naming the old one. The only action was the delete, which deleted the poll which the new topic
  * shows. The delete keeps such a poll and a fix gives it its topic; a poll which no topic shows is still deleted.
  */
-class KunenaDiagnosticsPollTopicTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaDiagnosticsPollTopicTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

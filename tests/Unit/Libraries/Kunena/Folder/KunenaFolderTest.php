@@ -26,7 +26,7 @@ use RecursiveIteratorIterator;
  * Two requests which both find no folder make it at the same time: the second one fails, as the folder is there. That was an
  * error 500 for a visitor of the forum right after its cache was cleared.
  */
-class KunenaFolderTest extends UnitTestCase
+final class KunenaFolderTest extends UnitTestCase
 {
     private string $folder = '';
 

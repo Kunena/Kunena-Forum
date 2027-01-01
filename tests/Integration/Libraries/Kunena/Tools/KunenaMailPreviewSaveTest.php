@@ -27,7 +27,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * The tool "Mail preview" saves a text while Joomla sends plain text: the HTML body of the language was saved empty the first time, so the
  * layout of the mail was gone as soon as Joomla sent HTML.
  */
-class KunenaMailPreviewSaveTest extends LibraryTestCase
+final class KunenaMailPreviewSaveTest extends LibraryTestCase
 {
     public function testTheHtmlOfKunenaStays(): void
     {

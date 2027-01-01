@@ -24,7 +24,7 @@ use ReflectionProperty;
 /**
  * The addresses of OpenStreetMap for the maps of the forum (the provider setting needs Joomla and is not tested here).
  */
-class KunenaMapTest extends UnitTestCase
+final class KunenaMapTest extends UnitTestCase
 {
     public function testThePageHasTheMarkerAndTheZoom(): void
     {

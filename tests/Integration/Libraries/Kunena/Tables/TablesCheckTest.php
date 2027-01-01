@@ -27,7 +27,7 @@ use RuntimeException;
 /**
  * What the tables refuse to save: a row of a user or a topic which is not there, or without the texts it needs.
  */
-class TablesCheckTest extends LibraryTestCase
+final class TablesCheckTest extends LibraryTestCase
 {
     protected function setUp(): void
     {

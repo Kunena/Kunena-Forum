@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * one of the four choices: every save of an administrator (a signature, a rank) showed his age instead of his birthdate.
  * (The form and the save need a whole site: their code is read.)
  */
-class UserSaveDisplayAgeTest extends UnitTestCase
+final class UserSaveDisplayAgeTest extends UnitTestCase
 {
     public function testTheFormHasTheFourChoicesWithTheStoredOneSelected(): void
     {

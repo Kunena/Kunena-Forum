@@ -25,7 +25,7 @@ use ReflectionProperty;
  * A layout which stops with an error of PHP (a TypeError of a plugin, a missing class) closes its output buffer, as it does with
  * an exception. It stayed open: the page around the layout lost what it had printed before it.
  */
-class KunenaLayoutErrorBufferTest extends UnitTestCase
+final class KunenaLayoutErrorBufferTest extends UnitTestCase
 {
     private string $folder = '';
 

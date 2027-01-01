@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The address of a [file] has the name of the file which the member wrote: it is escaped in the link, as the title is (it was put in
  * the attribute as it was). (The layout needs a whole site: its code is read.)
  */
-class BBCodeFileEscapeTest extends UnitTestCase
+final class BBCodeFileEscapeTest extends UnitTestCase
 {
     public function testTheAddressIsEscaped(): void
     {

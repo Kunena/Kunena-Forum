@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClassConstant;
 
-class KunenaPopupNotificationTest extends UnitTestCase
+final class KunenaPopupNotificationTest extends UnitTestCase
 {
     public static function reasons(): array
     {

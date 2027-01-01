@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * picture made smaller and the save of the attachment stopped after that on a server with a longer limit (a note at the 8 seconds
  * said "not sure if it works").
  */
-class KunenaUploadTimeLimitTest extends UnitTestCase
+final class KunenaUploadTimeLimitTest extends UnitTestCase
 {
     public function testTheTimeLimitOfTheServerIsGivenBackAfterTheChunk(): void
     {

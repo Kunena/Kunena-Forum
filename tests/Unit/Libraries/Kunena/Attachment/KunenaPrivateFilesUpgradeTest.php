@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The files of the private attachments of an upgraded site get a name which nobody can guess: the upgrade file of the installer
  * of Kunena runs the step, and the step has the name of function which the installer calls.
  */
-class KunenaPrivateFilesUpgradeTest extends UnitTestCase
+final class KunenaPrivateFilesUpgradeTest extends UnitTestCase
 {
     private const string STEP = '8.0.0-2026-10-27_hide_private_attachments';
 

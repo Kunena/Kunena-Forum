@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The check of a private attachment reads the private message and its users (five queries): a page which asks it twice for one
  * file (may the user delete it, may he read it) asks the database once for each user; the answer is the same for every action.
  */
-class KunenaAttachmentPrivateAuthoriseTest extends UnitTestCase
+final class KunenaAttachmentPrivateAuthoriseTest extends UnitTestCase
 {
     /**
      * An attachment which counts the checks of its private message, and answers "no access" for the user 2.

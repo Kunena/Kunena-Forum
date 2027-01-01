@@ -26,7 +26,7 @@ use RecursiveIteratorIterator;
  * The tool "Orphaned files" lists and deletes the attachment files and the avatars which no row names, never a file which
  * a row names (with its thumbnail and raw copy), never a file which protects a folder, never a fresh upload.
  */
-class KunenaOrphanFilesTest extends UnitTestCase
+final class KunenaOrphanFilesTest extends UnitTestCase
 {
     private const int NOW = 1_800_000_000;
 

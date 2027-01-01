@@ -25,7 +25,7 @@ use ReflectionClass;
  * An SVG avatar is stored only after it is cleaned: no script, no event attribute, no javascript: link, no foreignObject and no
  * remote reference survive, and a file which is not an SVG document (or declares entities) is refused.
  */
-class KunenaSvgSanitizerTest extends UnitTestCase
+final class KunenaSvgSanitizerTest extends UnitTestCase
 {
     private const string SVG_OPEN = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100">';
 

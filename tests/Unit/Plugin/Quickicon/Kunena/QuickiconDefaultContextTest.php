@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * ("update_quickicon", as the update icon of Joomla): the code fell back to "mod_quickicon", so after an upgrade from empty
  * parameters (or a discover install) the icon moved to the other group of icons. (The icon needs a whole backend: its code is read.)
  */
-class QuickiconDefaultContextTest extends UnitTestCase
+final class QuickiconDefaultContextTest extends UnitTestCase
 {
     public function testTheDefaultGroupIsTheOneOfTheManifest(): void
     {

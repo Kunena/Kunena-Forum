@@ -24,7 +24,7 @@ use RecursiveIteratorIterator;
  * Each right which the forum asks of com_kunena can be given in its permissions: "Configure Options Only" opens the configuration, but was
  * not in the list.
  */
-class AccessActionsTest extends UnitTestCase
+final class AccessActionsTest extends UnitTestCase
 {
     public function testTheRightsWhichAreAskedAreInThePermissions(): void
     {

@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The search widget over the topic, the topics of a category and the user list is wrapped in a div with its own class, not in a
  * heading: a heading without heading text confuses screen readers. The styles of Aurelia and Agora select the wrapper by the class.
  */
-class SearchWidgetWrapperTest extends UnitTestCase
+final class SearchWidgetWrapperTest extends UnitTestCase
 {
     private const string SEARCH = '\s*<\?php echo \$this->subLayout\(\'Widget\/Search\'\)';
 

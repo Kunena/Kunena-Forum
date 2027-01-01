@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the count went down only in the save of the message with the removal (KunenaMessage::updateAttachments()), and the save after the
  * removal finds the file no more, so the topic kept its paperclip in the lists. (The task needs a whole site: its code is read.)
  */
-class TopicRemoveAttachmentCountTest extends UnitTestCase
+final class TopicRemoveAttachmentCountTest extends UnitTestCase
 {
     public function testTheTopicCountsTheFileNoMore(): void
     {

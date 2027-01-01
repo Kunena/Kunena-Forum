@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * was stored: a name like "../../x" read a topicicons.xml of another folder. The check of the icon of a topic already took the
  * name of one folder only.
  */
-class TopicControllerTopicIconsTest extends UnitTestCase
+final class TopicControllerTopicIconsTest extends UnitTestCase
 {
     public function testNameOfTheIconSetIsOneFolderBeforeItIsInAPath(): void
     {

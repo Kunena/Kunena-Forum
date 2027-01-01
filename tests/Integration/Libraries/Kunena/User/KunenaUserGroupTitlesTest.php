@@ -31,7 +31,7 @@ use ReflectionProperty;
  * groups were joined ("2,8") and made a number (2), so a member of Registered and Super Users, or of Registered and a group of the
  * site, was shown as Registered only.
  */
-class KunenaUserGroupTitlesTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserGroupTitlesTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

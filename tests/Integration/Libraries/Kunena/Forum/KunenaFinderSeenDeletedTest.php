@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The option "Deleted Topics" of the menu items of the topic and post lists: also the deleted ones, but only of the categories where the
  * reader sees them, so that the total has none which the list leaves out.
  */
-class KunenaFinderSeenDeletedTest extends LibraryTestCase
+final class KunenaFinderSeenDeletedTest extends LibraryTestCase
 {
     protected array $settings = ['threadsPerPage' => 20, 'messagesPerPage' => 20];
 

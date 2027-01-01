@@ -24,7 +24,7 @@ use ReflectionProperty;
 /**
  * The default providers: the networks which have a public profile page link to it, the others show only the icon.
  */
-class KunenaUserSocialsTest extends UnitTestCase
+final class KunenaUserSocialsTest extends UnitTestCase
 {
     private const array LINKED = [
         'weibo' => 'https://weibo.com/##VALUE##',

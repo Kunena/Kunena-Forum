@@ -24,7 +24,7 @@ use RecursiveIteratorIterator;
  * The names of the buttons which close an alert, and the tooltips of the login and of the download of a sound or a film, are in the
  * language of the visitor: they were "Close", "Username", "password" and "Download" in every language (a screen reader said them).
  */
-class FixedEnglishLabelsTest extends UnitTestCase
+final class FixedEnglishLabelsTest extends UnitTestCase
 {
     public function testTheseLabelsAreLanguageKeys(): void
     {

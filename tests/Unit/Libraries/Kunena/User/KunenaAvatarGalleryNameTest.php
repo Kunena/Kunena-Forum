@@ -26,7 +26,7 @@ use RecursiveIteratorIterator;
  * The list of the pictures of a gallery of avatars put the name of the request behind the path of the galleries as it came, for
  * everybody: "../../.." was the list of the files of any folder of the server.
  */
-class KunenaAvatarGalleryNameTest extends UnitTestCase
+final class KunenaAvatarGalleryNameTest extends UnitTestCase
 {
     /**
      * A temporary folder of galleries, removed after the test.

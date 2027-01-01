@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * The link to the last post of a moved topic, in its old category, opened the first post of the topic.
  */
-class KunenaTopicMovedLinkTest extends ControllerTestCase
+final class KunenaTopicMovedLinkTest extends ControllerTestCase
 {
     protected function controller(): string
     {

@@ -30,7 +30,7 @@ use ReflectionProperty;
  * Who gets the e-mail of a new topic of an author whom he follows: not a follower who is banned from the forum now, as for the
  * subscribers. A banned follower got the text of every new topic of the author.
  */
-class KunenaUserFollowRecipientsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserFollowRecipientsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -40,7 +40,7 @@ use Throwable;
  * not be ignored; the old ignore kept hiding his posts and his e-mails). The top posters of the statistics: not the users who
  * are blocked in Joomla (a banned spammer with many posts was one of them).
  */
-class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserStaffAndBlockedTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

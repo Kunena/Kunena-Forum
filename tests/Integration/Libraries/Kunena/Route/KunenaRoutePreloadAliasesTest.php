@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The router asks for the alias of each segment of an address, one after the other: the aliases of all the segments are read
  * with one query before (preloadAliases), each segment is then found without a query of its own.
  */
-class KunenaRoutePreloadAliasesTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaRoutePreloadAliasesTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -22,7 +22,7 @@ use RuntimeException;
 /**
  * The image of a category: only a file which PHP received as an upload is taken.
  */
-class KunenaCategoryIconTest extends UnitTestCase
+final class KunenaCategoryIconTest extends UnitTestCase
 {
     /**
      * A category which no forum has.

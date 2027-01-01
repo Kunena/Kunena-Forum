@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The approval of a message: the subscribers get the normal heading, the author alone gets one "approved" e-mail.
  */
-class KunenaMessageApprovalNotificationTest extends UnitTestCase
+final class KunenaMessageApprovalNotificationTest extends UnitTestCase
 {
     public static function headings(): array
     {

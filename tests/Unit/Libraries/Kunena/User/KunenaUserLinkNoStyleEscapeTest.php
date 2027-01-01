@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * getLink() does with getName(): it went into the HTML as it was stored (a name written by an integration, an import or the
  * database was HTML). (The method reads the template of the site: its code is read.)
  */
-class KunenaUserLinkNoStyleEscapeTest extends UnitTestCase
+final class KunenaUserLinkNoStyleEscapeTest extends UnitTestCase
 {
     public function testTheNamesAreEscaped(): void
     {

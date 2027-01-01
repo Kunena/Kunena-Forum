@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * looked only at the mark of the editor, so the file was in neither. (The layouts need a whole site: their code is read, and
  * message-attachments-card.cy.js opens the page of the topic.)
  */
-class AttachmentsInTextTest extends UnitTestCase
+final class AttachmentsInTextTest extends UnitTestCase
 {
     public static function layouts(): array
     {

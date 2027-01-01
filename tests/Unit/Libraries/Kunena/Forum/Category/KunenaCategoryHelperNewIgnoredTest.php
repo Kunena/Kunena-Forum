@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * lists of topics do: "1 new" was shown for a topic which no list gave him, until he marked everything read. (The count needs the
  * session and the read marks of a user: its code is read.)
  */
-class KunenaCategoryHelperNewIgnoredTest extends UnitTestCase
+final class KunenaCategoryHelperNewIgnoredTest extends UnitTestCase
 {
     public function testTheTopicsOfIgnoredUsersAreNotNew(): void
     {

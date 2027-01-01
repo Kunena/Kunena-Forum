@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * categories of the list as it was shown, with its filters and its page (20 by default), so a category on another page or left out by
  * a filter could not be the target. (The model needs a whole site: its code is read.)
  */
-class CategoriesBatchTargetsTest extends UnitTestCase
+final class CategoriesBatchTargetsTest extends UnitTestCase
 {
     public function testTheTargetsAreAllTheCategories(): void
     {

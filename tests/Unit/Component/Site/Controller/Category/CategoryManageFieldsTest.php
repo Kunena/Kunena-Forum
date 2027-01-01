@@ -25,7 +25,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  *   page, and the save took the first one of the list as the new parent.
  * (The form needs a whole site: its code is read.)
  */
-class CategoryManageFieldsTest extends UnitTestCase
+final class CategoryManageFieldsTest extends UnitTestCase
 {
     public function testTheChannelsAndTheParentAreKept(): void
     {

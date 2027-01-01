@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The links behind a list keep what the list shows (the lists need a whole site: their code is read; list-filters-pages.cy.js opens the
  * lists which a guest sees).
  */
-class ListPageLinksTest extends UnitTestCase
+final class ListPageLinksTest extends UnitTestCase
 {
     /**
      * "More" under the topics of a profile (all of them) opened the list with the default time, the last month.

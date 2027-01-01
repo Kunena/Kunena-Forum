@@ -32,7 +32,7 @@ use ReflectionProperty;
  * A category of a special rank is open to the users who have that rank by their Joomla user group (Ranks: "Joomla user
  * group"), as their rank is shown: the plugin read only the rank given to the user himself.
  */
-class KunenaAccessAclGroupRankTest extends UnitTestCase
+final class KunenaAccessAclGroupRankTest extends UnitTestCase
 {
     private const int VIP = 7;
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * its message and its files stayed mapped to a private part which was gone (the diagnostics found them). (The delete of the table
  * needs a whole site: the code is read.)
  */
-class KunenaPrivateMessageDeleteMapsTest extends UnitTestCase
+final class KunenaPrivateMessageDeleteMapsTest extends UnitTestCase
 {
     public function testTheMapsGoWithAPrivateMessage(): void
     {

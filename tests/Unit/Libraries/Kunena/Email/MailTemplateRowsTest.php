@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The mail templates of Joomla which the update of 7.2 adds: every text of a template is in the language file, and every tag
  * which the texts use is declared for the template (Joomla shows the declared tags to the editor of the template).
  */
-class MailTemplateRowsTest extends UnitTestCase
+final class MailTemplateRowsTest extends UnitTestCase
 {
     /**
      * @return  array<string,array{subject:string,body:string,htmlbody:string,tags:string[]}>

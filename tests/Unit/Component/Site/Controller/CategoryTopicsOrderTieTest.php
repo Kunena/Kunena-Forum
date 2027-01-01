@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * have one post), of the same subject or of the same second were in an order which the database chose for each page, so a topic was
  * shown on two pages and another one on none. (The page needs a whole site: its code is read.)
  */
-class CategoryTopicsOrderTieTest extends UnitTestCase
+final class CategoryTopicsOrderTieTest extends UnitTestCase
 {
     public function testEveryOrderingEndsWithTheId(): void
     {

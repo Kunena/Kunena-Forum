@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The dialog of the status text took 255 characters and the server keeps 191: the end was gone, and the site said that it was saved.
  */
-class StatusTextLengthTest extends UnitTestCase
+final class StatusTextLengthTest extends UnitTestCase
 {
     public function testTheFieldTakesWhatTheServerKeeps(): void
     {

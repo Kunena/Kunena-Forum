@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * The icon of a poll in the lists of the topics: with the polls switched off in the settings the topic shows none, but the lists still
  * had the icon of the older polls.
  */
-class PollIconOfTheListsTest extends UnitTestCase
+final class PollIconOfTheListsTest extends UnitTestCase
 {
     #[TestWith(['aurelia/layouts/topic/row/default.php'])]
     #[TestWith(['aurelia/layouts/topic/row/category.php'])]

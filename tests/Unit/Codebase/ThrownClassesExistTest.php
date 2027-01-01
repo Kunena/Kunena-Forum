@@ -23,7 +23,7 @@ use RecursiveIteratorIterator;
  * Every exception of Kunena which the library throws is a class which exists. The sample data threw KunenaInstallerException,
  * which no file defines: a failure of its last query ended in "Class not found" instead of the message of the failure.
  */
-class ThrownClassesExistTest extends UnitTestCase
+final class ThrownClassesExistTest extends UnitTestCase
 {
     public function testEveryThrownExceptionOfKunenaExists(): void
     {

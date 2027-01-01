@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * ("insults removed" of a moderator) was taken, and saved again with the next edit of the author, also in its history. (The task
  * needs a whole site: its code is read.)
  */
-class TopicEditReasonTest extends UnitTestCase
+final class TopicEditReasonTest extends UnitTestCase
 {
     public function testAnEditWithoutAReasonHasNone(): void
     {

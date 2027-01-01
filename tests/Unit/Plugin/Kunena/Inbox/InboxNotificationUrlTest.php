@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * address as HTML (&amp; for each &) became &amp;amp; in the page, and on a site without SEF addresses the click on a notification
  * opened the wrong page (as the popups already do it). (The list needs a whole site: its code is read.)
  */
-class InboxNotificationUrlTest extends UnitTestCase
+final class InboxNotificationUrlTest extends UnitTestCase
 {
     public function testTheLinkIsText(): void
     {

@@ -21,7 +21,7 @@ use ReflectionClass;
  * The columns of a row of a table of Kunena, as the getProperties() of Joomla gave them (deprecated since Joomla 4.3, removed in
  * 7.0): the public properties without the internal ones (their names start with "_"); all of them with $public false.
  */
-class KunenaTablePropertiesTest extends UnitTestCase
+final class KunenaTablePropertiesTest extends UnitTestCase
 {
     public function testThePublicColumnsOnly(): void
     {

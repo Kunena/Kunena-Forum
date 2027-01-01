@@ -43,7 +43,7 @@ use ReflectionProperty;
  * The move of a whole topic took its topic and posts from the old category and gave them to the new one, and the merge into another
  * topic added its posts to that topic, with its last message (waiting for approval) as the last post of the topic.
  */
-class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicMoveUnpublishedTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

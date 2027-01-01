@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The name of a guest: invisible characters, other spaces and compatibility forms of letters can not make the name of an
  * account look different to the check.
  */
-class KunenaGuestNameTest extends UnitTestCase
+final class KunenaGuestNameTest extends UnitTestCase
 {
     public static function names(): array
     {

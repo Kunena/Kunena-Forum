@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The title of the recent posts of a member. The code added the English "'s" to the name in every language ("John's aktuelle
  * Beiträge"), and nothing to a name on s or z ("James recent posts").
  */
-class RecentPostsOfMemberTest extends UnitTestCase
+final class RecentPostsOfMemberTest extends UnitTestCase
 {
     private const string KEY = 'COM_KUNENA_VIEW_TOPICS_POSTS_MODE_DEFAULT_NEW';
 

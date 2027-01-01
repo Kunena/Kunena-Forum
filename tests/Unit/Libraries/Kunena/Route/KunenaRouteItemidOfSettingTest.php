@@ -26,7 +26,7 @@ use ReflectionProperty;
 /**
  * "Index ID", "Search ID"... of the configuration take one menu item: a visitor of another language was sent to a page which does not exist.
  */
-class KunenaRouteItemidOfSettingTest extends UnitTestCase
+final class KunenaRouteItemidOfSettingTest extends UnitTestCase
 {
     private mixed $application = null;
 

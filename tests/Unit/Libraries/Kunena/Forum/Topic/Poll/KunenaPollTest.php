@@ -26,7 +26,7 @@ use ReflectionProperty;
 /**
  * The new options of a poll are created in the order they were entered (issue #1041).
  */
-class KunenaPollTest extends UnitTestCase
+final class KunenaPollTest extends UnitTestCase
 {
     /**
      * The submitted options keyed by the given prefix and 1 to $count, with the texts 'Option 1' to 'Option <count>'.

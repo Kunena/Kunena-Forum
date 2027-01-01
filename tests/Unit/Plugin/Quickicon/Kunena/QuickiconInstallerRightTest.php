@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * its updates. It was the red "unsupported" icon (the state of the updates was null, which means an unsupported version). (The icon
  * needs a whole backend: its code is read.)
  */
-class QuickiconInstallerRightTest extends UnitTestCase
+final class QuickiconInstallerRightTest extends UnitTestCase
 {
     public function testAManagerWithoutTheInstallerGetsTheIconOfTheForum(): void
     {

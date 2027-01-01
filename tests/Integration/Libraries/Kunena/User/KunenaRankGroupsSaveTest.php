@@ -35,7 +35,7 @@ use ReflectionProperty;
  * components in its cache (the group _system) when the cache of the site is on: the group was saved without emptying it, so the
  * forum kept the old groups, and the next save of the parameters (the badges, the socials, the options) wrote them back.
  */
-class KunenaRankGroupsSaveTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaRankGroupsSaveTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

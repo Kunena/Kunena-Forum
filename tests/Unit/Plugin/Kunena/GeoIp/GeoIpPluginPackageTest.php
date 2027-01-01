@@ -22,7 +22,7 @@ use SimpleXMLElement;
  * The GeoIP plugin: the manifest, the files it names, its texts, and the places where it is listed for the package, the build
  * and the symlinks of the developers.
  */
-class GeoIpPluginPackageTest extends UnitTestCase
+final class GeoIpPluginPackageTest extends UnitTestCase
 {
     private const string FOLDER = 'src/plugins/plg_kunena_geoip';
 

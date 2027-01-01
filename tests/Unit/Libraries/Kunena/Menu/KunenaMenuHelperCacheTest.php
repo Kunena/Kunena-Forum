@@ -35,7 +35,7 @@ use RecursiveIteratorIterator;
 /**
  * The menu of the forum in the cache of Joomla.
  */
-class KunenaMenuHelperCacheTest extends UnitTestCase
+final class KunenaMenuHelperCacheTest extends UnitTestCase
 {
     private array $saved = [];
 

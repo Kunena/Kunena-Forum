@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * level was read, the empty category of an array has the level 0, so the categories under a parent kept the dashes of their whole
  * depth. (The list needs the categories of a site: its code is read.)
  */
-class KunenaforumCategoryListIndentTest extends UnitTestCase
+final class KunenaforumCategoryListIndentTest extends UnitTestCase
 {
     public function testTheLevelOfTheParentIsRead(): void
     {

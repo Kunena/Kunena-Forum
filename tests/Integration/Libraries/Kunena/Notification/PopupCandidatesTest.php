@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
 /**
  * The query which finds the messages a user gets a popup for, run on the real tables of the schema.
  */
-class PopupCandidatesTest extends IntegrationTestCase implements DBTestInterface
+final class PopupCandidatesTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

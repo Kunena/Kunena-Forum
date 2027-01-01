@@ -27,7 +27,7 @@ use ReflectionProperty;
  * A category keeps the name of its set of topic icons when the folder of the set is deleted: its topics have the icons of the
  * default set. With the images as icons the address was still in the deleted folder, so every topic had a broken image.
  */
-class KunenaTemplateDeletedIconSetTest extends UnitTestCase
+final class KunenaTemplateDeletedIconSetTest extends UnitTestCase
 {
     private mixed $root = null;
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Merge users" moves every column which names a user, except the logs and the history of the bans; a column in a
  * key with another one is moved without making two rows for the same item.
  */
-class KunenaUserMergeTest extends UnitTestCase
+final class KunenaUserMergeTest extends UnitTestCase
 {
     public function testTwoDifferentUsersAreNeeded(): void
     {

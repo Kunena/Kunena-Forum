@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The time filter and the forum jump do not submit on change: each form has a visible submit button, and each drop-down has
  * an accessible name built from a language key.
  */
-class FormSubmitButtonsTest extends UnitTestCase
+final class FormSubmitButtonsTest extends UnitTestCase
 {
     private const array FORUM_JUMPS = [
         'src/site/src/Controller/Category/Index/CategoryIndexDisplay.php',

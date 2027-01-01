@@ -30,7 +30,7 @@ use ReflectionProperty;
 /**
  * An update which stopped during the steps of the database: the version in the manifest is the new one, the last row of Kunena the old one.
  */
-class InstallerUnfinishedUpdateTest extends IntegrationTestCase implements DBTestInterface
+final class InstallerUnfinishedUpdateTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

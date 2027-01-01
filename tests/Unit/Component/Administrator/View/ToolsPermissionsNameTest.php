@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Permissions" shows the name of the user once escaped: the view took getName(), which escapes it, and the layout escaped
  * it again ("Tom & Jerry" was "Tom &amp; Jerry"). (The tool needs a whole site: its code is read.)
  */
-class ToolsPermissionsNameTest extends UnitTestCase
+final class ToolsPermissionsNameTest extends UnitTestCase
 {
     public function testTheNameIsText(): void
     {

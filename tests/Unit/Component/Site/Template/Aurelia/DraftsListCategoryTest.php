@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The list of the drafts names the category of a draft only when the user may still read it (as the link of its topic, of the
  * topics which he may read): the name of a category which he lost access to was shown. (Agora uses this layout.)
  */
-class DraftsListCategoryTest extends UnitTestCase
+final class DraftsListCategoryTest extends UnitTestCase
 {
     public function testTheCategoryIsNamedOnlyWhenTheUserMayReadIt(): void
     {

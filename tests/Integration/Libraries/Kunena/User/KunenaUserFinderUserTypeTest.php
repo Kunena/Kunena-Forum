@@ -32,7 +32,7 @@ use ReflectionProperty;
  * groups of the users, a row for each group, so a user of two groups was counted twice and a super user who is in another group too
  * was listed.
  */
-class KunenaUserFinderUserTypeTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserFinderUserTypeTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

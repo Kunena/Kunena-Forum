@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * logs (any log of that topic: a move, a lock, a thank you). The other columns were escaped. (The page needs the backend: its
  * code is read.)
  */
-class LogsListEscapeTest extends UnitTestCase
+final class LogsListEscapeTest extends UnitTestCase
 {
     public function testTheSubjectAndTheCategoryAreEscaped(): void
     {

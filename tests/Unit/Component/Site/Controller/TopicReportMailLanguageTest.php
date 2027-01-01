@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * once, in the language of the reporter, so a French report went in French to every moderator. The branch of the mail templates did
  * so already. (The task needs a whole site: its code is read.)
  */
-class TopicReportMailLanguageTest extends UnitTestCase
+final class TopicReportMailLanguageTest extends UnitTestCase
 {
     public function testTheMailIsMadeInTheLanguageOfTheModerators(): void
     {

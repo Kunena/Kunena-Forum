@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Drafts and scheduled replies" finds the drafts by their last change: a draft saved again is not old.
  */
-class KunenaDraftsScheduleTest extends UnitTestCase
+final class KunenaDraftsScheduleTest extends UnitTestCase
 {
     public function testTheLastChangeOfADraft(): void
     {

@@ -31,7 +31,7 @@ use ReflectionProperty;
  * attachments on, the PDF shown in the message goes through the forum, which checks the access and sends it as a PDF; the
  * stored file, with its random name without .pdf, is not shown to the browser.
  */
-class KunenaAttachmentPdfUrlTest extends UnitTestCase
+final class KunenaAttachmentPdfUrlTest extends UnitTestCase
 {
     private const string FOLDER = 'media/kunena/attachments/42';
 

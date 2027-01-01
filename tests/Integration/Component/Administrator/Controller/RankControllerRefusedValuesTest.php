@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * "1.000" posts were saved as 1, the name of an image was changed without a word, and a rank which was deleted meanwhile was told as saved.
  */
-class RankControllerRefusedValuesTest extends ControllerTestCase
+final class RankControllerRefusedValuesTest extends ControllerTestCase
 {
     protected array $rights = ['core.manage:com_kunena'];
 

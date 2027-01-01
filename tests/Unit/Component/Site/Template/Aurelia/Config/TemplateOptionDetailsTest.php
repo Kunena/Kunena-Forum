@@ -26,7 +26,7 @@ use SimpleXMLElement;
  * The options of the template Aurelia in detail: the texts of the choices, the numbers and the colours, the place where each option
  * is read in the code, and the code which reads an option that the template does not have.
  */
-class TemplateOptionDetailsTest extends UnitTestCase
+final class TemplateOptionDetailsTest extends UnitTestCase
 {
     private const string FILE = 'src/site/template/aurelia/config/config.xml';
 

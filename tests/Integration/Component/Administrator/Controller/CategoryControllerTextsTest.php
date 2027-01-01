@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * The texts of a category are stored as they were typed: each one was filtered with its own value as the name of the filter, so "Int"
  * became 0, and a text lost all between a "<" and the next ">".
  */
-class CategoryControllerTextsTest extends ControllerTestCase
+final class CategoryControllerTextsTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

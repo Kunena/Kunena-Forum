@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A title which is one long word (the address of a page) is broken in the headings, the lists and the path at the bottom of the
  * page: the page scrolled sideways, on a phone and on a desktop.
  */
-class LongTitlesWrapTest extends UnitTestCase
+final class LongTitlesWrapTest extends UnitTestCase
 {
     /**
      * @return array<string, array{string}>

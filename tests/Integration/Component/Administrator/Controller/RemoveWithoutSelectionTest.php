@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The delete of the ranks and of the emoticons without a chosen one: nothing is deleted, and the message says so (it said that the
  * rank or the emoticon was deleted).
  */
-class RemoveWithoutSelectionTest extends ControllerTestCase
+final class RemoveWithoutSelectionTest extends ControllerTestCase
 {
     private string $class = RanksController::class;
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * geocoder got "L&#039;Aquila" (or "&amp;"), which found no place, or another one. The info window, which is HTML, keeps the encoded
  * text. (The layout needs a whole site: its code is read, and the encoding of the place is run.)
  */
-class MapGeocoderPlaceTest extends UnitTestCase
+final class MapGeocoderPlaceTest extends UnitTestCase
 {
     public function testTheGeocoderGetsThePlaceAsItIsWritten(): void
     {

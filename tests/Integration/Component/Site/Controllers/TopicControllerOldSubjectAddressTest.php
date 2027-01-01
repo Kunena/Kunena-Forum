@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * "Prevent posting with URL in title" is about the title which somebody writes: a topic with an address in its title from before the
  * option took no reply and no edit any more, although the subject of a reply is the one of the message it answers.
  */
-class TopicControllerOldSubjectAddressTest extends ControllerTestCase
+final class TopicControllerOldSubjectAddressTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

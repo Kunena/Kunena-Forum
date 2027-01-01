@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The actions for the ticked topics and messages, and the link "More", are there on a phone: only the boxes to tick were.
  */
-class BulkActionsOnPhonesTest extends UnitTestCase
+final class BulkActionsOnPhonesTest extends UnitTestCase
 {
     public function testTheCellOfTheActionsIsNotHiddenOnSmallScreens(): void
     {

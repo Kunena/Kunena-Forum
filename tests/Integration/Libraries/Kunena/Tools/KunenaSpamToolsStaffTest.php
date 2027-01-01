@@ -25,7 +25,7 @@ use ReflectionProperty;
  * The two spam tools leave out the moderators of the forum, also a moderator of one category: he was a suspect, and "Clear the
  * profiles" emptied his signature and the other texts of his profile.
  */
-class KunenaSpamToolsStaffTest extends LibraryTestCase
+final class KunenaSpamToolsStaffTest extends LibraryTestCase
 {
     private const int MODERATOR = 42;
 

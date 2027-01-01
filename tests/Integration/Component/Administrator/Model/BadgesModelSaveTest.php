@@ -39,7 +39,7 @@ use ReflectionProperty;
  * badges, and the next save of the parameters (the socials, the options of the forum, a rank with a group) wrote the old parameters
  * back: the new badges were lost.
  */
-class BadgesModelSaveTest extends IntegrationTestCase implements DBTestInterface
+final class BadgesModelSaveTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

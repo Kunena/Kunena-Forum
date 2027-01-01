@@ -42,7 +42,7 @@ use ReflectionProperty;
  * so the restore of the topic (which brings back the messages deleted with it) published the replies which waited for approval and
  * brought back the replies which a moderator had deleted.
  */
-class KunenaTopicHelperTrashTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicHelperTrashTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

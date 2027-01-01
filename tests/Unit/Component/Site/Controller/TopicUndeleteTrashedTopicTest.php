@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * refuse it, and the message has no button for it, as for the approval of one message. (The tasks need a whole site: their code is
  * read.)
  */
-class TopicUndeleteTrashedTopicTest extends UnitTestCase
+final class TopicUndeleteTrashedTopicTest extends UnitTestCase
 {
     private static function method(string $file, string $signature): string
     {

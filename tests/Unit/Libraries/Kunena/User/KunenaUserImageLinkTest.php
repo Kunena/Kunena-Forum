@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A link to a profile around an avatar gets the class kunena-imagelink: a box around the whole image, so that its tooltip is above
  * the image (inline, the tooltip came over the image under the pointer and flickered). A name, also in a span, is text.
  */
-class KunenaUserImageLinkTest extends UnitTestCase
+final class KunenaUserImageLinkTest extends UnitTestCase
 {
     public static function contents(): array
     {

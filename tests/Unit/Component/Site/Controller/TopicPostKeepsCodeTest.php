@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A post is saved as it was written: "","" (VBA, CSV) was saved as "", "", in a [code] too. It was the way around an error of the
  * parser (#9744), which is repaired in its lexer (NbbcLexerTest), and only for new posts: an edit saved the same text as it was.
  */
-class TopicPostKeepsCodeTest extends UnitTestCase
+final class TopicPostKeepsCodeTest extends UnitTestCase
 {
     public function testTheTextOfANewPostIsNotChanged(): void
     {

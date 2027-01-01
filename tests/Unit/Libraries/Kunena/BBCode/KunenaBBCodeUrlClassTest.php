@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * (stored XSS). A class name alone also lets a member restyle the link with the classes of the site. Nothing needs the
  * parameter, so it is ignored.
  */
-class KunenaBBCodeUrlClassTest extends UnitTestCase
+final class KunenaBBCodeUrlClassTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

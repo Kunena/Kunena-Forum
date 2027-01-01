@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * A ban blocks the account, goes on without the block, and blocks it again after an administrator blocked it in Joomla.
  */
-class BanAdministratorBlockTest extends ControllerTestCase
+final class BanAdministratorBlockTest extends ControllerTestCase
 {
     protected function controller(): string
     {

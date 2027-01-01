@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * last dot before the extension, a new name when the file is there already, and a random name for protected files. The
  * folder is an empty folder of the test under the root of Joomla, removed again.
  */
-class KunenaAttachmentFilenameTest extends UnitTestCase
+final class KunenaAttachmentFilenameTest extends UnitTestCase
 {
     private string $folder = '';
 

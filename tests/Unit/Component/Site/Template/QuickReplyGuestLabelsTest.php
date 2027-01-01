@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The quick reply of a guest: the text "Name" belonged to no field and the label of the e-mail address was empty, so a screen reader had
  * no name for them.
  */
-class QuickReplyGuestLabelsTest extends UnitTestCase
+final class QuickReplyGuestLabelsTest extends UnitTestCase
 {
     public function testTheFieldsOfAGuestHaveTheirLabels(): void
     {

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The width of the header image of the mails (the configuration) was used in the mail of a subscription only: the one to the moderators and
  * the one of a report showed it at 560 pixels. (Their height follows the image: with a fixed one a wide banner would be stretched.)
  */
-class MailHeaderSizeTest extends UnitTestCase
+final class MailHeaderSizeTest extends UnitTestCase
 {
     public function testEveryMailHasTheWidthOfTheConfiguration(): void
     {

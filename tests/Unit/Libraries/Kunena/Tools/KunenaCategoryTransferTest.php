@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Export and import" writes a branch of the categories (no topic, no counter) and the configuration without its
  * secrets, and reads it back in an order where each parent comes before its children.
  */
-class KunenaCategoryTransferTest extends UnitTestCase
+final class KunenaCategoryTransferTest extends UnitTestCase
 {
     /**
      * @return  array<int, array<string, int|string>>

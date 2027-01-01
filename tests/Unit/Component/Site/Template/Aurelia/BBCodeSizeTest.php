@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * [size=N] has the sizes 1 to 7, as the editor. The layout knew six: the largest size of the editor (7), and any other number,
  * was written as "font-size:7", which is no size for a browser, so the text was shown in the normal size.
  */
-class BBCodeSizeTest extends UnitTestCase
+final class BBCodeSizeTest extends UnitTestCase
 {
     protected function setUp(): void
     {

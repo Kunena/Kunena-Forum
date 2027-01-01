@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * With "Ranks by CSS" the rank dots come from the widget layout: they are wrapped in an inline span, never in a list item, so
  * they sit where a rank image sits in the profile and in the profile box of a message.
  */
-class WidgetRanksTest extends UnitTestCase
+final class WidgetRanksTest extends UnitTestCase
 {
     private const string LAYOUT = 'src/site/template/aurelia/layouts/widget/ranks/default.php';
 

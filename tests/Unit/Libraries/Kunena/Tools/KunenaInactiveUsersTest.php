@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Inactive accounts" takes only known criteria from the request.
  */
-class KunenaInactiveUsersTest extends UnitTestCase
+final class KunenaInactiveUsersTest extends UnitTestCase
 {
     public function testTheCriteriaOfTheInactiveAccountsTakeOnlyKnownValues(): void
     {

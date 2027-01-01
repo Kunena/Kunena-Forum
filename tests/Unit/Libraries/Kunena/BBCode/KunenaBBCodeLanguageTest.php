@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * KunenaFactory::loadLanguage(), which finds the translation in administrator/language first: a load from the folder of the
  * component alone finds only en-GB there and writes the English strings over the translation.
  */
-class KunenaBBCodeLanguageTest extends UnitTestCase
+final class KunenaBBCodeLanguageTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

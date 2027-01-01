@@ -55,7 +55,7 @@ use RuntimeException;
  * its author is a moderator of it), in a locked topic (unless its author is a moderator of it) or by a banned author is not
  * published: its schedule is cleared, it waits for a moderator.
  */
-class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageScheduleTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

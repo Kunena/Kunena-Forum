@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * recipient saw both, and every later edit made another one). The form of the edit finds it the same way. (The task and the form
  * need a whole site: their code is read.)
  */
-class TopicEditPrivateAnonymousTest extends UnitTestCase
+final class TopicEditPrivateAnonymousTest extends UnitTestCase
 {
     private static function method(string $file, string $signature): string
     {

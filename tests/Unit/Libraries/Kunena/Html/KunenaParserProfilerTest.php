@@ -35,7 +35,7 @@ use ReflectionProperty;
  * The BBCode parsing and the content plugins have profiler items of their own (issue #806): the own time of the parsing rows
  * of the profiler is the time of the BBCode parser, the content plugins are a nested row.
  */
-class KunenaParserProfilerTest extends UnitTestCase
+final class KunenaParserProfilerTest extends UnitTestCase
 {
     private const string HOST = 'https://forum.test';
 

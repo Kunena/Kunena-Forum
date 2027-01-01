@@ -28,7 +28,7 @@ use Throwable;
  * The REST API has no menu: Joomla throws an exception for it. The class of the addresses asked for it when it was loaded, in the middle
  * of the save of a reply: the reply was in the database, the client got an error, and the topic was not updated.
  */
-class KunenaRouteApiTest extends UnitTestCase
+final class KunenaRouteApiTest extends UnitTestCase
 {
     use LoadsRoute;
 

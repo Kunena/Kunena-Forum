@@ -28,7 +28,7 @@ use ReflectionProperty;
  * A guest gets no file of a reply in a category which hides the replies from the guests (they log in to read them): the text of the
  * reply was hidden, its files were shown under it and given. The files of the first post stay, as its text does.
  */
-class KunenaAttachmentGuestTeaserTest extends UnitTestCase
+final class KunenaAttachmentGuestTeaserTest extends UnitTestCase
 {
     private mixed $config = null;
 

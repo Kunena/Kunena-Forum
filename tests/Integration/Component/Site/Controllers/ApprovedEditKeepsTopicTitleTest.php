@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The approval of an edited first post gives the topic the new subject of the post. A moderator had given the topic a title of its own, and the author corrected
  * a typo in the text: the approval brought the old title back.
  */
-class ApprovedEditKeepsTopicTitleTest extends ControllerTestCase
+final class ApprovedEditKeepsTopicTitleTest extends ControllerTestCase
 {
     protected function controller(): string
     {

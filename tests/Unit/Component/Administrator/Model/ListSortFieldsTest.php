@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * The choices of "Sort by" above the lists of the backend are columns which the model of the list knows: Joomla ignores another one. The
  * e-mail queue had "a.id", so "ID ascending" changed nothing.
  */
-class ListSortFieldsTest extends UnitTestCase
+final class ListSortFieldsTest extends UnitTestCase
 {
     #[TestWith(['attachments', 'Attachments'])]
     #[TestWith(['categories', 'Categories'])]

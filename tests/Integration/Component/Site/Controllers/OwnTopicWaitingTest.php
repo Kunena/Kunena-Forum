@@ -25,7 +25,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * A category where the users see only their own topics, with review: the starter edits his first post after the answer, and it waits for
  * approval again. The answer is the first post of the topic then, and he was shut out of his own topic.
  */
-class OwnTopicWaitingTest extends ControllerTestCase
+final class OwnTopicWaitingTest extends ControllerTestCase
 {
     private const int STAFF = 10;
 

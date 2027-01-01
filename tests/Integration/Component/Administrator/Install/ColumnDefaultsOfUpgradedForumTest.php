@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\Support\Files;
  * A forum which began with Kunena 5.1 or 5.2 kept two old defaults: "0" as the status message of every member, which 8.0 shows, and the zero
  * date for the lock of a category, which the Database page of Joomla reports.
  */
-class ColumnDefaultsOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
+final class ColumnDefaultsOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -35,7 +35,7 @@ use ReflectionProperty;
  * The signature of a new user who may not post links and images goes through patterns whose time grows with the square of the length:
  * only a text of a bounded length does, as a request can send any length and the maximum of the option was applied after them.
  */
-class UserControllerSignatureLengthTest extends UnitTestCase
+final class UserControllerSignatureLengthTest extends UnitTestCase
 {
     private const int USERID = 987654;
 

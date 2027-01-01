@@ -21,7 +21,7 @@ use ReflectionClass;
 /**
  * The tool which deletes a social network read the networks of the oldest user only: without any there, it said that none is configured.
  */
-class ToolsModelConfiguredSocialsTest extends LibraryTestCase
+final class ToolsModelConfiguredSocialsTest extends LibraryTestCase
 {
     public function testTheNetworksOfTheFirstUserWhoHasThem(): void
     {

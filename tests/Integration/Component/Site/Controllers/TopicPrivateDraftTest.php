@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * The private part of a post and the drafts, through the tasks of the forms.
  */
-class TopicPrivateDraftTest extends ControllerTestCase
+final class TopicPrivateDraftTest extends ControllerTestCase
 {
     protected array $superUsers = [10];
 

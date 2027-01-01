@@ -43,7 +43,7 @@ use RuntimeException;
  * after a post was collected (also with the link of an e-mail), or with the subscriptions off, got the post in the next digest.
  * (KunenaDigest::send() needs the mailer and a whole site: the rule which it asks is tested.)
  */
-class KunenaDigestSubscriptionsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaDigestSubscriptionsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

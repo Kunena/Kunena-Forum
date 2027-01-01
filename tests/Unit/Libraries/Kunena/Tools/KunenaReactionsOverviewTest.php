@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Reactions overview" finds the users who react far more than they post.
  */
-class KunenaReactionsOverviewTest extends UnitTestCase
+final class KunenaReactionsOverviewTest extends UnitTestCase
 {
     public function testTheUsersWhoReactFarMoreThanTheyPost(): void
     {

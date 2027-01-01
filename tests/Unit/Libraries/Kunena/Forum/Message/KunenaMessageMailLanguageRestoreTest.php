@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * sent after the notifications (or the next page of the moderator who approved) was in that language. (The mails need a whole site:
  * the code is read.)
  */
-class KunenaMessageMailLanguageRestoreTest extends UnitTestCase
+final class KunenaMessageMailLanguageRestoreTest extends UnitTestCase
 {
     public function testTheLanguageIsRestoredFromTheFoldersOfKunena(): void
     {

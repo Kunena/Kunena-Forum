@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Rating abuse" finds the users who give every topic the same score or rate one author only down or up.
  */
-class KunenaRatingAbuseTest extends UnitTestCase
+final class KunenaRatingAbuseTest extends UnitTestCase
 {
     public function testTheUsersWhoGiveTheSameScore(): void
     {

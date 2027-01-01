@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the ban or the block (with the message that the user was banned or blocked). Unban and Unblock lift them. (The tasks need a whole
  * site: their code is read.)
  */
-class UsersBanTwiceTest extends UnitTestCase
+final class UsersBanTwiceTest extends UnitTestCase
 {
     public function testBanAndBlockDoNotLiftWhatIsThere(): void
     {

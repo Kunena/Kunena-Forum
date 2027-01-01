@@ -38,7 +38,7 @@ use ReflectionProperty;
  * The lists which leave out the shadows of moved topics (recent topics, the topics of a user, the similar topics, the API) call
  * filterByMoved(false). The finder kept the value but never applied it, so a topic moved with a shadow was listed twice.
  */
-class KunenaTopicFinderMovedTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicFinderMovedTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

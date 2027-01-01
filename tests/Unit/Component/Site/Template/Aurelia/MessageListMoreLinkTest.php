@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The lists of posts of a profile end with "More", the link to the whole list, as the lists of topics: only the readers with the
  * actions of a moderator had it. (The layout needs a whole site: its code is read.)
  */
-class MessageListMoreLinkTest extends UnitTestCase
+final class MessageListMoreLinkTest extends UnitTestCase
 {
     public function testTheLinkDoesNotDependOnTheActions(): void
     {

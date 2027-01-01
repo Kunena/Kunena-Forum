@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * The search for unapproved or deleted posts in a section "with its subcategories", by the moderator of one of these subcategories.
  */
-class KunenaMessageHelperLatestOfSectionTest extends ControllerTestCase
+final class KunenaMessageHelperLatestOfSectionTest extends ControllerTestCase
 {
     private const int MODERATOR = 10;
 

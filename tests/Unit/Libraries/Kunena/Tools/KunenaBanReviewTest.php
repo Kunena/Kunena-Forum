@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Ban review" lists the active bans which need a look, with what to check.
  */
-class KunenaBanReviewTest extends UnitTestCase
+final class KunenaBanReviewTest extends UnitTestCase
 {
     private const int NOW = 1_800_000_000;
 

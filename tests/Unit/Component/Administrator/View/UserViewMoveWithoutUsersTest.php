@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Users > Move messages opened by its address, without users ticked in the list: the page of one user was prepared and the
  * layout showed PHP warnings for the list of categories and the users it did not have. The request goes back to the list.
  */
-class UserViewMoveWithoutUsersTest extends UnitTestCase
+final class UserViewMoveWithoutUsersTest extends UnitTestCase
 {
     public function testTheLayoutMoveWithoutUsersGoesBackToTheList(): void
     {

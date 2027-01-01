@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The scheduled clean-up removed every pending attachment at every run, also the file of a member who was still writing the
  * message. It leaves the uploads of the last 24 hours alone now, and removes only what was never added to a message.
  */
-class KunenaPendingAttachmentTest extends UnitTestCase
+final class KunenaPendingAttachmentTest extends UnitTestCase
 {
     public static function uploads(): array
     {

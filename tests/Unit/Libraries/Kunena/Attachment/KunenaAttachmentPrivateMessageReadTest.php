@@ -26,7 +26,7 @@ use ReflectionProperty;
  * for approval, was deleted, or was moved into a category which he may not read (the text of the private part was hidden, the file,
  * with its id in the address, was not).
  */
-class KunenaAttachmentPrivateMessageReadTest extends UnitTestCase
+final class KunenaAttachmentPrivateMessageReadTest extends UnitTestCase
 {
     private function attachment(bool $messageReadable): KunenaAttachment
     {

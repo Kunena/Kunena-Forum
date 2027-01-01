@@ -49,7 +49,7 @@ use RuntimeException;
  * which read the text in another way than the parser, so a reply had links on the page which the rules did not see. Every message is
  * also rendered as the page does it, with the layouts of Aurelia.
  */
-class KunenaBBCodeLinksTest extends UnitTestCase
+final class KunenaBBCodeLinksTest extends UnitTestCase
 {
     private const string SITE = '198.51.100.1';
 

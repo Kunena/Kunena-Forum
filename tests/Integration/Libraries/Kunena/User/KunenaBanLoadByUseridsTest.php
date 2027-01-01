@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The bans of the authors of a page of a topic are loaded in one query (KunenaBan::loadByUserids()): each user gets the ban which
  * getInstanceByUserid() loads alone (the latest active one, or an empty ban), and is not looked up again.
  */
-class KunenaBanLoadByUseridsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaBanLoadByUseridsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

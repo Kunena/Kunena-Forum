@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The mail of a subscription of the fallback layout (the template system, for a template without its own layout) has the link to
  * unsubscribe in its HTML and its plain text, as the layout of Aurelia: it had only the header List-Unsubscribe.
  */
-class SystemMailUnsubscribeTest extends UnitTestCase
+final class SystemMailUnsubscribeTest extends UnitTestCase
 {
     public function testBothPartsHaveTheLinkToUnsubscribe(): void
     {

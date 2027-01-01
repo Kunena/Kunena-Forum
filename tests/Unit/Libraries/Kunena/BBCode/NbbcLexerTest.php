@@ -25,7 +25,7 @@ use Nbbc\BBCodeLexer;
  * The lexer of the parser Nbbc (Kunena 7.1): an unclosed [ followed by many quotes made the pattern of a tag backtrack until PCRE
  * failed (#10341), and the lexer then threw BBCodeException, a class which did not exist (#10332).
  */
-class NbbcLexerTest extends UnitTestCase
+final class NbbcLexerTest extends UnitTestCase
 {
     protected function setUp(): void
     {

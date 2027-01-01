@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  *   part of the address in it (https://www.linkedin.com/in/in/joe) or lost a name in the host (https://.blogspot.com/);
  * - Bluesky: the profiles are at https://bsky.app/profile/<handle>, the link was https://bsky.app/<handle>, a page which is not.
  */
-class KunenaUserSocialsHrefTest extends UnitTestCase
+final class KunenaUserSocialsHrefTest extends UnitTestCase
 {
     public static function values(): array
     {

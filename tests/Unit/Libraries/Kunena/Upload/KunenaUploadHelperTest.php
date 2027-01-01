@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * An uploaded file gets a safe name in lower case which is not taken in its folder.
  */
-class KunenaUploadHelperTest extends UnitTestCase
+final class KunenaUploadHelperTest extends UnitTestCase
 {
     public function testAFreeName(): void
     {

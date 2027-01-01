@@ -26,7 +26,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  *   correction subscribed again a user who had left the topic.
  * (The forms need a whole site: their code is read.)
  */
-class TopicFormSubscriptionDefaultTest extends UnitTestCase
+final class TopicFormSubscriptionDefaultTest extends UnitTestCase
 {
     public function testTheNewTopicTakesTheChoiceOfTheMember(): void
     {

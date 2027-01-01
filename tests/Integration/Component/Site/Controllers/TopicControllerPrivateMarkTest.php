@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A post with only a private part has a mark as its text, an opening tag: public text which was added at an edit was never shown, and without its private part
  * the post still said that it has secure information.
  */
-class TopicControllerPrivateMarkTest extends ControllerTestCase
+final class TopicControllerPrivateMarkTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

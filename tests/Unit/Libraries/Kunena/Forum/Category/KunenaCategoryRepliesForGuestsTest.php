@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The setting of a category to hide the replies for guests, and the topic icon of solved topics.
  */
-class KunenaCategoryRepliesForGuestsTest extends UnitTestCase
+final class KunenaCategoryRepliesForGuestsTest extends UnitTestCase
 {
     private function category(string $params): KunenaCategory
     {

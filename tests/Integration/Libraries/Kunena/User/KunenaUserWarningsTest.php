@@ -28,7 +28,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The warnings on the real table: a warning is saved with its expiry, the warnings of a user come the newest first with his active
  * points, and a warning is removed.
  */
-class KunenaUserWarningsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserWarningsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

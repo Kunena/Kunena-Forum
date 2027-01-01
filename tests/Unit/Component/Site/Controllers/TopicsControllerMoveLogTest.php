@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Once one topic was moved, every topic of the request got an entry, also the ones which were refused, and the category of an
  * entry was read after the move: the target, not the source. (The controller needs a request and a session: its code is read.)
  */
-class TopicsControllerMoveLogTest extends UnitTestCase
+final class TopicsControllerMoveLogTest extends UnitTestCase
 {
     public function testOnlyTheMovedTopicsAreLoggedWithTheCategoryTheyCameFrom(): void
     {

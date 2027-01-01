@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * puts it back afterwards. The copy stayed in that folder: a later update put it back over the template after the administrator
  * had deleted his custom.scss (no new copy was made then, and the old one was still there).
  */
-class PackageScriptTemporaryCopyRemovedTest extends UnitTestCase
+final class PackageScriptTemporaryCopyRemovedTest extends UnitTestCase
 {
     public function testTheTemporaryCopyIsDeletedAfterItIsPutBack(): void
     {

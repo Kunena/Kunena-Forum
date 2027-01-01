@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The marks of a topic in the lists: every layout tells the member that he posted in it, and that he follows its author.
  */
-class TopicRowMarksTest extends UnitTestCase
+final class TopicRowMarksTest extends UnitTestCase
 {
     public function testEveryRowHasTheMarks(): void
     {

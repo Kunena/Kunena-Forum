@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A guest has no button to make a file of his post private: the server refuses it for guests, so the button did nothing and the file
  * stayed for everybody. (The form needs a whole site: its code is read.)
  */
-class GuestPrivateFilesTest extends UnitTestCase
+final class GuestPrivateFilesTest extends UnitTestCase
 {
     public function testTheButtonsArePartOfTheFormOfAMember(): void
     {

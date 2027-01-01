@@ -27,7 +27,7 @@ use RecursiveIteratorIterator;
  * The menu item which is looked for may be missing too: its id is read without a warning. (The pages need a whole site: their code
  * is read.)
  */
-class MissingItemidPageParamsTest extends UnitTestCase
+final class MissingItemidPageParamsTest extends UnitTestCase
 {
     public function testTheParametersOfThePageAreNotTheRedirect(): void
     {

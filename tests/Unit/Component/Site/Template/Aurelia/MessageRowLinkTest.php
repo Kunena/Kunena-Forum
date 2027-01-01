@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * A row of a list of posts (the bookmarks, the posts which wait for approval) opened the first unread post of the topic, not its own.
  */
-class MessageRowLinkTest extends UnitTestCase
+final class MessageRowLinkTest extends UnitTestCase
 {
     public function testTheRowOpensItsOwnPost(): void
     {

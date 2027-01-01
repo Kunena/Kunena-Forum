@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The e-mails of the subscriptions render the message in the context "subscription", in which an attachment gives nothing. Without
  * it, an attachment which the receiver (or the queue which sends the mail) may not read printed the notice of missing permissions.
  */
-class KunenaBBCodeSubscriptionContextTest extends UnitTestCase
+final class KunenaBBCodeSubscriptionContextTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

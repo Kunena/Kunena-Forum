@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * administrator, so the move wrote the id of no category as the parent, and the categories were lost under no parent. (The task needs
  * a whole site: its code is read.)
  */
-class CategoriesBatchMoveTargetTest extends UnitTestCase
+final class CategoriesBatchMoveTargetTest extends UnitTestCase
 {
     public function testAMissingTargetIsRefused(): void
     {

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * KunenaKarma binds all the properties of its table row, so the class must declare them (PHP 8.2 deprecates a dynamic property).
  */
-class KunenaKarmaPropertiesTest extends UnitTestCase
+final class KunenaKarmaPropertiesTest extends UnitTestCase
 {
     public function testTheClassDeclaresTheIdentifiersOfTheTable(): void
     {

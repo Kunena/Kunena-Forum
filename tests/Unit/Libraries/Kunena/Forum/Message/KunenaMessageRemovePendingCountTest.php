@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * topic: an own upload which waited for its message (mesid 0, never counted) lowered the count too. (The save needs a whole
  * message with its topic: its code is read.)
  */
-class KunenaMessageRemovePendingCountTest extends UnitTestCase
+final class KunenaMessageRemovePendingCountTest extends UnitTestCase
 {
     public function testOnlyAFileOfThisMessageIsTakenOffTheCount(): void
     {

@@ -31,7 +31,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * his user id. Every guest has the user id 0: a guest put the pending upload of another guest into his own message by sending its
  * number (the numbers follow each other). The upload of a guest belongs to his session now.
  */
-class KunenaPendingAttachmentGuestTest extends UnitTestCase
+final class KunenaPendingAttachmentGuestTest extends UnitTestCase
 {
     private mixed $savedApplication = null;
 

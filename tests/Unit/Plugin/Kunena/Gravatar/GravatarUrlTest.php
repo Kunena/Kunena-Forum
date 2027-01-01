@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The address of a Gravatar image, made by Kunena itself (Kunena 8.0, instead of the library of 2011): a SHA-256 hash, https, any
  * size Gravatar gives (the library threw above 512, so the larger images of a srcset failed) and the default images of today.
  */
-class GravatarUrlTest extends UnitTestCase
+final class GravatarUrlTest extends UnitTestCase
 {
     public static function setUpBeforeClass(): void
     {

@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A missing template file of a view of Kunena shown outside of Kunena (a module) is no output: the method says it returns the
  * output (a string) and ended without a return, which PHP stops with "Return value must be of type string, none returned".
  */
-class KunenaViewTemplateFileTest extends UnitTestCase
+final class KunenaViewTemplateFileTest extends UnitTestCase
 {
     private function view(string $scope): KunenaView
     {

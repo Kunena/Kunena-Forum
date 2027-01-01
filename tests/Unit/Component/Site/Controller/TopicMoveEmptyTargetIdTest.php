@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * message was moved into a new topic (a split which nobody asked for) and the topic into the category, with "saved". (The task needs
  * a whole site: its code is read.)
  */
-class TopicMoveEmptyTargetIdTest extends UnitTestCase
+final class TopicMoveEmptyTargetIdTest extends UnitTestCase
 {
     public function testAMoveWithoutTheIdOfTheTargetTopicChangesNothing(): void
     {

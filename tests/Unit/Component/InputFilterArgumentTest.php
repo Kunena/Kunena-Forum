@@ -24,7 +24,7 @@ use RecursiveIteratorIterator;
  * list (topics=abc) stayed a text, and array_keys() of it stopped the task with a TypeError (an error page instead of "no topic
  * selected").
  */
-class InputFilterArgumentTest extends UnitTestCase
+final class InputFilterArgumentTest extends UnitTestCase
 {
     public function testTheInputIsReadWithAFilter(): void
     {

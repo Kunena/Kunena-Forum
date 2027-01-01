@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Language overrides check" when nothing was removed (the file of the overrides cannot be written): "0 overrides removed."
  * was shown as a success, in green.
  */
-class ToolsRemoveOverridesTest extends UnitTestCase
+final class ToolsRemoveOverridesTest extends UnitTestCase
 {
     public function testNothingRemovedIsNoSuccess(): void
     {

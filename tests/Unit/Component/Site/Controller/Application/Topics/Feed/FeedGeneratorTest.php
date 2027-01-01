@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The name of the forum is the generator of its feeds, and Joomla does not escape that one: a forum "Tom & Jerry" had feeds which no
  * reader could open. (The feed needs a whole site: its code is read.)
  */
-class FeedGeneratorTest extends UnitTestCase
+final class FeedGeneratorTest extends UnitTestCase
 {
     public function testTheNameOfTheForumIsEscaped(): void
     {

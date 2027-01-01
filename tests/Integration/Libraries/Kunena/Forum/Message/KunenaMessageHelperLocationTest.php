@@ -28,7 +28,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * three messages or more in the lookup (the topic 1) is read once for all of them, the messages of the other topics (the topic 2) are
  * looked up together, from the nearer side of each message. Each message counts the messages of each state before and after it.
  */
-class KunenaMessageHelperLocationTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageHelperLocationTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

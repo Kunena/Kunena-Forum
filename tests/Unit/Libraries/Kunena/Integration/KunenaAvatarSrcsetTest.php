@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * stretched there, and the small default avatar (48 pixels) was used up to 90 pixels. An avatar has a srcset with the images for 2
  * and 3 times the pixels, and the small default avatar is used only when it is large enough.
  */
-class KunenaAvatarSrcsetTest extends UnitTestCase
+final class KunenaAvatarSrcsetTest extends UnitTestCase
 {
     public function testThreeDensities(): void
     {

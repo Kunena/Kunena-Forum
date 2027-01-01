@@ -52,7 +52,7 @@ use RuntimeException;
  * the column twitter was read as $value->twiter (nothing), and a value with a quote made the text of the column no JSON: those
  * social websites were lost with the columns.
  */
-class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBTestInterface
+final class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

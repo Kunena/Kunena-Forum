@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Copy category permissions" changes only the fields of the access which differ, and the moderators which differ.
  */
-class KunenaCategoryPermissionsTest extends UnitTestCase
+final class KunenaCategoryPermissionsTest extends UnitTestCase
 {
     public function testOnlyTheFieldsOfTheAccessWhichDiffer(): void
     {

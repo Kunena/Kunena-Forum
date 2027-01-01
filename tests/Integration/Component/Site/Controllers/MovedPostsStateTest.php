@@ -24,7 +24,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * What a moderator deleted, or what waits for its date, stays so after a merge, a delete and a restore of the topic.
  */
-class MovedPostsStateTest extends ControllerTestCase
+final class MovedPostsStateTest extends ControllerTestCase
 {
     private const int MODERATOR = 10;
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\Support\Files;
 /**
  * The types of files which a user may upload.
  */
-class KunenaAttachmentHelperExtensionsTest extends ControllerTestCase
+final class KunenaAttachmentHelperExtensionsTest extends ControllerTestCase
 {
     protected function controller(): string
     {

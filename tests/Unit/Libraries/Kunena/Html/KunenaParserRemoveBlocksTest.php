@@ -24,7 +24,7 @@ use Random\Randomizer;
  * The text for some readers only ([confidential], [hide]) is taken out of the texts which everybody sees (the description of
  * the page, the tooltips, the feeds, the index of the search), like the parser hides it on the page.
  */
-class KunenaParserRemoveBlocksTest extends UnitTestCase
+final class KunenaParserRemoveBlocksTest extends UnitTestCase
 {
     public static function texts(): array
     {

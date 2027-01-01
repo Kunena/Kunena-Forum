@@ -24,7 +24,7 @@ use Throwable;
  * A translation takes the values which its English text takes. PHP 8 throws an error on a placeholder which it does not know ("% S" for
  * "%s") and on one without a value, and the page of a visitor with that language stops.
  */
-class LanguagePlaceholdersTest extends UnitTestCase
+final class LanguagePlaceholdersTest extends UnitTestCase
 {
     public function testEveryTranslationTakesTheValuesOfTheEnglishText(): void
     {

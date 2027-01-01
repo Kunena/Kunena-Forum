@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * What cannot be undone asks first, as the other deletes of the backend: the files of the attachments, the folder of a template, and all the
  * settings of a template ("Restore") went at one click. (A toolbar needs a site: its code is read.)
  */
-class DeletesAskFirstTest extends UnitTestCase
+final class DeletesAskFirstTest extends UnitTestCase
 {
     public static function buttons(): array
     {

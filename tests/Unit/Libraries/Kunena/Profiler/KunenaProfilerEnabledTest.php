@@ -25,7 +25,7 @@ use RecursiveIteratorIterator;
  * KunenaProfiler::getInstance(): the method of the profiler of Joomla, which always gives an object, so every request timed its
  * functions and layouts, with the profiler off too.
  */
-class KunenaProfilerEnabledTest extends UnitTestCase
+final class KunenaProfilerEnabledTest extends UnitTestCase
 {
     protected function tearDown(): void
     {

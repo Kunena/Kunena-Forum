@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The error page of the forum printed the status and the message of the exception as html. The messages are texts of the forum
  * today, but a message can hold a value of the request (the task, the name of a class): it is text on the page.
  */
-class WidgetErrorTest extends UnitTestCase
+final class WidgetErrorTest extends UnitTestCase
 {
     private const string LAYOUT = 'src/site/template/aurelia/layouts/widget/error/default.php';
 

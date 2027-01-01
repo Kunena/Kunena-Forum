@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The reasons to lock a topic in the configuration: the field was two lines high, so the first of the three reasons was out of
  * sight, and it showed only language keys. The field is as high as the list and shows the reasons as the visitors see them.
  */
-class LockReasonsFieldTest extends UnitTestCase
+final class LockReasonsFieldTest extends UnitTestCase
 {
     private ?Language $language = null;
 

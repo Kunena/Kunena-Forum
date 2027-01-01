@@ -42,7 +42,7 @@ use ReflectionProperty;
  * is not one of those who get the reports and the posts to approve of a category, nor named under "Moderators": the banned only
  * moderator of a category got them, and the administrators, who get them when a category has no moderator, were not told.
  */
-class KunenaAccessBannedModeratorsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaAccessBannedModeratorsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

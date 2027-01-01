@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The uploads which the text of a message names with [attachment=ID]name[/attachment], and which of them the saving user
  * may put into his message.
  */
-class KunenaMessageAttachmentsInTextTest extends UnitTestCase
+final class KunenaMessageAttachmentsInTextTest extends UnitTestCase
 {
     public static function texts(): array
     {

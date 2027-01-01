@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * category/item) builds its attributes as KunenaLayout does (kunenaforum.link): Joomla's link() takes a text of attributes as it
  * is, so the title went into the tag without quotes, and a subject "x onmouseover=alert(1) y" was an attribute of the link.
  */
-class CategoryItemLastPostLinkTest extends UnitTestCase
+final class CategoryItemLastPostLinkTest extends UnitTestCase
 {
     public function testTheAttributesAreEscaped(): void
     {

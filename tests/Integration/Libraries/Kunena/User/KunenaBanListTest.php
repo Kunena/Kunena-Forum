@@ -30,7 +30,7 @@ use ReflectionProperty;
 /**
  * The list of the banned users: a page of it is read, and every active ban is counted. Only the newest 100 bans were in the list.
  */
-class KunenaBanListTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaBanListTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

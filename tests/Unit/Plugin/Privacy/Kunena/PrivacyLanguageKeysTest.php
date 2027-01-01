@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * of a super user was a key of Joomla's plugin "Privacy - User Accounts", which shows as the key when that plugin is disabled (its
  * language file is then not loaded).
  */
-class PrivacyLanguageKeysTest extends UnitTestCase
+final class PrivacyLanguageKeysTest extends UnitTestCase
 {
     public function testEveryTextIsAKeyOfThePlugin(): void
     {

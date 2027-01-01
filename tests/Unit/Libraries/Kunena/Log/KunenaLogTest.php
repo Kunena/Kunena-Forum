@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * it was asked only by the error handler of the frontend (KunenaError::initialize()), which does nothing on a development build
  * (-DEV, -GIT) and which a request outside the frontend (the API) never runs, so the moderation of such a site was never logged.
  */
-class KunenaLogTest extends UnitTestCase
+final class KunenaLogTest extends UnitTestCase
 {
     protected function setUp(): void
     {

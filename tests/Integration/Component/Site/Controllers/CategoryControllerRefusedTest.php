@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * A category whose save was refused in the form of the forum: it went to the page of the category, or to an empty form, and everything had to be
  * typed again. The form of the backend keeps it.
  */
-class CategoryControllerRefusedTest extends ControllerTestCase
+final class CategoryControllerRefusedTest extends ControllerTestCase
 {
     protected function controller(): string
     {

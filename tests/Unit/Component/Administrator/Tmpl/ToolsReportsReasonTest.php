@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * away bytes, so a text which ends with "р" (as "мусор") or begins with "“" lost a byte of its letter, and the escape of the
  * broken text was empty: the report showed nothing. (The page needs the backend: its code is read.)
  */
-class ToolsReportsReasonTest extends UnitTestCase
+final class ToolsReportsReasonTest extends UnitTestCase
 {
     public function testTheReasonAndTheTextOfAReportAreShown(): void
     {

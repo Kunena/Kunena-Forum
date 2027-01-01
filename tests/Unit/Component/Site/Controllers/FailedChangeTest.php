@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A delete, restore or approval which could not be saved returns false: it was told as done, written in the moderation log and its mails were
  * sent. (The tasks need a whole site: their code is read.)
  */
-class FailedChangeTest extends UnitTestCase
+final class FailedChangeTest extends UnitTestCase
 {
     public static function controllers(): array
     {

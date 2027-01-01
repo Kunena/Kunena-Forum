@@ -32,7 +32,7 @@ use ReflectionProperty;
  * folder had that name already, its file was replaced by the other picture (and deleting one of the two attachments later
  * deleted the file of both).
  */
-class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaImageOptimizerNameTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

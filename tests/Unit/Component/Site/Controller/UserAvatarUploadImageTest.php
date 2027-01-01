@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * page which showed it logged an error. The temporary file of the upload is removed (it stayed in the folder of the uploads for
  * good). (The task needs a whole site: its code is read.)
  */
-class UserAvatarUploadImageTest extends UnitTestCase
+final class UserAvatarUploadImageTest extends UnitTestCase
 {
     private static function picture(): string
     {

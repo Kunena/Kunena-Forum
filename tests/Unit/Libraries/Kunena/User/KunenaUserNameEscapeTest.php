@@ -27,7 +27,7 @@ use ReflectionProperty;
  * themselves. With the profile of the forum (the plugin Kunena - Kunena, on by default) the name came escaped anyway: the request
  * not to escape was not given to the profile, so "Tom & Jerry" read "Tom &amp; Jerry" (and "&amp;amp;" in the HTML of a mail).
  */
-class KunenaUserNameEscapeTest extends UnitTestCase
+final class KunenaUserNameEscapeTest extends UnitTestCase
 {
     private mixed $savedProfile = null;
 

@@ -28,11 +28,11 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The router also reads the parent categories before the category (forum/main-forum/welcome-mat/subcategory2).
  */
-class RouterTest extends UnitTestCase
+final class RouterTest extends UnitTestCase
 {
     use LoadsRoute;
 
-    public const SEF_VIEWS = ['' => 1, 'home' => 1, 'category' => 1, 'topic' => 1];
+    public const array SEF_VIEWS = ['' => 1, 'home' => 1, 'category' => 1, 'topic' => 1];
 
     // The stock "Category list" menu item
     private const array MENU_LIST = ['view' => 'category', 'layout' => 'list', 'catid' => 0];

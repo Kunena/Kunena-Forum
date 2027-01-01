@@ -26,7 +26,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * The links to the site which the API makes, also those in the e-mails to the subscribers of a topic: they have the host of the
  * request, which the client chooses, although the site has its address in the configuration.
  */
-class KunenaApiSiteUrlTest extends LibraryTestCase
+final class KunenaApiSiteUrlTest extends LibraryTestCase
 {
     public function testTheConfiguredAddressOfTheSiteIsUsed(): void
     {

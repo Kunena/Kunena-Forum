@@ -30,7 +30,7 @@ use ReflectionClass;
  * The backend shows the rows of a failed check (issue #6245): the name of the check comes from the request, so only the names
  * of getList() are accepted, and at most ITEMS_LIMIT rows are loaded.
  */
-class KunenaDiagnosticsTest extends UnitTestCase
+final class KunenaDiagnosticsTest extends UnitTestCase
 {
     public function testIsCheckAcceptsEveryCheckOfTheList(): void
     {

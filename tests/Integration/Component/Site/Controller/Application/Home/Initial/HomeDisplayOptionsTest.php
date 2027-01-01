@@ -29,7 +29,7 @@ use ReflectionProperty;
  * Joomla keeps the options of the home menu item for the whole request: the page behind it did not get its own, so a custom page was empty and the
  * recent topics had the categories of the configuration.
  */
-class HomeDisplayOptionsTest extends ControllerTestCase
+final class HomeDisplayOptionsTest extends ControllerTestCase
 {
     protected function controller(): string
     {

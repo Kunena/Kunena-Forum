@@ -25,7 +25,7 @@ use ReflectionProperty;
  * The list of the attachments sorted by name: a protected file and the file of an anonymous message have a random name on the disk, and the list was
  * in the order of that name, which it does not show.
  */
-class AttachmentsModelOrderByNameTest extends LibraryTestCase
+final class AttachmentsModelOrderByNameTest extends LibraryTestCase
 {
     protected array $settings = ['username' => 1];
 

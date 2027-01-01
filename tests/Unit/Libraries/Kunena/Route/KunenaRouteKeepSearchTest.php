@@ -28,7 +28,7 @@ use ReflectionProperty;
  * of the search: only the words, the titles, the user, the period and the order were kept, so the search went through every
  * category, every date and state, without a word about it.
  */
-class KunenaRouteKeepSearchTest extends UnitTestCase
+final class KunenaRouteKeepSearchTest extends UnitTestCase
 {
     private mixed $application = null;
 

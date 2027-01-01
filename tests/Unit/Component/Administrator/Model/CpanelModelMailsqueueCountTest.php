@@ -24,7 +24,7 @@ use PHPUnit\Framework\MockObject\Stub;
  * The dashboard says how many e-mails wait to be sent: it counted every row of the mail queue, also the ones which were
  * sent (send = 1), so it showed 19 where the mail queue had 3 e-mails left.
  */
-class CpanelModelMailsqueueCountTest extends UnitTestCase
+final class CpanelModelMailsqueueCountTest extends UnitTestCase
 {
     public function testOnlyTheMailsWhichAreNotSentAreCounted(): void
     {

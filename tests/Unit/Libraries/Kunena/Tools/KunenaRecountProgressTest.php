@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The progress of the recount goes over the chosen steps only, and never past the end.
  */
-class KunenaRecountProgressTest extends UnitTestCase
+final class KunenaRecountProgressTest extends UnitTestCase
 {
     public function testTheProgressOverTheChosenSteps(): void
     {

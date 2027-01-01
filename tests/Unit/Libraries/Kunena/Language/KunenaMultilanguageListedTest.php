@@ -33,7 +33,7 @@ use stdClass;
  * The language whose topics the page lists, which the numbers of the categories follow. An address with a list of languages (flang[]=x) gave
  * an error page wherever a module of the site shows the numbers of the forum.
  */
-class KunenaMultilanguageListedTest extends UnitTestCase
+final class KunenaMultilanguageListedTest extends UnitTestCase
 {
     /**
      * In a process of its own: Joomla and Kunena keep whether the site is multilingual, and its languages, for the whole process.

@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * "Category Subscriptions: only new topics" with "Topic Subscriptions: every reply": the e-mail of a new topic does not end the
  * subscription of who subscribes to that topic already (a moderator who read it while it waited for approval).
  */
-class ApprovedTopicKeepsSubscriptionTest extends ControllerTestCase
+final class ApprovedTopicKeepsSubscriptionTest extends ControllerTestCase
 {
     protected function controller(): string
     {

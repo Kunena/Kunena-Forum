@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Storage" sorts the attachments by kind from their extension.
  */
-class KunenaStorageReportTest extends UnitTestCase
+final class KunenaStorageReportTest extends UnitTestCase
 {
     public function testTheKindOfAFileComesFromItsExtension(): void
     {

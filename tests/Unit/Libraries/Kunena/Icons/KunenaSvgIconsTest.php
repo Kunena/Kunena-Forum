@@ -22,7 +22,7 @@ use ReflectionProperty;
  * An icon is read and parsed once in a request (Kunena 8.0): every button of every message asked for its icon again, and each time
  * the SVG file was read from the disk and parsed (a third of the time of a topic page).
  */
-class KunenaSvgIconsTest extends UnitTestCase
+final class KunenaSvgIconsTest extends UnitTestCase
 {
     private ReflectionProperty $cache;
 

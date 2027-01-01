@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The accepted answer of a topic: which message can be the answer, who may choose it, what accepting and removing it change, and the
  * column answer_id in every way a site gets its tables.
  */
-class KunenaTopicAnswerTest extends UnitTestCase
+final class KunenaTopicAnswerTest extends UnitTestCase
 {
     /**
      * A published topic 10 of the user 42 with its first post 100, a published reply 101 of the topic and its author.

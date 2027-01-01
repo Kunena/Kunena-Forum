@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The filter of the moderation log stays on the page of the log. A form which is sent with GET loses the parameters of its address:
  * on a site without search engine friendly addresses the filter and the button Reset opened the home page of the site.
  */
-class ModerationLogFilterAddressTest extends UnitTestCase
+final class ModerationLogFilterAddressTest extends UnitTestCase
 {
     public function testTheOtherParametersOfTheAddressStay(): void
     {

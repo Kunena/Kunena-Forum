@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (KunenaMessageSchedule::publishOne()): it found none, took the date away and left the reply waiting for good, and no moderator
  * had been told (a scheduled reply is not for the moderators). (The task needs a whole site: its code is read.)
  */
-class TopicScheduledAnonymousTest extends UnitTestCase
+final class TopicScheduledAnonymousTest extends UnitTestCase
 {
     public function testAnAnonymousReplyIsNotScheduled(): void
     {

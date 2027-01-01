@@ -27,7 +27,7 @@ use ReflectionProperty;
  * The page links of a topic opened with the link to one message lead to their page (issue #4877: with the message id in the
  * links, every page link opened the page of that message again).
  */
-class TopicItemDisplayTest extends UnitTestCase
+final class TopicItemDisplayTest extends UnitTestCase
 {
     private mixed $current;
 

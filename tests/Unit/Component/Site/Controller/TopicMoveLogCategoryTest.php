@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * topic after the move: for a move without a shadow that is the target, so the target was logged twice and the move was in the
  * logs of no source category (with a shadow it was the old category). (The task needs a whole site: its code is read.)
  */
-class TopicMoveLogCategoryTest extends UnitTestCase
+final class TopicMoveLogCategoryTest extends UnitTestCase
 {
     public function testTheLogHasTheCategoryWhichTheTopicLeft(): void
     {

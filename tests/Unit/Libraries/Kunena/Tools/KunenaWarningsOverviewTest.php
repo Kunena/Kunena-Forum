@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Warnings overview" sums the active points of each user and finds who reached a ban.
  */
-class KunenaWarningsOverviewTest extends UnitTestCase
+final class KunenaWarningsOverviewTest extends UnitTestCase
 {
     private const int NOW = 1_800_000_000;
 

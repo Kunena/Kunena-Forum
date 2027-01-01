@@ -24,7 +24,7 @@ use ReflectionProperty;
  * The page after a logout in the forum: the one of the request (the login module), else the one of the option of the login plugin, else
  * the page where the user was. In a forum for members only that last one is a page which he may no longer see.
  */
-class UserControllerLogoutPageTest extends ControllerTestCase
+final class UserControllerLogoutPageTest extends ControllerTestCase
 {
     protected function controller(): string
     {

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Categories of the backend with filter[levels]=x in the address: "Unsupported operand types: string - int". The filter is kept
  * in the session, so the list ended in the error page on every visit until the session ended.
  */
-class CategoriesModelFilterLevelsTest extends UnitTestCase
+final class CategoriesModelFilterLevelsTest extends UnitTestCase
 {
     protected function setUp(): void
     {

@@ -27,7 +27,7 @@ use ReflectionProperty;
  * letters, digits, "_" and spaces. An array (&catids[]=2) was taken whole (a note: "we need to find a way to here deal with
  * arrays"), whatever it had in it; it keeps its good values now.
  */
-class KunenaRouteCurrentValueTest extends UnitTestCase
+final class KunenaRouteCurrentValueTest extends UnitTestCase
 {
     protected function setUp(): void
     {

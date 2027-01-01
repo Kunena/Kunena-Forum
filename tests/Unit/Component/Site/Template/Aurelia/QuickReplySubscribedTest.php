@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The quick replies have no box "Notify me" for a member who follows the topic already, as the form of a reply: the box was shown
  * empty (from the defaults), and leaving it empty did not end the subscription. (The layouts need a whole site: their code is read.)
  */
-class QuickReplySubscribedTest extends UnitTestCase
+final class QuickReplySubscribedTest extends UnitTestCase
 {
     public static function layouts(): array
     {

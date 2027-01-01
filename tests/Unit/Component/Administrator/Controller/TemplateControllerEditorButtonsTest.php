@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The buttons of the editor which the form of the template gives: a checkbox which is not checked is not sent, so the keys of the
  * buttons can be missing (this was a PHP warning for every button).
  */
-class TemplateControllerEditorButtonsTest extends UnitTestCase
+final class TemplateControllerEditorButtonsTest extends UnitTestCase
 {
     protected function setUp(): void
     {

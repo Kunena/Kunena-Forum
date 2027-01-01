@@ -26,7 +26,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The tool "Polls overview" lists the newest polls which match the filter: the limit was taken before the filter, so on a forum with
  * more polls than the limit an older poll was in none of the filters.
  */
-class KunenaPollsOverviewLimitTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaPollsOverviewLimitTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

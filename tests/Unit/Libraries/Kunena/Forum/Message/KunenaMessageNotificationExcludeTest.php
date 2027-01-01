@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The users who get no notification of a message: the current user and the author.
  */
-class KunenaMessageNotificationExcludeTest extends UnitTestCase
+final class KunenaMessageNotificationExcludeTest extends UnitTestCase
 {
     public static function users(): array
     {

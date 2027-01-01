@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Subscriptions" removes the subscriptions of a known scope only.
  */
-class KunenaSubscriptionsTest extends UnitTestCase
+final class KunenaSubscriptionsTest extends UnitTestCase
 {
     public function testAnUnknownScopeUnsubscribesNobody(): void
     {

@@ -26,7 +26,7 @@ use ReflectionProperty;
  * A date of the lists is "Today 10:15" or "Yesterday 23:30" in the time zone of the user. The days were the days of the server (UTC):
  * around midnight a post of yesterday evening was "Today 23:30" for a user east of UTC (and a post of today "Yesterday" west of it).
  */
-class KunenaDateTodayTest extends UnitTestCase
+final class KunenaDateTodayTest extends UnitTestCase
 {
     private mixed $language = null;
 

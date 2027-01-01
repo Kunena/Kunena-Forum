@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * refused after a pause longer than the session, and the text was gone: the quick reply had it only on a page with the login module.
  * (The layouts need a whole site: their code is read.)
  */
-class FormKeepsSessionTest extends UnitTestCase
+final class FormKeepsSessionTest extends UnitTestCase
 {
     public static function forms(): array
     {

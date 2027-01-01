@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * ratings are off and the widget shows nothing (20 queries more on a page of a category). The widget asks for it when it shows
  * the stars (RatingReviewCountTest reads the layouts).
  */
-class WidgetRatingTest extends UnitTestCase
+final class WidgetRatingTest extends UnitTestCase
 {
     protected function setUp(): void
     {

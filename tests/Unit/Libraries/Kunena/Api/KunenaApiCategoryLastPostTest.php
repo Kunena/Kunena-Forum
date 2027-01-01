@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * users see their own topics only, the id and the time of the last post of another user were given. (The category needs the router
  * of the site: its code is read.)
  */
-class KunenaApiCategoryLastPostTest extends UnitTestCase
+final class KunenaApiCategoryLastPostTest extends UnitTestCase
 {
     public function testTheLastPostNeedsTheReadOfItsTopic(): void
     {

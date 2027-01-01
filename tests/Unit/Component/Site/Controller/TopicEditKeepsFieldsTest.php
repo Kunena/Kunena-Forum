@@ -25,7 +25,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  *   of another message, in place of the text of its message, and its save wrote them over that message.
  * (The tasks and the forms need a whole site: their code is read.)
  */
-class TopicEditKeepsFieldsTest extends UnitTestCase
+final class TopicEditKeepsFieldsTest extends UnitTestCase
 {
     private static function method(string $file, string $signature): string
     {

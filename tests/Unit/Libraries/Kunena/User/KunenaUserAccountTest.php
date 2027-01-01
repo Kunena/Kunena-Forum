@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The account throws the reason which the user of Joomla gives (instead of getError() of Joomla, deprecated), and Joomla still
  * reads it itself (User::save() gives it to onUserAfterSave).
  */
-class KunenaUserAccountTest extends UnitTestCase
+final class KunenaUserAccountTest extends UnitTestCase
 {
     private function account(bool $bind, bool $save): KunenaUserAccount
     {

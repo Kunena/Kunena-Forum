@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * ask an Atom feed) and "FeedBurner" (the address of the feed of the forum at FeedBurner, which the link of the forum then
  * names). Every feed link was "type=rss" of the forum itself, whatever the two options said.
  */
-class KunenaFeedLinkTest extends UnitTestCase
+final class KunenaFeedLinkTest extends UnitTestCase
 {
     public static function specifications(): array
     {

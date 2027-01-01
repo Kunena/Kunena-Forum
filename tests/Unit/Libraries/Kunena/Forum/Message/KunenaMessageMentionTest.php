@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The users which are mentioned in a message with [mention userid=1]name[/mention].
  */
-class KunenaMessageMentionTest extends UnitTestCase
+final class KunenaMessageMentionTest extends UnitTestCase
 {
     public static function texts(): array
     {

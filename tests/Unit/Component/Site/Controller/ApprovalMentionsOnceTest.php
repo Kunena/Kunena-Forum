@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * sendMentionNotifications() without the old text, so every mentioned user got the e-mail again at each approval. The behaviour
  * is tested in KunenaMessageEmailTest. (The tasks need a whole site: their code is read.)
  */
-class ApprovalMentionsOnceTest extends UnitTestCase
+final class ApprovalMentionsOnceTest extends UnitTestCase
 {
     public function testTheApprovalsTellTheNewMentionsOnly(): void
     {

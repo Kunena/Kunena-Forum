@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Only a non-SEF address of the site (index.php?...) in the URL tag goes through the router: a SEF address (/index.php/forum/...)
  * is kept as written, so the router does not add the alias of the menu at its end (issue #6121).
  */
-class KunenaBBCodeSiteLinkTest extends UnitTestCase
+final class KunenaBBCodeSiteLinkTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

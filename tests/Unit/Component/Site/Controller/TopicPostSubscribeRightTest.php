@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * subscriptions of topics turned off, and a guest got the error of the table ("could not subscribe"). (The task needs a whole site:
  * its code is read.)
  */
-class TopicPostSubscribeRightTest extends UnitTestCase
+final class TopicPostSubscribeRightTest extends UnitTestCase
 {
     public function testTheRightToSubscribeIsChecked(): void
     {

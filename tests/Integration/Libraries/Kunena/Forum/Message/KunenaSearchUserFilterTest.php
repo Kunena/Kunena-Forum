@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The search "messages of this user" on the real tables (Kunena 7.1): the messages of a member by his account (also after a rename,
  * and by his nickname), the messages of a guest by the typed name, but not those of a guest who signed with the name of a member.
  */
-class KunenaSearchUserFilterTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaSearchUserFilterTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

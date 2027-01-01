@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Git Install updates the database of a development site from the update files of the checkout: only from the version of
  * the schema of the site onwards, so that an old file never adds a column which a later version removed.
  */
-class KunenaSchemaUpdateTest extends UnitTestCase
+final class KunenaSchemaUpdateTest extends UnitTestCase
 {
     private const array FILES = ['x/6.0.0-BETA1-DEV.sql', 'x/7.1.0-BETA3-DEV.sql', 'x/8.0.0-DEV.sql', 'x/7.1.0-BETA1-DEV.sql'];
 

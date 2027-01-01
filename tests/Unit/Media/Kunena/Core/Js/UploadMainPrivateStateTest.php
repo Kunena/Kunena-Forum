@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * inline: a file of the private message shown in the post), "Set all private" made the files of the text private too (their tags
  * stayed in the text) and marked every button done. (The script runs in a browser: its code is read.)
  */
-class UploadMainPrivateStateTest extends UnitTestCase
+final class UploadMainPrivateStateTest extends UnitTestCase
 {
     public function testTheButtonsForAllFilesFollowEachFile(): void
     {

@@ -28,7 +28,7 @@ use ReflectionProperty;
  * Joomla logs the user of an API token in only on a route which is not public. The lists were public for every request, so the token was
  * ignored: a member read as a guest, and saw nothing of the categories for members.
  */
-class PublicRoutesTest extends UnitTestCase
+final class PublicRoutesTest extends UnitTestCase
 {
     /**
      * Are the routes to read public for a request with these headers?

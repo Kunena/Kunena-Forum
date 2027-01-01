@@ -25,7 +25,7 @@ use ReflectionProperty;
  * the ranks of the staff, the guests and the banned users are found by the name of their image: from the second question on they had the
  * built-in title ("Moderator") in place of the one which the administrator gave the rank.
  */
-class KunenaUserRankTextOnlyTest extends UnitTestCase
+final class KunenaUserRankTextOnlyTest extends UnitTestCase
 {
     private mixed $ranks = null;
 

@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * A feed asked for while the RSS feeds are disabled answered 500 instead of 404.
  */
-class FeedDisabledStatusTest extends UnitTestCase
+final class FeedDisabledStatusTest extends UnitTestCase
 {
     public static function feedFiles(): array
     {

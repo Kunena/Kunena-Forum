@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * by it, without the approval (no mails to the subscribers, no entry "approved" in the log). The restore of the selected posts
  * left those already. (The task needs a whole site: its code is read.)
  */
-class TopicsRestoreOnlyDeletedTest extends UnitTestCase
+final class TopicsRestoreOnlyDeletedTest extends UnitTestCase
 {
     public function testATopicWhichIsNotDeletedIsLeft(): void
     {

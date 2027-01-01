@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The categories of the feeds: "Included categories" (only these) and "Excluded categories" (in no feed).
  */
-class TopicsModelFeedCategoriesTest extends ControllerTestCase
+final class TopicsModelFeedCategoriesTest extends ControllerTestCase
 {
     protected function controller(): string
     {

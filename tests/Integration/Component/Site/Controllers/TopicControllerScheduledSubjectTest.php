@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * A reply with another subject renames the topic of its author. A scheduled reply is hidden until its time: its topic had the new title at
  * once, in all the lists.
  */
-class TopicControllerScheduledSubjectTest extends ControllerTestCase
+final class TopicControllerScheduledSubjectTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

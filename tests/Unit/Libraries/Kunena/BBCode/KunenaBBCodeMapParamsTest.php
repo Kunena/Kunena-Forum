@@ -25,7 +25,7 @@ use ReflectionClass;
  * The parameters of [map] as the layouts read them: the map dialog of CKEditor wrote the zoom as mode= (every map had the zoom by
  * default), and both map dialogs wrote the type satellite as satelite (Google Maps showed the road map).
  */
-class KunenaBBCodeMapParamsTest extends UnitTestCase
+final class KunenaBBCodeMapParamsTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

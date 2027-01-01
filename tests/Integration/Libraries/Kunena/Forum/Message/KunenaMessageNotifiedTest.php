@@ -30,7 +30,7 @@ use ReflectionProperty;
  * when its author had changed it, which also left out the first approval of a message which its author changed while it waited. A
  * message keeps whether its subscribers were told (the column notified).
  */
-class KunenaMessageNotifiedTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageNotifiedTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

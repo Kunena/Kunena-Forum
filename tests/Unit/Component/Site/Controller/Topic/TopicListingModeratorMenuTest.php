@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * component only, so the categories chosen in the menu item were never used. "Hide the categories" (2) hides them, as in the
  * other lists (TopicsModel): it showed them. (The list needs a whole site with a menu item: its code is read.)
  */
-class TopicListingModeratorMenuTest extends UnitTestCase
+final class TopicListingModeratorMenuTest extends UnitTestCase
 {
     public function testTheSettingsOfTheMenuItemAreRead(): void
     {

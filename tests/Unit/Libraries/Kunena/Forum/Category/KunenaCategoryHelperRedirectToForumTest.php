@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Itemid keep them, KunenaRoute::keepQuery()): the address was rebuilt from the category and the topic only, so a link to the page 2
  * of a topic of another forum opened its first page. (The redirect needs the menu of a site: its code is read.)
  */
-class KunenaCategoryHelperRedirectToForumTest extends UnitTestCase
+final class KunenaCategoryHelperRedirectToForumTest extends UnitTestCase
 {
     public function testThePageIsKept(): void
     {

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * Refused data is an exception with each of its reasons (instead of setError() and getErrors() of Joomla, deprecated).
  */
-class KunenaValidationExceptionTest extends UnitTestCase
+final class KunenaValidationExceptionTest extends UnitTestCase
 {
     public function testTheReasonsAreKeptAndTheMessageHasThemAll(): void
     {

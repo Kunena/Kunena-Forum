@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
 /**
  * Who may rate a topic: a user, once, with one to five stars, and not the topic he started.
  */
-class KunenaRateTest extends LibraryTestCase
+final class KunenaRateTest extends LibraryTestCase
 {
     private const int AUTHOR = 10;
 

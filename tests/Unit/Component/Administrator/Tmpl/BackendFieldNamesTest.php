@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The fields of the smaller pages of the backend have a name for a screen reader: their text stood beside them, or their label was empty.
  */
-class BackendFieldNamesTest extends UnitTestCase
+final class BackendFieldNamesTest extends UnitTestCase
 {
     public function testTheTextsBesideTheFieldsAreTheirLabels(): void
     {

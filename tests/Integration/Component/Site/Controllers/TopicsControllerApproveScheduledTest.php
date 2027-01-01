@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * "Approve" for the selected topics leaves a topic with only a scheduled reply (its other posts were deleted) until the date of the reply, as
  * the approval of one topic does: the category showed a topic without a post.
  */
-class TopicsControllerApproveScheduledTest extends ControllerTestCase
+final class TopicsControllerApproveScheduledTest extends ControllerTestCase
 {
     private const int MODERATOR = 10;
 

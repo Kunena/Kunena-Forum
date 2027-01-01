@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * such a poll is removed in the edit (with the right to delete it), and not made in a new topic. (The tasks need a whole site: their
  * code is read.)
  */
-class TopicPollEmptyOptionsTest extends UnitTestCase
+final class TopicPollEmptyOptionsTest extends UnitTestCase
 {
     public function testTheEmptyOptionsAreLeftOut(): void
     {

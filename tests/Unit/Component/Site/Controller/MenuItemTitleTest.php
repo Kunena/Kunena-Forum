@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The "Browser Page Title" of a menu item is the title of the page of that item: the title of the item Forum was the title of every
  * category, profile and announcement.
  */
-class MenuItemTitleTest extends UnitTestCase
+final class MenuItemTitleTest extends UnitTestCase
 {
     /**
      * @param   array<string, string>  $menuQuery

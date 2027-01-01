@@ -28,7 +28,7 @@ use ReflectionClass;
  * The private part of an edited message (TopicPrivatePartTrait::editPrivate()): it is deleted when neither its text nor a file is
  * left. The files are the ones of the form, not the ones of the last save.
  */
-class TopicPrivatePartTraitTest extends LibraryTestCase
+final class TopicPrivatePartTraitTest extends LibraryTestCase
 {
     protected array $settings = ['privateMessage' => 1, 'debug' => 0];
 

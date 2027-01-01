@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\TestWith;
  * ones after it stayed in the trash (the purge task takes the oldest first, so every run stopped at the same one), and the counts
  * of what was deleted before it were not made again.
  */
-class TrashsControllerPurgeTest extends ControllerTestCase
+final class TrashsControllerPurgeTest extends ControllerTestCase
 {
     private const int MANAGER = 10;
 

@@ -25,7 +25,7 @@ use ReflectionProperty;
  * With the thank yous turned off, no thank you is removed either: the right of the removal was the read of the message only (only
  * the button followed the option), so a request removed one's own thank yous, and a moderator those of anybody.
  */
-class KunenaMessageUnthankyouDisabledTest extends UnitTestCase
+final class KunenaMessageUnthankyouDisabledTest extends UnitTestCase
 {
     private function message(int $showThankYou): KunenaMessage
     {

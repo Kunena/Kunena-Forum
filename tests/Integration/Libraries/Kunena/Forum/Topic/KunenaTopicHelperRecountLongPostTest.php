@@ -30,7 +30,7 @@ use RuntimeException;
  * The recount of a topic whose first and last posts are longer than 64 KB (issue #9719): the topic keeps a copy of both posts,
  * which must fit in its columns, also in the strict SQL mode in which the copy failed with "Data too long".
  */
-class KunenaTopicHelperRecountLongPostTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicHelperRecountLongPostTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

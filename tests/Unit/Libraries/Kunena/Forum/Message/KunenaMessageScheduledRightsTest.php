@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The author of a scheduled reply can correct or cancel it until it is published. The limits for published posts (within some
  * minutes, only the last post, only without replies) took that from him, for a reply which nobody had seen.
  */
-class KunenaMessageScheduledRightsTest extends UnitTestCase
+final class KunenaMessageScheduledRightsTest extends UnitTestCase
 {
     private mixed $language = null;
 

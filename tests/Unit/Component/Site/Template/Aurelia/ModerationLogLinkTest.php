@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The moderation log is for every moderator (the ones of one category see the actions in it), but the menu of the user had the link
  * for the global moderators only. (The layout needs a whole site: its code is read.)
  */
-class ModerationLogLinkTest extends UnitTestCase
+final class ModerationLogLinkTest extends UnitTestCase
 {
     public function testTheModeratorsOfOneCategoryHaveTheLinkToo(): void
     {

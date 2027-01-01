@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * reply in a published topic was sent to the topic after posting and did not find his reply, nor its button to edit it. (The page
  * needs a whole site: its code is read.)
  */
-class TopicItemOwnUnapprovedReplyTest extends UnitTestCase
+final class TopicItemOwnUnapprovedReplyTest extends UnitTestCase
 {
     public function testAMemberSeesHisOwnUnapprovedReplies(): void
     {

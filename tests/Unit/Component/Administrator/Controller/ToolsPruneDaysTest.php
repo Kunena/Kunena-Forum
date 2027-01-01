@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * sticky was pruned, deleted for good with the option "Delete"; a negative number put the date in the future. (The task needs a
  * whole site: its code is read.)
  */
-class ToolsPruneDaysTest extends UnitTestCase
+final class ToolsPruneDaysTest extends UnitTestCase
 {
     public function testLessThanOneDayIsRefusedBeforeThePrune(): void
     {

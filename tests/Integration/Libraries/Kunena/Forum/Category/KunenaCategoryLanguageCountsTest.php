@@ -25,7 +25,7 @@ use ReflectionProperty;
  * The numbers of the topics and posts of a category on a multilingual site: they counted all the languages, and the list under them showed
  * the topics of the language of the page only.
  */
-class KunenaCategoryLanguageCountsTest extends ControllerTestCase
+final class KunenaCategoryLanguageCountsTest extends ControllerTestCase
 {
     protected function controller(): string
     {

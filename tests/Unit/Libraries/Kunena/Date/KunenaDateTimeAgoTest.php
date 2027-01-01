@@ -27,7 +27,7 @@ use ReflectionProperty;
  * start of an announcement). The future was "3 days ago" too. And the start and the end of an announcement are shown as
  * themselves: displayField() gave the date of the creation for both.
  */
-class KunenaDateTimeAgoTest extends UnitTestCase
+final class KunenaDateTimeAgoTest extends UnitTestCase
 {
     private mixed $language = null;
 

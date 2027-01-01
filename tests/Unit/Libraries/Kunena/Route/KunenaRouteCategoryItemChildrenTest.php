@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * page): its category was compared as every other variable, so it was never the item of a subcategory, whose pages got the menu item
  * of the home page (the wrong item highlighted, the wrong modules). (The menu items need the categories of a site: the code is read.)
  */
-class KunenaRouteCategoryItemChildrenTest extends UnitTestCase
+final class KunenaRouteCategoryItemChildrenTest extends UnitTestCase
 {
     public function testTheCategoryIsNotComparedAsAVariable(): void
     {

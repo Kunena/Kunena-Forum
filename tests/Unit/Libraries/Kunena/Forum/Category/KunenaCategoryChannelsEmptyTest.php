@@ -24,7 +24,7 @@ use ReflectionClass;
  * A category whose channels are all taken away in the form shows its own topics again. The browser sends nothing for a list without
  * a choice, so the old channels stayed: the forms send an empty value with it.
  */
-class KunenaCategoryChannelsEmptyTest extends UnitTestCase
+final class KunenaCategoryChannelsEmptyTest extends UnitTestCase
 {
     public function testTheEmptyValueOfTheFormIsNoChannel(): void
     {

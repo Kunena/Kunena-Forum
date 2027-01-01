@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Joomla 6 does not have (the user read "COM_USERS_MSG_NOT_ENOUGH_INTEGERS_N"), and the option "Minimum Lower Case" was not
  * checked. (The task needs a whole site: its code is read, and the language file of the Joomla of the tests.)
  */
-class UserSavePasswordRulesTest extends UnitTestCase
+final class UserSavePasswordRulesTest extends UnitTestCase
 {
     private function saveUser(): string
     {

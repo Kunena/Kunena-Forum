@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * events of the save did not run, and Smart Search kept the posts of a category moved under a parent which is not published (the
  * forum hides them). (The task needs a whole site: its code is read.)
  */
-class CategoriesBatchMoveSaveTest extends UnitTestCase
+final class CategoriesBatchMoveSaveTest extends UnitTestCase
 {
     public function testTheMoveSavesTheCategory(): void
     {

@@ -47,7 +47,7 @@ use RuntimeException;
 /**
  * A file which the server cannot store is refused before the message is sent (check() runs before it, store() after it).
  */
-class InboxAttachmentsFolderTest extends UnitTestCase
+final class InboxAttachmentsFolderTest extends UnitTestCase
 {
     private function check(string $name, string $types): string
     {

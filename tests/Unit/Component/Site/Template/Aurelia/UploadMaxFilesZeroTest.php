@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * count the files only for a limit above 0): the uploader said "too many files" for every file, and nothing could be attached.
  * (The script needs a browser: its code is read.)
  */
-class UploadMaxFilesZeroTest extends UnitTestCase
+final class UploadMaxFilesZeroTest extends UnitTestCase
 {
     public function testALimitOfZeroIsNoLimit(): void
     {

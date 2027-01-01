@@ -35,7 +35,7 @@ use ReflectionProperty;
  * modules of a position with a target (index_top, topic_top, topic_list_default) go through the Joomla content plugins when the
  * system plugin of Kunena has that target chosen.
  */
-class WidgetModuleTest extends UnitTestCase
+final class WidgetModuleTest extends UnitTestCase
 {
     private mixed $application = null;
 

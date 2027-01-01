@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Broken links in posts" finds the links of a post and reads the answers; it never asks an address of a private
  * network.
  */
-class KunenaBrokenLinksTest extends UnitTestCase
+final class KunenaBrokenLinksTest extends UnitTestCase
 {
     public function testTheLinksOfAPost(): void
     {

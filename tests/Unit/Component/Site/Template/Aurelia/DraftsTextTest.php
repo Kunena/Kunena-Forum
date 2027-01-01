@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The text of a draft is BBCode, no HTML: strip_tags() cut it at a "<", so a draft with only "<3" was refused as empty, and the list
  * named the draft "I <3 this forum" of a reply "I". (Agora uses this layout; the list escapes the text.)
  */
-class DraftsTextTest extends UnitTestCase
+final class DraftsTextTest extends UnitTestCase
 {
     public function testTheTextOfADraftIsNotCut(): void
     {

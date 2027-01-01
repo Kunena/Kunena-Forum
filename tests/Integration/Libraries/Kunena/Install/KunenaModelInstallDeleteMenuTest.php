@@ -28,7 +28,7 @@ use ReflectionClass;
  * Tools > Restore Kunena Menu: Joomla keeps the menu when an item of it is the home page of the site, and tells it by false. Nothing was
  * restored, and the page said that the menu was created.
  */
-class KunenaModelInstallDeleteMenuTest extends LibraryTestCase
+final class KunenaModelInstallDeleteMenuTest extends LibraryTestCase
 {
     public function testAMenuWhichJoomlaKeepsIsTold(): void
     {

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The lists of the recent topics, of the topics of a user and of the recent posts: rows of the same second (an import) had no order of their own,
  * so one could be on two pages of the list and another on none.
  */
-class ListsWithATieBreakerTest extends UnitTestCase
+final class ListsWithATieBreakerTest extends UnitTestCase
 {
     public function testTheIdIsTheLastOrder(): void
     {

@@ -30,7 +30,7 @@ use ReflectionProperty;
  * A page which loads messages (and with them their topics) and other topics too (the tabs of a profile) loads all the topics
  * with one query: the other topics are loaded with the next topics which are loaded.
  */
-class KunenaTopicHelperLoadAlsoTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicHelperLoadAlsoTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -25,7 +25,7 @@ use ReflectionProperty;
 /**
  * The badges of the backend (Badges): a row is used when it is complete, and its colour is never more than a colour.
  */
-class KunenaUserBadgesTest extends UnitTestCase
+final class KunenaUserBadgesTest extends UnitTestCase
 {
     private mixed $components = null;
 

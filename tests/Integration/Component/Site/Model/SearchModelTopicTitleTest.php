@@ -24,7 +24,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * What the search of the forum finds: a topic by the title which the lists show, not only by the subjects of its posts.
  */
-class SearchModelTopicTitleTest extends ControllerTestCase
+final class SearchModelTopicTitleTest extends ControllerTestCase
 {
     private const int MODERATOR = 10;
 

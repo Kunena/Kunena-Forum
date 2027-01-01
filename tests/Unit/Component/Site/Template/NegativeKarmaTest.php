@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The karma of an author beside a message: the number of a karma below zero was left out ("Karma: "), so it looked like none.
  */
-class NegativeKarmaTest extends UnitTestCase
+final class NegativeKarmaTest extends UnitTestCase
 {
     public static function layouts(): array
     {

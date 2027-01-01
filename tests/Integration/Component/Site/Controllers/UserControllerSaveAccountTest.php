@@ -31,7 +31,7 @@ use ReflectionClass;
  * The account of Joomla (name, e-mail address, password) in the profile of the forum: who takes over the e-mail address of a member
  * takes over the account with a new password. Only the member and an administrator who may edit the users in Joomla change it.
  */
-class UserControllerSaveAccountTest extends ControllerTestCase
+final class UserControllerSaveAccountTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * A member whose account has a time zone which PHP does not know (an offset of Joomla 1.5, a zone which was removed): his profile page, which
  * shows his local time, was an error page for every visitor.
  */
-class UnknownTimezoneOfMemberTest extends ControllerTestCase
+final class UnknownTimezoneOfMemberTest extends ControllerTestCase
 {
     protected array $siteConfig = ['offset' => 'Europe/Amsterdam'];
 

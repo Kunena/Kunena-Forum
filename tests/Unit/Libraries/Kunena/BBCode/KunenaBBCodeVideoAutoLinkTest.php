@@ -26,7 +26,7 @@ use ReflectionClass;
  * After any [video] of a message every [img] skipped the security check of the images (bbcodeImgSecure: an address which is no
  * picture is shown as text) and lost its link to the full picture.
  */
-class KunenaBBCodeVideoAutoLinkTest extends UnitTestCase
+final class KunenaBBCodeVideoAutoLinkTest extends UnitTestCase
 {
     protected function setUp(): void
     {

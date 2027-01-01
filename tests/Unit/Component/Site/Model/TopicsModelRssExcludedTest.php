@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * recent topics, the link "N pending" of a category) was the list of all the other categories, without that one. (The state is
  * made from the request, the menu item and the document of a site: its code is read.)
  */
-class TopicsModelRssExcludedTest extends UnitTestCase
+final class TopicsModelRssExcludedTest extends UnitTestCase
 {
     public function testTheExcludedCategoriesOfTheRssAreOfTheFeedsOnly(): void
     {

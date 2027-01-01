@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The rank images of Kunena are SVG images, which the reader of Joomla (getimagesize) does not read: their size comes from
  * their attributes. The images which the code and the sample data name are the ones in media/kunena/ranks.
  */
-class KunenaUserRankImageSizeTest extends UnitTestCase
+final class KunenaUserRankImageSizeTest extends UnitTestCase
 {
     private const array NAMES = ['rank0', 'rank1', 'rank2', 'rank3', 'rank4', 'rank5', 'rank6', 'rankadmin', 'rankmod', 'rankbanned', 'rankdisabled', 'rankspammer'];
 

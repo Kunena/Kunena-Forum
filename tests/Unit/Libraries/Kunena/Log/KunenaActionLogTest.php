@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * the entry (actor, operation, topic, category, target user), with a language key for each context and a label for the
  * operation which has an English text.
  */
-class KunenaActionLogTest extends UnitTestCase
+final class KunenaActionLogTest extends UnitTestCase
 {
     private const array KEYS = [
         'id', 'type', 'userid', 'accountlink', 'topicid', 'categoryid', 'targetuserid', 'targetlink', 'username', 'title', 'category',

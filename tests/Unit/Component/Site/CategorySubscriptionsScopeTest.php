@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The subscribed categories of a user were listed for any member who named the user in the request.
  */
-class CategorySubscriptionsScopeTest extends UnitTestCase
+final class CategorySubscriptionsScopeTest extends UnitTestCase
 {
     private function before(string $file): string
     {

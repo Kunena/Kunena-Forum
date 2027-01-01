@@ -32,7 +32,7 @@ use ReflectionProperty;
  * them, which the report links to: it counted a reply of a topic in the trash (the queue leaves it out) and left out a scheduled
  * reply held for review (the queue lists it).
  */
-class KunenaModeratorActivityQueueTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaModeratorActivityQueueTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

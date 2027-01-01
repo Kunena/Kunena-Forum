@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * visitor, so the profile of a member in Tokyo showed the clock of a visitor in UTC, nine hours off, under "Timezone: UTC +9:00".
  * (The layouts need a whole site: their code is read.)
  */
-class ProfileLocalTimeTest extends UnitTestCase
+final class ProfileLocalTimeTest extends UnitTestCase
 {
     public static function layouts(): array
     {

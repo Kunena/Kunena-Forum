@@ -35,7 +35,7 @@ use ReflectionProperty;
  * part of the message: the row of the map stayed, with the number of the files of the private part, so a private part whose text
  * was emptied later was not deleted (it still "had" its file).
  */
-class KunenaAttachmentDeletePrivateTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaAttachmentDeletePrivateTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

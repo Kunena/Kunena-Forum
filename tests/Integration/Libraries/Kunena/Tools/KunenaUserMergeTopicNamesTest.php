@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * the messages only, so the topics kept the name of the account which was merged away. The topic manager found them under it, and
  * the lists showed it once the other account was deleted.
  */
-class KunenaUserMergeTopicNamesTest extends LibraryTestCase
+final class KunenaUserMergeTopicNamesTest extends LibraryTestCase
 {
     protected array $settings = ['username' => 1];
 

@@ -28,7 +28,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * comes after a visit) is a banned user with a subscription: the review counted only 1, so the ban was not listed and the
  * subscription could not be taken away there.
  */
-class KunenaBanReviewSubscriptionsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaBanReviewSubscriptionsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

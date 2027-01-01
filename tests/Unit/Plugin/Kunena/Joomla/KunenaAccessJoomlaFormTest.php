@@ -26,7 +26,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  *   which only the last one was kept.
  * (The fields need a whole site: the code is read.)
  */
-class KunenaAccessJoomlaFormTest extends UnitTestCase
+final class KunenaAccessJoomlaFormTest extends UnitTestCase
 {
     private function source(): string
     {

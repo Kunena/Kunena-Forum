@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Polls overview" knows which polls are open and which ended; an empty date of the database is no end.
  */
-class KunenaPollsOverviewTest extends UnitTestCase
+final class KunenaPollsOverviewTest extends UnitTestCase
 {
     public function testTheEndOfAPoll(): void
     {

@@ -24,7 +24,7 @@ use ReflectionClass;
  * The plugin whose constructor returned before its parameters (the forum offline for the user, an old Kunena): it still gets the
  * event of the avatars, and every avatar (the users of the backend) gave "Call to a member function get() on null". It gives none.
  */
-class GravatarNotLoadedTest extends UnitTestCase
+final class GravatarNotLoadedTest extends UnitTestCase
 {
     public function testAPluginWithoutItsParametersGivesNoAvatar(): void
     {

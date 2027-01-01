@@ -26,7 +26,7 @@ use ReflectionProperty;
  * Categories > New, with a category ticked in the list: the form of a new category in the ticked one (categories.add gives the
  * ticked category as catid of the layout create). The form opened the ticked category itself, and its save changed that category.
  */
-class CategoryModelCreateTest extends UnitTestCase
+final class CategoryModelCreateTest extends UnitTestCase
 {
     private mixed $savedApplication = null;
 

@@ -33,7 +33,7 @@ use ReflectionProperty;
  * The options "Show Video/X/Ebay button" of the template, set to No: the videos, tweets and items which were in the posts already were gone,
  * without a word. They are links then, and nothing is embedded.
  */
-class KunenaBBCodeMediaButtonOffTest extends UnitTestCase
+final class KunenaBBCodeMediaButtonOffTest extends UnitTestCase
 {
     private array $saved = [];
 

@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * the list called get() and set(), which KunenaCategory does not have (no magic __call either), and stopped with "Call to undefined
  * method". (The tasks need a whole site: their code is read.)
  */
-class CategoryMethodsExistTest extends UnitTestCase
+final class CategoryMethodsExistTest extends UnitTestCase
 {
     public static function controllers(): array
     {

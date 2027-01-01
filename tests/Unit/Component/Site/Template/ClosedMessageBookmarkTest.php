@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The buttons which need no right to reply (bookmark, thanks, accepted answer, delete) are on the messages of a topic which takes no more
  * replies too: each is made only for who may use it.
  */
-class ClosedMessageBookmarkTest extends UnitTestCase
+final class ClosedMessageBookmarkTest extends UnitTestCase
 {
     public function testAMessageWhichIsClosedHasTheButton(): void
     {

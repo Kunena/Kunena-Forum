@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * who is blocked in Joomla (waiting for his activation, or blocked by an administrator) was banned too: the list of the users in the
  * backend showed him banned, its switch sent "unban" (no ban to lift), and his type was never "blocked".
  */
-class KunenaUserIsBannedTest extends UnitTestCase
+final class KunenaUserIsBannedTest extends UnitTestCase
 {
     public function testAUserBlockedInJoomlaWithoutABanIsNotBanned(): void
     {

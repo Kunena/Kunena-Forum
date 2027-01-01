@@ -34,7 +34,7 @@ use ReflectionProperty;
  * The name and the alias of the copy of a category (Save as Copy in the backend). The alias was only compared with the alias of
  * the category which is copied: the second copy of General got general-2, the alias of the first copy.
  */
-class CategoryControllerCopyTest extends IntegrationTestCase implements DBTestInterface
+final class CategoryControllerCopyTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

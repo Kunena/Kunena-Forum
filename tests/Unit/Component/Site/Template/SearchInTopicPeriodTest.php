@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The search box of a topic searches all its posts, not only those of the default period of the search (a year): nothing was found in an old
  * topic, without a word about the period.
  */
-class SearchInTopicPeriodTest extends UnitTestCase
+final class SearchInTopicPeriodTest extends UnitTestCase
 {
     public function testTheBoxOfATopicSearchesAllItsPosts(): void
     {

@@ -29,7 +29,7 @@ use ReflectionProperty;
  * A file for the moderators or for the administrators (PROTECTION_MODERATORS, PROTECTION_ADMINS; a note: "Add support for
  * PROTECTION_MODERATORS / PROTECTION_ADMINS"): only its author could read it. The moderators, or the administrators, read it now.
  */
-class KunenaAttachmentStaffProtectionTest extends UnitTestCase
+final class KunenaAttachmentStaffProtectionTest extends UnitTestCase
 {
     private ?Language $language = null;
 

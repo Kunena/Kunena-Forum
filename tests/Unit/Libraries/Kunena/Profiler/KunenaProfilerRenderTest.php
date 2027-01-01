@@ -27,7 +27,7 @@ use ReflectionProperty;
  * - the index of the categories started "Total Time" a second time (a line of the old entry file of the component), so the time of
  *   the page was measured from the layout on and "Total Time" had 2 calls.
  */
-class KunenaProfilerRenderTest extends UnitTestCase
+final class KunenaProfilerRenderTest extends UnitTestCase
 {
     private array $items = [];
 

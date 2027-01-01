@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * "Edit" without a chosen file goes back to the files of the template: the layout is of the view of one template, the list of the templates
  * does not have it. (The task needs a whole site: its code is read.)
  */
-class TemplateWrongFileTest extends UnitTestCase
+final class TemplateWrongFileTest extends UnitTestCase
 {
     public function testTheListOfFilesIsOfTheViewOfTheTemplate(): void
     {

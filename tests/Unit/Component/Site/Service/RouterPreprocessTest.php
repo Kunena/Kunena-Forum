@@ -27,7 +27,7 @@ use ReflectionProperty;
  * own view, and the page was a 404 (the redirect of Joomla from index.php?option=com_kunena&view=topics&mode=replies&Itemid=<index>
  * went there). Such an address is built under the home menu item of the forum.
  */
-class RouterPreprocessTest extends UnitTestCase
+final class RouterPreprocessTest extends UnitTestCase
 {
     private const int HOME = 138;
 

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The icon which was chosen for a topic ("solved" is one) is shown by every layout set with a page or a row of its own.
  */
-class LayoutSetTopicIconTest extends UnitTestCase
+final class LayoutSetTopicIconTest extends UnitTestCase
 {
     public function testEveryLayoutShowsTheChosenIcon(): void
     {

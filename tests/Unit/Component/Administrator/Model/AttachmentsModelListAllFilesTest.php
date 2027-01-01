@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * of a message which is gone. Those were missing (a page of 20 showed fewer rows), and could not be deleted from the list. (The list
  * needs the database of a site: its code is read.)
  */
-class AttachmentsModelListAllFilesTest extends UnitTestCase
+final class AttachmentsModelListAllFilesTest extends UnitTestCase
 {
     public function testTheListTakesTheFilesWithoutTheRightOfTheSite(): void
     {

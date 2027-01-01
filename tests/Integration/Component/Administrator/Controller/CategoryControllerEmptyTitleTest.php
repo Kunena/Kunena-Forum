@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * The form of a category without its title is refused: the administrator comes back to the form of that category (it was the form of a new
  * one, and the next save made a second category), and the category is not locked for the others.
  */
-class CategoryControllerEmptyTitleTest extends ControllerTestCase
+final class CategoryControllerEmptyTitleTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

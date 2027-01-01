@@ -60,7 +60,7 @@ use stdClass;
  * The adapter kept a cursor of the message ids for the next batch but never moved it, so every batch read the first messages again
  * and the messages after the first batch never came into the index.
  */
-class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaFinderBuildIndexTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

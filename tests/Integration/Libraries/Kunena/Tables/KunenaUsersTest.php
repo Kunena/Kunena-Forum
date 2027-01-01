@@ -24,7 +24,7 @@ use UnexpectedValueException;
 /**
  * The row of a user: the one of Joomla and the profile of Kunena together.
  */
-class KunenaUsersTest extends LibraryTestCase
+final class KunenaUsersTest extends LibraryTestCase
 {
     protected function setUp(): void
     {

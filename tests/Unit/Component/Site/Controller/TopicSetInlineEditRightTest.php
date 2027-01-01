@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * file does: the rule of the file alone (its uploader) let the author change how the files of a post are shown after the edit time,
  * in a locked topic, in read only mode. (The tasks need a whole site: their code is read.)
  */
-class TopicSetInlineEditRightTest extends UnitTestCase
+final class TopicSetInlineEditRightTest extends UnitTestCase
 {
     private function method(string $source, string $signature): string
     {

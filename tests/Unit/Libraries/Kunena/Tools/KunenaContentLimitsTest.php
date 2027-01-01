@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Content over the limits" finds the attachments and the signatures which a lowered limit no longer allows.
  */
-class KunenaContentLimitsTest extends UnitTestCase
+final class KunenaContentLimitsTest extends UnitTestCase
 {
     public function testTheExtensionsOfASetting(): void
     {

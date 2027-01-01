@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * a suffix to the addresses: that branch used layout=default, which has no feed (a 404 on the test site, /forum/recent/mode-topics
  * ?format=feed, where /forum/recent/feed/mode-topics?format=feed answers). (The widget needs a whole site: its code is read.)
  */
-class WidgetFooterFeedLinkTest extends UnitTestCase
+final class WidgetFooterFeedLinkTest extends UnitTestCase
 {
     public function testBothLinksGoToTheLayoutOfTheFeed(): void
     {

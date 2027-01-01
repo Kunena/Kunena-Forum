@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The boxes of the tools "Recount" and "Synchronise users", the file of a new template and the choice of a CSS file: the text beside the
  * field is its label. The labels were empty (or named no field), so a click on the text did nothing and a screen reader said only "box".
  */
-class ToolLabelsTest extends UnitTestCase
+final class ToolLabelsTest extends UnitTestCase
 {
     #[DataProvider('forms')]
     public function testEveryFieldHasALabelWithAText(string $file, int $fields): void

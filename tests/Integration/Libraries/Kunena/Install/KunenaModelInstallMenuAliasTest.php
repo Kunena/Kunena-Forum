@@ -34,7 +34,7 @@ use ReflectionMethod;
  * Tools > Restore Kunena Menu on a site with an own menu item "search" at the top level: the item "search" of the forum is below the forum
  * item, where the alias is free. It ended the tool half way, after the old menu was deleted.
  */
-class KunenaModelInstallMenuAliasTest extends LibraryTestCase
+final class KunenaModelInstallMenuAliasTest extends LibraryTestCase
 {
     protected array $settings = ['defaultPage' => 'recent'];
 

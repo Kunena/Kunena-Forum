@@ -37,7 +37,7 @@ use ReflectionProperty;
  * The inbox asks com_ajax in the language of the page: without it Joomla answers in the default language of a multilingual site, in which the
  * posts of the categories of another language are "no longer available".
  */
-class InboxLanguageOfThePageTest extends UnitTestCase
+final class InboxLanguageOfThePageTest extends UnitTestCase
 {
     #[RunInSeparateProcess]
     #[PreserveGlobalState(false)]

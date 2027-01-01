@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the page of the redirect (the hits of the profile, of the list of the users and of the statistics of the profiles). (The page
  * needs a whole site: its code is read.)
  */
-class UserItemHitsOnceTest extends UnitTestCase
+final class UserItemHitsOnceTest extends UnitTestCase
 {
     public function testTheHitIsCountedAfterTheRedirect(): void
     {

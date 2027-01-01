@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * so every new topic of a member had a private message with the template, and a topic whose text was emptied was not refused
  * (it had a private part). (The layout needs a whole site: its code is read.)
  */
-class SceditorPrivateTemplateTest extends UnitTestCase
+final class SceditorPrivateTemplateTest extends UnitTestCase
 {
     public function testThePrivatePartHasNoTemplate(): void
     {

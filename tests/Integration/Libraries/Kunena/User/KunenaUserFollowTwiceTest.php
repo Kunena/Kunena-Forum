@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A double click on "Follow" or "Ignore": the other request stores the row between the check and the insert of this one, and the user read
  * "Duplicate entry ..." although it was done.
  */
-class KunenaUserFollowTwiceTest extends LibraryTestCase
+final class KunenaUserFollowTwiceTest extends LibraryTestCase
 {
     protected array $settings = ['enableFollow' => 1, 'enableIgnore' => 1];
 

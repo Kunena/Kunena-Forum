@@ -29,7 +29,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * category is: the strict database refused it after the old translation of the language was deleted, so the language lost its
  * translation and the languages after it were not saved.
  */
-class KunenaCategoryTranslationLengthTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaCategoryTranslationLengthTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

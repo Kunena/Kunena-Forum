@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A template sets a style variable to any value its settings can have. Only a whole number was accepted: a colour stopped the
  * page with a TypeError.
  */
-class KunenaTemplateStyleVariableTest extends UnitTestCase
+final class KunenaTemplateStyleVariableTest extends UnitTestCase
 {
     protected function setUp(): void
     {

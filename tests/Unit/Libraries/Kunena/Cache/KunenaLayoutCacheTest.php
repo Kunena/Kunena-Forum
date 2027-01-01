@@ -34,7 +34,7 @@ use ReflectionProperty;
  * The cache of the parts of the pages (the widgets of the sub-requests): the option "Enable Caching" of Kunena had no effect, nothing
  * was kept. A part which shows the same to many users is kept for the cache time, with a key of what it depends on.
  */
-class KunenaLayoutCacheTest extends UnitTestCase
+final class KunenaLayoutCacheTest extends UnitTestCase
 {
     private array $saved = [];
 

@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * The import of categories: they come after the ones of the forum, in the order which they had on the other forum.
  */
-class KunenaCategoryTransferOrderTest extends ControllerTestCase
+final class KunenaCategoryTransferOrderTest extends ControllerTestCase
 {
     protected function controller(): string
     {

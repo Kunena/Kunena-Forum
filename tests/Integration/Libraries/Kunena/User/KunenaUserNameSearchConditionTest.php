@@ -34,7 +34,7 @@ use ReflectionProperty;
  * the forum shows of him only. It found him by any of his names: when the forum shows the real names, a part of a username (the
  * name with which he logs in) still found him, and searching letter by letter gave the username of each member.
  */
-class KunenaUserNameSearchConditionTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserNameSearchConditionTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * A user without an id is a guest for an announcement (issue #10610).
  */
-class KunenaAnnouncementAuthoriseWithoutIdTest extends UnitTestCase
+final class KunenaAnnouncementAuthoriseWithoutIdTest extends UnitTestCase
 {
     use AuthoriseWithoutIdTrait;
 

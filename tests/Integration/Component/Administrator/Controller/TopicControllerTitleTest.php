@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * A moderator can give a topic another title than its first message has. The page "Edit topic" of the backend, with a corrected text of
  * that message, put the old title back.
  */
-class TopicControllerTitleTest extends ControllerTestCase
+final class TopicControllerTitleTest extends ControllerTestCase
 {
     protected function controller(): string
     {

@@ -47,7 +47,7 @@ use RuntimeException;
  * The link rules of a reply of the REST API, from the body of the request to the answer: reply() runs until the rules refuse the reply
  * or the next step (the spam check of the plugins) starts. KunenaBBCodeLinksTest has the messages themselves.
  */
-class KunenaApiReplyLinksTest extends UnitTestCase
+final class KunenaApiReplyLinksTest extends UnitTestCase
 {
     /**
      * The answer when the links are allowed: the next step of the reply.

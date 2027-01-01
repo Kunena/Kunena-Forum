@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the user, whatever file is named, so the button of a refused upload (a file too large) deleted his current avatar, which the list
  * no longer showed. (The script runs in a browser: its code is read.)
  */
-class UploadAvatarRemoveTest extends UnitTestCase
+final class UploadAvatarRemoveTest extends UnitTestCase
 {
     public function testARefusedUploadHasNoRemoveButton(): void
     {

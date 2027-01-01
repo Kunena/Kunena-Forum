@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * poll was "ended" while it still took votes. The interval is inverted only once the end has passed. (Agora uses the layouts of
  * Aurelia.)
  */
-class PollEndLabelTest extends UnitTestCase
+final class PollEndLabelTest extends UnitTestCase
 {
     public function testTheLastDayOfAPollIsNoEnd(): void
     {

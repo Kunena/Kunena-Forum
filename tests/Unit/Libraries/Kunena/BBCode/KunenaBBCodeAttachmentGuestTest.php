@@ -36,7 +36,7 @@ use stdClass;
  * An attachment in the text which is hidden from the guests shows a guest the note, not the name of the file: with the name (and the id
  * of the author) he had the address of the file.
  */
-class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
+final class KunenaBBCodeAttachmentGuestTest extends UnitTestCase
 {
     private array $saved = [];
 

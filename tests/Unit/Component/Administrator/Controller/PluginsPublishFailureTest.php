@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * unpublished" while the plugin stayed published; it also counted the plugins of the missing extensions, which are left out. (The
  * task needs a whole site: its code is read.)
  */
-class PluginsPublishFailureTest extends UnitTestCase
+final class PluginsPublishFailureTest extends UnitTestCase
 {
     public function testAFailedPublishIsAnError(): void
     {

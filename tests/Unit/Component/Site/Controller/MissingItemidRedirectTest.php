@@ -25,7 +25,7 @@ use RecursiveIteratorIterator;
  * which the visitor may see (a forum of registered users for a guest, a language without a menu item of the forum), the Itemid was 0
  * and the page was sent to the same address again, until the browser gave up. (The pages need a whole site: their code is read.)
  */
-class MissingItemidRedirectTest extends UnitTestCase
+final class MissingItemidRedirectTest extends UnitTestCase
 {
     public function testEveryRedirectNeedsAnItemid(): void
     {

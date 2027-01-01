@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A topic which is opened under another category (a channel) has one original address: its first page named the category of the topic, the
  * other pages the one of the request. (The page needs a whole site: its code is read.)
  */
-class TopicItemDisplayCanonicalTest extends UnitTestCase
+final class TopicItemDisplayCanonicalTest extends UnitTestCase
 {
     public function testEveryPageNamesTheCategoryOfTheTopic(): void
     {

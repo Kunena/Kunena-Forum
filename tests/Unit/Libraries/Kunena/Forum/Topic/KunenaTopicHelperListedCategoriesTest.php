@@ -25,7 +25,7 @@ use ReflectionProperty;
  * The categories of a list of topics: a list which excludes some categories shows the other readable ones, never the
  * categories which the user may not read.
  */
-class KunenaTopicHelperListedCategoriesTest extends UnitTestCase
+final class KunenaTopicHelperListedCategoriesTest extends UnitTestCase
 {
     private array $saved = [];
 

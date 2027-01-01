@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The mails of the mentions and of the digest had their HTML only, also on a forum with the option "Plain Text Emails".
  */
-class KunenaEmailSetBodyTest extends UnitTestCase
+final class KunenaEmailSetBodyTest extends UnitTestCase
 {
     protected function setUp(): void
     {

@@ -39,7 +39,7 @@ use ZipArchive;
  * of the site go into the new files. Without their folder the images were lost without a word (the move failed, and the old template
  * was deleted), and custom.scss or custom.css stopped the update on an error page.
  */
-class TemplatesControllerUpdateTest extends UnitTestCase
+final class TemplatesControllerUpdateTest extends UnitTestCase
 {
     /**
      * The files of the site in the installed template.

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * and a user ignored after that (the same day) was still in the digest of the evening, while the e-mails of the subscriptions leave
  * him out. (The digest sends e-mails: its code is read.)
  */
-class KunenaDigestIgnoredTest extends UnitTestCase
+final class KunenaDigestIgnoredTest extends UnitTestCase
 {
     public function testThePostsOfAnIgnoredUserAreLeftOutWhenTheDigestIsSent(): void
     {

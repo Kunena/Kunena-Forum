@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * A double click on the button of a warning: the warning counts once.
  */
-class UserControllerWarnTwiceTest extends ControllerTestCase
+final class UserControllerWarnTwiceTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

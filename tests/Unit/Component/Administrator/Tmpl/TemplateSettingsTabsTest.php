@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The settings of a template: each tab names its panel by the id which the panel has (the translated name was used, so the two did
  * not match), and the field finds its description, which the fields of Joomla name as "<id of the field>-desc".
  */
-class TemplateSettingsTabsTest extends UnitTestCase
+final class TemplateSettingsTabsTest extends UnitTestCase
 {
     public function testTabsAndPanelsNameEachOther(): void
     {

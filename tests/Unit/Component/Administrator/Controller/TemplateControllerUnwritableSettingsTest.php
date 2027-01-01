@@ -34,7 +34,7 @@ use ReflectionProperty;
  * The settings of a template whose file cannot be written come back in their page with the message: the list of the templates came, and
  * everything which was changed had to be chosen again.
  */
-class TemplateControllerUnwritableSettingsTest extends UnitTestCase
+final class TemplateControllerUnwritableSettingsTest extends UnitTestCase
 {
     // A process of its own: the folder of the templates is a constant.
     #[RunInSeparateProcess]

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the address has no host for the URI, so it got the link of the site: no rel="nofollow noopener noreferrer", no target. (The tag
  * needs the router and the layouts of a site: its code is read.)
  */
-class KunenaBBCodeUrlBackslashTest extends UnitTestCase
+final class KunenaBBCodeUrlBackslashTest extends UnitTestCase
 {
     public function testABackslashIsNoInternalLink(): void
     {

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * emoticon). The exception was any address with "media/kunena/emoticons" in it: [img]https://other.example/media/kunena/emoticons/x.png
  * [/img] showed that picture to the guests. (The tag needs the application and the layouts of a site: its code is read.)
  */
-class KunenaBBCodeGuestImageTest extends UnitTestCase
+final class KunenaBBCodeGuestImageTest extends UnitTestCase
 {
     public function testOnlyAnEmoticonOfTheSiteIsShownToTheGuests(): void
     {

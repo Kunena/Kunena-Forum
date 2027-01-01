@@ -43,6 +43,7 @@ use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\Php80\Rector\Switch_\ChangeSwitchToMatchRector;
 use Rector\Php81\Rector\Array_\ArrayToFirstClassCallableRector;
+use Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector;
 use Rector\TypeDeclaration\Rector\ArrowFunction\AddArrowFunctionReturnTypeRector;
 use Rector\TypeDeclaration\Rector\ClassLike\OwnClassNameToSelfRector;
 use Rector\TypeDeclaration\Rector\ClassLike\OwnClassTypeToSelfRector;
@@ -141,6 +142,7 @@ return RectorConfig::configure()
         ExplicitMockExpectsCallRector::class,
         ExplicitNullableObjectInstanceRector::class,
         ExplicitReturnNullRector::class,
+        FinalizeTestCaseClassRector::class,
         InlineArrayReturnAssignRector::class,
         IssetOnPropertyObjectToPropertyExistsRector::class,
         NegatedAndsToPositiveOrsRector::class,

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The login of the forum goes to the first plugin which can do it (the one of Kunena, Community Builder, JomSocial...).
  */
-class KunenaLoginTest extends UnitTestCase
+final class KunenaLoginTest extends UnitTestCase
 {
     protected function setUp(): void
     {

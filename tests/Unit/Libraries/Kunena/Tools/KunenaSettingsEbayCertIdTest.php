@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * settings snapshot showed it and put it in the file, the history of the settings kept it in clear, the export of the categories
  * with the configuration put it in the file, and an import put the one of the other site on this one.
  */
-class KunenaSettingsEbayCertIdTest extends UnitTestCase
+final class KunenaSettingsEbayCertIdTest extends UnitTestCase
 {
     protected function setUp(): void
     {

@@ -28,7 +28,7 @@ use Kunena\Forum\Libraries\File\KunenaFile;
 use Kunena\Forum\Libraries\Folder\KunenaFolder;
 use Kunena\Forum\Libraries\Path\KunenaPath;
 use RuntimeException;
-use StdClass;
+use stdClass;
 
 /**
  * Class to handle file uploads.
@@ -860,7 +860,7 @@ class KunenaUpload
      */
     public function upload(array $fileInput, string $destination, $type = 'attachment')
     {
-        $file       = new StdClass();
+        $file       = new stdClass();
         $file->ext  = File::getExt($fileInput['name']);
         $file->ext  = strtolower($file->ext);
         $file->size = $fileInput['size'];

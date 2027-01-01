@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The findings of the security scan of 1 December 2026 about values of settings which were put in a page as they are, and about
  * the names of files (see SecurityScanFindingsTest for the others).
  */
-class SecurityScanOutputFindingsTest extends UnitTestCase
+final class SecurityScanOutputFindingsTest extends UnitTestCase
 {
     protected function setUp(): void
     {

@@ -36,7 +36,7 @@ use ReflectionProperty;
  * "state" until then. The installer reads those open updates, and closes them once their steps have run. The package refuses the
  * update when Kunena 6 has steps left which need its own code.
  */
-class OpenUpdatesTest extends IntegrationTestCase implements DBTestInterface
+final class OpenUpdatesTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

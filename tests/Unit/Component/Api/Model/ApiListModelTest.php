@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The lists of the REST API: the number of items of a page is the one the links of the pages (Joomla's pagination, which reads
  * list.limit) count with.
  */
-class ApiListModelTest extends UnitTestCase
+final class ApiListModelTest extends UnitTestCase
 {
     public static function limits(): array
     {

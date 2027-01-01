@@ -31,7 +31,7 @@ use SimpleXMLElement;
  * The field of the categories in the configuration (RSS excluded, latest category): a chosen category which is not published at the moment
  * had no option, so the browser did not send it, and the next save of the configuration lost it.
  */
-class CategoryListFieldTest extends ControllerTestCase
+final class CategoryListFieldTest extends ControllerTestCase
 {
     protected function controller(): string
     {

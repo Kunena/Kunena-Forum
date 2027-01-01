@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The star of the newest announcement, which is shown when none is chosen: its text said "click to show the newest one instead", and the click
  * chose this one for good.
  */
-class AnnouncementBannerStarTest extends UnitTestCase
+final class AnnouncementBannerStarTest extends UnitTestCase
 {
     public function testTheTextOfTheStarFollowsTheChoice(): void
     {

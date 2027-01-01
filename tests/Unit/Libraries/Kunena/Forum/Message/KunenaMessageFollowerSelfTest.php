@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (notificationExcludeList()): a moderator who follows a user got the e-mail of the topic of that user which he had just approved
  * himself. (The notifications need a whole site: the code is read.)
  */
-class KunenaMessageFollowerSelfTest extends UnitTestCase
+final class KunenaMessageFollowerSelfTest extends UnitTestCase
 {
     public function testTheCurrentUserGetsNoFollowerEmail(): void
     {

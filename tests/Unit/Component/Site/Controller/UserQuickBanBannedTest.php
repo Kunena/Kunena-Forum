@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * before the ban it made the lifetime block of an administrator a ban of a few days, unblocked the Joomla account and erased both
  * reasons. (The task needs a whole site: its code is read.)
  */
-class UserQuickBanBannedTest extends UnitTestCase
+final class UserQuickBanBannedTest extends UnitTestCase
 {
     public function testAQuickBanOfABannedUserIsRefusedBeforeTheBanIsChanged(): void
     {

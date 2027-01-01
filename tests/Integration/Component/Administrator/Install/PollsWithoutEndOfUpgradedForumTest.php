@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\Support\Files;
  * Kunena 2 to 4 kept the end of a poll without an end as a zero date. Kunena knows only 1000-01-01 as "no end": nobody could vote in such a poll
  * after the upgrade ("the poll has expired").
  */
-class PollsWithoutEndOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
+final class PollsWithoutEndOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

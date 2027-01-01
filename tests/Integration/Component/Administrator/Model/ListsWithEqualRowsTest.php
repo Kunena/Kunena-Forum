@@ -35,7 +35,7 @@ use ReflectionProperty;
  * The lists of the backend, sorted by a column in which many rows have the same value: those rows had no order of their own, so one could be
  * on two pages of the list and another on none.
  */
-class ListsWithEqualRowsTest extends LibraryTestCase
+final class ListsWithEqualRowsTest extends LibraryTestCase
 {
     protected array $settings = ['username' => 1];
 

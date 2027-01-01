@@ -36,7 +36,7 @@ use ReflectionProperty;
  * opened the other category (or the view), and the table of the aliases still named the other one. Only the form of the
  * backend stopped it, with a script.
  */
-class KunenaCategoryCheckAliasTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaCategoryCheckAliasTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

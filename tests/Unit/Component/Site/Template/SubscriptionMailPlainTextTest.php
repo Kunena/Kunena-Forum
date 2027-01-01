@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The mails of the subscriptions and of the moderators had their HTML only, as the mail of a report (ReportMailPlainTextTest): a mail
  * without a plain text is a sign of spam for the mail servers. The text is sent next to the HTML.
  */
-class SubscriptionMailPlainTextTest extends UnitTestCase
+final class SubscriptionMailPlainTextTest extends UnitTestCase
 {
     private array $saved = [];
 

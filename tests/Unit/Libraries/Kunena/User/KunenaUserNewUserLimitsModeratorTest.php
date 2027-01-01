@@ -28,7 +28,7 @@ use ReflectionProperty;
  * administrators are not affected"), also not for a moderator of one category with a few posts: he got the captcha, and his
  * posts lost their links.
  */
-class KunenaUserNewUserLimitsModeratorTest extends UnitTestCase
+final class KunenaUserNewUserLimitsModeratorTest extends UnitTestCase
 {
     private mixed $access = null;
 

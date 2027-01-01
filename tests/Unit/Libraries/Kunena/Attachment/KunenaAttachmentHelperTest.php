@@ -23,7 +23,7 @@ use ReflectionProperty;
 /**
  * The parts of the attachment helper which need no Joomla and no database.
  */
-class KunenaAttachmentHelperTest extends UnitTestCase
+final class KunenaAttachmentHelperTest extends UnitTestCase
 {
     /**
      * An attachment with only what the sort needs.

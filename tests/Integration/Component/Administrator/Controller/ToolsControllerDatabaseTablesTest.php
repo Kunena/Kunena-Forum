@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * Tools > Database tables: a table which the database refuses to optimize was counted as optimized. Here it is a view, which has no table
  * of its own to optimize.
  */
-class ToolsControllerDatabaseTablesTest extends ControllerTestCase
+final class ToolsControllerDatabaseTablesTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

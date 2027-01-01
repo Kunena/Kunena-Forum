@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Find spam" gives points for the signs of spam and lists the messages with enough of them, the worst first.
  */
-class KunenaSpamFinderTest extends UnitTestCase
+final class KunenaSpamFinderTest extends UnitTestCase
 {
     private const int TIME = 1_800_000_000;
 

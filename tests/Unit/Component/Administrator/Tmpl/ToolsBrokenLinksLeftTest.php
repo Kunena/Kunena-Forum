@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Broken links in posts" keeps an answer for a week, and the page counts the links which are left to check (its button is off
  * at 0). An older answer was not counted: once every link had an answer, no link could be checked again.
  */
-class ToolsBrokenLinksLeftTest extends UnitTestCase
+final class ToolsBrokenLinksLeftTest extends UnitTestCase
 {
     /**
      * The number of links left, as the code at the start of the page counts it (the page itself needs the backend).

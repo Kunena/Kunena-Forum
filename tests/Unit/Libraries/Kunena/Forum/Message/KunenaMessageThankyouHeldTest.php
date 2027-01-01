@@ -25,7 +25,7 @@ use ReflectionProperty;
  * which wait for approval or are in the trash, could thank them (the button and the task ask the same right), and the counter of
  * the author counted a message which nobody else saw.
  */
-class KunenaMessageThankyouHeldTest extends UnitTestCase
+final class KunenaMessageThankyouHeldTest extends UnitTestCase
 {
     public function testAHeldMessageIsNotThanked(): void
     {

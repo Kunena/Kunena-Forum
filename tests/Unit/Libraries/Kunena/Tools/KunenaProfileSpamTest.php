@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Signature and profile spam" counts the links of the fields of a profile, each link once.
  */
-class KunenaProfileSpamTest extends UnitTestCase
+final class KunenaProfileSpamTest extends UnitTestCase
 {
     public function testEachLinkCountsOnce(): void
     {

@@ -35,7 +35,7 @@ use ReflectionProperty;
  * The setting of a member "Display Age Or Birthdate": 0 his age, 1 his birthdate, 2 his birthday (day and month), 3 hidden. The
  * choices 2 and 3 of Kunena 7.1 showed the whole birthdate to every visitor. He sees his profile as the others do.
  */
-class KunenaUserBirthdateTest extends UnitTestCase
+final class KunenaUserBirthdateTest extends UnitTestCase
 {
     private array $saved = [];
 

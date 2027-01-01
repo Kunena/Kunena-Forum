@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * The topics in which the staff answered (the list "Topics needing attention" leaves them out): only a published answer counts. A
  * topic whose answer of the staff was deleted, or still waits for its approval, was left out all the same: nobody saw the answer.
  */
-class KunenaMessageHelperMessagesFromUsersTest extends LibraryTestCase
+final class KunenaMessageHelperMessagesFromUsersTest extends LibraryTestCase
 {
     public function testOnlyThePublishedPostsOfTheUsersCount(): void
     {

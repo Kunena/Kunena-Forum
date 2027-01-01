@@ -24,7 +24,7 @@ use ReflectionMethod;
  * Two menu items "Recent topics", each with its own categories: the canonical address of the second was the one of the first, so the search
  * engines left the second out. (The page itself needs a whole site: its code is read.)
  */
-class TopicListingRecentCanonicalTest extends UnitTestCase
+final class TopicListingRecentCanonicalTest extends UnitTestCase
 {
     #[TestWith([['view' => 'topics', 'mode' => 'replies'], 'replies', true])]
     #[TestWith([['view' => 'topics'], 'default', true])]

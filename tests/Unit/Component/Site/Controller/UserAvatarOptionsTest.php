@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * task stored an uploaded avatar, and with the gallery off a profile save took a picture of the gallery and its list was given.
  * (The tasks need a whole site: their code is read.)
  */
-class UserAvatarOptionsTest extends UnitTestCase
+final class UserAvatarOptionsTest extends UnitTestCase
 {
     private function method(string $name): string
     {

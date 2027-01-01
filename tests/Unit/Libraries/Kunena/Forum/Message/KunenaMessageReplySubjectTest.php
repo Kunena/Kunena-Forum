@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * moderator to an older post renamed the topic back to the subject of that post; and a moderator of any category was enough.
  * (newReply() needs the user, the configuration and the quotes of a site: its code is read.)
  */
-class KunenaMessageReplySubjectTest extends UnitTestCase
+final class KunenaMessageReplySubjectTest extends UnitTestCase
 {
     public function testOnlyAChangedSubjectOfAModeratorOfTheCategoryRenamesTheTopic(): void
     {

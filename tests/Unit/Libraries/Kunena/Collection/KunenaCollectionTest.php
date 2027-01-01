@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The list which the finders give (the log of the moderators, the attachments): the keys are the ids of the rows.
  */
-class KunenaCollectionTest extends UnitTestCase
+final class KunenaCollectionTest extends UnitTestCase
 {
     public function testItIsAnArrayWithItsKeys(): void
     {

@@ -32,7 +32,7 @@ use ReflectionProperty;
  * file of a plugin of Joomla 3). New, edited and deleted messages reached the search only at the next indexing, and a deleted message
  * or one moved into a hidden category stayed in the results until then.
  */
-class KunenaFinderRelayLoadsTest extends UnitTestCase
+final class KunenaFinderRelayLoadsTest extends UnitTestCase
 {
     private mixed $application = null;
 

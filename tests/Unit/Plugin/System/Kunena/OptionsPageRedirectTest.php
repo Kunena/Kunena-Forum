@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The options page of Joomla for Kunena (com_config) opens the configuration of Kunena. A save, the options of another component
  * and a user who may not open Kunena stay with Joomla.
  */
-class OptionsPageRedirectTest extends UnitTestCase
+final class OptionsPageRedirectTest extends UnitTestCase
 {
     private const array PAGE = ['option' => 'com_config', 'view' => 'component', 'component' => 'com_kunena'];
 

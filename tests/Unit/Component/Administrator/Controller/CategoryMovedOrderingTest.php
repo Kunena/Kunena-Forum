@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (the batch move is tested by categories-batch-move.cy.js): it kept its place among its old siblings, the same number as one of
  * its new siblings, and the order of the two was left to the database. (The save needs a whole backend: its code is read.)
  */
-class CategoryMovedOrderingTest extends UnitTestCase
+final class CategoryMovedOrderingTest extends UnitTestCase
 {
     public function testAMovedCategoryGoesLast(): void
     {

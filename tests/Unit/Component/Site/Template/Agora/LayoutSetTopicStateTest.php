@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The layouts Cards and Dense tell in words that a topic waits for approval, is deleted or moved: a moderator saw it as any other topic,
  * and Dense called a deleted one "Open".
  */
-class LayoutSetTopicStateTest extends UnitTestCase
+final class LayoutSetTopicStateTest extends UnitTestCase
 {
     public function testTheStateOfTheTopicIsTold(): void
     {

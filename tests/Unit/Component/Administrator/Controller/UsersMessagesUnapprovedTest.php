@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * approval of it published them; a move left them in the old category, and split a topic of the user instead of moving it. (The
  * tasks need a whole site: their code is read.)
  */
-class UsersMessagesUnapprovedTest extends UnitTestCase
+final class UsersMessagesUnapprovedTest extends UnitTestCase
 {
     private static function method(string $file, string $signature): string
     {

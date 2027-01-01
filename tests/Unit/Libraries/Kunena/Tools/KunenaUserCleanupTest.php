@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Clean up a user" reads its options from the request: only known values, and nothing changes by default.
  */
-class KunenaUserCleanupTest extends UnitTestCase
+final class KunenaUserCleanupTest extends UnitTestCase
 {
     public function testTheDefaultsKeepEverything(): void
     {

@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * A rank without a title: only the browser refused it. It was saved, and the list of the ranks had no link to repair it.
  */
-class RankControllerEmptyTitleTest extends ControllerTestCase
+final class RankControllerEmptyTitleTest extends ControllerTestCase
 {
     protected array $rights = ['core.manage:com_kunena'];
 

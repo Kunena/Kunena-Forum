@@ -24,7 +24,7 @@ use ReflectionClass;
  * setModerator() takes a category or its id (its docblock says so), but it called exists() on the id: a number other than 0
  * ended in "Call to a member function exists() on int".
  */
-class KunenaAccessSetModeratorTest extends UnitTestCase
+final class KunenaAccessSetModeratorTest extends UnitTestCase
 {
     private mixed $saved;
 

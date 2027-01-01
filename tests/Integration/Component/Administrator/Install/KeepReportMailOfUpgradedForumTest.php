@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The moderators of an upgraded forum get the reports by e-mail as before: the option came with Kunena 8.0, off by default, and a report of a forum
  * without a plugin for the reports was refused. A new forum and the choice of a forum which had the option are left as they are.
  */
-class KeepReportMailOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
+final class KeepReportMailOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

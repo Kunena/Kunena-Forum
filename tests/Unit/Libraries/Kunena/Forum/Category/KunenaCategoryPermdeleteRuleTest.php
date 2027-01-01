@@ -26,7 +26,7 @@ use ReflectionProperty;
  * for it. The option is decided by the rule Permdelete of the message and of the topic; the category asks for a moderator, as
  * it does for a topic.
  */
-class KunenaCategoryPermdeleteRuleTest extends UnitTestCase
+final class KunenaCategoryPermdeleteRuleTest extends UnitTestCase
 {
     protected function setUp(): void
     {

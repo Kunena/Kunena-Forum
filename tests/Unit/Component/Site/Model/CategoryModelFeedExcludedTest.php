@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * subcategories. None left is no topic (an empty list of categories is all of them). (The feed needs the database of a site: its
  * code is read.)
  */
-class CategoryModelFeedExcludedTest extends UnitTestCase
+final class CategoryModelFeedExcludedTest extends UnitTestCase
 {
     /**
      * The start of an earlier request was kept in the session: the same feed without a start left out the newest topics.

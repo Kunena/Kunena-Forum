@@ -27,7 +27,7 @@ use ReflectionClass;
 /**
  * An announcement which is refused (without a title): the form was shown again without its text.
  */
-class AnnouncementControllerRefusedTest extends ControllerTestCase
+final class AnnouncementControllerRefusedTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

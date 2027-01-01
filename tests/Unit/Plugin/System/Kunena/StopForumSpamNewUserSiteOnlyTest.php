@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * create no user, and a user whom he chose to create was refused for his e-mail. (The event asks the service on the internet: its
  * code is read.)
  */
-class StopForumSpamNewUserSiteOnlyTest extends UnitTestCase
+final class StopForumSpamNewUserSiteOnlyTest extends UnitTestCase
 {
     public function testOnlyTheRegistrationsOfTheSiteAreChecked(): void
     {

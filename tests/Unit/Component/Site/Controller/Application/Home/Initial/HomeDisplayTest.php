@@ -29,7 +29,7 @@ use ReflectionProperty;
  * own default page is then shown. The id of that menu item was given to the next step instead of the menu item, so the chain
  * always ended with nothing and the forum showed the category index (the breadcrumb found the right page).
  */
-class HomeDisplayTest extends UnitTestCase
+final class HomeDisplayTest extends UnitTestCase
 {
     private mixed $application = null;
 

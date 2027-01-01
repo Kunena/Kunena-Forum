@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * messages stayed in the trash. The approval is refused and the button is not shown. (The task needs a whole site: its code is
  * read.)
  */
-class TopicApproveTrashedTopicTest extends UnitTestCase
+final class TopicApproveTrashedTopicTest extends UnitTestCase
 {
     public function testTheApprovalOfAMessageOfATopicInTheTrashIsRefused(): void
     {

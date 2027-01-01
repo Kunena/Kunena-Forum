@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * text, and a topic showed COM_KUNENA_TOPIC_NEW_REPLIES. The dispatcher of the forum loads it through KunenaFactory, which reads the
  * file of the component and the pack over it (KunenaFactoryLoadLanguageTest). (The dispatcher needs a whole site: its code is read.)
  */
-class SiteLanguageTest extends UnitTestCase
+final class SiteLanguageTest extends UnitTestCase
 {
     public function testTheDispatcherLoadsTheLanguageThroughKunena(): void
     {

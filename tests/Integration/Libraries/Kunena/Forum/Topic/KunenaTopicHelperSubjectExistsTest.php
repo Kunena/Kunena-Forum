@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The lookup of the option "Unique topic subjects", run on the real table of the topics.
  */
-class KunenaTopicHelperSubjectExistsTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicHelperSubjectExistsTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

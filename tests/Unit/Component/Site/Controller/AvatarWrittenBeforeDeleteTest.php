@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * and a write which failed (the rights of the folder, a full disk; the result of the write of an SVG was not even read) left the
  * profile with the name of a file which was not there. (The upload needs a whole site: its code is read.)
  */
-class AvatarWrittenBeforeDeleteTest extends UnitTestCase
+final class AvatarWrittenBeforeDeleteTest extends UnitTestCase
 {
     public function testTheOldAvatarIsDeletedAfterTheNewOneIsWritten(): void
     {

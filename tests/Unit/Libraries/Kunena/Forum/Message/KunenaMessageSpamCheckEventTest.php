@@ -38,7 +38,7 @@ use TypeError;
  * (issue #9676). Before a new topic or a reply is saved, the plugins of the kunena group get onKunenaCheckSpam and answer
  * with reject() or hold(); the strictest answer wins, and a listener that fails never stops the post.
  */
-class KunenaMessageSpamCheckEventTest extends UnitTestCase
+final class KunenaMessageSpamCheckEventTest extends UnitTestCase
 {
     private const string EVENT = 'onKunenaCheckSpam';
 

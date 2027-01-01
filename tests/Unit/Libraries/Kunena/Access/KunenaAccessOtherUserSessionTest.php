@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * variable kept them for the request, which clearCache() could not empty: a change of the rights in the request kept the old list.
  * The list of another user (the name search asks whether a found member may read a category) is never kept beyond the request either.
  */
-class KunenaAccessOtherUserSessionTest extends UnitTestCase
+final class KunenaAccessOtherUserSessionTest extends UnitTestCase
 {
     public function testTheListsAreKeptOnTheObjectAndNotInTheSession(): void
     {

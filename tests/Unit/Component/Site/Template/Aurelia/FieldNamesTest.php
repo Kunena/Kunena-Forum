@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The fields which had no name for a screen reader: the status and the target of the actions below a list, the message of the quick
  * reply, and the fields of the form of the moderators (their labels named a box or nothing, so a click on them did nothing).
  */
-class FieldNamesTest extends UnitTestCase
+final class FieldNamesTest extends UnitTestCase
 {
     #[DataProvider('lists')]
     public function testTheListsBelowTheTopicsHaveAName(string $file, bool $status): void

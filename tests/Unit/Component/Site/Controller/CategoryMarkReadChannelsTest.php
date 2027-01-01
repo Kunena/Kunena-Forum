@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * and only the category itself was marked, so they stayed new after the click (and in the count of the new topics of the category
  * in the index). The channels which the user reads are marked with it. (The task needs a whole site: its code is read.)
  */
-class CategoryMarkReadChannelsTest extends UnitTestCase
+final class CategoryMarkReadChannelsTest extends UnitTestCase
 {
     public function testTheChannelsOfTheCategoryAreMarkedWithIt(): void
     {

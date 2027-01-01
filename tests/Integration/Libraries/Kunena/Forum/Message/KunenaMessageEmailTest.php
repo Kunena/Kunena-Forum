@@ -63,7 +63,7 @@ use stdClass;
  * The e-mails of the messages: the e-mail to a user who is mentioned in a post ([mention userid=43]name[/mention]) and the headers of
  * the notifications. The test keeps the e-mails instead of sending them (the mailer of the container gives a Mail which only records).
  */
-class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * The threaded layout shows one post of the topic: a link to a reply with its anchor only opened the first post.
  */
-class KunenaTopicThreadedLinkTest extends LibraryTestCase
+final class KunenaTopicThreadedLinkTest extends LibraryTestCase
 {
     protected array $settings = ['messagesPerPage' => 6, 'topicLayout' => 'flat', 'defaultSort' => 'asc'];
 

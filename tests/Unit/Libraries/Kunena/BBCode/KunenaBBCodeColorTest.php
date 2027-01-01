@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * [color] takes the colours of rgb() and hsl() (CKEditor writes the colours of its palette as hsl(0, 75%, 60%)): the tag of such a
  * colour was left as text in the post. Nothing which could leave the style (a quote, a ";") is taken.
  */
-class KunenaBBCodeColorTest extends UnitTestCase
+final class KunenaBBCodeColorTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

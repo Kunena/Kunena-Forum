@@ -33,7 +33,7 @@ use Throwable;
 /**
  * A file which the server may not delete (another owner) does not keep the other files of the deleted posts.
  */
-class KunenaAttachmentDeleteFileTest extends UnitTestCase
+final class KunenaAttachmentDeleteFileTest extends UnitTestCase
 {
     // In a process of its own: File::delete() keeps the unlink() which it has called once.
     #[RunInSeparateProcess]

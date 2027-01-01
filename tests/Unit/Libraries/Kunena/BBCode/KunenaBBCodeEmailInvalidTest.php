@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * An [email] whose address is not one keeps the tag and its text, as [img] and [url] do: the tag and all its text were gone from the
  * post (the plain text of the excerpts kept them).
  */
-class KunenaBBCodeEmailInvalidTest extends UnitTestCase
+final class KunenaBBCodeEmailInvalidTest extends UnitTestCase
 {
     protected function setUp(): void
     {

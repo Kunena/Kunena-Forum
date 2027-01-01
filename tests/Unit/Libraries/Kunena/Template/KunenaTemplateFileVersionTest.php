@@ -23,7 +23,7 @@ use ReflectionMethod;
  * The scripts and style sheets of the forum have their version (the time the file was changed) in their address: a browser may keep
  * them long, and an update or a new compiled style sheet has a new address. They had none.
  */
-class KunenaTemplateFileVersionTest extends UnitTestCase
+final class KunenaTemplateFileVersionTest extends UnitTestCase
 {
     private string $file = '';
 

@@ -28,7 +28,7 @@ use Throwable;
  * an iPhone are) is refused without deleting that file: the attachment which was not saved had the name of the other one, and its
  * destructor deleted the file of the other attachment (which stayed in the post without its file).
  */
-class KunenaAttachmentSaveFileExistsTest extends UnitTestCase
+final class KunenaAttachmentSaveFileExistsTest extends UnitTestCase
 {
     private const string FOLDER = 'media/kunena/attachments/99999999';
 

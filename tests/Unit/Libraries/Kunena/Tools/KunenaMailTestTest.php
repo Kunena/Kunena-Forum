@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Test email" names the settings which stop the notifications.
  */
-class KunenaMailTestTest extends UnitTestCase
+final class KunenaMailTestTest extends UnitTestCase
 {
     private static function settings(array $values): array
     {

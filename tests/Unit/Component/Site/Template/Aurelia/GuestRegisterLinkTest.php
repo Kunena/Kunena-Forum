@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * integration (KunenaLogin, as below the messages): the link was a fixed one of Joomla, also with the registration turned off.
  * (The layout needs a whole site: its code is read.)
  */
-class GuestRegisterLinkTest extends UnitTestCase
+final class GuestRegisterLinkTest extends UnitTestCase
 {
     public function testTheLinkIsTheOneOfTheLoginIntegration(): void
     {

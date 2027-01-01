@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The checkboxes of "My subscriptions" of the categories have a name: a screen reader said "checkbox" for each of them.
  */
-class CategorySubscriptionCheckboxTest extends UnitTestCase
+final class CategorySubscriptionCheckboxTest extends UnitTestCase
 {
     public function testTheCheckboxHasTheNameOfItsCategory(): void
     {

@@ -31,7 +31,7 @@ use ReflectionProperty;
  * The trash names the author of a post of a visitor and of a user who is gone, with the name of the post: the column was empty, and the
  * search did not find it.
  */
-class TrashsModelAuthorTest extends IntegrationTestCase implements DBTestInterface
+final class TrashsModelAuthorTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

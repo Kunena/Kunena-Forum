@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The bin of one file in the list of the attachments of a user: the script of Joomla (listItemTask) clears cb0, cb1... up to the first box
  * which is missing. The boxes began at cb1 (cb31 on the second page), so the bin deleted every ticked file too.
  */
-class AttachmentsBoxesTest extends UnitTestCase
+final class AttachmentsBoxesTest extends UnitTestCase
 {
     public function testTheBoxesAreNumberedFromZero(): void
     {

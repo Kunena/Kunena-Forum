@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\Support\Files;
  * The step of 6.2.4 took the NOT NULL of the params of a topic away. The Database page of Joomla reported the column, and its repair asked for a
  * collation which MariaDB does not know before 11.4.5.
  */
-class TopicParamsOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
+final class TopicParamsOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

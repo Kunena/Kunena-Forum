@@ -38,7 +38,7 @@ use ReflectionProperty;
  * The head of the page when a module of Kunena is made for its own cache: the og: tags of the page became name="og:title", and the
  * social sites found no title and no image any more.
  */
-class KunenaModuleHeadTest extends UnitTestCase
+final class KunenaModuleHeadTest extends UnitTestCase
 {
     private array $saved = [];
 

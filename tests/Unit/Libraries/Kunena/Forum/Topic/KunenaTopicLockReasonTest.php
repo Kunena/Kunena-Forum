@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The reasons of a locked topic: the list of the configuration, the check of the reason which a request sends, who besides the
  * moderators may lock a topic with a reason, and the column lock_reason in every way a site gets its tables.
  */
-class KunenaTopicLockReasonTest extends UnitTestCase
+final class KunenaTopicLockReasonTest extends UnitTestCase
 {
     private const array REASONS = ['Closed', 'Sold'];
 

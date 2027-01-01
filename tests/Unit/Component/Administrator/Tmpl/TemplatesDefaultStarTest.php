@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * controller does not have (a FormController), and the click gave the error page "Task [unpublish] not found". The default is
  * changed by choosing another template.
  */
-class TemplatesDefaultStarTest extends UnitTestCase
+final class TemplatesDefaultStarTest extends UnitTestCase
 {
     public function testOnlyATemplateWhichIsNotTheDefaultHasAButton(): void
     {

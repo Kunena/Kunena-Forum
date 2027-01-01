@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the moderation queue of the backend does: they are for no moderator yet, and a bulk approval of the list published them at once,
  * before the date which their author chose. (The list needs a whole site: its code is read.)
  */
-class MessageListingUnapprovedScheduledTest extends UnitTestCase
+final class MessageListingUnapprovedScheduledTest extends UnitTestCase
 {
     public function testTheScheduledRepliesAreNotInTheUnapprovedList(): void
     {

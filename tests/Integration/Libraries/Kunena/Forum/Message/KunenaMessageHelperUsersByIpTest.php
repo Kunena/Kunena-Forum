@@ -23,7 +23,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The registered users who posted from an IP address (the marker next to the IP address in the topic), on the real tables of
  * the messages and of the users.
  */
-class KunenaMessageHelperUsersByIpTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageHelperUsersByIpTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

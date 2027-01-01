@@ -31,7 +31,7 @@ use ReflectionMethod;
  * moved or restored (KunenaTopic::update()): by time, then by id, with its text. The time is found first in the key of the topic:
  * with ORDER BY time LIMIT 1 MySQL read the key of the time of the whole forum for a big topic (0.5 s).
  */
-class KunenaTopicEdgePostTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicEdgePostTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

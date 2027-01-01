@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Topic manager" takes only known filters from the request, and no unknown action.
  */
-class KunenaTopicManagerTest extends UnitTestCase
+final class KunenaTopicManagerTest extends UnitTestCase
 {
     public function testTheDefaultFilters(): void
     {

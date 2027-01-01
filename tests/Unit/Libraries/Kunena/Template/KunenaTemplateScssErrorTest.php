@@ -24,7 +24,7 @@ use ReflectionProperty;
  * was compiled before, and the error is kept for the backend: the exception of the compiler went up to the page, so every page
  * of the forum was an error until somebody fixed the file.
  */
-class KunenaTemplateScssErrorTest extends UnitTestCase
+final class KunenaTemplateScssErrorTest extends UnitTestCase
 {
     private string $name = '';
 

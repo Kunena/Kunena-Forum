@@ -24,7 +24,7 @@ use Nbbc\BBCode;
  * The tool "BBCode check" finds the tags left open, the closing tags alone and the unknown tags, with the rules of the
  * parser of Kunena: a tag without an end tag is fine, the content of a verbatim tag is not read.
  */
-class KunenaBBCodeCheckTest extends UnitTestCase
+final class KunenaBBCodeCheckTest extends UnitTestCase
 {
     public static function setUpBeforeClass(): void
     {

@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * for an answer the user may read. It was shown with the setting off, for a topic whose answer was accepted before (the box and the
  * actions of the answer hidden).
  */
-class ColumnsAnswerChipTest extends UnitTestCase
+final class ColumnsAnswerChipTest extends UnitTestCase
 {
     public function testTheChipFollowsTheSettingAndTheRightToRead(): void
     {

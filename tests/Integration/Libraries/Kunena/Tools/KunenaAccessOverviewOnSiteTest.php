@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * The tool "Access overview" shows each category below its own section: all the sections came first, and the categories of all of them stood
  * below the last one.
  */
-class KunenaAccessOverviewOnSiteTest extends LibraryTestCase
+final class KunenaAccessOverviewOnSiteTest extends LibraryTestCase
 {
     public function testACategoryStandsBelowItsOwnSection(): void
     {

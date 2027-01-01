@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (the other messages stayed deleted in a published topic, which was no more in the trash). The topic is restored first, as the
  * frontend asks; the first message still restores its topic. (The task needs a whole forum: its code is read.)
  */
-class TrashsRestoreTrashedTopicTest extends UnitTestCase
+final class TrashsRestoreTrashedTopicTest extends UnitTestCase
 {
     public function testAMessageOfATrashedTopicIsNotRestoredAlone(): void
     {

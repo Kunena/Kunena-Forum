@@ -32,7 +32,7 @@ use ReflectionProperty;
  * Kunena 8.0 Beta 2, with the birthday (2) as its default. The step stores 1 once on a forum which had a version without the option;
  * a new forum and the choice of a forum which had the option are left as they are.
  */
-class KeepBirthdateDisplayOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
+final class KeepBirthdateDisplayOfUpgradedForumTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

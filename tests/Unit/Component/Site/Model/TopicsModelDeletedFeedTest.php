@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * topics deleted in the backend (2) and in the forum (3, the delete of a topic). The feed had the first ones only, so a topic
  * deleted in the forum was in no feed. (The model needs the database of a site: its code is read.)
  */
-class TopicsModelDeletedFeedTest extends UnitTestCase
+final class TopicsModelDeletedFeedTest extends UnitTestCase
 {
     public function testTheDeletedTopicsAreBothStates(): void
     {

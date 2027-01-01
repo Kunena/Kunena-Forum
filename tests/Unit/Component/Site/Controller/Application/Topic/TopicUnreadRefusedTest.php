@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The link to the first unread message of a topic which is gone, or which the visitor may not read, was an empty page: it goes to the
  * address of the topic, which tells why. (The page needs a whole site: its code is read.)
  */
-class TopicUnreadRefusedTest extends UnitTestCase
+final class TopicUnreadRefusedTest extends UnitTestCase
 {
     public function testARefusedTopicGoesToItsOwnPage(): void
     {

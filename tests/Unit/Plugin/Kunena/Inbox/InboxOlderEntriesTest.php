@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * "Show older entries" after a new message arrived: the last entry of the list was shown a second time. (The script of the page is read.)
  */
-class InboxOlderEntriesTest extends UnitTestCase
+final class InboxOlderEntriesTest extends UnitTestCase
 {
     public function testAnEntryOfTheListIsNotAddedAgain(): void
     {

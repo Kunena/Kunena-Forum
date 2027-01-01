@@ -23,7 +23,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * whole text in the results (the topic refuses them to him). The lists of the deleted topics and messages filter so already.
  * (The search needs the database of a site: its code is read.)
  */
-class SearchModelDeletedSeeDeletedTest extends UnitTestCase
+final class SearchModelDeletedSeeDeletedTest extends UnitTestCase
 {
     public function testTheDeletedSearchHasTheRuleOfTheDeletedPosts(): void
     {

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Big topics" counts the pages of a topic.
  */
-class KunenaBigTopicsTest extends UnitTestCase
+final class KunenaBigTopicsTest extends UnitTestCase
 {
     public function testThePagesOfATopic(): void
     {

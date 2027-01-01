@@ -37,7 +37,7 @@ use RuntimeException;
  * topic counted again (KunenaTopic::update() after a post of a guest, a move of several posts...) counted the posts of every user of
  * the forum again; it counts those of its own users now.
  */
-class KunenaUserHelperRecountTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserHelperRecountTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Data retention" deletes old rows, and never a read marker of a topic which can still be new.
  */
-class KunenaDataRetentionTest extends UnitTestCase
+final class KunenaDataRetentionTest extends UnitTestCase
 {
     private const int NOW = 1_800_000_000;
 

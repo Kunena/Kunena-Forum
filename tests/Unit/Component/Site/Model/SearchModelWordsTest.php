@@ -26,7 +26,7 @@ use ReflectionProperty;
 /**
  * The words of a search, and the day of "at a specific date".
  */
-class SearchModelWordsTest extends UnitTestCase
+final class SearchModelWordsTest extends UnitTestCase
 {
     protected function setUp(): void
     {

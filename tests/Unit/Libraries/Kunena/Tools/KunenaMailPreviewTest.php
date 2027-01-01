@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "E-mail templates" previews the templates which Kunena sends, their tags filled with samples.
  */
-class KunenaMailPreviewTest extends UnitTestCase
+final class KunenaMailPreviewTest extends UnitTestCase
 {
     public function testTheTagsAreFilled(): void
     {

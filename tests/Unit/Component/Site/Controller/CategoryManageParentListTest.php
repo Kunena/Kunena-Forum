@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * list got the id 0, so a category was offered as its own parent and as the child of its own children (the save refused them).
  * (The form needs a whole site: its code is read.)
  */
-class CategoryManageParentListTest extends UnitTestCase
+final class CategoryManageParentListTest extends UnitTestCase
 {
     public function testTheBranchOfTheCategoryIsLeftOut(): void
     {

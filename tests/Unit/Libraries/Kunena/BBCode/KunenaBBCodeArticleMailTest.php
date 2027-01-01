@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * article was checked for who renders the post (the moderator who approves it, the queue of the mails), so an article of a restricted
  * access level went into the mail of every subscriber. (Without a site the old code fails on the application: it read the article.)
  */
-class KunenaBBCodeArticleMailTest extends UnitTestCase
+final class KunenaBBCodeArticleMailTest extends UnitTestCase
 {
     protected function setUp(): void
     {

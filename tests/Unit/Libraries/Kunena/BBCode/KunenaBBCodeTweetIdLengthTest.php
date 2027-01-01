@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * longer than 18 digits, so no tweet of the last years was shown. An id is now any integer of PHP (the cache and renderTweet() take an
  * int), not more: a longer one would become PHP_INT_MAX. (The tag and the task need a whole site: the check is read and run.)
  */
-class KunenaBBCodeTweetIdLengthTest extends UnitTestCase
+final class KunenaBBCodeTweetIdLengthTest extends UnitTestCase
 {
     private const array FILES = [
         'tag'  => ['src/libraries/kunena/src/BBCode/KunenaBBCode.php', '$tweetid'],

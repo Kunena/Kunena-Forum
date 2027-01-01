@@ -23,7 +23,7 @@ use RecursiveIteratorIterator;
  * The tooltips of Bootstrap show their whole text: the "::" between a title and a text, which the tooltips of an old Joomla split,
  * was shown ("Web site Name::Example: Kunena", "Published::Unpublish item").
  */
-class TooltipSeparatorTest extends UnitTestCase
+final class TooltipSeparatorTest extends UnitTestCase
 {
     public function testNoTooltipShowsTheSeparatorOfOldTooltips(): void
     {

@@ -27,7 +27,7 @@ use ReflectionProperty;
  * The temporary name of an upload is an HMAC-SHA256 keyed with the site secret over the file name, user id, session token and
  * extension, each with its length in front (issue #7459).
  */
-class KunenaUploadTest extends UnitTestCase
+final class KunenaUploadTest extends UnitTestCase
 {
     private const string SECRET = 'site-secret';
 

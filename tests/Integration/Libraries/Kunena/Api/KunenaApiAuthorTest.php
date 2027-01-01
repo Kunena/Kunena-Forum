@@ -48,7 +48,7 @@ use RuntimeException;
  * "username or real name") it gave the old one, the login name which the forum no longer shows, and "Tom &amp; Jerry" in the JSON.
  * The site shows the current name of the member; a guest keeps the name of his message.
  */
-class KunenaApiAuthorTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaApiAuthorTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

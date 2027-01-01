@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * Another period opens the first page of the new list: the form was sent to the address of the page, with its start in it. (The lists need a
  * whole site: their code is read.)
  */
-class PeriodFormFirstPageTest extends UnitTestCase
+final class PeriodFormFirstPageTest extends UnitTestCase
 {
     public function testTheFormOfThePeriodHasNoStart(): void
     {

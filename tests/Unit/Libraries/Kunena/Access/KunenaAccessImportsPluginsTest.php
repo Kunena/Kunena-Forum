@@ -24,7 +24,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * it, its e-mails of the queue were dropped and its scheduled replies never published. (The access needs a whole site: the
  * constructor is read.)
  */
-class KunenaAccessImportsPluginsTest extends UnitTestCase
+final class KunenaAccessImportsPluginsTest extends UnitTestCase
 {
     public function testThePluginsOfKunenaAreImported(): void
     {

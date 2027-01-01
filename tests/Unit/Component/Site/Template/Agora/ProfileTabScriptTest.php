@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * of a post goes to #banuser. The layout Profile of Agora had lost the script, and "New Ban" opened the profile on its first tab, the
  * form of the ban hidden in another one.
  */
-class ProfileTabScriptTest extends UnitTestCase
+final class ProfileTabScriptTest extends UnitTestCase
 {
     public function testEveryProfileLayoutOpensTheTabOfTheAddress(): void
     {

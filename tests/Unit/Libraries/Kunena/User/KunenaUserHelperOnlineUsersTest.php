@@ -33,7 +33,7 @@ use ReflectionProperty;
  * The member viewing the page is always in the list of the users online (issue #6510), even when their session row is older
  * than the time limit; the other members keep the rules of the session table.
  */
-class KunenaUserHelperOnlineUsersTest extends UnitTestCase
+final class KunenaUserHelperOnlineUsersTest extends UnitTestCase
 {
     private const int ME = 42;
 

@@ -26,7 +26,7 @@ use ReflectionClass;
  * The moderation log of a moderator of one category: the entry of a topic which was moved into a category which he may not read does not
  * tell the title which the topic has there now.
  */
-class TopicModlogDisplayMovedTopicTest extends ControllerTestCase
+final class TopicModlogDisplayMovedTopicTest extends ControllerTestCase
 {
     private const int MODERATOR = 11;
 

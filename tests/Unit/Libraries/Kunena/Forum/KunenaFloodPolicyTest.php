@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The flood protection (Kunena 7.1): the time a poster waits between two consecutive posts. It was checked for a new topic only
  * ("&& $isNew") and by the IP address only, so a bot could fill a thread (and mail every subscriber) with replies.
  */
-class KunenaFloodPolicyTest extends UnitTestCase
+final class KunenaFloodPolicyTest extends UnitTestCase
 {
     public static function cases(): array
     {

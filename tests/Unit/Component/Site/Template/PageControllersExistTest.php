@@ -23,7 +23,7 @@ use RecursiveIteratorIterator;
  * is online ran "Statistics/WhoIsOnline", which has no controller, so its address was the error "The page does not exist" (404).
  * The class is built as KunenaRequest::factory() builds it, from the path and "/Display".
  */
-class PageControllersExistTest extends UnitTestCase
+final class PageControllersExistTest extends UnitTestCase
 {
     public function testEveryControllerOfTheTemplatesExists(): void
     {

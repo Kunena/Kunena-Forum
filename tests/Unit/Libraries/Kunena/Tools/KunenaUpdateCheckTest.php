@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Before you update" compares the versions with the minimums of the package script, and finds the newest update
  * file of the database.
  */
-class KunenaUpdateCheckTest extends UnitTestCase
+final class KunenaUpdateCheckTest extends UnitTestCase
 {
     public function testTheVersions(): void
     {

@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A list of a tool which stops at its limit says so: the rest was left out without a word, "500 polls" were all the polls, and deleted
  * records came back with the next page.
  */
-class ToolsCutListsTest extends UnitTestCase
+final class ToolsCutListsTest extends UnitTestCase
 {
     public function testAListWhichIsCutSaysSo(): void
     {

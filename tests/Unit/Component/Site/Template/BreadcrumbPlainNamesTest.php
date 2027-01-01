@@ -25,7 +25,7 @@ use RecursiveIteratorIterator;
  * escaped already (parseText()), and the breadcrumb (and Joomla's module of the breadcrumbs) escapes again, so "Q&A" was
  * "Q&amp;A". (The same as the name of a profile, fixed before.)
  */
-class BreadcrumbPlainNamesTest extends UnitTestCase
+final class BreadcrumbPlainNamesTest extends UnitTestCase
 {
     public function testNoBreadcrumbGetsAnEscapedField(): void
     {

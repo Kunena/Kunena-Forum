@@ -506,87 +506,43 @@ trait ToolsRepairTrait
         $db->setQuery($query);
         $columnSocials = $db->loadResult();
 
-        if (!$columnSocials) {
-            // Create the column socials
-            $query = 'ALTER TABLE ' . $db->quoteName('#__kunena_users') . ' ADD `socials` TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL AFTER `ip`';
-            $db->setQuery($query);
+        // The old columns which this forum still has: with them the move is not done, also when the new column is there (an update or a run of this
+        // tool which stopped halfway). The tool said then that there is nothing to do, and the social websites of the users stayed lost.
+        $listOldSocialsColumns = ['facebook', 'myspace', 'linkedin', 'linkedin_company', 'digg', 'skype', 'yim', 'google', 'github', 'microsoft', 'blogspot', 'flickr', 'bebo', 'instagram', 'qqsocial', 'qzone', 'weibo', 'wechat',
+            'vk', 'telegram', 'apple', 'vimeo', 'whatsapp', 'youtube', 'ok', 'pinterest', 'reddit', 'icq', 'twitter', 'x_social', 'bsky_app', 'bluesky_app', 'delicious'];
+        $listOldSocialsColumns          = array_values(array_intersect($listOldSocialsColumns, array_keys($db->getTableColumns('#__kunena_users', false))));
+        $listOldSocialsColumnsForImport = array_diff($listOldSocialsColumns, ['icq']);
 
-            try {
-                $db->execute();
-            } catch (Exception $e) {
-                // Nothing goes on without the new column: with the PDO driver the errors of the import were caught, the old columns were
-                // removed all the same, and the social websites of every user were lost (mysqli: an error page).
-                $this->app->enqueueMessage($e->getMessage(), 'error');
-                $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+        if (!$columnSocials || $listOldSocialsColumnsForImport) {
+            if (!$columnSocials) {
+                // Create the column socials
+                $query = 'ALTER TABLE ' . $db->quoteName('#__kunena_users') . ' ADD `socials` TEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL AFTER `ip`';
+                $db->setQuery($query);
 
-                return;
+                try {
+                    $db->execute();
+                } catch (Exception $e) {
+                    // Nothing goes on without the new column: with the PDO driver the errors of the import were caught, the old columns were
+                    // removed all the same, and the social websites of every user were lost (mysqli: an error page).
+                    $this->app->enqueueMessage($e->getMessage(), 'error');
+                    $this->setRedirect(KunenaRoute::_($this->baseurl, false));
+
+                    return;
+                }
             }
-
-            // Move values of old socials columns to the JSON in column socials
-            $listOldSocialsColumns = ['userid', 'facebook', 'myspace', 'linkedin', 'linkedin_company', 'digg', 'skype', 'yim', 'google', 'github', 'microsoft', 'blogspot', 'flickr', 'bebo', 'instagram', 'qqsocial', 'qzone', 'weibo', 'wechat',
-                'vk', 'telegram', 'apple', 'vimeo', 'whatsapp', 'youtube', 'ok', 'pinterest', 'reddit', 'icq'];
-
-            // Check if column twitter exist to import value from it just in case
-            $query = 'SHOW COLUMNS FROM ' . $db->quoteName('#__kunena_users') . ' LIKE ' . $db->quote('twitter');
-            $db->setQuery($query);
-            $columnTwitter = $db->loadResult();
-
-            if ($columnTwitter) {
-                $listOldSocialsColumns[] = 'twitter';
-            }
-
-            // Check if column x_social exist to import value from it just in case
-            $query = 'SHOW COLUMNS FROM ' . $db->quoteName('#__kunena_users') . ' LIKE ' . $db->quote('x_social');
-            $db->setQuery($query);
-            $columnX_social = $db->loadResult();
-
-            if ($columnX_social) {
-                $listOldSocialsColumns[] = 'x_social';
-            }
-
-            // Check if column bsky_app exist to import value from it just in case
-            $query = 'SHOW COLUMNS FROM ' . $db->quoteName('#__kunena_users') . ' LIKE ' . $db->quote('bsky_app');
-            $db->setQuery($query);
-            $columnBsky = $db->loadResult();
-
-            if ($columnBsky) {
-                $listOldSocialsColumns[] = 'bsky_app';
-            }
-
-            // Check if column bluesky_app exist to import value from it just in case
-            $query = 'SHOW COLUMNS FROM ' . $db->quoteName('#__kunena_users') . ' LIKE ' . $db->quote('bluesky_app');
-            $db->setQuery($query);
-            $columnBluesky = $db->loadResult();
-
-            if ($columnBluesky) {
-                $listOldSocialsColumns[] = 'bluesky_app';
-            }
-
-            // Check if column delicious exist to import value from it just in case
-            $query = 'SHOW COLUMNS FROM ' . $db->quoteName('#__kunena_users') . ' LIKE ' . $db->quote('delicious');
-            $db->setQuery($query);
-            $columnDelicious = $db->loadResult();
-
-            if ($columnDelicious) {
-                $listOldSocialsColumns[] = 'delicious';
-            }
-
-            // Only the columns which this forum has: the import stopped at a missing one, and the next run found the new column and said
-            // that there is nothing to do.
-            $listOldSocialsColumns          = array_values(array_intersect($listOldSocialsColumns, array_keys($db->getTableColumns('#__kunena_users'))));
-            $listOldSocialsColumnsForImport = array_diff($listOldSocialsColumns, ['icq']);
 
             // The social websites of every user go into the column socials through the object of the socials, as the update to 6.4
             // moves them. The JSON was written by hand without escaping (a value with a quote made the column no JSON), only for the
             // users who were never banned (the others lost their socials with the old columns, removed below), and the column
             // twitter was read as $value->twiter. Two websites have a new name: the value of the new name goes first.
             $renamed = ['twitter' => 'x_social', 'bsky_app' => 'bluesky_app'];
+            $keep    = [];
             $limit   = 100;
             $offset  = 0;
 
             do {
                 $query = $db->createQuery()
-                    ->select($db->quoteName($listOldSocialsColumnsForImport))
+                    ->select($db->quoteName(['userid', ...$listOldSocialsColumnsForImport]))
                     ->from($db->quoteName('#__kunena_users'))
                     ->order($db->quoteName('userid'))
                     ->setLimit($limit, $offset);
@@ -598,7 +554,21 @@ trait ToolsRepairTrait
                     foreach (get_object_vars($row) as $column => $value) {
                         $key = $renamed[$column] ?? $column;
 
-                        if ($column === 'userid' || (string) $value === '' || !isset($socials->{$key}) || (isset($renamed[$column]) && !empty($row->{$key}))) {
+                        if ($column === 'userid' || (string) $value === '' || (isset($renamed[$column]) && !empty($row->{$key}))) {
+                            continue;
+                        }
+
+                        if (!isset($socials->{$key})) {
+                            // A website which the admin took off the list: the values of the users are kept, so the column stays. Not one which is shut down.
+                            if (!\in_array($key, [...KunenaUserSocials::RETIRED, 'bebo', 'delicious'], true)) {
+                                $keep[$column] = $column;
+                            }
+
+                            continue;
+                        }
+
+                        // The user filled it in meanwhile: the new column is the one which his profile saves.
+                        if ((string) ($socials->{$key}->value ?? '') !== '') {
                             continue;
                         }
 
@@ -607,8 +577,11 @@ trait ToolsRepairTrait
 
                     if (!$socials->save()) {
                         // The old columns were removed all the same, and the social websites of this user were lost. Without the new column
-                        // the next run begins again.
-                        $db->setQuery('ALTER TABLE ' . $db->quoteName('#__kunena_users') . ' DROP ' . $db->quoteName('socials'))->execute();
+                        // the next run begins again (one which was there before has what the users saved: it stays).
+                        if (!$columnSocials) {
+                            $db->setQuery('ALTER TABLE ' . $db->quoteName('#__kunena_users') . ' DROP ' . $db->quoteName('socials'))->execute();
+                        }
+
                         $this->setRedirect(KunenaRoute::_($this->baseurl, false));
 
                         return;
@@ -628,7 +601,7 @@ trait ToolsRepairTrait
             }
 
             // Remove old socials columns
-            foreach ($listOldSocialsColumns as $column) {
+            foreach (array_diff($listOldSocialsColumns, $keep) as $column) {
                 if ($column != 'userid') {
                     $query = "SHOW COLUMNS FROM " . $db->quoteName('#__kunena_users') . " LIKE '{$column}';";
                     $db->setQuery($query);

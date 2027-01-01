@@ -34,6 +34,7 @@ use Joomla\Registry\Registry;
 use Kunena\Forum\Administrator\Controller\ToolsController;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
+use Kunena\Forum\Libraries\User\KunenaUserSocials;
 use Kunena\Tests\Integration\DBTestInterface;
 use Kunena\Tests\Integration\DBTestTrait;
 use Kunena\Tests\Integration\IntegrationTestCase;
@@ -251,6 +252,45 @@ class ToolsControllerSetupSocialsTest extends IntegrationTestCase implements DBT
         }
 
         return '';
+    }
+
+    /**
+     * An update or a run which stopped halfway: the new column is there, the old ones have the values. The tool said that there is nothing to do.
+     */
+    public function testAMoveWhichStoppedHalfwayIsFinished(): void
+    {
+        Factory::$application->expects($this->once())->method('redirect')->willThrowException(new RuntimeException('redirect'));
+        // The admin has a list of his own, without Digg.
+        ComponentHelper::getParams('com_kunena')->set('socials', [
+            ['key' => 'facebook', 'title' => 'Facebook', 'url' => 'https://www.facebook.com/##VALUE##', 'nourl' => 0, 'fa' => ''],
+            ['key' => 'github', 'title' => 'GitHub', 'url' => 'https://www.github.com/##VALUE##', 'nourl' => 0, 'fa' => ''],
+        ]);
+        $providers = $this->replace(KunenaUserSocials::class, 'providers', null);
+
+        try {
+            $this->getDBDriver()->setQuery('ALTER TABLE #__kunena_users ADD socials text NULL AFTER ip')->execute();
+            $this->insertRows('#__kunena_users', [
+                ['userid' => 70, 'facebook' => 'fb70', 'digg' => 'digg70', 'skype' => 'skype70', 'socials' => null],
+                // He filled in another Facebook since.
+                ['userid' => 71, 'facebook' => 'old71', 'github' => 'gh71', 'socials' => '{"facebook":{"value":"new71"}}'],
+            ]);
+
+            $this->assertSame('', $this->runTool());
+        } finally {
+            $this->replace(KunenaUserSocials::class, 'providers', $providers);
+        }
+
+        $values = [];
+
+        foreach ($this->fetchAll('SELECT socials FROM #__kunena_users ORDER BY userid') as $row) {
+            $socials  = json_decode((string) $row['socials'], true);
+            $values[] = [$socials['facebook']['value'] ?? null, $socials['github']['value'] ?? null];
+        }
+
+        $this->assertSame([['fb70', ''], ['new71', 'gh71']], $values);
+        // Digg is hidden, its values are kept; Skype is shut down.
+        $this->assertSame(['digg'], array_values(array_intersect(self::OLD_COLUMNS, array_column($this->fetchAll('SHOW COLUMNS FROM #__kunena_users'), 'Field'))));
+        $this->assertSame('digg70', $this->fetchAll('SELECT digg FROM #__kunena_users WHERE userid = 70')[0]['digg']);
     }
 
     /**

@@ -210,6 +210,7 @@ class KunenaKarma
     {
         $time   = Factory::getDate();
         $query  = $this->_db->createQuery();
+        /** @var list<int|string> $values */
         $values = [
             $this->_db->quote($this->userid),
             $this->_db->quote($this->target_userid),

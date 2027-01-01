@@ -939,7 +939,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     /**
      * @param   KunenaTopic  $topic  loadSubscribers
-     * @param   bool         $type   type
+     * @param   integer      $type   type
      *
      * @return  array
      *

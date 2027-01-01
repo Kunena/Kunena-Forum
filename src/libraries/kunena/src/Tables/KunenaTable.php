@@ -57,7 +57,7 @@ abstract class KunenaTable extends Table
     }
 
     /**
-     * @param   array|null  $pk  pk
+     * @param   array|integer|null  $pk  pk
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -214,8 +214,8 @@ abstract class KunenaTable extends Table
     }
 
     /**
-     * @param   array|null  $keys   keys
-     * @param   bool        $reset  reset
+     * @param   array|integer|null  $keys   keys
+     * @param   bool                $reset  reset
      *
      * @return  boolean
      *

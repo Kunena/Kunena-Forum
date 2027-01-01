@@ -178,10 +178,10 @@ abstract class KunenaAttachmentHelper
     /**
      * Find filename which isn't already taken in the filesystem.
      *
-     * @param   string     $folder     Relative path from JPATH_ROOT.
-     * @param   string     $basename   Filename without extension.
-     * @param   string     $extension  File extension.
-     * @param   bool|null  $protected  True to randomize the filename. If not given, uses Kunena configuration setting.
+     * @param   string                $folder     Relative path from JPATH_ROOT.
+     * @param   string                $basename   Filename without extension.
+     * @param   string                $extension  File extension.
+     * @param   boolean|integer|null  $protected  True to randomize the filename. If not given, uses Kunena configuration setting.
      *
      * @throws Exception
      * @since   Kunena 4.0
@@ -558,7 +558,7 @@ abstract class KunenaAttachmentHelper
     /**
      * Get the number of the attachments in the message
      *
-     * @param   bool|string  $ids  ids
+     * @param   array|boolean|integer|string  $ids  ids
      *
      * @return  KunenaAttachment[]
      *

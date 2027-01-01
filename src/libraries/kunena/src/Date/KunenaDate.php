@@ -113,8 +113,8 @@ class KunenaDate extends Date
     /**
      * Return an instance of KunenaDate object
      *
-     * @param   string  $date  String in a format accepted by strtotime(), defaults to "now".
-     * @param   mixed   $tz    Time zone to be used for the date. Might be a string or a DateTimeZone object.
+     * @param   integer|string  $date  String in a format accepted by strtotime(), defaults to "now".
+     * @param   mixed           $tz    Time zone to be used for the date. Might be a string or a DateTimeZone object.
      *
      * @since   Kunena 6.0
      */
@@ -153,8 +153,8 @@ class KunenaDate extends Date
     }
 
     /**
-     * @param   string  $mode    mode
-     * @param   bool    $offset  offset
+     * @param   string          $mode    mode
+     * @param   boolean|string  $offset  offset
      *
      * @since   Kunena 6.0
      * @throws  Exception
@@ -347,10 +347,10 @@ class KunenaDate extends Date
     }
 
     /**
-     * @param   string  $mode    mode
-     * @param   string  $title   title
-     * @param   bool    $offset  offset
-     * @param   string  $class   class
+     * @param   string          $mode    mode
+     * @param   string          $title   title
+     * @param   boolean|string  $offset  offset
+     * @param   string          $class   class
      *
      * @since   Kunena 6.0
      * @throws  Exception

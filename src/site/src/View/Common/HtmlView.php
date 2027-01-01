@@ -692,7 +692,7 @@ class HtmlView extends KunenaView
     /**
      * @param   array  $matches  matches
      *
-     * @return  mixed|string|void
+     * @return  string
      *
      * @since   Kunena 6.0
      *
@@ -708,5 +708,7 @@ class HtmlView extends KunenaView
             case 'MODULE':
                 return $this->getModulePosition('kunena_profilebox');
         }
+
+        return '';
     }
 }

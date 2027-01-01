@@ -26,6 +26,7 @@ use Joomla\CMS\Plugin\PluginHelper;
 use Joomla\CMS\Router\Exception\RouteNotFoundException;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
+use Joomla\Database\DatabaseDriver;
 use Joomla\Input\Input;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Event\KunenaDisplayEvent;
@@ -69,7 +70,7 @@ class KunenaController extends BaseController
     public mixed $format = null;
 
     /**
-     * @var     string
+     * @var     DatabaseDriver
      * @since   Kunena 6.0
      */
     public mixed $db = null;

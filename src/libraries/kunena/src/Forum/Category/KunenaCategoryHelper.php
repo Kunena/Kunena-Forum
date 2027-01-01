@@ -467,9 +467,9 @@ abstract class KunenaCategoryHelper
     }
 
     /**
-     * @param   bool|array  $ids        ids
-     * @param   bool        $reverse    reverse
-     * @param   string      $authorise  authorise
+     * @param   array|boolean|integer  $ids        ids
+     * @param   boolean|integer        $reverse    reverse
+     * @param   string                 $authorise  authorise
      *
      * @since   Kunena 6.0
      *
@@ -582,7 +582,7 @@ abstract class KunenaCategoryHelper
     }
 
     /**
-     * @param   int  $parent  parent
+     * @param   integer|false  $parent  parent
      *
      * @since   Kunena 6.0
      */
@@ -596,9 +596,9 @@ abstract class KunenaCategoryHelper
     }
 
     /**
-     * @param   int    $parents  parents
-     * @param   int    $levels   levels
-     * @param   array  $params   params
+     * @param   array|boolean|integer  $parents  parents
+     * @param   int                    $levels   levels
+     * @param   array                  $params   params
      *
      * @throws Exception
      * @since   Kunena 6.0
@@ -1257,8 +1257,8 @@ abstract class KunenaCategoryHelper
     /**
      * Recount categories in batches to avoid SQL errors with large numbers of categories
      *
-     * @param   string|array  $categories  Categories to recount; empty recounts all categories.
-     * @param   integer       $batchSize   Number of categories to recount per query.
+     * @param   array|integer|string  $categories  Categories to recount; empty recounts all categories.
+     * @param   integer               $batchSize   Number of categories to recount per query.
      *
      * @return  boolean|integer
      *

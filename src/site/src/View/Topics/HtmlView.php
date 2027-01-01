@@ -414,7 +414,7 @@ class HtmlView extends KunenaView
     /**
      * @param   array  $matches  matches
      *
-     * @return  mixed|string|void
+     * @return  string
      *
      * @since   Kunena 6.0
      *
@@ -434,6 +434,8 @@ class HtmlView extends KunenaView
 
                 return $date->toSpan('config_postDateFormat', 'config_postDateFormatHover');
         }
+
+        return '';
     }
 
     /**

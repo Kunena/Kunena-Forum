@@ -87,7 +87,7 @@ class WidgetFooter extends KunenaLayout
             $label = htmlspecialchars(Text::_('COM_KUNENA_RSS_FEED_LABEL'), ENT_QUOTES, 'UTF-8');
 
             return '<a rel="alternate" type="' . KunenaFeedLink::mime() . '" href="' . $url . '" class="' . KunenaFactory::getTemplate()->tooltips()
-                . '" data-bs-toggle="tooltip" title="' . $label . '" aria-label="' . $label . '">' . KunenaIcons::rss(true) . '</a>';
+                . '" data-bs-toggle="tooltip" title="' . $label . '" aria-label="' . $label . '">' . KunenaIcons::rss() . '</a>';
         }
 
         // The feeds are off: no link.

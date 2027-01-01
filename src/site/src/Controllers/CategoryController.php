@@ -362,11 +362,11 @@ class CategoryController extends CategoriesController
         }
 
         if ($this->me->exists()) {
-            $success = $category->subscribe(1);
+            $success = $category->subscribe(true);
 
             if ($success) {
                 // The subcategories are included, each one only when the user may subscribe to it.
-                $count = KunenaCategoryHelper::subscribe(array_keys($category->getSubscribableChildren($this->me)), 1, $this->me);
+                $count = KunenaCategoryHelper::subscribe(array_keys($category->getSubscribableChildren($this->me)), true, $this->me);
 
                 // The message is printed as html: the name of the category is text in it (as in the messages of delete()).
                 $name = htmlspecialchars((string) $category->name, ENT_QUOTES, 'UTF-8');

@@ -638,7 +638,7 @@ class TopicsController extends KunenaController
 
         $topics = KunenaTopicHelper::getTopics($ids);
 
-        if (KunenaTopicHelper::favorite(array_keys($topics), 0)) {
+        if (KunenaTopicHelper::favorite(array_keys($topics), false)) {
             if ($this->config->logModeration) {
                 foreach ($topics as $topic) {
                     // Never moderation: the user changes his own list. The moderation log told the moderators of the category which
@@ -689,7 +689,7 @@ class TopicsController extends KunenaController
             $topics = array_filter($topics, fn (KunenaTopic $topic) => $this->me->isModerator($topic->getCategory()));
         }
 
-        if ($this->me->exists() && $topics && KunenaTopicHelper::subscribe(array_keys($topics), 0, $userid)) {
+        if ($this->me->exists() && $topics && KunenaTopicHelper::subscribe(array_keys($topics), false, $userid)) {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_USER_UNSUBSCRIBE_YES'), 'success');
         } else {
             $this->app->enqueueMessage(Text::_('COM_KUNENA_POST_NO_UNSUBSCRIBED_TOPIC'), 'notice');

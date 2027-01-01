@@ -1282,7 +1282,7 @@ class KunenaTopic extends KunenaDatabaseObject
      * @param   bool            $xhtml     xhtml
      * @param   string          $action    action
      *
-     * @return  boolean
+     * @return  boolean|string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -1559,7 +1559,7 @@ class KunenaTopic extends KunenaDatabaseObject
             }
 
             if ($mesid) {
-                $uri->setFragment($mesid);
+                $uri->setFragment((string) $mesid);
 
                 // The threaded layout shows one post, and the server never sees the anchor: the link to a reply (the last post, a reply
                 // which was just sent) opened the first post of the topic.
@@ -1579,12 +1579,12 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @param   mixed               $category  category
-     * @param   bool                $xhtml     xhtml
-     * @param   KunenaMessage|null  $action    action
-     * @param   int                 $itemid    itemid
+     * @param   mixed                      $category  category
+     * @param   bool                       $xhtml     xhtml
+     * @param   KunenaMessage|string|null  $action    action
+     * @param   int                        $itemid    itemid
      *
-     * @return  boolean
+     * @return  boolean|string
      *
      * @throws  Exception
      * @since   Kunena 6.0
@@ -3584,11 +3584,11 @@ class KunenaTopic extends KunenaDatabaseObject
     }
 
     /**
-     * @param   int     $id       id
-     * @param   int     $time     time
-     * @param   int     $userid   userid
-     * @param   string  $message  message
-     * @param   string  $name     name
+     * @param   integer|false  $id       id
+     * @param   int            $time     time
+     * @param   int            $userid   userid
+     * @param   string         $message  message
+     * @param   string         $name     name
      *
      * @since   Kunena 6.0
      */

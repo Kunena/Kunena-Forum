@@ -108,7 +108,7 @@ HTMLHelper::_('bootstrap.modal');
 
 
 $topictemplate = !$this->config->pickupCategory;
-$this->doc->addScriptOptions('com_kunena.ckeditor_emoticons', json_encode(KunenaParser::getEmoticons(0, 1, 0)));
+$this->doc->addScriptOptions('com_kunena.ckeditor_emoticons', json_encode(KunenaParser::getEmoticons(false, true, false)));
 
 $template = KunenaTemplate::getInstance();
 ?>

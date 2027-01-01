@@ -95,8 +95,8 @@ abstract class KunenaTopicUserHelper
     }
 
     /**
-     * @param   bool|array  $ids   ids
-     * @param   mixed       $user  user
+     * @param   array|boolean|integer  $ids   ids
+     * @param   mixed                  $user  user
      *
      * @return  KunenaTopicUser[]
      *

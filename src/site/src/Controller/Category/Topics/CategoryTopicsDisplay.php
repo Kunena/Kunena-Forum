@@ -64,7 +64,7 @@ class CategoryTopicsDisplay extends KunenaControllerDisplay
     public mixed $total = null;
 
     /**
-     * @var     KunenaTopic
+     * @var     KunenaTopic[]
      * @since   Kunena 6.0
      */
     public mixed $topics = null;

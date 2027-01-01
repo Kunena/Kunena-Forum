@@ -150,7 +150,7 @@ $languageName = $data['languages'][$data['language']] ?? $data['language'];
                     <div class="kd-form__field" data-kd-tag-editor="kd-mails-edit-htmlbody">
                         <label for="kd-mails-edit-htmlbody"><?php echo Text::_('COM_KUNENA_TOOLS_MAILS_HTML') ?></label>
                         <?php echo Editor::getInstance(Factory::getApplication()->get('editor'))
-                            ->display('htmlbody', $edit['htmlbody'], '100%', '320', '60', '20', false, 'kd-mails-edit-htmlbody') ?>
+                            ->display('htmlbody', $edit['htmlbody'], '100%', '320', 60, 20, false, 'kd-mails-edit-htmlbody') ?>
                     </div>
                 <?php else : ?>
                     <p class="kd-form__hint"><?php echo Text::_('COM_KUNENA_TOOLS_MAILS_EDIT_NO_HTML') ?></p>

@@ -1392,7 +1392,7 @@ HTML;
      *
      * @access  public
      *
-     * @param   int  $name  Template name or null for default/selected template in your configuration
+     * @param   string|null  $name  Template name or null for default/selected template in your configuration
      *
      * @return  KunenaTemplate    The template object.
      *

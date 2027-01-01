@@ -32,6 +32,12 @@ use stdClass;
 class KunenaImage extends Image
 {
     /**
+     * @var     GdImage|false
+     * @since   Kunena 8.0
+     */
+    protected $handle;
+
+    /**
      * Do the pixels of a picture fit in the memory which PHP has left, to decode and to resize it? A picture which is small on
      * disk can have very many pixels (30000 x 30000 is 107 KB as a PNG of one bit): decoded, it took more memory than PHP may
      * use, and the request ended in a fatal error. GD needs about 5 bytes for a pixel (with the copy of a resize).

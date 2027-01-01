@@ -171,8 +171,8 @@ class CpanelController extends FormController
     }
 
     /**
-     * @param   bool  $cachable   cachable
-     * @param   bool  $urlparams  url params
+     * @param   bool           $cachable   cachable
+     * @param   array|boolean  $urlparams  url params
      *
      * @since   Kunena 2.0.0-BETA2
      * @throws Exception
@@ -196,6 +196,6 @@ class CpanelController extends FormController
             $this->app->setUserState('pkg_kunena.updateCheck', $now + 60 * 60 * 6);
         }
 
-        parent::display($cachable, $urlparams);
+        parent::display($cachable, $urlparams ?: []);
     }
 }

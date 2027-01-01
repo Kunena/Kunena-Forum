@@ -129,7 +129,7 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
                 ?>
                 <li class="list-group-item">
                     <strong><?php echo Text::_('COM_KUNENA_POSTS'); ?></strong>
-                    <span><?php echo Text::sprintf((int) $this->profile->posts); ?></span>
+                    <span><?php echo (int) $this->profile->posts; ?></span>
                 </li>
             <?php endif; ?>
 
@@ -137,7 +137,7 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
                 ?>
                 <li class="list-group-item">
                     <strong><?php echo Text::_('COM_KUNENA_KARMA'); ?>:</strong>
-                    <span><?php echo Text::sprintf((int) $this->profile->karma); ?></span>
+                    <span><?php echo (int) $this->profile->karma; ?></span>
                 </li>
             <?php endif; ?>
 
@@ -145,7 +145,7 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
                 ?>
                 <li class="list-group-item">
                     <strong><?php echo Text::_('COM_KUNENA_PROFILE_VIEWS'); ?>:</strong>
-                    <span><?php echo Text::sprintf((int) $this->profile->uhits); ?></span>
+                    <span><?php echo (int) $this->profile->uhits; ?></span>
                 </li>
             <?php endif; ?>
 
@@ -153,7 +153,7 @@ use Kunena\Forum\Libraries\User\KunenaUserBadges;
                 ?>
                 <li class="list-group-item">
                     <strong><?php echo Text::_('COM_KUNENA_THANK_YOU_RECEIVED'); ?>:</strong>
-                    <span><?php echo Text::sprintf((int) $this->profile->thankyou); ?></span>
+                    <span><?php echo (int) $this->profile->thankyou; ?></span>
                 </li>
             <?php endif; ?>
         </ul>

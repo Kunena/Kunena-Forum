@@ -146,11 +146,11 @@ abstract class KunenaParser
     }
 
     /**
-     * @param   string       $txt      text
-     * @param   object|null  $parent   parent
-     * @param   int          $len      len
-     * @param   string       $context  context
-     * @param   string       $target   target
+     * @param   string               $txt      text
+     * @param   object|null          $parent   parent
+     * @param   integer|string|null  $len      len
+     * @param   string               $context  context
+     * @param   string               $target   target
      *
      * @return  false|string
      *

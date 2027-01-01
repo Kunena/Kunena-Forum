@@ -250,8 +250,9 @@ test('the choice for e-mails goes back when it is not saved', async () => {
 	const errors = [];
 
 	new Function('call', 'fail', 'target', change)(() => Promise.reject(new Error('Expired')), (error) => errors.push(error.message), target);
+	assert.equal(target.disabled, true, 'no second click before the answer');
 	await new Promise((done) => { setTimeout(done, 5); });
-	assert.deepEqual([target.checked, errors], [true, ['Expired']]);
+	assert.deepEqual([target.checked, errors, target.disabled], [true, ['Expired'], false]);
 });
 
 test('on a phone the newest message and the field for the answer come into view', () => {

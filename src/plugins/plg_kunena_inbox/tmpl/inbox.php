@@ -776,10 +776,14 @@ $e = static fn (string $text): string => htmlspecialchars($text, ENT_QUOTES, 'UT
         } else if (target.dataset.role === 'replyfiles') {
             el('picked').textContent = Array.prototype.map.call(target.files, function (file) { return file.name; }).join(', ');
         } else if (target.id === 'kinbox-email') {
+            // One at a time: after two quick clicks the refusal of the first one turned the saved second one.
+            target.disabled = true;
             call('setmail', {value: target.checked ? 1 : 0}, true).catch(function (error) {
                 // Not saved: the box showed a choice which the server does not have.
                 target.checked = !target.checked;
                 fail(error);
+            }).finally(function () {
+                target.disabled = false;
             });
         }
     });

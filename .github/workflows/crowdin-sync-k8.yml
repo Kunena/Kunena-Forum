@@ -48,7 +48,7 @@ jobs:
       uses: peter-evans/create-pull-request@v8
       with:
         base: K8.0
-        branch: i18n/crowdin-translations
+        branch: i18n/crowdin-translations-k8
         commit-message: 'chore(i18n): update Crowdin translations'
         title: 'chore(i18n): update Crowdin translations'
         # The labeler (pull_request_target) does not start for a pull request which an action opens.

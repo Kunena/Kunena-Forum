@@ -23,7 +23,7 @@ use ReflectionClass;
  * case apart): it gave null for every address. An address of a mailto: link ([url=mailto:...]) was never valid, and an address
  * found in the text was cloaked without its link.
  */
-class KunenaBBCodeValidEmailTest extends UnitTestCase
+final class KunenaBBCodeValidEmailTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

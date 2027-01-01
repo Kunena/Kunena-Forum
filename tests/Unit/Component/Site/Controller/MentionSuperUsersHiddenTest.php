@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the search of the mentions does: their name, id and avatar were given to any member who typed the first letters. (The task
  * needs a whole site: its code is read.)
  */
-class MentionSuperUsersHiddenTest extends UnitTestCase
+final class MentionSuperUsersHiddenTest extends UnitTestCase
 {
     public function testTheSuperUsersAreLeftOut(): void
     {

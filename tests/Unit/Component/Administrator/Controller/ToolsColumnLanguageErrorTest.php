@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Set up the language column" tells a failure of the database: the error was printed into the redirect, where nobody saw
  * it, and the tool said that the column was created. (The tool needs a whole site: its code is read.)
  */
-class ToolsColumnLanguageErrorTest extends UnitTestCase
+final class ToolsColumnLanguageErrorTest extends UnitTestCase
 {
     public function testAFailureIsTold(): void
     {

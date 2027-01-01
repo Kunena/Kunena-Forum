@@ -26,7 +26,7 @@ use ReflectionProperty;
  * expression as it was: a name with a bracket (photo(1).jpg, as the upload without JavaScript keeps it) made the expression
  * invalid, and the whole text of the message was saved empty.
  */
-class KunenaMessageRemoveAttachmentTextTest extends UnitTestCase
+final class KunenaMessageRemoveAttachmentTextTest extends UnitTestCase
 {
     private mixed $application = null;
 

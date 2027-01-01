@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Four buttons are only in SCEditor: with CKEditor (the default) their options said Yes and did nothing. They are shown with SCEditor only,
  * and the page of the options of a template knows "showon" (it ignored the one of the similar topics too).
  */
-class EditorOptionsShownTest extends UnitTestCase
+final class EditorOptionsShownTest extends UnitTestCase
 {
     public static function templates(): array
     {

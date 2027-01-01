@@ -21,7 +21,7 @@ use Nbbc\BBCode;
  * The plain text of a message (excerpts, tooltips, the description of the page, the digest, the search index) has the name of a
  * mention, as the page shows it: "Thanks [mention userid=5]John[/mention] for the help" was "Thanks  for the help".
  */
-class KunenaBBCodeMentionPlainTest extends UnitTestCase
+final class KunenaBBCodeMentionPlainTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

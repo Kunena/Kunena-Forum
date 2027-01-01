@@ -36,7 +36,7 @@ use ReflectionProperty;
  * The first save of a user makes his profile, with the choice of the configuration for "Display Age Or Birthdate" (here 3, hidden):
  * it was always the default of the column, the full birthdate. A choice which was made before the save and an existing profile stay.
  */
-class KunenaUserSaveBirthdateChoiceTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserSaveBirthdateChoiceTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

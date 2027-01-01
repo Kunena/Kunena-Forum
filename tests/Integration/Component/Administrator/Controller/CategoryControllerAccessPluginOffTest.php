@@ -18,7 +18,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * A category is saved while the plugin of its access type is switched off: the fields of the plugin are not in the form, its settings stay.
  */
-class CategoryControllerAccessPluginOffTest extends ControllerTestCase
+final class CategoryControllerAccessPluginOffTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

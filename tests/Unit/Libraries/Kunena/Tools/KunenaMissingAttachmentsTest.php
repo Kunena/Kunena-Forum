@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Missing attachment files" lists the attachments whose file is gone, and only reads files of the folders of
  * Kunena.
  */
-class KunenaMissingAttachmentsTest extends UnitTestCase
+final class KunenaMissingAttachmentsTest extends UnitTestCase
 {
     public function testThePathOfAnAttachment(): void
     {

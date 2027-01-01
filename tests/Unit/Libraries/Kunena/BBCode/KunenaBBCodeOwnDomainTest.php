@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The links in messages to the own domains of the site (configuration ownDomains) get no rel="nofollow noopener noreferrer".
  */
-class KunenaBBCodeOwnDomainTest extends UnitTestCase
+final class KunenaBBCodeOwnDomainTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

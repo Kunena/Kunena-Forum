@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * post of a category whose rights nobody knows on the console was left out of the digest, and taken off the list for good. (The
  * digest sends e-mails: its code is read.)
  */
-class KunenaDigestUnknownRightsTest extends UnitTestCase
+final class KunenaDigestUnknownRightsTest extends UnitTestCase
 {
     public function testTheDigestAsksTheRuleOfTheMailQueue(): void
     {

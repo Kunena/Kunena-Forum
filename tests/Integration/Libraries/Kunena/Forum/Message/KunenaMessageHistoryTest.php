@@ -31,7 +31,7 @@ use ReflectionClass;
  * nothing keeps none, a message keeps at most MAX_VERSIONS versions, a page loads the numbers at once, and the diagnostics find the
  * history of messages which are gone.
  */
-class KunenaMessageHistoryTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageHistoryTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

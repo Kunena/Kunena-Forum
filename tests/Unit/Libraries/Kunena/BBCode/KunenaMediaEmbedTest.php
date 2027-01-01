@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The Spotify and Deezer players of a link (the auto embed of the music services).
  */
-class KunenaMediaEmbedTest extends UnitTestCase
+final class KunenaMediaEmbedTest extends UnitTestCase
 {
     public static function spotifyLinks(): array
     {

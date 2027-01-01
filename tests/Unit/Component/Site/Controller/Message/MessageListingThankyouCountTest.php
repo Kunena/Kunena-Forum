@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * of posts (a post with five thank yous is one), which the header gave as "3 times" for five thank yous. (The list needs a whole
  * site: its code is read.)
  */
-class MessageListingThankyouCountTest extends UnitTestCase
+final class MessageListingThankyouCountTest extends UnitTestCase
 {
     public function testTheTotalOfTheThankYouListIsANumberOfPosts(): void
     {

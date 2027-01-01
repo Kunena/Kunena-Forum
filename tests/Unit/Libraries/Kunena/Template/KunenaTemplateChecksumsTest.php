@@ -23,7 +23,7 @@ use RecursiveIteratorIterator;
  * The list of checksums of a template (KunenaTemplateChecksums): the list written by the build, and the modified and missing
  * files of a template compared with it. The templates are in a temporary folder of the test, removed again.
  */
-class KunenaTemplateChecksumsTest extends UnitTestCase
+final class KunenaTemplateChecksumsTest extends UnitTestCase
 {
     private string $templates = '';
 

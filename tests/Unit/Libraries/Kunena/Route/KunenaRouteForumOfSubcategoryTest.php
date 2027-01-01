@@ -30,7 +30,7 @@ use ReflectionProperty;
  * "Categories of this forum" of a menu item Forum Home: these categories and their subcategories. The links of a subcategory did not
  * get the menu item of its forum.
  */
-class KunenaRouteForumOfSubcategoryTest extends UnitTestCase
+final class KunenaRouteForumOfSubcategoryTest extends UnitTestCase
 {
     use LoadsRoute;
 

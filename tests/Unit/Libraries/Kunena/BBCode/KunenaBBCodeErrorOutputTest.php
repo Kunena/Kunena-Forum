@@ -30,7 +30,7 @@ use Throwable;
  * The error of a [map] without a place and of an [ebay] with a wrong item id is the output of the tag, in the post. It was printed
  * with echo from inside the parser: before the page, and into the JSON, raw and feed answers which have a post (they broke).
  */
-class KunenaBBCodeErrorOutputTest extends UnitTestCase
+final class KunenaBBCodeErrorOutputTest extends UnitTestCase
 {
     private mixed $language;
 

@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * [code]: a standard <pre><code> block with the language as a class "language-..." for highlight.js. The content is encoded once
  * by the parser, and only a plain language name reaches the attribute.
  */
-class KunenaBBCodeCodeTest extends UnitTestCase
+final class KunenaBBCodeCodeTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

@@ -25,7 +25,7 @@ use ReflectionProperty;
  * The Open Graph and X card tags of the pages of the forum: one tag of each name, no empty tag, the large card only for an image
  * of the content which is large enough, the size of an image of the site, and no file outside the folder of the site.
  */
-class KunenaSocialMetaTest extends UnitTestCase
+final class KunenaSocialMetaTest extends UnitTestCase
 {
     private const string HOST = 'https://forum.test';
 

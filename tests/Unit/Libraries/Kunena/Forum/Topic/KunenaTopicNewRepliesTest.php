@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The new replies of the topic which is read: the time between two questions, the task which answers them (a token, a topic which
  * the user may read, the option of the template) and the topic page which asks them.
  */
-class KunenaTopicNewRepliesTest extends UnitTestCase
+final class KunenaTopicNewRepliesTest extends UnitTestCase
 {
     public static function intervals(): array
     {

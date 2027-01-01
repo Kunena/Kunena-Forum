@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * warning of the forum is shown in its debug mode only, so the failure (the mail to the Super Users at every run) gave no reason.
  * (The task sends mails: its code is read.)
  */
-class MailQueueKnockoutReasonTest extends UnitTestCase
+final class MailQueueKnockoutReasonTest extends UnitTestCase
 {
     public function testTheReasonIsInTheLogOfTheTask(): void
     {

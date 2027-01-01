@@ -20,7 +20,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * The tasks of the user list of the backend, which work on many users and their posts at once: each changes the chosen users only,
  * needs the token of the form, and those which touch the account of Joomla need the right of com_users.
  */
-class UsersControllerTasksTest extends ControllerTestCase
+final class UsersControllerTasksTest extends ControllerTestCase
 {
     /**
      * Who runs the tasks: a user who may manage Kunena (and the users, unless a test takes that right away).

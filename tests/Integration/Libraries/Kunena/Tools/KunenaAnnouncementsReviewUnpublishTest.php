@@ -32,7 +32,7 @@ use ReflectionProperty;
  * does: the banner of the index and the list are cached per type of user, and the unpublished announcements stayed shown until the
  * cache time of the forum ran out.
  */
-class KunenaAnnouncementsReviewUnpublishTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaAnnouncementsReviewUnpublishTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

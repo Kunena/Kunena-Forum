@@ -43,7 +43,7 @@ use ReflectionProperty;
  * The link of an e-mail to a post in a category of one language, which the backend or the scheduler makes: it had no language, or the one of the
  * visitor whose page ran the task, and the category is not found in another language.
  */
-class KunenaMessageMailUrlTest extends UnitTestCase
+final class KunenaMessageMailUrlTest extends UnitTestCase
 {
     private const string LINK = 'https://example.org/forum/index.php?option=com_kunena&view=topic&catid=2&id=1&mesid=5';
 

@@ -30,7 +30,7 @@ use ReflectionProperty;
 /**
  * "Send a mail to the user when he is banned and unbanned": each mail has a text.
  */
-class UserControllerBanMailTest extends ControllerTestCase
+final class UserControllerBanMailTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

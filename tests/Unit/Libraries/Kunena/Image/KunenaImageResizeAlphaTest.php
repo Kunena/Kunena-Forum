@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The resize of a WebP with transparent parts keeps them transparent, as the one of a PNG does: the new picture kept its alpha
  * channel for a PNG only, so a transparent WebP (a resized attachment, the sizes of an avatar) got a black background.
  */
-class KunenaImageResizeAlphaTest extends UnitTestCase
+final class KunenaImageResizeAlphaTest extends UnitTestCase
 {
     private array $files = [];
 

@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The index of the categories names no banned moderator, as the other lists of moderators: the fix of the models did not reach the
  * index, whose layouts read the moderators of a category themselves. (The layouts need a whole site: their code is read.)
  */
-class CategoryIndexBannedModeratorsTest extends UnitTestCase
+final class CategoryIndexBannedModeratorsTest extends UnitTestCase
 {
     public static function templates(): array
     {

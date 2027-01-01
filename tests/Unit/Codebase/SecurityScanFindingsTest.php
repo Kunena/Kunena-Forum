@@ -30,7 +30,7 @@ use ReflectionProperty;
  * (F1...): the rule it broke and what the code does now. The new helpers are run; where the fix is a line in a controller or a
  * layout which can not run without the site, its source is read.
  */
-class SecurityScanFindingsTest extends UnitTestCase
+final class SecurityScanFindingsTest extends UnitTestCase
 {
     protected function setUp(): void
     {

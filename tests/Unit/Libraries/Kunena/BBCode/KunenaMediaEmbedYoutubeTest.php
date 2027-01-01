@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * and the address of the player. [video] showed nothing for all but the page of the video, and the automatic player of a pasted
  * address left a Short and a live stream as plain links.
  */
-class KunenaMediaEmbedYoutubeTest extends UnitTestCase
+final class KunenaMediaEmbedYoutubeTest extends UnitTestCase
 {
     private const string ID = 'dQw4w9WgXcQ';
 

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * topics: the button was in the part of the move, so a moderator who could move none of its topics (a category whose channels are
  * not itself) had the list of the actions (delete, approve, restore) and no button to send them. Agora uses this layout.
  */
-class CategoryItemGoButtonTest extends UnitTestCase
+final class CategoryItemGoButtonTest extends UnitTestCase
 {
     public function testTheButtonIsNotInThePartOfTheMove(): void
     {

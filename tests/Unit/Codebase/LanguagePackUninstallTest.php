@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * throws an exception, which Joomla ignores in an uninstall: all the languages stayed on the site. (An uninstall needs a whole site:
  * the code is read.)
  */
-class LanguagePackUninstallTest extends UnitTestCase
+final class LanguagePackUninstallTest extends UnitTestCase
 {
     public function testEveryInstallerGetsTheDatabase(): void
     {

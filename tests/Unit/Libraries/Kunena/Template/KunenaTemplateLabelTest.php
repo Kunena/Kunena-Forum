@@ -22,7 +22,7 @@ use stdClass;
  * say they return one (stdClass) and ended without a return, which PHP stops with "Return value must be of type stdClass, none
  * returned".
  */
-class KunenaTemplateLabelTest extends UnitTestCase
+final class KunenaTemplateLabelTest extends UnitTestCase
 {
     public function testAnUnreadableLabelsFileGivesAnEmptyLabel(): void
     {

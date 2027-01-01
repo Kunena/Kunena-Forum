@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A report which only the inbox takes (the e-mail of the reports is off by default): the moderator reads what the member wrote. The inbox said only that a
  * post was reported, the member read that his report was sent, and his text was nowhere.
  */
-class ReportInboxTextTest extends ControllerTestCase
+final class ReportInboxTextTest extends ControllerTestCase
 {
     protected function controller(): string
     {

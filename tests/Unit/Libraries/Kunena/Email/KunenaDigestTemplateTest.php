@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The digest can be made from its mail template of Joomla: the posts are one tag, their list is made by Kunena.
  */
-class KunenaDigestTemplateTest extends UnitTestCase
+final class KunenaDigestTemplateTest extends UnitTestCase
 {
     public function testThePostsOfATopicAreEscapedInTheHtmlOnly(): void
     {

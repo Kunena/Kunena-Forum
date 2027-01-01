@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The links and buttons whose only content is an icon (the icons are aria-hidden) have an accessible name: an aria-label built
  * from a language key, in Aurelia and in the layouts Agora overrides.
  */
-class IconOnlyControlsTest extends UnitTestCase
+final class IconOnlyControlsTest extends UnitTestCase
 {
     /** The link to the top of a list whose ids come from uniqueId(). */
     private const string TOP_OF_LIST = 'href="#<?php echo $ids[\'top\']; ?>"';

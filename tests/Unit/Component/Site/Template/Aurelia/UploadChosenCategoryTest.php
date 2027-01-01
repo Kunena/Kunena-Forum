@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * opened (the hidden field "kunena_upload", which a change of the category does not change), so the rights of the upload were those
  * of that category, and a file was refused in a category which allows it. (The script needs a browser: its code is read.)
  */
-class UploadChosenCategoryTest extends UnitTestCase
+final class UploadChosenCategoryTest extends UnitTestCase
 {
     public function testTheUploadHasTheChosenCategory(): void
     {

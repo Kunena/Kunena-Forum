@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The names of the controls in the list of the categories: the text of the button "allow anonymous" had the id of the text of the
  * button before it, so the button had no name for a screen reader, and the label of the target of the batch named no field.
  */
-class CategoriesListLabelsTest extends UnitTestCase
+final class CategoriesListLabelsTest extends UnitTestCase
 {
     public function testTheTextOfEachButtonExistsOnce(): void
     {

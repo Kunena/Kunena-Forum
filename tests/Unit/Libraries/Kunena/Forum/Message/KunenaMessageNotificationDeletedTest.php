@@ -26,7 +26,7 @@ use ReflectionProperty;
  * the category let the administrators (or the moderators, with the option to see the deleted posts) read it, and each of them on
  * the list got the whole text of the deleted post (the spam which was deleted before the task ran).
  */
-class KunenaMessageNotificationDeletedTest extends UnitTestCase
+final class KunenaMessageNotificationDeletedTest extends UnitTestCase
 {
     private mixed $access = null;
 

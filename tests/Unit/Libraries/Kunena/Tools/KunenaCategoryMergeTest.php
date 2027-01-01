@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Merge categories" merges a category into another one which is no section and not below it.
  */
-class KunenaCategoryMergeTest extends UnitTestCase
+final class KunenaCategoryMergeTest extends UnitTestCase
 {
     /**
      * @return  array<int, array<string, int>>

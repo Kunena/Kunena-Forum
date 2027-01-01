@@ -31,7 +31,7 @@ use SimpleXMLElement;
  * site, not the folder for temporary files of the Joomla configuration: on a site which has that folder elsewhere (and no folder
  * tmp in the site, as the hardening guides advise), the copy failed and threw, and every update of Kunena stopped in preflight.
  */
-class PackageScriptTemporaryFolderTest extends UnitTestCase
+final class PackageScriptTemporaryFolderTest extends UnitTestCase
 {
     private string $temporary = '';
 

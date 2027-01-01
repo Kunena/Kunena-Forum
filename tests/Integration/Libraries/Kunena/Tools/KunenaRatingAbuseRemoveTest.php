@@ -25,7 +25,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The tool "Rating abuse" removes the ratings of a user: the rating which the lists of topics show is stored with the topic, and
  * it kept the score which the removed ratings had made.
  */
-class KunenaRatingAbuseRemoveTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaRatingAbuseRemoveTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

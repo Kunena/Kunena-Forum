@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The settings of the profile offer and save the four choices of "Display Age Or Birthdate": the choices 2 (birthday) and 3 (hidden)
  * of Kunena 7.1 became 1, the birthdate. (The form and the save need a whole site: their code is read.)
  */
-class UserControllerDisplayAgeTest extends UnitTestCase
+final class UserControllerDisplayAgeTest extends UnitTestCase
 {
     public function testTheFormHasTheFourChoices(): void
     {

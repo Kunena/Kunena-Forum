@@ -40,7 +40,7 @@ use ReflectionProperty;
  * A mail from a mail template of Joomla, made by the class of Joomla: the HTML of a template without a html body is made from the
  * text, and the message of a user is text there.
  */
-class KunenaMailTemplateTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMailTemplateTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

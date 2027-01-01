@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The row of a topic in the lists of a member (favorites, subscriptions, followed topics) names its author and has its tags, as in the other lists.
  */
-class UserTopicRowTest extends UnitTestCase
+final class UserTopicRowTest extends UnitTestCase
 {
     public function testTheRowHasTheAuthorAndTheTags(): void
     {

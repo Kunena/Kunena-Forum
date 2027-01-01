@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The headers of an attachment sent by the forum (issue #7850): a PDF shown in a message is sent as a PDF, inline and without
  * the sandbox which stops the viewer of Chromium; pictures and downloads keep their headers.
  */
-class AttachmentDisplayTest extends UnitTestCase
+final class AttachmentDisplayTest extends UnitTestCase
 {
     private const string SANDBOX = "Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox";
 

@@ -27,7 +27,7 @@ use stdClass;
  * The text in which the search looks for the words, on the real database: without the parts which the searcher may not see. A hit in
  * such a part tells him what is in it.
  */
-class SearchModelSearchedTextTest extends IntegrationTestCase implements DBTestInterface
+final class SearchModelSearchedTextTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

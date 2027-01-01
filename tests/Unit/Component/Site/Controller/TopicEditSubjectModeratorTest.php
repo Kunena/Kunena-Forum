@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * asked for a global moderator (isModerator() without the category), so a moderator of the category could not. (The task needs a
  * whole site: its code is read.)
  */
-class TopicEditSubjectModeratorTest extends UnitTestCase
+final class TopicEditSubjectModeratorTest extends UnitTestCase
 {
     public function testAModeratorOfTheCategoryMayRenameTheTopic(): void
     {

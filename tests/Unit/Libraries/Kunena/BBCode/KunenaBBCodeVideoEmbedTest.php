@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * showed an empty box instead of the video. A provider is embedded in a frame of its player now, any other gives its address as a
  * link.
  */
-class KunenaBBCodeVideoEmbedTest extends UnitTestCase
+final class KunenaBBCodeVideoEmbedTest extends UnitTestCase
 {
     private const string BBCODE = 'src/libraries/kunena/src/BBCode/KunenaBBCode.php';
 

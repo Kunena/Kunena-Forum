@@ -23,7 +23,7 @@ use PHPUnit\Framework\MockObject\Stub;
  * The hold filter of the messages of a topic which waits for approval: its author finds his own unapproved messages too
  * (issue #5381), never those of the others.
  */
-class KunenaMessageFinderOwnUnapprovedTest extends UnitTestCase
+final class KunenaMessageFinderOwnUnapprovedTest extends UnitTestCase
 {
     /**
      * The conditions which the finder adds to the query.

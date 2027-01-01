@@ -19,7 +19,7 @@ use PlgQuickiconKunenaInstallerScript;
 /**
  * The quick icon is switched on when it is installed, not at an update of the forum: an administrator may have switched it off.
  */
-class QuickiconUpdateStaysOffTest extends UnitTestCase
+final class QuickiconUpdateStaysOffTest extends UnitTestCase
 {
     public function testAnUpdateDoesNotSwitchThePluginOn(): void
     {

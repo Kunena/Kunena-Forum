@@ -27,7 +27,7 @@ use ReflectionProperty;
  * The first subscription of a topic or a category, and the first "Mark read", sent twice (a double click): the other request stores the
  * row between the check and the insert of this one.
  */
-class FirstRowTwiceTest extends LibraryTestCase
+final class FirstRowTwiceTest extends LibraryTestCase
 {
     private const int USER = 20;
 

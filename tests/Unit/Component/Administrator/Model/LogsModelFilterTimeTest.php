@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * parse time string". The filter is kept in the session, so the list ended in the error page on every visit until the session
  * ended.
  */
-class LogsModelFilterTimeTest extends UnitTestCase
+final class LogsModelFilterTimeTest extends UnitTestCase
 {
     protected function setUp(): void
     {

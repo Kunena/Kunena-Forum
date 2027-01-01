@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * The topics which the prune of a category (purge, trash) takes: the old topics of the category. The methods had a time and did
  * not use it: only the condition of the caller (Tools > Prune put the date into the extra condition) kept the new topics.
  */
-class KunenaCategoryPruneTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaCategoryPruneTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

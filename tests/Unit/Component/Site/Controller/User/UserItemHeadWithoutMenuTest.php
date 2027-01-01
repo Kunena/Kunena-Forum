@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (a forum which has no menu item of Kunena, a link without an Itemid): they were set only inside "if ($menu_item)", so such a page
  * had the title of the site and no tag of Open Graph for the member. (The page needs a whole site: its code is read.)
  */
-class UserItemHeadWithoutMenuTest extends UnitTestCase
+final class UserItemHeadWithoutMenuTest extends UnitTestCase
 {
     public function testTheHeadDoesNotNeedAMenuItem(): void
     {

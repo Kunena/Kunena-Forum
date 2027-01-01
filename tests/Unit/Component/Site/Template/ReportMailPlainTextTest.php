@@ -29,7 +29,7 @@ use ReflectionProperty;
  * The mail of a report to the moderators had its HTML only. A mail without a plain text is a sign of spam for the mail servers, and a
  * report, which has the text of the reported post, was refused as spam (#9074). The text is sent next to the HTML.
  */
-class ReportMailPlainTextTest extends UnitTestCase
+final class ReportMailPlainTextTest extends UnitTestCase
 {
     private array $saved = [];
 

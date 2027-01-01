@@ -34,7 +34,7 @@ use ReflectionProperty;
  * The nicknames of the users which a page loads come with one query, also of a user who was loaded before (the current user):
  * on the index of the forum the nickname of the current user, the author of a last post, cost a query of its own.
  */
-class KunenaUserHelperLoadUsersNamesTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaUserHelperLoadUsersNamesTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

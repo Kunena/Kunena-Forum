@@ -26,7 +26,7 @@ use Kunena\Tests\Integration\IntegrationTestCase;
  * the topic): they counted as neither before nor after each other, so both had the same place, and the link of one of them opened
  * the page of the other.
  */
-class KunenaMessageHelperLocationSameTimeTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageHelperLocationSameTimeTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

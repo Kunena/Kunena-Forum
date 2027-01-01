@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (UserController::saveSettings()). A moderator who edited another member saw it, changed a setting, and got "saved" for a change
  * which was not kept. (The tabs need a whole site: the code is read.)
  */
-class UserEditSettingsTabTest extends UnitTestCase
+final class UserEditSettingsTabTest extends UnitTestCase
 {
     public function testTheSettingsAreForTheUserAndTheAdministrators(): void
     {

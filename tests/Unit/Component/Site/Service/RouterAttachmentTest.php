@@ -27,7 +27,7 @@ use ReflectionProperty;
  * index.php?option=com_kunena&view=attachment&id=N[&thumb=1][&download=1]&format=raw, without Itemid. The router writes it as
  * attachment/N[/thumb] and reads it back to the same attachment.
  */
-class RouterAttachmentTest extends UnitTestCase
+final class RouterAttachmentTest extends UnitTestCase
 {
     private Router $router;
 

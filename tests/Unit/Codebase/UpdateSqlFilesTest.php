@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The update file of the version in development is named after the newest version block of the upgrade of the installer, so
  * that its name follows the version of the branch (8.0.0-RC2-DEV.sql on Kunena 8.0 RC2, not the name of 7.2 which it had before).
  */
-class UpdateSqlFilesTest extends UnitTestCase
+final class UpdateSqlFilesTest extends UnitTestCase
 {
     private const string UPGRADE = 'src/admin/install/kunena.install.upgrade.xml';
 

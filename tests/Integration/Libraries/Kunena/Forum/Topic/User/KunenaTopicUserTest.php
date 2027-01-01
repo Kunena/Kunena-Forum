@@ -21,7 +21,7 @@ use ReflectionClass;
 /**
  * What a user has in a topic: his number of posts, his last post, whether he started it, his subscription and favorite.
  */
-class KunenaTopicUserTest extends LibraryTestCase
+final class KunenaTopicUserTest extends LibraryTestCase
 {
     private const int USER = 20;
 

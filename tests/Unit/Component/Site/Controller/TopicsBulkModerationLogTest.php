@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * category which the moderator does not moderate) and, for the approval, the ones which did not wait for it. The move of the
  * selected topics was fixed so already. (The tasks need a whole site: their code is read.)
  */
-class TopicsBulkModerationLogTest extends UnitTestCase
+final class TopicsBulkModerationLogTest extends UnitTestCase
 {
     private static function method(string $signature): string
     {

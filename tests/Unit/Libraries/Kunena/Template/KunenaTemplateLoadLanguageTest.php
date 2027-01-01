@@ -24,7 +24,7 @@ use ReflectionProperty;
  * The language file of a template (kunena_tmpl_aurelia) was read from the language folder of the site alone when it was there: the
  * pack of an older Kunena hid every new text of the template. The file of Kunena is read, and the pack over it.
  */
-class KunenaTemplateLoadLanguageTest extends UnitTestCase
+final class KunenaTemplateLoadLanguageTest extends UnitTestCase
 {
     private mixed $application = null;
 

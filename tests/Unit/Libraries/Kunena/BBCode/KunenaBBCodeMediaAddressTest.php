@@ -32,7 +32,7 @@ use ReflectionProperty;
  * The addresses which the members put into the media tags, as they copy them from the browser: the post shows the media or the
  * address, never nothing.
  */
-class KunenaBBCodeMediaAddressTest extends UnitTestCase
+final class KunenaBBCodeMediaAddressTest extends UnitTestCase
 {
     private array $saved = [];
 

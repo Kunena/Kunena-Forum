@@ -22,7 +22,7 @@ use ReflectionClass;
  * The checks gave null to stripos(), which PHP 8.4 reports as deprecated (the server log of the test site had it for the new
  * topic form) and a later PHP refuses.
  */
-class KunenaAttachmentWithoutTypeTest extends UnitTestCase
+final class KunenaAttachmentWithoutTypeTest extends UnitTestCase
 {
     public function testAnAttachmentWithoutATypeIsNoneOfTheKinds(): void
     {

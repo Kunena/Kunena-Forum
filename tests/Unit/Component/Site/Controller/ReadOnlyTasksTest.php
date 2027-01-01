@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * do not look at the mode, so a post, an edit, a draft or a follow sent with a token was saved. The thank you, the reactions, the
  * votes and the karma were refused so already. (The tasks need a whole site: their code is read; readonly-post.cy.js posts a reply.)
  */
-class ReadOnlyTasksTest extends UnitTestCase
+final class ReadOnlyTasksTest extends UnitTestCase
 {
     public static function tasks(): array
     {

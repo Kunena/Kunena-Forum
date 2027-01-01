@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * number was taken, an icon of the system (500-505) or a number larger than the column (a database error). (The task needs a whole
  * site: its code is read.)
  */
-class TopicMoveIconTest extends UnitTestCase
+final class TopicMoveIconTest extends UnitTestCase
 {
     public function testTheIconOfTheMoveIsChecked(): void
     {

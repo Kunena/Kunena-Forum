@@ -20,7 +20,7 @@ use ReflectionProperty;
  * A poll takes no vote in a topic which waits for approval or is closed for inactivity, as its form shows: the form needs the right
  * to reply (it showed only the results there), the vote did not, so a request (a stale page) was counted all the same.
  */
-class KunenaTopicPollVoteClosedTest extends UnitTestCase
+final class KunenaTopicPollVoteClosedTest extends UnitTestCase
 {
     public function testTheVoteFollowsTheStateOfTheTopic(): void
     {

@@ -25,7 +25,7 @@ use SimpleXMLElement;
  *   without an end date stayed NULL) and the upgrade reported its block as a failed action;
  * - the uninstall drops every table which the install makes.
  */
-class UpgradeXmlTest extends UnitTestCase
+final class UpgradeXmlTest extends UnitTestCase
 {
     private const string UPGRADE = 'src/admin/install/kunena.install.upgrade.xml';
 

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * compared, so another member who replied the same ("Thanks!") within the minute lost his reply. For guests, the name is compared
  * too. (The task needs a whole site: its code is read.)
  */
-class TopicDuplicatePostPosterTest extends UnitTestCase
+final class TopicDuplicatePostPosterTest extends UnitTestCase
 {
     public function testTheDuplicateIsOfTheSamePoster(): void
     {

@@ -30,7 +30,7 @@ use ReflectionProperty;
  * A category named "Help" had the path /forum/help, which is the menu item Help of the forum menu: Joomla opened that page, and the
  * number of a topic of the category was read as the number of a category.
  */
-class RouterMenuAliasTest extends UnitTestCase
+final class RouterMenuAliasTest extends UnitTestCase
 {
     use LoadsRoute;
 

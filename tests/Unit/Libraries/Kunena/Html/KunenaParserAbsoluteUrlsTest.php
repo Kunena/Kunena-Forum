@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The root-relative URLs of the text of a feed get the host in front of them: Joomla put the base URL with the folder of
  * the site in front of them, and the folder appeared twice (a protected attachment of a site in a subfolder).
  */
-class KunenaParserAbsoluteUrlsTest extends UnitTestCase
+final class KunenaParserAbsoluteUrlsTest extends UnitTestCase
 {
     public static function texts(): array
     {

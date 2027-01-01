@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * type which the browser named, so a client named the type with the larger limit (an archive as "image/png", or a picture as
  * "application/zip"). When the whole file is there, the limit of the type which is read from the file decides.
  */
-class KunenaUploadSizeLimitTest extends UnitTestCase
+final class KunenaUploadSizeLimitTest extends UnitTestCase
 {
     public static function uploads(): array
     {

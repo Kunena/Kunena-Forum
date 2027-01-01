@@ -18,7 +18,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
 /**
  * The tool "Topic icons" with an icon set whose topicicons.xml has a mistake: all icons were unknown, and "Give them the default icon" reset every topic.
  */
-class KunenaTopicIconsBrokenSetTest extends LibraryTestCase
+final class KunenaTopicIconsBrokenSetTest extends LibraryTestCase
 {
     private string $folder = '';
 

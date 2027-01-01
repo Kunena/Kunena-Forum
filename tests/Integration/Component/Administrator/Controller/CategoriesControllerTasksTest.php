@@ -22,7 +22,7 @@ use Kunena\Tests\Integration\Component\TaskEnded;
  *
  * The user of the tests administers one category (CATEGORY), or the whole forum with the right to manage Kunena ($rights).
  */
-class CategoriesControllerTasksTest extends ControllerTestCase
+final class CategoriesControllerTasksTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

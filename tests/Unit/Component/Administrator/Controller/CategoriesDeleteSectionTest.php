@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (the list of a section shows none, a new topic is refused there), so their topics could not be reached any more. The categories are
  * moved or deleted first. (The task needs a whole site: its code is read.)
  */
-class CategoriesDeleteSectionTest extends UnitTestCase
+final class CategoriesDeleteSectionTest extends UnitTestCase
 {
     public function testASectionWithCategoriesIsRefused(): void
     {

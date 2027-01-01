@@ -22,7 +22,7 @@ use ReflectionProperty;
  * The attributes of the link of an image for each choice of "Enable Lightbox for Images": the lightbox of Kunena, the lightbox of the
  * site (Fancybox) or none.
  */
-class KunenaLightboxTest extends UnitTestCase
+final class KunenaLightboxTest extends UnitTestCase
 {
     private mixed $savedConfig;
 

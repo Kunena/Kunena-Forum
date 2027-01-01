@@ -28,7 +28,7 @@ use Throwable;
 /**
  * The tags of a post in the e-mails to the subscribers (the context "subscription"): a mail program runs no script and shows no frame.
  */
-class KunenaBBCodeMailTest extends UnitTestCase
+final class KunenaBBCodeMailTest extends UnitTestCase
 {
     protected function setUp(): void
     {

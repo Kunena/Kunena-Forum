@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * An anonymous post in a category where the users see only their own topics: it had no author, so its starter could never open his topic again.
  */
-class AnonymousInHelpdeskTest extends ControllerTestCase
+final class AnonymousInHelpdeskTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

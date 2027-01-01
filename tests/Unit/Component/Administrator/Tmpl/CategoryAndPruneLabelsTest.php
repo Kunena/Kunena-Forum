@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The form of a category and the tool "Prune": the text beside a list is its label. It was plain text, so a screen reader said only the
  * chosen value ("Yes") of the lists, and not what they set.
  */
-class CategoryAndPruneLabelsTest extends UnitTestCase
+final class CategoryAndPruneLabelsTest extends UnitTestCase
 {
     public function testTheTextsOfTheCategoryFormAreLabels(): void
     {

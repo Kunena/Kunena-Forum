@@ -21,7 +21,7 @@ use ReflectionProperty;
  * The receivers of the notifications of a category whose access type belongs to a plugin which is disabled: none of its subscribers may
  * read it, only its moderators and administrators. It gave two warnings with every new post (in the page, where PHP shows them).
  */
-class KunenaAccessDisabledPluginTest extends LibraryTestCase
+final class KunenaAccessDisabledPluginTest extends LibraryTestCase
 {
     protected array $settings = ['useSystemEmails' => 0];
 

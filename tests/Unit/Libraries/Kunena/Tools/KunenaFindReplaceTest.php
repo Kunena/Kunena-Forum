@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The tool "Find and replace" replaces plain text (never a pattern), with or without the case, and refuses a search too
  * short or a replacement which changes nothing.
  */
-class KunenaFindReplaceTest extends UnitTestCase
+final class KunenaFindReplaceTest extends UnitTestCase
 {
     public function testReplaceWithTheCase(): void
     {

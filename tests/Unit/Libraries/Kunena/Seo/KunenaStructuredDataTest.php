@@ -37,7 +37,7 @@ use ReflectionProperty;
  * is the first poster, the interaction type is a type of schema.org, the addresses are absolute, the values are plain text and
  * the hidden text is left out), its replies as comments, and the ProfilePage of a user.
  */
-class KunenaStructuredDataTest extends UnitTestCase
+final class KunenaStructuredDataTest extends UnitTestCase
 {
     private const string HOST = 'https://forum.test';
 

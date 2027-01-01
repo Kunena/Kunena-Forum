@@ -20,7 +20,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
  * The export and the import of the categories keep their translations: the category came with its original name only, and the tool told
  * that all was imported.
  */
-class KunenaCategoryTransferTranslationsTest extends ControllerTestCase
+final class KunenaCategoryTransferTranslationsTest extends ControllerTestCase
 {
     protected function controller(): string
     {

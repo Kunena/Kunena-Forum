@@ -22,7 +22,7 @@ use ReflectionProperty;
 /**
  * Subscribing to a category also subscribes to the subcategories which the user may subscribe to.
  */
-class KunenaCategorySubscribableChildrenTest extends UnitTestCase
+final class KunenaCategorySubscribableChildrenTest extends UnitTestCase
 {
     private array $saved = [];
 

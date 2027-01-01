@@ -31,7 +31,7 @@ use PHPUnit\Framework\MockObject\Stub;
  * of its setting was saved ("thankYouMax": "abc", and every page of a topic was an error), and the import was not in the history of
  * the settings, which records each change of them.
  */
-class KunenaCategoryTransferConfigTest extends LibraryTestCase
+final class KunenaCategoryTransferConfigTest extends LibraryTestCase
 {
     protected array $settings = ['boardTitle' => 'Old', 'thankYouMax' => '10', 'messagesPerPage' => '6'];
 

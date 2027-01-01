@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The icons which are on a page more than once are defined once (a symbol) and each copy refers to it: the index of a forum with
  * 500 categories had the same folder icon 502 times.
  */
-class KunenaSvgIconsSpriteTest extends UnitTestCase
+final class KunenaSvgIconsSpriteTest extends UnitTestCase
 {
     private const string FOLDER = '<svg xmlns="http://www.w3.org/2000/svg" class="bi bi-folder" width="1em" height="1em" viewBox="0 0 20 20" fill="currentColor"><path d="M1 2h3"/></svg>';
 

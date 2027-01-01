@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Moderation queue" reads the reports from the moderation log.
  */
-class KunenaModerationQueueTest extends UnitTestCase
+final class KunenaModerationQueueTest extends UnitTestCase
 {
     public function testAReportIsReadFromItsLogEntry(): void
     {

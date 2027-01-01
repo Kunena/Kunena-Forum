@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * An animated picture which is larger than the limits was made smaller by the upload, and was a still one then. A GIF of a member lost its
  * animation without a word.
  */
-class KunenaImageAnimatedTest extends UnitTestCase
+final class KunenaImageAnimatedTest extends UnitTestCase
 {
     private function animated(string $data): bool
     {

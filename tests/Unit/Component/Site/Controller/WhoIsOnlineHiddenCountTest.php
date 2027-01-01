@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (or chose "Invisible") is left out of the list for all but the moderators, but he was counted: "3 members" with 2 names told a
  * guest when the hidden member came and went. (The widget and the view need a whole site: their code is read.)
  */
-class WhoIsOnlineHiddenCountTest extends UnitTestCase
+final class WhoIsOnlineHiddenCountTest extends UnitTestCase
 {
     public function testTheNumberOfMembersIsTheNumberOfTheShownMembers(): void
     {

@@ -19,7 +19,7 @@ use RuntimeException;
 /**
  * The stars of a locked topic are refused with the reason: it was "Forbidden".
  */
-class TopicControllerRateLockedTest extends ControllerTestCase
+final class TopicControllerRateLockedTest extends ControllerTestCase
 {
     private const int MEMBER = 20;
 

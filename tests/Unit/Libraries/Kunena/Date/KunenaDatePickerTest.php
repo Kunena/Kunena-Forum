@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The dates of the date fields of the forum (search at a date, birthdate): written in the format of the date picker and read
  * back from it. With the format given, no option of the forum is read.
  */
-class KunenaDatePickerTest extends UnitTestCase
+final class KunenaDatePickerTest extends UnitTestCase
 {
     public static function written(): array
     {

@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * layout=list): a topic under the index was a 404, and a category had no topics.
  */
 #[CoversClass(KunenaRoute::class)]
-class KunenaRouteInheritedVariablesTest extends UnitTestCase
+final class KunenaRouteInheritedVariablesTest extends UnitTestCase
 {
     private const array INDEX = ['option' => 'com_kunena', 'view' => 'category', 'layout' => 'list'];
 

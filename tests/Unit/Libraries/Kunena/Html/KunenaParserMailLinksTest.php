@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * of the mentions were root-relative ("/forum/..."), broken images and dead links in a mail program. The parser needs a whole site:
  * its code is read; the conversion itself is tested in KunenaParserAbsoluteUrlsTest.
  */
-class KunenaParserMailLinksTest extends UnitTestCase
+final class KunenaParserMailLinksTest extends UnitTestCase
 {
     public function testTheMessageOfAMailHasAbsoluteAddresses(): void
     {

@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\LibraryTestCase;
  * The quote in a new reply has an empty line below it, as the quotes of Multi-quote have: it was the whole text, and on a phone the cursor
  * could not leave it. A reply without a quote starts empty.
  */
-class KunenaMessageQuoteLineTest extends LibraryTestCase
+final class KunenaMessageQuoteLineTest extends LibraryTestCase
 {
     protected array $settings = ['ipTracking' => 0, 'allowChangeSubject' => 0, 'showImgForGuest' => 1, 'showFileForGuest' => 1];
 

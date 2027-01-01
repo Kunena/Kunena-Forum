@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the topic keeps the files of its posts. The topic was counted as deleted (the message, the log, the activity integration), and the
  * files of its posts were deleted with those of the others. (The task needs a whole site: its code is read.)
  */
-class TopicsPermdelFailedDeleteTest extends UnitTestCase
+final class TopicsPermdelFailedDeleteTest extends UnitTestCase
 {
     public function testAFailedDeleteIsNotDone(): void
     {

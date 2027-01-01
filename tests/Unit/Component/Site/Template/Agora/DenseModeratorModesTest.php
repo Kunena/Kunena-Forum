@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the search does (the lists check each category): isModerator() without a category is a global moderator, so a moderator of a
  * category had no link to the lists which he may use.
  */
-class DenseModeratorModesTest extends UnitTestCase
+final class DenseModeratorModesTest extends UnitTestCase
 {
     public function testTheModeratorOfACategoryHasTheModes(): void
     {

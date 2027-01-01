@@ -29,7 +29,7 @@ use ReflectionProperty;
  * published: the time of the chosen replies was set to now first, so their own time was lost, the tool said "0 published", and the
  * task published them as soon as the read-only mode ended, not at their time.
  */
-class KunenaDraftsScheduleReadOnlyTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaDraftsScheduleReadOnlyTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

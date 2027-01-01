@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * without it a save deleted them, and the forum kept the old settings while the page said "saved". (The save needs a whole site:
  * its code is read.)
  */
-class ConfigSaveWithoutSystemPluginTest extends UnitTestCase
+final class ConfigSaveWithoutSystemPluginTest extends UnitTestCase
 {
     private static function store(): string
     {

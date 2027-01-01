@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * The vote for the option which the user has chosen already: it took one of his votes, and the waiting time started again.
  */
-class TopicControllerSameVoteTest extends ControllerTestCase
+final class TopicControllerSameVoteTest extends ControllerTestCase
 {
     private const int AUTHOR = 10;
 

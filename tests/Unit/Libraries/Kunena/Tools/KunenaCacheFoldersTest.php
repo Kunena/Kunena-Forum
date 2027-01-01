@@ -21,7 +21,7 @@ use RecursiveIteratorIterator;
 /**
  * The tool "Empty the caches" measures and empties the cache folders: everything but the files which protect the folder.
  */
-class KunenaCacheFoldersTest extends UnitTestCase
+final class KunenaCacheFoldersTest extends UnitTestCase
 {
     private string $dir = '';
 

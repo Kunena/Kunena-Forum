@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * sent" (in a box of success) and the report was not logged when none of them wanted the e-mail, or when no e-mail could be sent.
  * (The task needs a whole site: its code is read.)
  */
-class TopicReportInboxTest extends UnitTestCase
+final class TopicReportInboxTest extends UnitTestCase
 {
     private static function report(): string
     {

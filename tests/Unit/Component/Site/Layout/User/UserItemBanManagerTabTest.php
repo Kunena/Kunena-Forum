@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * its page size was the one of that tab (30 after the attachments, 10 after the unapproved posts). (The tabs need a whole site:
  * their code is read.)
  */
-class UserItemBanManagerTabTest extends UnitTestCase
+final class UserItemBanManagerTabTest extends UnitTestCase
 {
     public function testTheTabHasItsOwnParameters(): void
     {

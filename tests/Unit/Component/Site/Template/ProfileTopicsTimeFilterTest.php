@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The topics in the tabs of a profile have no choice of the time (the tabs show all of them): a tab without topics had it, and it did
  * nothing. The input of the list is the one of the page only when the list has topics.
  */
-class ProfileTopicsTimeFilterTest extends UnitTestCase
+final class ProfileTopicsTimeFilterTest extends UnitTestCase
 {
     public function testTheViewIsTheOneOfThePage(): void
     {

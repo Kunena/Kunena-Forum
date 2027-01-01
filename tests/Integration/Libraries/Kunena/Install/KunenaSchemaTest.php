@@ -27,7 +27,7 @@ use RecursiveIteratorIterator;
  * The tables of the installer of Kunena (src/admin/sql/install/mysql/create_tables.utf8.sql) made in a real database: the tables and the
  * columns are what the file says, and the code only asks for tables which it has.
  */
-class KunenaSchemaTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaSchemaTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

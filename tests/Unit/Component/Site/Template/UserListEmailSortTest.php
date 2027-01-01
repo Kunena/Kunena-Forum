@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the address of each member who hides it, and the order gave it away). Both templates showed the sort to every member, whose click
  * ordered the list by the id.
  */
-class UserListEmailSortTest extends UnitTestCase
+final class UserListEmailSortTest extends UnitTestCase
 {
     public function testTheEmailSortIsForTheModerators(): void
     {

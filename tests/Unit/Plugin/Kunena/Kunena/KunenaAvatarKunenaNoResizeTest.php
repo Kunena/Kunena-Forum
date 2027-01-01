@@ -38,7 +38,7 @@ use ReflectionProperty;
  * the smaller picture, which does not exist.
  */
 #[RequiresPhpExtension('gd')]
-class KunenaAvatarKunenaNoResizeTest extends UnitTestCase
+final class KunenaAvatarKunenaNoResizeTest extends UnitTestCase
 {
     private string $media = '';
 

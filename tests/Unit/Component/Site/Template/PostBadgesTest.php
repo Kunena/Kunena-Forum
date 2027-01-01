@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The badges of a member are with his posts in every place of the profile: next to, above and below the message, and in the layout Chat.
  */
-class PostBadgesTest extends UnitTestCase
+final class PostBadgesTest extends UnitTestCase
 {
     public function testEveryProfileOfAPostHasTheBadges(): void
     {

@@ -25,7 +25,7 @@ use ReflectionProperty;
  * A search for a word with a backslash (Joomla\CMS, C:\xampp) finds the posts with that text: the backslash is the escape character of LIKE,
  * and the word was searched without it.
  */
-class SearchModelBackslashTest extends LibraryTestCase
+final class SearchModelBackslashTest extends LibraryTestCase
 {
     protected array $settings = ['pubProfile' => 1, 'showImgForGuest' => 1, 'showFileForGuest' => 1];
 

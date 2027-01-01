@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 /**
  * The breadcrumb showed "Forum > Index" on the index page, and both crumbs opened the same page (issue #2579).
  */
-class WidgetBreadcrumbTest extends UnitTestCase
+final class WidgetBreadcrumbTest extends UnitTestCase
 {
     protected function setUp(): void
     {

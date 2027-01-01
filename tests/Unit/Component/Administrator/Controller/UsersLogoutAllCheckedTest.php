@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The Logout button of the users list takes the checked users: only the first one was logged out (array_shift()), the others kept
  * their sessions, and the message said that it was done. (The task needs a whole site: its code is read.)
  */
-class UsersLogoutAllCheckedTest extends UnitTestCase
+final class UsersLogoutAllCheckedTest extends UnitTestCase
 {
     public function testEveryCheckedUserIsLoggedOut(): void
     {

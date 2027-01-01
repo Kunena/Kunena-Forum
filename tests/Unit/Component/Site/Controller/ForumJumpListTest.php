@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The page has only "Forum top" and the chosen category: the other options are loaded by forumjump.js (the whole forum was in
  * every page). (The pages need a whole site: their code is read.)
  */
-class ForumJumpListTest extends UnitTestCase
+final class ForumJumpListTest extends UnitTestCase
 {
     private const string HELPER = 'src/site/src/Service/Html/Kunenaforum.php';
 

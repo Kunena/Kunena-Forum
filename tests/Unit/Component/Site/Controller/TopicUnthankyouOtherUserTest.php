@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * ignored the user and took back the thank you of the moderator himself ("you did not thank this message" when he had not), and
  * the thank you of the user stayed. (The task needs a whole site: its code is read.)
  */
-class TopicUnthankyouOtherUserTest extends UnitTestCase
+final class TopicUnthankyouOtherUserTest extends UnitTestCase
 {
     public function testTheThankYouOfTheNamedUserIsTakenBackByAModerator(): void
     {

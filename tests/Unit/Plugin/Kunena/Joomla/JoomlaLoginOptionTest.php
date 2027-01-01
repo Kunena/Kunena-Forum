@@ -23,7 +23,7 @@ use ReflectionProperty;
  * The option "Enable Joomla Login" of the plugin Kunena - Joomla: with No, the forum uses another login (Community Builder, ...).
  * The plugin gave its login in any case, and the forum takes the first login it gets.
  */
-class JoomlaLoginOptionTest extends UnitTestCase
+final class JoomlaLoginOptionTest extends UnitTestCase
 {
     protected function setUp(): void
     {

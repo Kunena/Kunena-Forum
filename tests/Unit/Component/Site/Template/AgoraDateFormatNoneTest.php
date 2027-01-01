@@ -24,7 +24,7 @@ use RecursiveIteratorIterator;
  * last-post column), and the topic of Columns showed "Topic started" alone and "Topic started on  by X". (Layouts: their code is
  * read.)
  */
-class AgoraDateFormatNoneTest extends UnitTestCase
+final class AgoraDateFormatNoneTest extends UnitTestCase
 {
     public function testTheDenseRowLinksTheLastPostWithAText(): void
     {

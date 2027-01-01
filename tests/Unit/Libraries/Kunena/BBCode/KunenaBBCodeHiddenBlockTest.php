@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The text between [hide], [hidetext], [confidential] or [private] and its end tag is hidden, whatever is around or in the block: a
  * bracket before it ([[hide]...), an item of a list, a cell of a table or a box which ends in it showed the text to everyone.
  */
-class KunenaBBCodeHiddenBlockTest extends UnitTestCase
+final class KunenaBBCodeHiddenBlockTest extends UnitTestCase
 {
     protected function setUp(): void
     {

@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\TestWith;
 /**
  * A rank, an emoticon or a category whose save was refused: the form went to the list, and everything had to be typed again.
  */
-class RefusedFormKeepsValuesTest extends ControllerTestCase
+final class RefusedFormKeepsValuesTest extends ControllerTestCase
 {
     protected array $rights = ['core.manage:com_kunena'];
 

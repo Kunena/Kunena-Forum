@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * as the button: only the button followed the option, so the address of the form or a request reported the own post (mails and
  * notifications to the moderators, the log). (The task and the form need a whole site: their code is read.)
  */
-class TopicReportOwnPostTest extends UnitTestCase
+final class TopicReportOwnPostTest extends UnitTestCase
 {
     public static function places(): array
     {

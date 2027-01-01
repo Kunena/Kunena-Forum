@@ -30,7 +30,7 @@ use ReflectionProperty;
  * every save of the settings, on the page of Kunena and on the options page of Joomla. A value above the maximum is the maximum, one
  * below the minimum the minimum, a text in a number field is removed (the default of the field); the other settings stay.
  */
-class SettingsInRangeTest extends IntegrationTestCase implements DBTestInterface
+final class SettingsInRangeTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

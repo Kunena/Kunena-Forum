@@ -29,7 +29,7 @@ use RuntimeException;
  * (it comes back with the topic). The recount made the deleted topic "waiting for approval" again, with that reply as its first post
  * (its author could open the topic again).
  */
-class KunenaTopicHelperRecountDeletedTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicHelperRecountDeletedTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

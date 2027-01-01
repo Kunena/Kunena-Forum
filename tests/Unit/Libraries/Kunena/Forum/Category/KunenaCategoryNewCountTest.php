@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the lists count them for their categories at once, a category which no list counted counts its own the first time (it gave
  * nothing), and a count of no topic is 0 for every category of the list (else each one counted its own again).
  */
-class KunenaCategoryNewCountTest extends UnitTestCase
+final class KunenaCategoryNewCountTest extends UnitTestCase
 {
     public function testACountWhichWasGivenIsKept(): void
     {

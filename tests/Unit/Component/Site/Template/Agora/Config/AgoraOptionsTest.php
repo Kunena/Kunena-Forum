@@ -23,7 +23,7 @@ use SimpleXMLElement;
  * The template Agora is built on Aurelia: it has every option of Aurelia (with the same start values), its own options are read by
  * its code, and each layout of Agora replaces a layout of Aurelia (the others are taken from Aurelia).
  */
-class AgoraOptionsTest extends UnitTestCase
+final class AgoraOptionsTest extends UnitTestCase
 {
     private const string AGORA = 'src/site/template/agora';
 

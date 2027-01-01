@@ -25,7 +25,7 @@ use ReflectionClass;
  * parent, is parsed in a short time. Each of them read the rest of the text (or all of it before) again: more than a minute for one
  * post, at every view and every read of the REST API.
  */
-class NbbcManyTagsTest extends UnitTestCase
+final class NbbcManyTagsTest extends UnitTestCase
 {
     private static function parser(): BBCode
     {

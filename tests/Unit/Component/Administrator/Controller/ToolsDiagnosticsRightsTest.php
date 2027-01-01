@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * for the checks of the list: they needed the token only, and ran any method fix_<name> or delete_<name> of the class (an old one of
  * no check too). Their errors are texts of the language files. (The task needs a whole site: its code is read.)
  */
-class ToolsDiagnosticsRightsTest extends UnitTestCase
+final class ToolsDiagnosticsRightsTest extends UnitTestCase
 {
     public function testTheTaskNeedsTheRightAndACheckOfTheList(): void
     {

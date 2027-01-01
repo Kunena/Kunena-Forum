@@ -21,7 +21,7 @@ use Kunena\Tests\Integration\Component\ControllerTestCase;
 /**
  * A double click on "Ban": both requests read that the user is not banned, and both stored a ban. "Unban" ended one of them.
  */
-class UserControllerBanTwiceTest extends ControllerTestCase
+final class UserControllerBanTwiceTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

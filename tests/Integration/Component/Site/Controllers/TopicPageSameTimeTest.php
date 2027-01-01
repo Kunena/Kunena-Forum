@@ -21,7 +21,7 @@ use ReflectionMethod;
  * The page of a topic has the posts of the same second (of an import) in the order in which their places are counted (KunenaMessageHelper::getLocation()):
  * without the id they came in any order of the database, so for "newest first" in the order of their ids, and a link to one could open another page.
  */
-class TopicPageSameTimeTest extends ControllerTestCase
+final class TopicPageSameTimeTest extends ControllerTestCase
 {
     protected function controller(): string
     {

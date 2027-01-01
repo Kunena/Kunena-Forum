@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The e-mail field of a guest takes a whole address (254 characters, the column keeps 255): the forms stopped at 45 characters, the
  * quick reply at the bottom at 35, so a guest with a longer address could not post where the e-mail is required.
  */
-class GuestEmailLengthTest extends UnitTestCase
+final class GuestEmailLengthTest extends UnitTestCase
 {
     public static function forms(): array
     {

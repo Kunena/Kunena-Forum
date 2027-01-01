@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The notices of the checks before an installation were English texts in the code ("You cannot not upgrade Kunena..."). They are in a
  * language file of the package, which Joomla loads from the unpacked package before it runs the checks.
  */
-class PackageScriptTextsTest extends UnitTestCase
+final class PackageScriptTextsTest extends UnitTestCase
 {
     public function testEveryTextOfTheChecksIsInTheLanguageFileOfThePackage(): void
     {

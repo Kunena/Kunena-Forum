@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * When the forum is for registered users only, a visitor may run the login task of the user controller (the login form of
  * the 403 page posts it, issue #9675) and no other task.
  */
-class KunenaControllerTest extends UnitTestCase
+final class KunenaControllerTest extends UnitTestCase
 {
     protected function setUp(): void
     {

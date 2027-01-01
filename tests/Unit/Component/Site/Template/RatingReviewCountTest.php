@@ -24,7 +24,7 @@ use RecursiveIteratorIterator;
  * not defined). Then every row gave it, and asked the database for it, one query for each topic, also when the ratings are off and
  * the widget shows nothing. The widget asks for it when it shows the stars. (The layouts need a whole site: their code is read.)
  */
-class RatingReviewCountTest extends UnitTestCase
+final class RatingReviewCountTest extends UnitTestCase
 {
     /**
      * @return  array<string, string>  The source of every layout of the templates, by its path.

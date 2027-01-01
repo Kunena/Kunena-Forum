@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * try, which was empty, so the moderator got an error page; and the user was logged out although the ban was not saved. (The
  * task needs a whole site: its code is read.)
  */
-class UserBanSaveRefusedTest extends UnitTestCase
+final class UserBanSaveRefusedTest extends UnitTestCase
 {
     public function testARefusedBanIsAMessageAndLogsNobodyOut(): void
     {

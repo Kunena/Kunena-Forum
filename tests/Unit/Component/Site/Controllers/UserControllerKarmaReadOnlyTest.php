@@ -26,7 +26,7 @@ use ReflectionProperty;
  * In read only mode karma is not given: the buttons are hidden, but karmaup and karmadown still changed the karma with a token
  * (like a thank you in the topic controller).
  */
-class UserControllerKarmaReadOnlyTest extends UnitTestCase
+final class UserControllerKarmaReadOnlyTest extends UnitTestCase
 {
     private mixed $savedLanguage = null;
 

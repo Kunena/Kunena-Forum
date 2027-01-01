@@ -32,7 +32,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A merge, a move or a split which fails or is stopped at any of its queries has changed nothing: the poll with its votes, the ratings and the
  * subscriptions stayed at the emptied topic, and Diagnostics deleted the poll later.
  */
-class TopicMoveAllOrNothingTest extends ControllerTestCase
+final class TopicMoveAllOrNothingTest extends ControllerTestCase
 {
     private const int MODERATOR = 10;
 

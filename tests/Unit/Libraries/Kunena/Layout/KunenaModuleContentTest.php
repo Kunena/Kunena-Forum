@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The positions of the modules get the targets of the Joomla content plugins: by name or by the start of the name, several for one
  * position, the one given last asked first.
  */
-class KunenaModuleContentTest extends UnitTestCase
+final class KunenaModuleContentTest extends UnitTestCase
 {
     protected function tearDown(): void
     {

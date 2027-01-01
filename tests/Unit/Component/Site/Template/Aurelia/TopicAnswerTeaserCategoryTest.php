@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * followed the category of the address, which may show the topic as a channel and not hide them, so a guest read the answer there.
  * (The layout needs a whole site: its code is read.)
  */
-class TopicAnswerTeaserCategoryTest extends UnitTestCase
+final class TopicAnswerTeaserCategoryTest extends UnitTestCase
 {
     public function testTheCategoryOfTheTopicDecides(): void
     {

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * escaped text, so a search of "amp" or "quot" was marked inside an entity ("&<mark>amp</mark>;" showed "&amp;"). The text is cut
  * at the needle first, and each part escaped.
  */
-class ToolsFindReplaceMarkTest extends UnitTestCase
+final class ToolsFindReplaceMarkTest extends UnitTestCase
 {
     public function testTheTextIsCutBeforeItIsEscaped(): void
     {

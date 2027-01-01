@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * refuses with false, or with its own reason (a KunenaExceptionAuthorise), which the category gives to the user. A plugin which
  * allows the action wins.
  */
-class KunenaAccessAuthoriseActionsTest extends UnitTestCase
+final class KunenaAccessAuthoriseActionsTest extends UnitTestCase
 {
     protected function setUp(): void
     {

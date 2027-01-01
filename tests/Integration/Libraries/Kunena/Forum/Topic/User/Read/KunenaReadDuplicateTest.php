@@ -30,7 +30,7 @@ use ReflectionProperty;
  * A read mark which was not there when the page loaded it, and which another request of the user made since (two tabs, a double
  * click on the link of the first unread post): the insert was a duplicate of the key, and the page an error page.
  */
-class KunenaReadDuplicateTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaReadDuplicateTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

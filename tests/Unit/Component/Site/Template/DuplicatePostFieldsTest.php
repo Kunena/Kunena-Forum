@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * A post which was sent twice is ignored the second time: its text is posted already, and is not for the next form of a reply.
  */
-class DuplicatePostFieldsTest extends UnitTestCase
+final class DuplicatePostFieldsTest extends UnitTestCase
 {
     public function testTheFieldsOfAnIgnoredDuplicateAreForgotten(): void
     {

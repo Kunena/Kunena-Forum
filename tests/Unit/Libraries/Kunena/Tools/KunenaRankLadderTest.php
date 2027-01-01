@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Rank ladder check" finds the problems of the ranks.
  */
-class KunenaRankLadderTest extends UnitTestCase
+final class KunenaRankLadderTest extends UnitTestCase
 {
     private static function rank(int $id, int $min, int $special = 0, string $image = 'rank.png'): array
     {

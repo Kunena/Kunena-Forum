@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The numbers of the statistics in Aurelia were in the bars, which cut them off: a short bar showed a part of its number or nothing.
  */
-class StatisticsNumbersTest extends UnitTestCase
+final class StatisticsNumbersTest extends UnitTestCase
 {
     public function testTheNumberIsBesideTheBar(): void
     {

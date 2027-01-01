@@ -52,7 +52,7 @@ use ReflectionProperty;
  * Approving a message counts it once (issue #9619): the first post of an unapproved topic, which publishes the topic, and a reply in
  * a published topic add one post to the topic, the category, the user topic of the author and the author.
  */
-class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaMessageApproveCountTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * An action on a list of topics which changes nothing, as another moderator (or the user himself in another tab) was first, says so: the page came
  * back without a word, or with "NOT removed from your favorites" as a success.
  */
-class TopicsControllerNothingChangedTest extends ControllerTestCase
+final class TopicsControllerNothingChangedTest extends ControllerTestCase
 {
     protected array $settings = ['logModeration' => 0, 'allowFavorites' => 1];
 

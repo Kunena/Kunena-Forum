@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * (KunenaTopicAnswer::toggle()): the topic was marked as not solved and still showed the box "Accepted answer". (The task needs a
  * whole site: its code is read.)
  */
-class TopicNotSolvedAnswerTest extends UnitTestCase
+final class TopicNotSolvedAnswerTest extends UnitTestCase
 {
     public function testATopicMarkedAsNotSolvedHasNoAnswer(): void
     {

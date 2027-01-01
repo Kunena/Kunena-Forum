@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Joomla installs only the files which the manifest names, without an error for the others: the texts of the template Agora were in
  * the package and never on a site.
  */
-class LanguagePackageTest extends UnitTestCase
+final class LanguagePackageTest extends UnitTestCase
 {
     private const string MANIFESTS = 'src/admin/language/all/manifests/com_kunena_';
 

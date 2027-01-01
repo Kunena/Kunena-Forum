@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * - removeattachments: the file of a message was removed with the rule of the attachment alone (its uploader), so the author took
  *   the files out of a post which he may edit no more (after the edit time, in a locked topic, in read only mode).
  */
-class TopicControllerReportAndFilesTest extends UnitTestCase
+final class TopicControllerReportAndFilesTest extends UnitTestCase
 {
     private function task(string $name): string
     {

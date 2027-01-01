@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\Support\Files;
  * The tool "E-mail templates": a save which is refused (a subject of only spaces) keeps the texts for the form. It had the stored texts again, and everything
  * which was typed was gone.
  */
-class ToolsControllerMailTemplateRefusedTest extends ControllerTestCase
+final class ToolsControllerMailTemplateRefusedTest extends ControllerTestCase
 {
     protected array $superUsers = [10];
 

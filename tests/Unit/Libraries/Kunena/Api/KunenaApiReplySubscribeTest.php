@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A reply through the API subscribes its author only where he may subscribe, as on the site: "subscribe": true subscribed also with
  * the subscriptions turned off (and the mails went). (The reply needs a whole site: its code is read.)
  */
-class KunenaApiReplySubscribeTest extends UnitTestCase
+final class KunenaApiReplySubscribeTest extends UnitTestCase
 {
     public function testTheRightToSubscribeIsChecked(): void
     {

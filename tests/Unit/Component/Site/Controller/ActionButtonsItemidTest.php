@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The action buttons of a topic and of a message carry the menu item KunenaRoute chooses for the topic, not the first Kunena
  * menu item of the site (issue #9529: under a view=user item, the edit link read the message id as a user id).
  */
-class ActionButtonsItemidTest extends UnitTestCase
+final class ActionButtonsItemidTest extends UnitTestCase
 {
     public static function files(): array
     {

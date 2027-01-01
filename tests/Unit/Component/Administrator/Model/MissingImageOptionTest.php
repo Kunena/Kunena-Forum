@@ -26,7 +26,7 @@ use ReflectionProperty;
  * The form of an emoticon or a rank whose image file is gone keeps that image in its list: the browser showed the first image of the list
  * as the chosen one, and a save of the title stored it.
  */
-class MissingImageOptionTest extends UnitTestCase
+final class MissingImageOptionTest extends UnitTestCase
 {
     private array $saved = [];
 

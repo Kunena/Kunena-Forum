@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The pagination is one list: the page numbers carry no responsive display class, so a blocker which hides `.d-sm-block` can't
  * hide them. Only Start, Prev, Next, End and the "..." gaps are hidden on a small screen.
  */
-class WidgetPaginationListTest extends UnitTestCase
+final class WidgetPaginationListTest extends UnitTestCase
 {
     private const string LAYOUT = 'src/site/template/aurelia/layouts/widget/pagination/list/default.php';
 

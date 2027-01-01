@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the protection of the attachments (the default) the forum showed the name on the disk: 32 hexadecimal characters without an
  * extension, so the download had no extension either.
  */
-class KunenaAttachmentShownNameTest extends UnitTestCase
+final class KunenaAttachmentShownNameTest extends UnitTestCase
 {
     private const string RANDOM = '3f9c0a1b2c3d4e5f60718293a4b5c6e1';
 

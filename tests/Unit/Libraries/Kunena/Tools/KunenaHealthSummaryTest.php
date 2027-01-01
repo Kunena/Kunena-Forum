@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Forum health summary" puts the checks of the other tools in order, the worst first.
  */
-class KunenaHealthSummaryTest extends UnitTestCase
+final class KunenaHealthSummaryTest extends UnitTestCase
 {
     public function testTheLevelOfTheChecksOfAnAudit(): void
     {

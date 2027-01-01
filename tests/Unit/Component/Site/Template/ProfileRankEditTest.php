@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The change of the rank in a profile opens with a pencil button: the list, always open in the narrow column of Aurelia, was cut
  * off and looked like an error message (#10560). (The layouts need a whole site: their code is read.)
  */
-class ProfileRankEditTest extends UnitTestCase
+final class ProfileRankEditTest extends UnitTestCase
 {
     public static function layouts(): array
     {

@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * folder of the fallback layouts "system"), and every page of the forum fell back to the template of a new install with the
  * notice of an incompatible template. (The task needs a whole site: its code is read.)
  */
-class TemplatePublishInstalledTest extends UnitTestCase
+final class TemplatePublishInstalledTest extends UnitTestCase
 {
     public function testTheTemplateIsInstalledBeforeItIsTheDefault(): void
     {

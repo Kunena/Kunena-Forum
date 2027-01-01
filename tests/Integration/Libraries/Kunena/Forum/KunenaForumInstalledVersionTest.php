@@ -28,7 +28,7 @@ use ReflectionMethod;
  * was read (the version of the first installation), so an upgraded forum gave the version it once started with. And its name is
  * the one of that row: every version without a manifest was called "Stable Release".
  */
-class KunenaForumInstalledVersionTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaForumInstalledVersionTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

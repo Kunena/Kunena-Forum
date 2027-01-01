@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The tool "Settings history" records the settings a save changed, without the values of the secrets.
  */
-class KunenaSettingsHistoryTest extends UnitTestCase
+final class KunenaSettingsHistoryTest extends UnitTestCase
 {
     public function testTheSettingsWhichChanged(): void
     {

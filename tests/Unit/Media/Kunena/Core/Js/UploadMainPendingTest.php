@@ -21,7 +21,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * removal of a file and the refusal of too many files enabled it while another file was still on its way.
  * (The script runs in a browser: its code is read.)
  */
-class UploadMainPendingTest extends UnitTestCase
+final class UploadMainPendingTest extends UnitTestCase
 {
     public function testTheFormWaitsForEveryUpload(): void
     {

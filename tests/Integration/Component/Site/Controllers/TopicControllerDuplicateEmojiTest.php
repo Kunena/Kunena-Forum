@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The same post twice within five minutes is a double click. For the database all the emoji are the same letter, and so are "o" and "ö": who answered
  * with a thumb in one topic and with a laugh in the next one lost his second post.
  */
-class TopicControllerDuplicateEmojiTest extends ControllerTestCase
+final class TopicControllerDuplicateEmojiTest extends ControllerTestCase
 {
     private const int AUTHOR = 42;
 

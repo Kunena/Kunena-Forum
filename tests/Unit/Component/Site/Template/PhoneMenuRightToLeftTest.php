@@ -18,7 +18,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The button of the signed-in user lies over the last tab of the bar of phones: on the left in a language from right to left.
  */
-class PhoneMenuRightToLeftTest extends UnitTestCase
+final class PhoneMenuRightToLeftTest extends UnitTestCase
 {
     public function testTheButtonAndItsMenuFollowTheDirectionOfTheLanguage(): void
     {

@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * A new install of Kunena 8.0 has the template Agora; a forum which is upgraded keeps the template it has (Aurelia when it never
  * stored one, the former default).
  */
-class KunenaModelInstallDefaultTemplateTest extends UnitTestCase
+final class KunenaModelInstallDefaultTemplateTest extends UnitTestCase
 {
     public function testANewInstallHasAgora(): void
     {

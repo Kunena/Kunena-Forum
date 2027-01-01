@@ -28,7 +28,7 @@ use ReflectionClass;
  * kept as it was, so the messages of the other topic which are older than it were read for him: the merged topic had no "new"
  * marker and no new count for a user who never opened the topic with these messages.
  */
-class KunenaTopicUserReadMergeTest extends IntegrationTestCase implements DBTestInterface
+final class KunenaTopicUserReadMergeTest extends IntegrationTestCase implements DBTestInterface
 {
     use DBTestTrait;
 

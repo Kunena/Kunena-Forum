@@ -20,7 +20,7 @@ use UnexpectedValueException;
 /**
  * The list of Kunena > Plugins > Install: the extensions of kunena.org which fit this Kunena, and what can be installed.
  */
-class KunenaExtensionCatalogTest extends UnitTestCase
+final class KunenaExtensionCatalogTest extends UnitTestCase
 {
     private const string FEED = 'https://www.kunena.org/index.php?option=com_kunenaextensions&view=releases&format=json';
 

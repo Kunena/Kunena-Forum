@@ -23,7 +23,7 @@ use ReflectionClass;
 /**
  * The list of the banned users (names, dates, IP addresses) is for the moderators: a guest is asked to log in, a member is refused.
  */
-class UserBanManagerDisplayRightsTest extends LibraryTestCase
+final class UserBanManagerDisplayRightsTest extends LibraryTestCase
 {
     private function open(int $userid): ?KunenaExceptionAuthorise
     {

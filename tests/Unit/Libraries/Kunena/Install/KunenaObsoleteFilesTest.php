@@ -24,7 +24,7 @@ use RecursiveIteratorIterator;
  * The tool "Prune old files" deletes the files which Kunena no longer ships: only the ones of the list, not one which the
  * forum uses, not one reached through a symbolic link (a site which runs a git clone), and never a folder of Kunena itself.
  */
-class KunenaObsoleteFilesTest extends UnitTestCase
+final class KunenaObsoleteFilesTest extends UnitTestCase
 {
     private string $root = '';
 

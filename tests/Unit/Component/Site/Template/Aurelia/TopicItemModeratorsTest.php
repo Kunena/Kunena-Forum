@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * The moderators line at the bottom of a topic has its own option (topicShowModerators): the option is in the configuration with
  * its texts, and the topic layout renders the line only when the option is on.
  */
-class TopicItemModeratorsTest extends UnitTestCase
+final class TopicItemModeratorsTest extends UnitTestCase
 {
     private const string LAYOUT = 'src/site/template/aurelia/layouts/topic/item/default.php';
 

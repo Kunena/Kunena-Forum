@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * A ban of an IP address without a user: a guest from that address writes nothing. (The ban did nothing.) Not the members: such a ban is old,
  * nobody sees it in the list of the banned users, and an address can be the one of a whole provider.
  */
-class IpBanTest extends ControllerTestCase
+final class IpBanTest extends ControllerTestCase
 {
     private const int ADMIN = 10;
 

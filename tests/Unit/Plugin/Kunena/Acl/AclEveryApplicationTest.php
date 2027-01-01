@@ -22,7 +22,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * scheduled tasks check the rights of the users there (the e-mails of the queue, the scheduled replies). Without it nobody could read
  * a category of the ranks there: its e-mails were dropped, and its scheduled replies were never published.
  */
-class AclEveryApplicationTest extends UnitTestCase
+final class AclEveryApplicationTest extends UnitTestCase
 {
     private mixed $application;
 

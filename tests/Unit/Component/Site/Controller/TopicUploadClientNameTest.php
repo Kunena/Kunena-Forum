@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * control character, at most 190 characters, the length of its column). The name of the request was stored as it came: with a
  * strict database a longer name was an error, and the upload failed. (The upload needs a posted file: its code is read.)
  */
-class TopicUploadClientNameTest extends UnitTestCase
+final class TopicUploadClientNameTest extends UnitTestCase
 {
     public function testTheNameOfTheEditorIsCleanedAsTheOtherUpload(): void
     {

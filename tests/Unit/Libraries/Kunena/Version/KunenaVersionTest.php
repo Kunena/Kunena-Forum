@@ -22,7 +22,7 @@ use stdClass;
 /**
  * The version in the database and the line under the pages of the backend.
  */
-class KunenaVersionTest extends UnitTestCase
+final class KunenaVersionTest extends UnitTestCase
 {
     protected function setUp(): void
     {

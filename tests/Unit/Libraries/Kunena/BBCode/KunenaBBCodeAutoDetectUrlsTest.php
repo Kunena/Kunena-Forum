@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * The addresses which the parser finds in the text of a post. The patterns tried a text which is no address in every possible split:
  * a small post with many pieces like "www.;;;;;;;;;;;;;;;;;;" took seconds at every view. Nothing opens an address here.
  */
-class KunenaBBCodeAutoDetectUrlsTest extends UnitTestCase
+final class KunenaBBCodeAutoDetectUrlsTest extends UnitTestCase
 {
     /**
      * The steps PCRE may take for one match of a short text (a hundredth of its default): a pattern which doubles its work for each

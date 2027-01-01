@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * saw Delete (with the full actions of the template) which the task refused, under "delete only without replies" or in a locked
  * topic. (The buttons need a whole site: their code is read.)
  */
-class MessageActionsHeldDeleteTest extends UnitTestCase
+final class MessageActionsHeldDeleteTest extends UnitTestCase
 {
     public function testTheDeleteOfAHeldMessageNeedsTheRight(): void
     {

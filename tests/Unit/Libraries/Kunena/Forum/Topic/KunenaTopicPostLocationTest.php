@@ -33,7 +33,7 @@ use ReflectionProperty;
  * it. A short cut compared the id of the message with the number of the unread messages of the topic: the message whose id was
  * that number (the message 5 of a topic with 5 unread messages, on a young forum) opened the page of the first unread message.
  */
-class KunenaTopicPostLocationTest extends UnitTestCase
+final class KunenaTopicPostLocationTest extends UnitTestCase
 {
     /**
      * [property, value] which were replaced.

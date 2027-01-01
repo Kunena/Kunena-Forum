@@ -19,7 +19,7 @@ use Kunena\Tests\Unit\UnitTestCase;
 /**
  * The titles in the list of topics of the moderation form are escaped once: by the list of Joomla.
  */
-class TopicModerateOptionsTest extends UnitTestCase
+final class TopicModerateOptionsTest extends UnitTestCase
 {
     public function testTheTitlesAreGivenToTheListAsTheyAre(): void
     {

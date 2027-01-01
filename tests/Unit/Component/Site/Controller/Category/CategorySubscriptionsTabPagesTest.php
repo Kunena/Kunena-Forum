@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * the address of the profile, which builds the tab again from its first page, so a user with more than ten categories never saw
  * the others. They have the length of the pages of the tab: the list took its own, so page 2 began at its first category. (The tab needs a whole site, and the test site has fewer categories than a page: the code is read.)
  */
-class CategorySubscriptionsTabPagesTest extends UnitTestCase
+final class CategorySubscriptionsTabPagesTest extends UnitTestCase
 {
     public function testThePagesOfTheTabAreTheOnesOfTheList(): void
     {

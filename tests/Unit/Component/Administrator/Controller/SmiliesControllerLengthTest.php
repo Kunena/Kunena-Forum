@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * code (":thumbsup_big:") was the error of the database, which Joomla runs in strict mode, shown to the administrator as it came,
  * and the smiley was not saved. (The task needs the backend: its code is read.)
  */
-class SmiliesControllerLengthTest extends UnitTestCase
+final class SmiliesControllerLengthTest extends UnitTestCase
 {
     public function testALongCodeIsRefusedWithAMessage(): void
     {

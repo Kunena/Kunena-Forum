@@ -20,7 +20,7 @@ use Kunena\Tests\Unit\UnitTestCase;
  * escaped it a second time, so [video]...?v=abc&t=30s[/video] was saved with &amp; at every edit of the message. (The script runs in
  * a browser: its code is read, with the escape of the parser.)
  */
-class SceditorVideoEscapeTest extends UnitTestCase
+final class SceditorVideoEscapeTest extends UnitTestCase
 {
     public function testTheContentIsEscapedOnce(): void
     {

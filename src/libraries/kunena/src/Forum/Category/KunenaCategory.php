@@ -1816,6 +1816,7 @@ class KunenaCategory extends KunenaDatabaseObject
                 $this->_channels['none'][$this->id] = $this;
             } else {
                 // Fetch all channels
+                /** @var array<array-key, int> $ids */
                 $ids = array_flip(explode(',', $this->channels));
 
                 if (isset($ids[0]) || isset($ids['THIS'])) {
@@ -1825,7 +1826,7 @@ class KunenaCategory extends KunenaDatabaseObject
 
                 if ($ids !== []) {
                     // More category channels
-                    $this->_channels['none'] += KunenaCategoryHelper::getCategories(array_keys($ids), null, 'none');
+                    $this->_channels['none'] += KunenaCategoryHelper::getCategories(array_keys($ids), false, 'none');
                 }
 
                 if (isset($ids['CHILDREN'])) {

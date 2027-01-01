@@ -28,7 +28,7 @@ use Kunena\Forum\Libraries\Html\KunenaParser;
 use Kunena\Forum\Libraries\Profiler\KunenaProfiler;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use Kunena\Forum\Libraries\User\KunenaUserHelper;
-use RunTimeException;
+use RuntimeException;
 use stdClass;
 
 /**
@@ -533,7 +533,7 @@ class KunenaLayout extends KunenaBase
      *
      * @return  string  The rendered view.
      *
-     * @throws  Exception|RunTimeException
+     * @throws  Exception|RuntimeException
      * @since   Kunena 6.0
      */
     public function render($layout = null): string

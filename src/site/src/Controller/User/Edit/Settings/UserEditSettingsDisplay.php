@@ -32,7 +32,7 @@ use StdClass;
 class UserEditSettingsDisplay extends UserEditDisplay
 {
     /**
-     * @var     object
+     * @var     object[]
      * @since   Kunena 6.0
      */
     public mixed $settings = null;

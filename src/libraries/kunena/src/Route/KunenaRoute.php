@@ -104,7 +104,7 @@ abstract class KunenaRoute
     public static mixed $menus = false;
 
     /**
-     * @var     object
+     * @var     array|boolean
      * @since   Kunena 6.0
      */
     public static mixed $menu = false;
@@ -127,7 +127,7 @@ abstract class KunenaRoute
     public static mixed $home = false;
 
     /**
-     * @var     boolean
+     * @var     array|boolean
      * @since   Kunena 6.0
      */
     public static mixed $search = false;

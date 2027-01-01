@@ -83,6 +83,11 @@ class HtmlView extends KunenaView
 
     public mixed $messages = null;
 
+    /**
+     * @since   Kunena 8.0
+     */
+    public mixed $message = null;
+
     public mixed $layout = null;
 
     /**

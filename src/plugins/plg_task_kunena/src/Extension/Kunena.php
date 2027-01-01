@@ -77,7 +77,7 @@ final class Kunena extends CMSPlugin implements SubscriberInterface
     private const int RETRY_TIME = 259200;
 
     /**
-     * @var string[]
+     * @var array<string, array<string, string>>
      */
     private const array TASKS_MAP = [
         'remove.expiredbans' => [

@@ -20,6 +20,7 @@ use Joomla\CMS\Component\Router\RouterViewConfiguration;
 use Joomla\CMS\Component\Router\Rules\StandardRules;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Menu\AbstractMenu;
+use Joomla\CMS\Menu\MenuItem;
 use Joomla\CMS\Profiler\Profiler;
 use Kunena\Forum\Libraries\Config\KunenaConfig;
 use Kunena\Forum\Libraries\Forum\Category\KunenaCategoryHelper;
@@ -215,6 +216,7 @@ class Router extends RouterView
     {
         $best = [];
 
+        /** @var MenuItem $item */
         foreach ((array) $this->menu->getItems('component', 'com_kunena') as $item) {
             if (!\in_array((string) ($item->query['view'] ?? ''), ['home', 'entrypage'], true)) {
                 continue;

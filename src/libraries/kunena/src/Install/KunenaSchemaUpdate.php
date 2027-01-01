@@ -97,7 +97,7 @@ class KunenaSchemaUpdate
     /**
      * The statements of the update files which this site needs, checked against its database.
      *
-     * @return  array{current: string, latest: string, files: string[], pending: array, applied: int, skipped: int}
+     * @return  array{current: string, latest: string, files: string[], pending: array, applied: int, skipped: int, items: array}
      *          pending: the statements which are not applied yet (file, query, items: the change item of Joomla).
      *
      * @since   Kunena 8.0

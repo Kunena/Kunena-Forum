@@ -10,7 +10,7 @@
     defines while a request runs.
 -->
 <psalm
-    errorLevel="7"
+    errorLevel="6"
     resolveFromConfigFile="true"
     findUnusedCode="false"
     findUnusedBaselineEntry="false"
@@ -41,6 +41,17 @@
     </stubs>
 
     <issueHandlers>
+        <!-- Level 6 reports these too, most of them because of a wrong type in a docblock. To be fixed one by one: take one out, fix
+             what Psalm finds. -->
+        <InvalidArgument errorLevel="suppress" />
+        <InvalidArrayAccess errorLevel="suppress" />
+        <InvalidMethodCall errorLevel="suppress" />
+        <InvalidPropertyAssignmentValue errorLevel="suppress" />
+        <InvalidPropertyFetch errorLevel="suppress" />
+        <InvalidReturnStatement errorLevel="suppress" />
+        <InvalidReturnType errorLevel="suppress" />
+        <UndefinedMethod errorLevel="suppress" />
+
         <!-- The #[\Override] attribute of PHP 8.3 on every method which overrides one: a convention, not an error. -->
         <MissingOverrideAttribute errorLevel="suppress" />
 

@@ -673,7 +673,7 @@ abstract class KunenaAttachmentHelper
     protected static function loadById(array $ids): void
     {
         foreach ($ids as $i => $id) {
-            if (!\is_scalar($id) || isset(self::$_instances [$id])) {
+            if (!\is_scalar($id) || isset(self::$_instances[(int) $id])) {
                 unset($ids[$i]);
             }
         }

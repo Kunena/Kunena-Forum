@@ -40,6 +40,11 @@ class HtmlView extends BaseHtmlView
     public ?array $modifiedFiles = null;
 
     /**
+     * @since   Kunena 8.0
+     */
+    public mixed $details = null;
+
+    /**
      * The files of a list with the file of the own styles, also when that file does not exist yet.
      *
      * @param   array   $files  The names of the files in the folder.

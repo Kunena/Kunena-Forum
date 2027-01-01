@@ -35,6 +35,7 @@ use Kunena\Forum\Libraries\Menu\KunenaMenuHelper;
 use Kunena\Forum\Libraries\Menu\KunenaMenuTable;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use PDOException;
+use SimpleXMLElement;
 
 /**
  * The steps of the upgrade of the database (kunena.install.upgrade.xml, which the install script of the component runs) and the
@@ -108,7 +109,7 @@ class KunenaModelInstall extends BaseDatabaseModel
     }
 
     /**
-     * @param   object  $action  action
+     * @param   SimpleXMLElement  $action  action
      *
      * @since   Kunena 6.0
      */

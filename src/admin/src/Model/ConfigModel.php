@@ -74,8 +74,10 @@ class ConfigModel extends BaseModel
         // more, and the field was often hidden (showon) or in another tab. He sees the value which is saved.
         foreach ($form->getFieldset() as $field) {
             // The name and the group of a field are protected: FormField gives them through __get() only.
-            $name    = $field->__get('fieldname');
-            $group   = $field->__get('group');
+            /** @psalm-suppress UndefinedThisPropertyFetch */
+            $name = $field->__get('fieldname');
+            /** @psalm-suppress UndefinedThisPropertyFetch */
+            $group = $field->__get('group');
             $element = $form->getFieldXml($name, $group);
 
             if (!$element || (string) $element['type'] !== 'number') {

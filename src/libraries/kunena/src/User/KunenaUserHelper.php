@@ -77,7 +77,7 @@ abstract class KunenaUserHelper
     protected static mixed $_lastid = null;
 
     /**
-     * @var     int|null
+     * @var     array<string, int>|null
      * @since   Kunena 6.0
      */
     protected static mixed $_total = null;

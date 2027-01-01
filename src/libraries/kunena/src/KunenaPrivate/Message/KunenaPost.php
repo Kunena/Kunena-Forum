@@ -27,6 +27,16 @@ use Kunena\Forum\Libraries\Database\KunenaDatabaseObject;
 class KunenaPost extends KunenaDatabaseObject
 {
     /**
+     * @since   Kunena 8.0
+     */
+    public mixed $private_id = null;
+
+    /**
+     * @since   Kunena 8.0
+     */
+    public mixed $message_id = null;
+
+    /**
      * @var     string
      * @since   Kunena 6.0
      */

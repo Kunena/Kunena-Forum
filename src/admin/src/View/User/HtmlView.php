@@ -94,6 +94,11 @@ class HtmlView extends BaseHtmlView
     protected mixed $modCats = null;
 
     /**
+     * @since   Kunena 8.0
+     */
+    public mixed $user = null;
+
+    /**
      * @param   string|null  $tpl  tpl
      *
      * @return  void

@@ -29,7 +29,7 @@ use Kunena\Forum\Libraries\Route\KunenaRoute;
 class AnnouncementItem extends KunenaLayout
 {
     /**
-     * @var     string
+     * @var     array
      * @since   Kunena 6.0
      */
     public mixed $buttons = null;

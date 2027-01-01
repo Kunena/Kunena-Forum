@@ -67,6 +67,24 @@ class UnknownIdTasksTest extends ControllerTestCase
     }
 
     /**
+     * The page of user 20 is sent after the page of user 21 was opened in another tab: the messages of 21 were moved.
+     */
+    public function testTheMessagesOfTheUsersOfThePageAreMoved(): void
+    {
+        $this->posts();
+        $this->superUsers                           = [10];
+        $this->class                                = UserController::class;
+        $this->userState['kunena.usermove.userids'] = [21];
+        $this->insertRow('#__kunena_user_categories', ['user_id' => 10, 'category_id' => 0, 'role' => 2, 'params' => '']);
+
+        $this->runTask('movemessages', 10, ['catid' => self::OTHER_CATEGORY, 'cid' => ['20']], 'post', 'administrator');
+
+        $this->assertSame([1 => self::OTHER_CATEGORY, 2 => self::CATEGORY], $this->column('#__kunena_messages', 'catid'), json_encode($this->messages));
+        // The page sends them.
+        $this->assertStringContainsString('name="cid[]" value="<?php echo (int) $user->id; ?>"', (string) file_get_contents(\dirname(__DIR__, 5) . '/src/admin/tmpl/user/move.php'));
+    }
+
+    /**
      * The profile of no user: back to the list of the users with the reason. "Apply" gave an empty page, "Save" the list without a word.
      */
     public function testTheProfileOfNoUserIsNotSaved(): void

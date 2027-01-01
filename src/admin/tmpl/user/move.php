@@ -28,6 +28,9 @@ use Kunena\Forum\Libraries\Version\KunenaVersion;
                 <input type="hidden" name="view" value="users"/>
                 <input type="hidden" name="task" value=""/>
                 <input type="hidden" name="boxchecked" value="1"/>
+                <?php foreach ($this->users as $user) { ?>
+                    <input type="hidden" name="cid[]" value="<?php echo (int) $user->id; ?>"/>
+                <?php } ?>
                 <?php echo HTMLHelper::_('form.token'); ?>
 
                 <fieldset>

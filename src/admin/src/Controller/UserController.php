@@ -372,7 +372,10 @@ class UserController extends FormController
         }
 
         $catid = $this->app->getInput()->getInt('catid');
-        $uids  = (array) $this->app->getUserState('kunena.usermove.userids');
+        // The users whom the page named. Those of the session are of the page which was opened last, in any tab: the messages of its users were
+        // moved instead. (An overridden page does not send them.)
+        $uids = $this->app->getInput()->post->get('cid', null, 'array') ?? (array) $this->app->getUserState('kunena.usermove.userids');
+        $uids = array_filter(ArrayHelper::toInteger($uids), static fn (int $id): bool => $id > 0);
 
         $error = false;
 

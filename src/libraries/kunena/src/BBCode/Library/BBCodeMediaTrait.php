@@ -345,7 +345,7 @@ trait BBCodeMediaTrait
         return [
             'dailymotion' => [464, 380, 'https://www.dailymotion.com/embed/video/%vcode%', '\/video\/([a-z0-9]+)'],
             'myspace'     => [430, 346, 'https://media.myspace.com/play/video/%vcode%', ''],
-            'vimeo'       => [400, 321, 'https://player.vimeo.com/video/%vcode%?color=ff0179', '\.com\/(?:(?:channels|groups|showcase|album)\/[\w-]+\/|\d*[a-z_-][\w-]*\/)*(\d+)(?:[\/?#]|$)'],
+            'vimeo'       => [400, 321, 'https://player.vimeo.com/video/%vcode%?color=ff0179', '\.com\/(?:(?:channels|groups|showcase|album|ondemand|event)\/[\w-]+\/|(?!(?:channels|groups|showcase|album|ondemand|event)\/)\d*[a-z_-][\w-]*\/)*(\d+)(?:[\/?#]|$)'],
             'youtube'     => [425, 355, 'https://www.youtube-nocookie.com/embed/%vcode%', '\/watch\?v=([\w\-]*)'],
         ];
     }

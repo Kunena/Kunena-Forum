@@ -110,6 +110,12 @@ class KunenaBBCodeMediaAddressTest extends UnitTestCase
             'a video of a channel'  => ['https://vimeo.com/channels/staffpicks/76979871', '76979871'],
             'a video of a group'    => ['https://vimeo.com/groups/motion/videos/76979871', '76979871'],
             'the page of a member'  => ['https://vimeo.com/staff', null],
+            // The number of a showcase, an event or a group was the one of any other video.
+            'a showcase'            => ['https://vimeo.com/showcase/7008490', null],
+            'a video in a showcase' => ['https://vimeo.com/showcase/7008490/video/76979871', '76979871'],
+            'an event'              => ['https://vimeo.com/event/4154130', null],
+            'a group'               => ['https://vimeo.com/groups/12345', null],
+            'a film'                => ['https://vimeo.com/ondemand/film/76979871', '76979871'],
         ];
     }
 

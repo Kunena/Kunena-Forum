@@ -299,6 +299,7 @@ trait MessageNotificationTrait
             $mailmods,
             $mailadmins,
             self::notificationExcludeList((int) KunenaUserHelper::getMyself()->userid, (int) $this->userid),
+            true,
         );
 
         if ($markCategorySubscribers && $emailToList) {
@@ -317,7 +318,7 @@ trait MessageNotificationTrait
             $known    = array_map(static fn ($recipient): int => (int) $recipient->id, $emailToList);
             $category = $this->getCategory();
 
-            foreach (KunenaUserFollow::getRecipients((int) $this->userid) as $follower) {
+            foreach (KunenaUserFollow::getRecipients((int) $this->userid, true) as $follower) {
                 $followerId = (int) $follower->id;
 
                 // Nor the current user (as the subscribers, notificationExcludeList()): the moderator who approved the topic of a user
@@ -773,6 +774,13 @@ trait MessageNotificationTrait
                     $emailToList = array_values(array_filter($emailToList, static fn ($emailTo): bool => !\in_array((int) ($emailTo->id ?? 0), $noMail, true)));
                 }
             }
+        }
+
+        // Who gets no system e-mails was told in the inbox only: the e-mail of a later post is not his either, his subscription is not marked.
+        if (!empty($emailToList)) {
+            $all         = array_map(intval(...), array_column($emailToList, 'id'));
+            $emailToList = KunenaEmail::withSystemEmails($emailToList);
+            $sentusers   = array_values(array_diff((array) $sentusers, array_diff($all, array_map(intval(...), array_column($emailToList, 'id')))));
         }
 
         // No need to go further if mail settings are not configured

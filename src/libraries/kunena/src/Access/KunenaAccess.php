@@ -687,11 +687,13 @@ document.addEventListener('DOMContentLoaded', function () {
      * @param   bool   $moderators   moderators
      * @param   bool   $admins       admins
      * @param   mixed  $excludeList  exclude list
+     * @param   bool   $forInbox     Also the users without the system e-mails of Joomla (with sendEmail = 0), when the forum respects that: an inbox
+     *                               tells them, and KunenaEmail::withSystemEmails() leaves them out of the e-mail.
      *
      * @throws Exception
      * @since   Kunena 6.0
      */
-    public function getSubscribers($catid, $topic, $type = false, $moderators = false, $admins = false, $excludeList = null): array
+    public function getSubscribers($catid, $topic, $type = false, $moderators = false, $admins = false, $excludeList = null, bool $forInbox = false): array
     {
         $topic    = KunenaTopicHelper::get($topic);
         $category = $topic->getCategory();
@@ -836,7 +838,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             // Only send to users whose Joomla account is enabled to Receive System Emails
             if (KunenaConfig::getInstance()->useSystemEmails) {
-                $query->where("u.sendEmail = 1");
+                $forInbox ? $query->select('u.sendEmail') : $query->where("u.sendEmail = 1");
             }
 
             $db = Factory::getContainer()->get('DatabaseDriver');

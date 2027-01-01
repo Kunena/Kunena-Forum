@@ -753,7 +753,7 @@ trait TopicReaderTrait
         }
 
         $acl         = KunenaAccess::getInstance();
-        $emailToList = $acl->getSubscribers($topic->category_id, $topic->id, false, true, false);
+        $emailToList = $acl->getSubscribers($topic->category_id, $topic->id, false, true, false, null, true);
         $msglink     = KunenaRoute::siteHost() . $target->getPermaUrl(null, false);
 
         // A plugin can handle the report (a topic in a category of the moderators, a message to them, ...).
@@ -779,6 +779,8 @@ trait TopicReaderTrait
                 $emailToList = array_values(array_filter($emailToList, static fn ($moderator): bool => !\in_array((int) ($moderator->id ?? 0), $noMail, true)));
             }
         }
+
+        $emailToList = KunenaEmail::withSystemEmails($emailToList);
 
         // The e-mail to the moderators (it is an option) needs working mail settings.
         $mailWanted = !empty($this->config->reportMail);

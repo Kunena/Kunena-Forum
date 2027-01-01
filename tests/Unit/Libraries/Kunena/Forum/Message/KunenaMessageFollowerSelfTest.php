@@ -26,7 +26,7 @@ class KunenaMessageFollowerSelfTest extends UnitTestCase
     {
         $source = str_replace("\r\n", "\n", Files::read('src/libraries/kunena/src/Forum/Message/KunenaMessage.php'));
 
-        $loop = strpos($source, 'foreach (KunenaUserFollow::getRecipients((int) $this->userid) as $follower) {');
+        $loop = strpos($source, 'foreach (KunenaUserFollow::getRecipients((int) $this->userid, true) as $follower) {');
 
         $this->assertNotFalse($loop);
         $this->assertStringContainsString('|| $followerId === (int) KunenaUserHelper::getMyself()->userid', substr($source, $loop, 700));

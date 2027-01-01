@@ -911,6 +911,42 @@ class KunenaMessageEmailTest extends IntegrationTestCase implements DBTestInterf
     }
 
     /**
+     * And the subscribers without the system e-mails: the inbox tells them (it did not, the option is about the e-mails), and their subscription
+     * is not marked as told by an e-mail.
+     */
+    public function testASubscriberWithoutSystemEmailsIsToldInTheInboxOnly(): void
+    {
+        $this->seed('A reply');
+        $this->subscribers([44]);
+        $this->option('useSystemEmails', 1);
+        $this->insertRow('#__kunena_user_topics', ['user_id' => 44, 'topic_id' => self::TOPIC, 'category_id' => self::CATEGORY, 'subscribed' => 1]);
+        $access = $this->createStub(KunenaAccess::class);
+        $access->method('loadSubscribers')->willReturn([]);
+        $access->method('getSubscribers')->willReturnCallback(static fn ($catid, $topic, $type = false, $moderators = false, $admins = false, $exclude = null, bool $forInbox = false): array => $forInbox
+            ? [(object) ['id' => 44, 'email' => 'user44@forum.example', 'subscription' => 1, 'moderator' => 0, 'admin' => 0, 'sendEmail' => 0]] : []);
+        $this->replace(KunenaAccess::class, 'instance', $access);
+
+        $told  = [];
+        $inbox = $this->createStub(KunenaPrivate::class);
+        $inbox->method('notify')->willReturnCallback(static function (KunenaMessage $message, string $type, array $userids) use (&$told): array {
+            $told = [...$told, ...$userids];
+
+            return [];
+        });
+        $private = $this->replace(KunenaPrivate::class, 'instance', $inbox);
+
+        try {
+            KunenaMessageHelper::get(self::REPLY)->processNotification();
+        } finally {
+            $this->replace(KunenaPrivate::class, 'instance', $private);
+        }
+
+        $this->assertSame([44], $told);
+        $this->assertSame([], $this->fetchAll('SELECT id FROM #__kunena_notifications_mailsqueue'));
+        $this->assertEquals([['subscribed' => 1]], $this->fetchAll('SELECT subscribed FROM #__kunena_user_topics WHERE user_id = 44'));
+    }
+
+    /**
      * A subscriber who gets the first new post only, and who is mentioned in it: he is off the list of the subscribers once he was told,
      * and got a second e-mail about the same post, for the mention.
      */

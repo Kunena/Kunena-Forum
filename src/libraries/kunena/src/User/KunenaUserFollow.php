@@ -207,13 +207,14 @@ abstract class KunenaUserFollow
      * Who gets an e-mail when the user starts a new topic: the followers whose Joomla account is enabled (and who
      * accept system e-mails when the forum is set to respect that).
      *
-     * @param   int  $followedid  The user who starts the topic.
+     * @param   int   $followedid  The user who starts the topic.
+     * @param   bool  $forInbox    Also the followers without the system e-mails (see KunenaAccess::getSubscribers()).
      *
      * @return  object[]  Rows with id, name, username and email.
      *
      * @since   Kunena 8.0
      */
-    public static function getRecipients(int $followedid): array
+    public static function getRecipients(int $followedid, bool $forInbox = false): array
     {
         if ($followedid < 1 || !self::isEnabled()) {
             return [];
@@ -235,7 +236,7 @@ abstract class KunenaUserFollow
             ->bind(':now', $now);
 
         if (KunenaConfig::getInstance()->useSystemEmails) {
-            $query->where($db->quoteName('u.sendEmail') . ' = 1');
+            $forInbox ? $query->select($db->quoteName('u.sendEmail')) : $query->where($db->quoteName('u.sendEmail') . ' = 1');
         }
 
         return (array) $db->setQuery($query)->loadObjectList();

@@ -87,6 +87,30 @@ class ReportInboxTextTest extends ControllerTestCase
         $this->assertSame(["Spam\nLook at the <b>link</b>"], array_column(InboxHelper::getList(22, 'all', 0, 20)[1], 'report'));
     }
 
+    /**
+     * "Treat as System Email" is about the e-mails: the only moderator gets no system e-mails, and the report reached nobody.
+     */
+    public function testAModeratorWithoutSystemEmailsReadsTheReport(): void
+    {
+        $this->setting(['floodProtection' => 0, 'useSystemEmails' => 1]);
+        $column = array_column($this->fetchAll('SHOW COLUMNS FROM #__users'), 'Field');
+        $added  = !\in_array('sendEmail', $column, true);
+
+        if ($added) {
+            $this->getDBDriver()->setQuery('ALTER TABLE #__users ADD sendEmail tinyint NOT NULL DEFAULT 0')->execute();
+        }
+
+        try {
+            $this->report('Spam', 'Look');
+        } finally {
+            if ($added) {
+                $this->getDBDriver()->setQuery('ALTER TABLE #__users DROP sendEmail')->execute();
+            }
+        }
+
+        $this->assertSame(['22'], array_map(strval(...), array_column($this->fetchAll('SELECT user_id FROM #__kunena_inbox'), 'user_id')));
+    }
+
     public function testASecondReportBeforeTheFirstIsReadIsAddedToIt(): void
     {
         $this->report('Spam', 'One');

@@ -167,4 +167,17 @@ abstract class KunenaEmail
 
         return $success;
     }
+
+    /**
+     * The recipients who get the e-mail: not those without the system e-mails of Joomla when the forum respects that ("Treat as System Email"). The
+     * option is about the e-mails: an inbox is told for all of them before.
+     *
+     * @param   array  $recipients  The rows of KunenaAccess::getSubscribers() or KunenaUserFollow::getRecipients().
+     *
+     * @since   Kunena 8.0
+     */
+    public static function withSystemEmails(array $recipients): array
+    {
+        return array_values(array_filter($recipients, static fn (object $recipient): bool => (bool) ($recipient->sendEmail ?? true)));
+    }
 }

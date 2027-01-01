@@ -29,6 +29,18 @@ class KunenaDuplicatePostsTest extends UnitTestCase
         $this->assertSame('', D::normalize('Thanks!'));
     }
 
+    /**
+     * The same words with the link of another week: the later posts were ticked for the trash.
+     */
+    public function testAnotherAddressBehindTheSameWordsIsAnotherText(): void
+    {
+        $post = static fn (int $week): string => "The results of this week are ready: [url=https://example.org/week-$week.pdf]download the results[/url]";
+
+        $this->assertNotSame(D::normalize($post(12)), D::normalize($post(13)));
+        $this->assertSame(D::normalize($post(12)), D::normalize('[b]' . $post(12) . '[/b]'));
+        $this->assertSame('', D::normalize('[url=https://example.org/a/long/address/of/a/file.pdf]Here[/url]'));
+    }
+
     public function testTheGroupsKeepTheFirstMessage(): void
     {
         $rows = [

@@ -63,7 +63,12 @@ class KunenaDuplicatePosts
         // the trash.
         $own = self::plain(KunenaParser::removeBlocks($text, ['quote']));
 
-        return mb_strlen($own) >= self::MIN_LENGTH ? self::plain($text) : '';
+        if (mb_strlen($own) < self::MIN_LENGTH) {
+            return '';
+        }
+
+        // With the address of a link: two posts of each week with the same words and another file behind them were ticked for the trash.
+        return self::plain(preg_replace('#\[url=([^\]]*)\]#i', ' $1 ', $text) ?? $text);
     }
 
     /**

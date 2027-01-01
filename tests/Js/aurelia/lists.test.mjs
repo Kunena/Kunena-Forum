@@ -541,6 +541,20 @@ test('main: a box checks the items of its own list', () => {
 	assert.deepEqual(page.all('.kcheck').map((box) => box.checked), [false, false, false, false]);
 });
 
+test('main: the files of the profile are deleted once, and again after the back button', () => {
+	const page = openPage('<form id="adminForm"></form><button type="button" id="modaldeteleallsubmit">Delete</button>').run(js('main'));
+	const form = page.byId('adminForm');
+	let sent = 0;
+
+	form.submit = () => { sent += 1; };
+	page.byId('modaldeteleallsubmit').click();
+	page.byId('modaldeteleallsubmit').click();
+	assert.equal(sent, 1);
+	page.fire(page.window, 'pageshow', { persisted: true });
+	page.byId('modaldeteleallsubmit').click();
+	assert.equal(sent, 2);
+});
+
 test('main: the destination and the status are shown for their own action', () => {
 	const page = openPage(bulk(1) + bulk(2)).run(js('main'));
 	const shown = () => ['kchecktarget-1', 'kcheckstatus-1', 'kchecktarget-2'].map((id) => !page.byId(id).disabled && !page.byId(id).classList.contains('d-none'));

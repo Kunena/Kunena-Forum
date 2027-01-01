@@ -109,8 +109,19 @@ function kunenatableOrdering(order, dir, task, form) {
 
 		document.getElementById('avatar_gallery_select')?.addEventListener('change', (e) => showGallery(e.target));
 
-		document.getElementById('modaldeteleallsubmit')?.addEventListener('click', () => {
-			document.getElementById('adminForm')?.submit();
+		// Once: the second request of a double click found no files any more and said that the deletion failed.
+		const deleteFiles = document.getElementById('modaldeteleallsubmit');
+
+		deleteFiles?.addEventListener('click', () => {
+			if (!deleteFiles.disabled) {
+				deleteFiles.disabled = true;
+				document.getElementById('adminForm')?.submit();
+			}
+		});
+		window.addEventListener('pageshow', (event) => {
+			if (event.persisted && deleteFiles) {
+				deleteFiles.disabled = false;
+			}
 		});
 	};
 

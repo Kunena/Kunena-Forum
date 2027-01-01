@@ -152,6 +152,17 @@ class NbbcLexerTest extends UnitTestCase
         $this->assertLessThan(2, microtime(true) - $start);
     }
 
+    /**
+     * Two apostrophes in an address were taken out, and the link went to another page.
+     */
+    public function testTheQuotesInAValueStay(): void
+    {
+        $this->assertSame("https://e.example/Rock_'n'_Roll", self::tag("[url=https://e.example/Rock_'n'_Roll]")[1]);
+        $this->assertSame("Don't say it's", self::tag("[spoiler=Don't say it's]")[1]);
+        $this->assertSame('red', self::tag("[color='red']")[1]);
+        $this->assertSame('red', self::tag('[color= "red"]')[1]);
+    }
+
     public function testAnEmptyTokenGivesNoNoticeOfPhp(): void
     {
         $notices = [];

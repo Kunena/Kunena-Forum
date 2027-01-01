@@ -649,7 +649,9 @@ class BBCodeLexer {
                     if ($this->classifyPiece($start, $pieces) == ' ') {
                         $value .= " ";
                     } else {
-                        $value .= $this->stripQuotes($pieces[$start]);
+                        // Change made by Kunena: the quotes are a part of a value which does not start with one. Two apostrophes in
+                        // an address (Rock_'n'_Roll) were taken out, and the link went to another page.
+                        $value .= $pieces[$start];
                     }
                 }
                 $value = trim($value);

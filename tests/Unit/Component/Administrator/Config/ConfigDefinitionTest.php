@@ -15,6 +15,7 @@ namespace Kunena\Tests\Unit\Component\Administrator\Config;
 use Kunena\Tests\Unit\Support\Files;
 use Kunena\Tests\Unit\UnitTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use SimpleXMLElement;
 
 /**
@@ -140,6 +141,22 @@ class ConfigDefinitionTest extends UnitTestCase
     public function testTheOptionsOfASwitchAreShownWithTheSwitch(string $name, string $showon): void
     {
         $this->assertSame($showon, (string) self::field($name)['showon']);
+    }
+
+    /**
+     * These work while the switch is off too: the files of private messages have the types and sizes of the attachments, the pictures of
+     * the gallery the quality of the avatars, and a moderator edits when the members may not. They were hidden, and could not be changed.
+     */
+    #[TestWith(['imageTypes'])]
+    #[TestWith(['imageSize'])]
+    #[TestWith(['fileTypes'])]
+    #[TestWith(['fileSize'])]
+    #[TestWith(['avatarQuality'])]
+    #[TestWith(['avatarCrop'])]
+    #[TestWith(['editMarkup'])]
+    public function testAnOptionWhichWorksWithoutTheSwitchIsAlwaysShown(string $name): void
+    {
+        $this->assertSame('', (string) self::field($name)['showon']);
     }
 
     public function testEveryOptionIsDefinedOnce(): void

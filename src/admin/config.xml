@@ -1172,8 +1172,7 @@
                 default="1"
                 layout="joomla.form.field.radio.switcher"
                 label="COM_KUNENA_A_USER_MARKUP"
-                description="COM_KUNENA_A_USER_MARKUP_DESC"
-                showon="userEdit!:0">
+                description="COM_KUNENA_A_USER_MARKUP_DESC">
                 <option value="0">JNO</option>
                 <option value="1">JYES</option>
             </field>
@@ -1649,8 +1648,7 @@
                 type="text"
                 default="jpg,jpeg,gif,png,webp,avif"
                 label="COM_KUNENA_A_IMAGEALLOWEDTYPES"
-                description="COM_KUNENA_A_IMAGEALLOWEDTYPES_DESC"
-                showon="imageUpload!:" />
+                description="COM_KUNENA_A_IMAGEALLOWEDTYPES_DESC" />
             <field
                 name="checkMimeTypes"
                 type="radio"
@@ -1676,8 +1674,7 @@
                 max="99999"
                 default="150"
                 label="COM_KUNENA_A_IMGSIZE"
-                description="COM_KUNENA_A_IMGSIZE_DESC"
-                showon="imageUpload!:" />
+                description="COM_KUNENA_A_IMGSIZE_DESC" />
             <field
                 name="imageWidth"
                 type="number"
@@ -1759,15 +1756,13 @@
                 type="text"
                 default="txt,rtf,pdf,zip,tar.gz,tgz,tar.bz2"
                 label="COM_KUNENA_A_FILEALLOWEDTYPES"
-                description="COM_KUNENA_A_FILEALLOWEDTYPES_DESC"
-                showon="fileUpload!:" />
+                description="COM_KUNENA_A_FILEALLOWEDTYPES_DESC" />
             <field
                 name="fileSize"
                 type="fileSize"
                 default="120"
                 label="COM_KUNENA_A_FILESIZE"
-                description="COM_KUNENA_A_FILESIZE_DESC"
-                showon="fileUpload!:" />
+                description="COM_KUNENA_A_FILESIZE_DESC" />
         </fieldset>
     </fieldset>
     <fieldset
@@ -2127,16 +2122,14 @@
                 max="100"
                 default="75"
                 label="COM_KUNENA_AVATAR_QUALITY"
-                description="COM_KUNENA_AVATAR_QUALITY_DESC"
-                showon="allowAvatarUpload:1" />
+                description="COM_KUNENA_AVATAR_QUALITY_DESC" />
             <field
                 name="avatarCrop"
                 type="radio"
                 default="0"
                 layout="joomla.form.field.radio.switcher"
                 label="COM_KUNENA_AVATAR_CROP"
-                description="COM_KUNENA_AVATAR_CROP_DESC"
-                showon="allowAvatarUpload:1">
+                description="COM_KUNENA_AVATAR_CROP_DESC">
                 <option value="0">JNO</option>
                 <option value="1">JYES</option>
             </field>

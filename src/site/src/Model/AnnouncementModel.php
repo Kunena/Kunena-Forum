@@ -72,7 +72,7 @@ class AnnouncementModel extends ListModel
     }
 
     /**
-     * @return  boolean|void
+     * @return  integer|void
      *
      * @since   Kunena 6.0
      */

@@ -548,7 +548,7 @@ abstract class KunenaMessageHelper
     public static function getMessages($ids = false, $authorise = 'read'): array
     {
         if ($ids === false) {
-            return self::$_instances;
+            return array_filter(self::$_instances);
         }
 
         if (\is_array($ids)) {

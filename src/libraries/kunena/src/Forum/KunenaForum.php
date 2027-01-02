@@ -520,7 +520,7 @@ abstract class KunenaForum
     /**
      * Returns the exact version from Kunena Forum.
      *
-     * @return boolean Version number.
+     * @return  string|false  Version number.
      *
      * @since   Kunena 6.0
      */

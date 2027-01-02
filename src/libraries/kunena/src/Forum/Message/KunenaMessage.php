@@ -309,7 +309,7 @@ class KunenaMessage extends KunenaDatabaseObject
     public $message;
 
     /**
-     * @var     string
+     * @var     KunenaPrivateMessage[]|null
      * @since   Kunena 6.4
      */
     public mixed $pm = null;

@@ -240,7 +240,7 @@ abstract class KunenaAttachmentHelper
     public static function getById($ids = false, $authorise = 'read'): array
     {
         if ($ids === false) {
-            return self::$_instances;
+            return array_filter(self::$_instances);
         }
 
         if (\is_array($ids)) {
@@ -278,7 +278,7 @@ abstract class KunenaAttachmentHelper
     public static function getByMessage($ids = false, $authorise = 'read'): array
     {
         if ($ids === false) {
-            return self::$_instances;
+            return array_filter(self::$_instances);
         }
 
         if (\is_array($ids)) {

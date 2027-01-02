@@ -818,7 +818,7 @@ abstract class KunenaTopicHelper
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         if ($ids === false) {
-            return self::$_instances;
+            return array_filter(self::$_instances);
         }
 
         if (\is_array($ids)) {

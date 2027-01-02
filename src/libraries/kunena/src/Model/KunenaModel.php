@@ -203,7 +203,7 @@ class KunenaModel extends BaseDatabaseModel
     }
 
     /**
-     * @return  Registry
+     * @return  array|Registry
      *
      * @since   Kunena 6.0
      */

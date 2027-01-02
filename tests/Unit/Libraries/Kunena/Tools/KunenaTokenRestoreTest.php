@@ -48,7 +48,7 @@ final class KunenaTokenRestoreTest extends UnitTestCase
     {
         $this->assertSame(
             " * @copyright Copyright (C) 2008 - @currentyear@ Kunena Team. All rights reserved.\n (C) 2023 - @currentyear@ Kunena Team",
-            R::restore(" * @copyright Copyright (C) 2008 - 2026 Kunena Team. All rights reserved.\n (C) 2023 - 2026 Kunena Team", 'php'),
+            R::restore(" * @copyright Copyright (C) 2008 - 2027 Kunena Team. All rights reserved.\n (C) 2023 - 2026 Kunena Team", 'php'),
         );
     }
 
@@ -56,7 +56,7 @@ final class KunenaTokenRestoreTest extends UnitTestCase
     {
         $built = "<version>8.0.0-ALPHA1-DEV</version>\n<creationDate>2026-11-25</creationDate>\n<build>8.0.0</build>\n"
             . "<changelogurl>https://update.kunena.org/changelog/8.0.0.xml</changelogurl>\n<versionname>INTERNAL</versionname>\n"
-            . "<copyright>(C) 2008 - 2026 Kunena Team. All rights reserved.</copyright>\n<file id=\"kunena\">lib_kunena_v8.0.0-ALPHA1-DEV.zip</file>";
+            . "<copyright>(C) 2008 - 2027 Kunena Team. All rights reserved.</copyright>\n<file id=\"kunena\">lib_kunena_v8.0.0-ALPHA1-DEV.zip</file>";
 
         $this->assertSame(
             "<version>@kunenaversion@</version>\n<creationDate>@kunenaversiondate@</creationDate>\n<build>@kunenaversionbuild@</build>\n"
@@ -113,10 +113,10 @@ final class KunenaTokenRestoreTest extends UnitTestCase
         $this->dir = sys_get_temp_dir() . '/kunena-tokens-' . bin2hex(random_bytes(4));
         @mkdir($this->dir . '/src', 0777, true);
         @mkdir($this->dir . '/vendor', 0777, true);
-        file_put_contents($this->dir . '/src/a.php', "<?php\n// Copyright (C) 2008 - 2026 Kunena Team\n");
+        file_put_contents($this->dir . '/src/a.php', "<?php\n// Copyright (C) 2008 - 2027 Kunena Team\n");
         file_put_contents($this->dir . '/src/b.php', "<?php\n// Copyright (C) 2008 - @currentyear@ Kunena Team\n");
-        file_put_contents($this->dir . '/src/c.png', 'Copyright (C) 2008 - 2026 Kunena Team');
-        file_put_contents($this->dir . '/vendor/d.php', '// Copyright (C) 2008 - 2026 Kunena Team');
+        file_put_contents($this->dir . '/src/c.png', 'Copyright (C) 2008 - 2027 Kunena Team');
+        file_put_contents($this->dir . '/vendor/d.php', '// Copyright (C) 2008 - 2027 Kunena Team');
 
         $this->assertSame([$this->norm($this->dir . '/src/a.php') => 1], R::find([$this->dir]));
         $this->assertSame(['restored' => 1, 'failed' => 0], R::apply([$this->dir]));

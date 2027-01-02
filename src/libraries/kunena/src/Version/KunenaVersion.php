@@ -41,7 +41,7 @@ class KunenaVersion
     /**
      * Retrieve copyright information as string.
      *
-     * @return  string "© 2008 - 2026 Copyright: Kunena Team. All rights reserved. | License: GNU General Public License"
+     * @return  string "© 2008 - 2027 Copyright: Kunena Team. All rights reserved. | License: GNU General Public License"
      *
      * @since   Kunena 6.0
      */
@@ -94,7 +94,7 @@ class KunenaVersion
     /**
      * Retrieve installed Kunena version, copyright and license as string.
      *
-     * @return  string "Kunena X.Y.Z | YYYY-MM-DD | © 2008 - 2026 Copyright: Kunena Team. All rights reserved. |
+     * @return  string "Kunena X.Y.Z | YYYY-MM-DD | © 2008 - 2027 Copyright: Kunena Team. All rights reserved. |
      *                License: GNU General Public License"
      *
      * @since   Kunena 6.0

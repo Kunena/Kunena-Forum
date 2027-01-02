@@ -37,7 +37,7 @@ class WidgetAnnouncementDisplay extends KunenaControllerDisplay
     protected mixed $name = 'Widget/Announcement';
 
     /**
-     * @var     boolean
+     * @var     KunenaAnnouncement|null
      * @since   Kunena 6.0
      */
     public mixed $announcement = null;

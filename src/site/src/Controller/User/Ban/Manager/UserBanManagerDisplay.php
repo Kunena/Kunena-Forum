@@ -46,7 +46,7 @@ class UserBanManagerDisplay extends KunenaControllerDisplay
     public mixed $profile = null;
 
     /**
-     * @var     KunenaBan
+     * @var     KunenaBan[]
      * @since   Kunena 6.0
      */
     public mixed $userBans = null;

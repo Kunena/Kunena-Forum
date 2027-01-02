@@ -31,7 +31,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 abstract class KunenaTopicUserReadHelper
 {
     /**
-     * @var     array<KunenaRead[]>
+     * @var     array<array<KunenaRead|null>>
      * @since   Kunena 6.0
      */
     protected static mixed $_instances = [];
@@ -96,7 +96,7 @@ abstract class KunenaTopicUserReadHelper
         $user = KunenaUserHelper::get($user);
 
         if ($ids === false) {
-            return self::$_instances[$user->userid] ?? [];
+            return array_filter(self::$_instances[$user->userid] ?? []);
         }
 
         if (!\is_array($ids)) {

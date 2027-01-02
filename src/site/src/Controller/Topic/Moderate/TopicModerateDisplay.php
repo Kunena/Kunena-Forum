@@ -62,7 +62,7 @@ class TopicModerateDisplay extends KunenaControllerDisplay
     public mixed $title = null;
 
     /**
-     * @var     string
+     * @var     array
      * @since   Kunena 6.0
      */
     public mixed $topicIcons = null;

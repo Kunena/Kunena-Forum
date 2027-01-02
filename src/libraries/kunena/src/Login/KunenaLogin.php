@@ -26,7 +26,7 @@ use Kunena\Forum\Libraries\Event\KunenaGetLoginEvent;
 class KunenaLogin
 {
     /**
-     * @var     boolean
+     * @var     KunenaLogin|false
      * @since   Kunena 6.0
      */
     protected static mixed $instance = false;

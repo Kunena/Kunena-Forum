@@ -18,6 +18,7 @@ namespace Kunena\Forum\Site\Controller\Announcement\Edit;
 use Exception;
 use Joomla\CMS\Language\Text;
 use Kunena\Forum\Libraries\Controller\KunenaControllerDisplay;
+use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncement;
 use Kunena\Forum\Libraries\Forum\Announcement\KunenaAnnouncementHelper;
 use Kunena\Forum\Libraries\Route\KunenaRoute;
 use RuntimeException;
@@ -30,7 +31,7 @@ use RuntimeException;
 class AnnouncementEditDisplay extends KunenaControllerDisplay
 {
     /**
-     * @var     string
+     * @var     KunenaAnnouncement
      * @since   Kunena 6.0
      */
     public mixed $announcement = null;

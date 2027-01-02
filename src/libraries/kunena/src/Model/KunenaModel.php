@@ -53,7 +53,7 @@ class KunenaModel extends BaseDatabaseModel
     public mixed $config = null;
 
     /**
-     * @var     object Registry
+     * @var     array|Registry
      * @since   Kunena 6.0
      */
     public mixed $params = [];
@@ -203,7 +203,7 @@ class KunenaModel extends BaseDatabaseModel
     }
 
     /**
-     * @return  Registry
+     * @return  array|Registry
      *
      * @since   Kunena 6.0
      */

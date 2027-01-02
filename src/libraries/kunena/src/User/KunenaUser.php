@@ -58,7 +58,7 @@ use stdClass;
  * @property string $view
  * @property string $signature
  * @property int    $moderator
- * @property int    $banned
+ * @property string $banned
  * @property int    $ordering
  * @property int    $posts
  * @property string $avatar
@@ -72,7 +72,7 @@ use stdClass;
  * @property string $location
  * @property string $websitename
  * @property string $websiteurl
- * @property int    $rank
+ * @property int|string $rank
  * @property int    $hideEmail
  * @property int    $showOnline
  * @property int    $canSubscribe
@@ -134,7 +134,7 @@ class KunenaUser
     public mixed $moderator = null;
 
     /**
-     * @var     integer
+     * @var     string
      * @since   Kunena 6.0
      */
     public mixed $banned = null;
@@ -218,7 +218,7 @@ class KunenaUser
     public mixed $websiteurl = null;
 
     /**
-     * @var     integer
+     * @var     integer|string
      * @since   Kunena 6.0
      */
     public mixed $rank = null;

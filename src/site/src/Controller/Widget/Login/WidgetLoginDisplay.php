@@ -69,13 +69,13 @@ class WidgetLoginDisplay extends KunenaControllerDisplay
     public mixed $remindUsernameUrl = null;
 
     /**
-     * @var     string
+     * @var     boolean
      * @since   Kunena 6.0
      */
     public mixed $rememberMe = null;
 
     /**
-     * @var     integer
+     * @var     KunenaDate
      * @since   Kunena 6.0
      */
     public mixed $lastvisitDate = null;
@@ -93,7 +93,7 @@ class WidgetLoginDisplay extends KunenaControllerDisplay
     public mixed $pm_link = null;
 
     /**
-     * @var     integer
+     * @var     string
      * @since   Kunena 6.0
      */
     public mixed $inboxCount = null;

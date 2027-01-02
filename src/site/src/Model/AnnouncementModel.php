@@ -42,7 +42,7 @@ class AnnouncementModel extends ListModel
     protected $option = 'com_kunena';
 
     /**
-     * @var     boolean
+     * @var     integer|false
      * @since   Kunena 6.0
      */
     protected mixed $total = false;
@@ -72,7 +72,7 @@ class AnnouncementModel extends ListModel
     }
 
     /**
-     * @return  boolean|void
+     * @return  integer|void
      *
      * @since   Kunena 6.0
      */

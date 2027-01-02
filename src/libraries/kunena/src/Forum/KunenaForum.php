@@ -88,13 +88,13 @@ abstract class KunenaForum
     public const int ADMINISTRATOR = 2;
 
     /**
-     * @var     boolean
+     * @var     string|false
      * @since   Kunena 6.0
      */
     protected static mixed $version = false;
 
     /**
-     * @var     boolean
+     * @var     string|false
      * @since   Kunena 6.0
      */
     protected static mixed $version_major = false;
@@ -520,7 +520,7 @@ abstract class KunenaForum
     /**
      * Returns the exact version from Kunena Forum.
      *
-     * @return boolean Version number.
+     * @return  string|false  Version number.
      *
      * @since   Kunena 6.0
      */

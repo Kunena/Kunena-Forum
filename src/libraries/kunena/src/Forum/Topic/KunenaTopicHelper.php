@@ -43,7 +43,7 @@ use Kunena\Forum\Libraries\User\KunenaUserHelper;
 abstract class KunenaTopicHelper
 {
     /**
-     * @var     KunenaTopic[]
+     * @var     array<KunenaTopic|null>
      * @since   Kunena 6.0
      */
     protected static mixed $_instances = [];
@@ -818,7 +818,7 @@ abstract class KunenaTopicHelper
         KunenaProfiler::enabled() ? KunenaProfiler::instance()->start('function ' . self::class . '::' . __FUNCTION__ . '()') : null;
 
         if ($ids === false) {
-            return self::$_instances;
+            return array_filter(self::$_instances);
         }
 
         if (\is_array($ids)) {

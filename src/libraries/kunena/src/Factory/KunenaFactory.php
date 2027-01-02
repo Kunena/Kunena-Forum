@@ -38,7 +38,7 @@ use RuntimeException;
 abstract class KunenaFactory
 {
     /**
-     * @var     void
+     * @var     KunenaSession|boolean
      * @since   Kunena 6.0
      */
     public static mixed $session = null;

@@ -1909,7 +1909,7 @@ class UserController extends KunenaController
                 // Save in the table \Kunena\Forum\Libraries\User\KunenaUser
                 $kuser            = $user;
                 $kuser->avatar    = 'users/avatar' . $user->userid . '.' . $extension;
-                $kuser->timestamp = round(microtime(true));
+                $kuser->timestamp = (int) round(microtime(true));
                 $kuser->save();
             }
         } catch (Exception $response) {

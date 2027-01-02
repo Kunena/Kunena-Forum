@@ -81,7 +81,7 @@ use UnexpectedValueException;
  * @property int    $moved
  * @property int    $deleted_time
  * @property int    $modified_by
- * @property string $modified_time
+ * @property int    $modified_time
  * @property string $modified_reason
  * @property int    $scheduled_time
  * @property int    $scheduled_review
@@ -260,7 +260,7 @@ class KunenaMessage extends KunenaDatabaseObject
     public mixed $modified_by = null;
 
     /**
-     * @var     string
+     * @var     integer
      * @since   Kunena 6.4
      */
     public mixed $modified_time = null;
@@ -309,7 +309,7 @@ class KunenaMessage extends KunenaDatabaseObject
     public $message;
 
     /**
-     * @var     string
+     * @var     KunenaPrivateMessage[]|null
      * @since   Kunena 6.4
      */
     public mixed $pm = null;

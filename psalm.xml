@@ -45,7 +45,6 @@
              what Psalm finds. -->
         <InvalidArrayAccess errorLevel="suppress" />
         <InvalidMethodCall errorLevel="suppress" />
-        <InvalidPropertyAssignmentValue errorLevel="suppress" />
         <InvalidPropertyFetch errorLevel="suppress" />
         <UndefinedMethod errorLevel="suppress" />
 
@@ -70,6 +69,14 @@
                 <referencedFunction name="Kunena\Forum\Plugin\Finder\Kunena\Extension\Kunena::remove" />
             </errorLevel>
         </InvalidArgument>
+
+        <!-- FeedItem of Joomla says that the category of an item is an array, its renderers take a text too. -->
+        <InvalidPropertyAssignmentValue>
+            <errorLevel type="suppress">
+                <file name="src/site/src/Controller/Application/Category/Feed/CategoryDisplay.php" />
+                <file name="src/site/src/Controller/Application/Topics/Feed/TopicsDisplay.php" />
+            </errorLevel>
+        </InvalidPropertyAssignmentValue>
 
         <!-- The #[\Override] attribute of PHP 8.3 on every method which overrides one: a convention, not an error. -->
         <MissingOverrideAttribute errorLevel="suppress" />

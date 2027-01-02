@@ -52,121 +52,121 @@ class ToolsModel extends AdminModel
     protected $option = 'com_kunena';
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $jconfigSmtpUser = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $jconfigFtp = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $jconfigSef = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $jconfigSefRewrite = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $htaccess = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $mbstring = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected array $gd_info = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $gdSupport = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $openssl = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $json = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $fileinfo = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $maxExecTime = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $maxExecMem = [];
 
     /**
-     * @var     object
+     * @var     array|string|false
      * @since   Kunena 6.0
      */
     protected mixed $fileUploads = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $kunenaVersionInfo = [];
 
     /**
-     * @var     object
+     * @var     array|object
      * @since   Kunena 6.0
      */
     protected mixed $ktemplate = [];
 
     /**
-     * @var     object
+     * @var     array|object
      * @since   Kunena 6.0
      */
     protected mixed $ktemplateDetails = [];
 
     /**
-     * @var     object
+     * @var     array|object
      * @since   Kunena 6.0
      */
     protected mixed $jtemplateDetails = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $joomlaMenuDetails = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $collation = [];
@@ -178,37 +178,37 @@ class ToolsModel extends AdminModel
     protected mixed $reportDataLoaded = false;
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $kconfigSettings = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $joomlaLanguages = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $plgText = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $modText = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $thirdPartyText = [];
 
     /**
-     * @var     object
+     * @var     array|string
      * @since   Kunena 6.0
      */
     protected mixed $sefText = [];
@@ -220,7 +220,6 @@ class ToolsModel extends AdminModel
     protected mixed $integrationSettings = [];
 
     /**
-     * @var     array
      * @since   Kunena 6.0
      */
     private array|string $ktemplateParams = [];
